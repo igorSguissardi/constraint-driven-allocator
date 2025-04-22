@@ -1,0 +1,80 @@
+name: Comenta mudança de status em project
+
+on:
+  projects_v2_item:
+    types: [edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  comment-status-change:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verifica mudança de status
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            /*
+              Acrescenta um comentário na issue toda vez que 
+              o campo Status é alterado.
+            */
+            const projectItem = context.payload.projects_v2_item;
+            const changes = context.payload.changes;
+
+            // Verifica se há mudança no campo status
+            const fieldChanges = changes?.field_value;
+            if (!fieldChanges || !fieldChanges.name) {
+              console.log("Nenhuma mudança no campo de status detectada.");
+              return;
+            }
+
+            const before = fieldChanges.name.from;
+            const after = projectItem.field_value.name;
+
+            if (before === after) {
+              console.log("Status não mudou.");
+              return;
+            }
+
+            // Obtém a issue associada ao item (se houver)
+            const contentId = projectItem.content_node_id;
+            if (!contentId) {
+              console.log("Item não está vinculado a uma issue.");
+              return;
+            }
+
+            const { data: content } = await github.graphql(`
+              query($id: ID!) {
+                node(id: $id) {
+                  ... on Issue {
+                    number
+                    repository {
+                      name
+                      owner {
+                        login
+                      }
+                    }
+                  }
+                }
+              }
+            `, {
+              id: contentId
+            });
+
+            const issueNumber = content.number;
+            const repo = content.repository.name;
+            const owner = content.repository.owner.login;
+
+            const comment = `🔄 **Status alterado:** \`${before}\` → \`${after}\``;
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: issueNumber,
+              body: comment
+            });
+
+            console.log(`Comentado na issue #${issueNumber}`);
