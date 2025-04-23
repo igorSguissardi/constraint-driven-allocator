@@ -22,7 +22,7 @@
 ## X.1 Explicação de cada item em ameaças
 
 ### Atualização tecnológica inesperada
-Probabilidade: 15%
+Probabilidade: 10%
 
 Impacto: Baixo
 
@@ -107,7 +107,7 @@ Impacto: Alto
 
 Descrição: Com dashboards e relatórios gerenciais, será possível acompanhar em tempo real o uso da frota e o andamento dos testes, melhorando o planejamento e a tomada de decisões estratégicas.
 
-### Escalabilidade da solução
+### Escalabilidade da operação
 
 Probabilidade: 50%
 
