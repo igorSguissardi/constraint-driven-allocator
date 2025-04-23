@@ -5,7 +5,7 @@
 [X. Matriz de risco](#c1)
 # <a name="c1"></a>X. Matriz de risco
 
-A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
+&ensp;A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
 
 </div>
 
@@ -49,28 +49,73 @@ Impacto: Muito Alto
 
 Descrição: Caso a solução final não contemple de forma adequada os requisitos e expectativas do parceiro em termos de funcionalidades, desempenho ou usabilidade, há o risco de que não seja adotada, comprometendo os objetivos do projeto e os benefícios esperados.
 
-### Qualidade dos dados insuficiente
+### Qualidade e Quantidade insuficiente de dados
 Probabilidade: 10% 
 
 Impacto: Alto 
 
 Descrição: A dispersão e inconsistência nos dados de veículos e testes (atualmente armazenados em planilhas e e-mails) podem comprometer a eficácia dos algoritmos de alocação, prejudicando a performance da solução.
 
-## X.2 Mitigação das ameaças
+## X.2 Plano de mitigação das ameaças mapeadas
 
-Para minimizar os impactos das ameaças identificadas, algumas ações podem ser implementadas:
+&ensp;Para minimizar os impactos das ameaças identificadas, algumas ações podem ser implementadas:
 
 ### Atualização tecnológica inesperada
-Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.
+&ensp;Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.
 
 ### Falta de comunicação
-Reuniões periódicas, uso de ferramentas de colaboração, como o slack, e definição clara de responsabilidades dentro da equipe de desenvolvimento.
+&ensp;Reuniões periódicas, uso de ferramentas de colaboração, como o slack, e definição clara de responsabilidades dentro da equipe de desenvolvimento.
 
 ### Resistência à adoção da ferramenta pelos usuários
-Realizar testes de usabilidade com pessoas que se assemelhem ao usuario final.
+&ensp;Realizar testes de usabilidade com pessoas que se assemelhem ao usuario final.
 
 ### Escopo inadequado
-Envolvimento ativo do parceiro no processo de definição e validação dos requisitos, garantindo alinhamento com as necessidades reais.
+&ensp;Envolvimento ativo do parceiro no processo de definição e validação dos requisitos, garantindo alinhamento com as necessidades reais.
 
 ### Qualidade dos dados insuficiente
-Validação e limpeza dos dados anterior ao desenvolvimento do projeto, mapeando dados importantes para a solução e descartando dados inúteis.
+&ensp;Validação e limpeza dos dados anterior ao desenvolvimento do projeto, mapeando dados importantes para a solução e descartando dados inúteis.
+
+## X.3 Explicação de cada item em oportunidades
+
+### Centralização das informações
+Probabilidade: 90%
+Impacto: Alto
+
+Descrição: A substituição do controle descentralizado (planilhas e e-mails) por uma base de dados unificada permitirá maior confiabilidade nas informações, facilidade de acesso e melhor rastreabilidade, resultando em decisões mais rápidas e embasadas.
+
+### Otimização da alocação de veículos
+
+Probabilidade: 90%
+
+Impacto: Muito Alto
+
+Descrição: Com a aplicação de algoritmos de Pesquisa Operacional, o projeto pode alcançar uma alocação mais eficiente da frota de veículos de teste, reduzindo custos operacionais e evitando subutilização ou sobrecarga de veículos.
+
+### Redução do esforço operacional
+
+Probabilidade: 50%
+
+Impacto: Alto
+
+Descrição: A automação do processo de alocação eliminará tarefas manuais repetitivas, liberando os analistas para atividades de maior valor agregado, além de reduzir erros humanos.
+
+### Suporte à tomada de decisão
+
+Probabilidade: 30%
+
+Impacto: Alto
+
+Descrição: Com dashboards e relatórios gerenciais, será possível acompanhar em tempo real o uso da frota e o andamento dos testes, melhorando o planejamento e a tomada de decisões estratégicas.
+
+### Escalabilidade da solução
+
+Probabilidade: 50%
+
+Impacto: Moderado
+
+Descrição: A estrutura proposta permite expansão futura para outras áreas da empresa, aumentando o retorno sobre o investimento inicial e promovendo padronização nos processos.
+
+
+## X.4 Conclusão
+&ensp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
+
