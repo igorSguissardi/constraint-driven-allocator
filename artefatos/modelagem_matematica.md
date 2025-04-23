@@ -1,0 +1,13 @@
+### Objetivo da modelagem (visando a representação e solução)
+
+&nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática tem como objetivo representar, de modo estruturado e quantitativo, o problema de alocação de veículos de teste da Volkswagen do Brasil. Considerando as diferentes variáveis e complexidades envolvidas, como critérios técnicos dos veículos, partes específicas de cada carro e requisitos dos testes, busca-se integrar essas informações, levando em conta as possíveis combinações, sinergias e restrições operacionais.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Sendo assim, o objetivo da modelagem matemática é abstrair essas informações, vindas de um problema real, em um conjunto de equações, variáveis e restrições. Isso permite, por meio de algoritmos, identificar combinações ideais que maximizem a sinergia entre os recursos, minimizando custos e desperdícios. Como os carros que serão testados serão retirados do estoque, a modelagem torna possível minimizar o número de veículos utilizados desse estoque, ou, caso seja necessário, identificar quando algum carro de teste deve ser fabricado pela empresa e quais serão as especificações desse carro que melhor se encaixa a demanda. Além disso, a modelagem viabiliza a escolha do método mais adequado para resolver o problema e encontrar a melhor configuração possível. Sendo assim, essa representação formal é essencial para alcançar os seguintes objetivos principais:
+
+#### Representação precisa do problema real:
+
+&nbsp;&nbsp;&nbsp;&nbsp; A modelagem transforma a alocação manual e descentralizada atual em um modelo matemático estruturado, que captura as restrições (como veículos que não podem estar em dois testes simultaneamente), os critérios de compatibilidade (motor, transmissão, emissões etc.) e as oportunidades de sinergia (veículos que podem ser utilizados em múltiplos testes, sendo reaproveitados). Com isso, torna-se possível identificar as melhores relações entre as demandas e os veículos que as atendem, promovendo um melhor aproveitamento dos recursos disponíveis.
+
+#### Solução otimizada e automatizada:
+
+&nbsp;&nbsp;&nbsp;&nbsp; A partir da modelagem, é possível aplicar algoritmos de Pesquisa Operacional (como programação inteira, algoritmos gulosos ou heurísticas/metaheurísticas) que fornecem soluções eficientes para a alocação de veículos. Isso viabiliza decisões automáticas que minimizam o número de veículos utilizados, maximizam o aproveitamento da frota e reduzem o esforço operacional — tudo isso garantindo que todos os testes sejam atendidos conforme suas especificações técnicas.
