@@ -57,3 +57,20 @@ Impacto: Alto
 Descrição: A dispersão e inconsistência nos dados de veículos e testes (atualmente armazenados em planilhas e e-mails) podem comprometer a eficácia dos algoritmos de alocação, prejudicando a performance da solução.
 
 ## X.2 Mitigação das ameaças
+
+Para minimizar os impactos das ameaças identificadas, algumas ações podem ser implementadas:
+
+### Atualização tecnológica inesperada
+Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.
+
+### Falta de comunicação
+Reuniões periódicas, uso de ferramentas de colaboração, como o slack, e definição clara de responsabilidades dentro da equipe de desenvolvimento.
+
+### Resistência à adoção da ferramenta pelos usuários
+Realizar testes de usabilidade com pessoas que se assemelhem ao usuario final.
+
+### Escopo inadequado
+Envolvimento ativo do parceiro no processo de definição e validação dos requisitos, garantindo alinhamento com as necessidades reais.
+
+### Qualidade dos dados insuficiente
+Validação e limpeza dos dados anterior ao desenvolvimento do projeto, mapeando dados importantes para a solução e descartando dados inúteis.
