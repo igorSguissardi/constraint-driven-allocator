@@ -15,6 +15,56 @@
 
 ### Dados Relevantes para a Modelagem
 
+&nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, através da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando restrições técnicas e operacionais do processo de testes.
+
+#### 2.1. Variáveis eliminatórias (parâmetro)
+##### Colunas iniciais (1ª a 3ª colunas)
+&nbsp;&nbsp;&nbsp;&nbsp; Contêm marcadores que indicam se determinado teste pode ou não ser incluído na sinergia.
+
+- Caso contenham o valor “S”, o teste é automaticamente eliminado da possibilidade de agrupamento.
+
+- São consideradas filtros iniciais para a viabilidade de sinergia.
+
+##### Coluna car/body
+&nbsp;&nbsp;&nbsp;&nbsp; Determina se o teste será realizado com um carro.
+
+- Somente testes com valor igual a “car” podem ser considerados para sinergias.
+
+- Representa uma condição básica de elegibilidade.
+
+#### 2.2. Variáveis de compatibilidade (parâmetro de igualdade)
+##### Coluna fase
+&nbsp;&nbsp;&nbsp;&nbsp;  Agrupamento de testes só é permitido entre testes que estejam na mesma fase.
+
+- Essa igualdade é necessária para manter a consistência técnica entre os testes realizados conjuntamente.
+
+##### Colunas de I até M
+&nbsp;&nbsp;&nbsp;&nbsp; Conjunto de parâmetros técnicos que devem estar iguais entre os testes.
+
+- A sinergia só é viável caso todas essas colunas apresentem os mesmos valores entre as linhas comparadas.
+
+#### 2.3. Parâmetros relacionados à classificação dos testes
+##### Coluna classificação
+&nbsp;&nbsp;&nbsp;&nbsp; Determina o tipo de teste e a flexibilidade na sua alocação em sinergias:
+
+- Testes classificados como “Te-pool” podem ser livremente agrupados, desde que respeitadas as demais condições de igualdade e eliminação.
+
+- Testes classificados como “Exclusive” podem, em alguns casos, ser reutilizados em sinergias, caso se verifique compatibilidade técnica nos demais campos.
+
+#### 2.4. Restrições operacionais (parâmetro limitador)
+##### Dias úteis disponíveis por carro
+
+&nbsp;&nbsp;&nbsp;&nbsp; O número total de dias úteis que um carro pode ser utilizado é limitado.
+
+- O teto estabelecido é de 200 dias úteis por carro.
+
+- Esse limite deve ser considerado no somatório dos dias úteis envolvidos em cada agrupamento de testes.
+
+- Caso a soma ultrapasse esse valor, é necessário alocar um novo carro para a continuidade dos testes.
+
+### Conclusão
+&nbsp;&nbsp;&nbsp;&nbsp; A definição clara dessas variáveis e parâmetros é essencial para o desenvolvimento de um modelo matemático eficaz que maximize a eficiência do uso de veículos de teste. A estruturação das condições de sinergia permite avaliar combinações possíveis de testes e otimizar recursos dentro dos limites operacionais estabelecidos. O alinhamento com a equipe técnica garante que as premissas adotadas no modelo estejam de acordo com as exigências práticas do processo.
+
 
 ### Objetivo da Modelagem Matemática
 
