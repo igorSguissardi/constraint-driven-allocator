@@ -30,9 +30,37 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; A partir da modelagem, é possível aplicar algoritmos de Pesquisa Operacional (como programação inteira, algoritmos gulosos ou heurísticas/metaheurísticas) que fornecem soluções eficientes para a alocação de veículos. Isso viabiliza decisões automáticas que minimizam o número de veículos utilizados, maximizam o aproveitamento da frota e reduzem o esforço operacional — tudo isso garantindo que todos os testes sejam atendidos conforme suas especificações técnicas.
 
-
-
 ### Restrições e Limitações
 
+#### Limitação 1: Alta dimensionalidade entre atributos técnicos do veículo
+
+##### Descrição:
+A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, potência, câmbio, emissões), e o modelo precisa avaliar todas as combinações possíveis entre eles para formar grupos de testes compatíveis. A complexidade aumenta porque:
+- Cada teste pode exigir uma combinação específica ou múltiplas possíveis.
+- Mesmo com os dados disponíveis, é necessário calcular a interseção de múltiplos conjuntos de regras de compatibilidade por linha.
+
+#####  Impacto na modelagem matemática:
+- A matriz de decisão se torna extremamente dimensional, tornando a resolução via programação menos performática.
+- Dificulta a escalabilidade do modelo e pode causar explosões de tempo de execução conforme o volume de testes cresce.
+- Reduz a viabilidade de soluções ótimas em tempo hábil em cenários maiores.
+
+#### Limitação 2: Interdependência lógica complexa entre regras de agrupamento e sequência
+
+##### Descrição:
+
+Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
+- Agrupamento por “Car/Body” e “Local”.
+- Exclusividade de testes “Exclusive”.
+- Sequenciamento obrigatório (ex: testes destrutivos no final).
+- Respeito aos prazos máximos por fase.
+- Compatibilidade lógica entre TE-Pool e Durability.
+
+Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinadas:
+- A modelagem exige regras condicionais e variáveis binárias de dependência entre linhas.
+- Testes com múltiplos atributos interligados geram acoplamento lógico, exigindo modelagem multiobjetivo ou baseada em programação por restrições.
+
+##### Impacto na modelagem matemática:
+- Cria um problema com dependência cruzada entre decisões (ex: agrupar teste A e B depende de C e D não estarem juntos).
+- Torna o modelo mais propenso a inconsistências se qualquer dependência lógica for negligenciada.
 
 ### Expressões Matemáticas
