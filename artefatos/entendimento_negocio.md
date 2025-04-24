@@ -2,120 +2,62 @@
 
 # Sumário
 
-[X. Matriz de risco](#c1)
-# <a name="c1"></a>X. Matriz de risco
+[X. Matriz de Avaliação de Valor Oceano Azul](#c1)
 
-&ensp;A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
+# <a name="c1"></a> X. Matriz de Avaliação de Valor Oceano Azul
+
+A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
 
 </div>
 
 <div align="center">
 
-<sub>Figura X - Matriz de Risco</sub>
+<sub>Tabela X - Tabela de Avaliação de Valor Oceano Azul</sub>
 
-![Matriz de Risco](assets/negocio/matrizDeRisco.png)
+| Atributo                              | Reduzir / Eliminar / Aumentar / Criar | Nosso Projeto | Concorrente A | Concorrente B | Justificativa |
+|---------------------------------------|----------------------------------------|----------------|----------------|----------------|----------------|
+| Preço Operacional                     | Reduzir                                | 5              | 8              | 7              | Ao automatizar a alocação, o custo com horas de trabalho manuais é reduzido. |
+| Descentralização de Dados            | Eliminar                               | 0              | 6              | 4              | Elimina-se planilhas e e-mails com dados dispersos, centralizando tudo num banco de dados unificado. |
+| Tempo de Alocação                    | Reduzir                                | 2              | 7              | 6              | O algoritmo reduz drasticamente o tempo necessário para encontrar o veículo certo. |
+| Precisão na Alocação                 | Aumentar                               | 9              | 5              | 4              | Algoritmos baseados em critérios técnicos garantem a melhor correspondência possível. |
+| Visibilidade e Monitoramento         | Aumentar                               | 9              | 4              | 5              | Dashboard interativo e relatórios claros melhoram o acompanhamento e a tomada de decisões. |
+| Capacidade de Reutilização de Veículos | Aumentar                               | 8              | 4              | 3              | Identificação automática de sinergias permite melhor reaproveitamento da frota. |
+| Praticidade na Gestão de Testes      | Criar                                  | 10             | 3              | 4              | Interface simples e centralizada para requisitantes e consolidadores. |
+| Inteligência na Alocação             | Criar                                  | 10             | 2              | 3              | A lógica de sinergia e algoritmos de otimização não está presente nas soluções concorrentes. |
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
 
-## X.1 Explicação de cada item em ameaças
+</div>
 
-### Atualização tecnológica inesperada
-Probabilidade: 10%
+<div align="center">
 
-Impacto: Baixo
+<sub>Imagem X - Grafico de comparação, Oceano azul</sub>
 
-Descrição: Atualizações não previstas na plataforma Microsoft 365, como mudanças em permissões, integrações ou disponibilidade de recursos, podem exigir ajustes na solução desenvolvida, uma vez que a integração com a plataforma Microsoft 365 é um requisito do projeto. Embora esses impactos geralmente sejam limitados, podem demandar esforço adicional da equipe técnica.
+![gaficoOceanoAzul](assets/negocio/graficoOceanoAzul.png)
 
-### Falta de comunicação
-Probabilidade: 30% 
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
-Impacto: Alto 
+</div>
 
-Descrição: A ausência de alinhamento entre todos os envolvidos no projeto, incluindo membros da equipe, parceiro e orientador, pode gerar expectativas divergentes, dificultar a tomada de decisões e comprometer o andamento e a qualidade da entrega.
+## X.1 Reduzir:
 
-### Resistência à adoção da ferramenta pelos usuários
-Probabilidade: 50%
+- **Preço Operacional:** Com a automação do processo de alocação de veículos, os custos com atividades manuais e retrabalho são significativamente reduzidos, proporcionando uma operação mais enxuta e eficiente.
+- **Tempo de Alocação:** A substituição do processo manual por algoritmos inteligentes reduz drasticamente o tempo necessário para alocar veículos corretamente.
 
-Impacto: Moderado
+## X.2 Eliminar:
 
-Descrição: A mudança de processos manuais para uma solução automatizada pode enfrentar resistência por parte de engenheiros e analistas, especialmente se a interface ou o funcionamento da ferramenta forem pouco intuitivos, dificultando sua utilização e reduzindo sua eficácia.
+- **Descentralização de Dados:** A solução propõe um banco de dados centralizado, eliminando a necessidade de planilhas e e-mails com informações dispersas, que hoje dificultam a gestão eficiente.
+- **Processos Manuais de Compatibilidade:** Ao automatizar a correspondência entre veículos e testes, elimina-se o trabalho manual e propenso a erros na verificação de critérios técnicos.
 
-### Escopo inadequado
-Probabilidade: 10% 
+## X.3 Aumentar:
 
-Impacto: Muito Alto 
+- **Precisão na Alocação:** A utilização de algoritmos baseados em critérios técnicos aumenta a qualidade das decisões de alocação.
+- **Visibilidade e Monitoramento:** A implementação de dashboards melhora a gestão visual da frota, fornecendo informações em tempo real para tomada de decisões.
+- **Capacidade de Reutilização da Frota:** A identificação de sinergias entre os testes permite maior reutilização de veículos em diferentes demandas.
 
-Descrição: Caso a solução final não contemple de forma adequada os requisitos e expectativas do parceiro em termos de funcionalidades, desempenho ou usabilidade, há o risco de que não seja adotada, comprometendo os objetivos do projeto e os benefícios esperados.
+## X.4 Criar:
 
-### Qualidade e Quantidade insuficiente de dados
-Probabilidade: 10% 
-
-Impacto: Alto 
-
-Descrição: A dispersão e inconsistência nos dados de veículos e testes (atualmente armazenados em planilhas e e-mails) podem comprometer a eficácia dos algoritmos de alocação, prejudicando a performance da solução.
-
-## X.2 Plano de mitigação das ameaças mapeadas
-
-&ensp;Para minimizar os impactos das ameaças identificadas, algumas ações podem ser implementadas:
-
-### Atualização tecnológica inesperada
-&ensp;Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.
-
-### Falta de comunicação
-&ensp;Reuniões periódicas, uso de ferramentas de colaboração, como o slack, e definição clara de responsabilidades dentro da equipe de desenvolvimento.
-
-### Resistência à adoção da ferramenta pelos usuários
-&ensp;Realizar testes de usabilidade com pessoas que se assemelhem ao usuario final.
-
-### Escopo inadequado
-&ensp;Envolvimento ativo do parceiro no processo de definição e validação dos requisitos, garantindo alinhamento com as necessidades reais.
-
-### Qualidade dos dados insuficiente
-&ensp;Validação e limpeza dos dados anterior ao desenvolvimento do projeto, mapeando dados importantes para a solução e descartando dados inúteis.
-
-## X.3 Explicação de cada item em oportunidades
-
-### Centralização das informações
-Probabilidade: 90%
-Impacto: Alto
-
-Descrição: A substituição do controle descentralizado (planilhas e e-mails) por uma base de dados unificada permitirá maior confiabilidade nas informações, facilidade de acesso e melhor rastreabilidade, resultando em decisões mais rápidas e embasadas.
-
-### Otimização da alocação de veículos
-
-Probabilidade: 90%
-
-Impacto: Muito Alto
-
-Descrição: Com a aplicação de algoritmos de Pesquisa Operacional, o projeto pode alcançar uma alocação mais eficiente da frota de veículos de teste, reduzindo custos operacionais e evitando subutilização ou sobrecarga de veículos.
-
-### Redução do esforço operacional
-
-Probabilidade: 50%
-
-Impacto: Alto
-
-Descrição: A automação do processo de alocação eliminará tarefas manuais repetitivas, liberando os analistas para atividades de maior valor agregado, além de reduzir erros humanos.
-
-### Suporte à tomada de decisão
-
-Probabilidade: 30%
-
-Impacto: Alto
-
-Descrição: Com dashboards e relatórios gerenciais, será possível acompanhar em tempo real o uso da frota e o andamento dos testes, melhorando o planejamento e a tomada de decisões estratégicas.
-
-### Escalabilidade da operação
-
-Probabilidade: 50%
-
-Impacto: Moderado
-
-Descrição: A estrutura proposta permite expansão futura para outras áreas da empresa, aumentando o retorno sobre o investimento inicial e promovendo padronização nos processos.
-
-
-## X.4 Conclusão
-&ensp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
-
+- **Praticidade na Gestão de Testes:** O sistema traz uma interface amigável que permite o registro e consolidação das demandas de forma simples e intuitiva, facilitando a operação para requisitantes e consolidadores.
+- **Inteligência na Alocação:** A solução cria um diferencial competitivo ao incorporar lógica de otimização e análise de sinergias, inexistente nas soluções tradicionais do setor.
