@@ -29,6 +29,7 @@
 
 &emsp;A persona do consolidador, no contexto atual, tem como responsabilidade dentro do processo da Volkswagen a revisão de requerimentos de testes que devem ser feitos com diferentes partes de carros e a configuração de uma frota de carros responsável. Ao desenvolver a persona do Edson, podemos identificar que nosso público de "consolidadores" que vão utilizar nosso produto está insatisfeito por ser uma tarefa repetitiva e demandosa, que toma seu tempo de trabalho que poderia estar sendo destinado a outras tarefas. Além disso, a respeito do perfil do usuário, podemos levar em conta que são pessoas de alta escolaridade (ensino superior completo), majoritariamente engenheiros (sendo mecânica a maior parcela deles) e habituados ao uso de tecnologia no seu dia a dia. Essas informações serão valiosas no momento de desenvolver nosso produto, uma vez que sabemos quais são as demandas de nosso público-alvo, o que eles consideram como valor e, conhecendo seu perfil, podemos apresentar nossa solução para eles da melhor forma.
 
+---
 
 #### <a id="sec-persona-02"></a> 1.3 Persona do Requisitor
 
@@ -53,9 +54,21 @@
 
 3. **US03**: Como consolidador, eu quero editar/revisar facilmente as sugestões recebidas pela solução, para ajustar os carros conforme minha análise.
 
-4. **US05**: Como consolidador, eu quero visualizar facilmente quais carros definidos no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo.
+4. **US04**: Como consolidador, eu quero visualizar facilmente quais carros definidos no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo.
 
-5. **US06**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
+5. **US05**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
+
+### User Stories Do Requisitante
+
+6. **US06**: Como requisitante, eu quero fazer uma requisição para um teste, especificando os recursos necessários, para assim receber tudo que preciso para realizá-lo.
+
+7. **US07**: Como requisitante, eu quero fazer múltiplas requisições para diferentes testes, para reduzir o tempo gasto enviando requisições individualmente.
+
+8. **US08**: Como requisitante, eu quero rapidamente visualizar quais requisições já foram realizadas, e as informações de cada uma, para poder me organizar melhor e fazer as requisições de forma mais eficiente, evitando erros.
+
+9. **US09**: Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir um erro ou adicionar uma nova informação.
+
+10. **US10**: Como requisitante, eu quero visualizar outras requisições além das minhas, para evitar que eu faça a requisição de um teste que já exista ou que seja muito similar no sistema.
 
 ---
 
