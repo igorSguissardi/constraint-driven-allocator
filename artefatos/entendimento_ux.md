@@ -10,7 +10,7 @@
 2. [User Stories](#sec-user-stories)<br>
 3. [Referências](#sec-referencias)<br>
 
-## 1. Personas
+## <a id="sec-persona"></a> 1. Personas
 
 ### <a id="sec-introducao"></a> 1.1 Introdução
 
@@ -43,7 +43,7 @@
 
 ---
 
-## 2. User Stories
+## <a id="sec-persona"></a> 2. User Stories
 
 ### User Stories Do Consolidador
 
@@ -75,6 +75,6 @@
 
 ---
 
-## Referências
+## <a id="sec-referencias"></a> Referências
 
 COOPER, Alan; REIMANN, Robert; CRONIN, David. About Face 3: The Essentials of Interaction Design. Indianapolis: Wiley Publishing, 2007.
