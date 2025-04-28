@@ -17,7 +17,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, através da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando restrições técnicas e operacionais do processo de testes.
 
-#### 2.1. Variáveis eliminatórias (parâmetro)
+#### 2.1. Parâmetros eliminatórias
 ##### Colunas iniciais (1ª a 3ª colunas)
 &nbsp;&nbsp;&nbsp;&nbsp; Contêm marcadores que indicam se determinado teste pode ou não ser incluído na sinergia.
 
@@ -32,7 +32,7 @@
 
 - Representa uma condição básica de elegibilidade.
 
-#### 2.2. Variáveis de compatibilidade (parâmetro de igualdade)
+#### 2.2. Parâmtros de compatibilidade
 ##### Coluna fase
 &nbsp;&nbsp;&nbsp;&nbsp;  Agrupamento de testes só é permitido entre testes que estejam na mesma fase.
 
