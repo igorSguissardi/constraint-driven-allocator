@@ -13,7 +13,7 @@
 
 <div align="center">
   <p>Figura X: Legenda da imagem aqui.</p>
-  <img src="assets/Persona 3.png" alt="Descrição da Imagem" width="100%"/>
+  <img src="assets/PersonaConsolidador.png" alt="Descrição da Imagem" width="100%"/>
   <p><small>Fonte: Material produzido pelos autores em 2025</small></p>
 </div>
 
