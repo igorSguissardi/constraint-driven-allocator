@@ -34,16 +34,16 @@
 
 
 <div align="center">
-  <p>Figura 2: Figura do Requisitor</p>
-  <img src="assets/ux/PersonaRequisitor.png" alt="Descrição da Imagem" width="100%"/>
+  <p>Figura 2: Figura do Requisitante</p>
+  <img src="assets/ux/PersonaRequisitante.png" alt="Descrição da Imagem" width="100%"/>
   <p><small>Fonte: Material produzido pelos autores em 2025</small></p>
 </div>
 
-&emsp;Novamente considerando o contexto em que o projeto se aplica, a persona formulada para o requisitor está na posição de gerenciador de projeto na Volkswagen, sendo então encarregado em determinar e requisitar diversos testes de determinado projeto, apontando as especificidades dos veículos necessários, o tipo de teste, sua localização, a quantidade de dias úteis necessários para o teste. Desse modo, a persona de Wanderley foi criada de forma a refletir sobre as dificuldades enfrentadas ao exercer essa profissão, e assim fomos capazes de identificar que, devido à maneira desorganizada e descentralizada que as requisições são feitas atualmente, o trabalho torna-se muito desgastante e demoroso, exigindo altíssimo nível de organização e cautela por parte do profissional. Semelhante à persona do consolidador, as pessoas nesse cargo são de alto nível de escolaridade, majoritariamente engenheiros, que interagem constantemente com tecnologia, o que tornaria o projeto sendo desenvolvido não apenas viável, mas também preferível sobre a solução atual.
+&emsp;Novamente considerando o contexto em que o projeto se aplica, a persona formulada para o requisitante está na posição de gerenciador de projeto na Volkswagen, sendo então encarregado em determinar e requisitar diversos testes de determinado projeto, apontando as especificidades dos veículos necessários, o tipo de teste, sua localização, a quantidade de dias úteis necessários para o teste. Desse modo, a persona de Wanderley foi criada de forma a refletir sobre as dificuldades enfrentadas ao exercer essa profissão, e assim fomos capazes de identificar que, devido à maneira desorganizada e descentralizada que as requisições são feitas atualmente, o trabalho torna-se muito desgastante e demoroso, exigindo altíssimo nível de organização e cautela por parte do profissional. Semelhante à persona do consolidador, as pessoas nesse cargo são de alto nível de escolaridade, majoritariamente engenheiros, que interagem constantemente com tecnologia, o que tornaria o projeto sendo desenvolvido não apenas viável, mas também preferível sobre a solução atual.
 
 ---
 
-## <a id="sec-persona"></a> 2. User Stories
+## <a id="sec-user-stories"></a> 2. User Stories
 
 ### User Stories Do Consolidador
 
