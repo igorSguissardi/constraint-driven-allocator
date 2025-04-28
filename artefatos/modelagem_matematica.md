@@ -80,9 +80,91 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; A partir da modelagem, é possível aplicar algoritmos de Pesquisa Operacional (como programação inteira, algoritmos gulosos ou heurísticas/metaheurísticas) que fornecem soluções eficientes para a alocação de veículos. Isso viabiliza decisões automáticas que minimizam o número de veículos utilizados, maximizam o aproveitamento da frota e reduzem o esforço operacional — tudo isso garantindo que todos os testes sejam atendidos conforme suas especificações técnicas.
 
-
-
 ### Restrições e Limitações
 
+##### Descrição:
+A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, potência, câmbio, emissões), e o modelo precisa avaliar todas as combinações possíveis entre eles para formar grupos de testes compatíveis. A complexidade aumenta porque:
+- Cada teste pode exigir uma combinação específica ou múltiplas possíveis.
+- Mesmo com os dados disponíveis, é necessário calcular a interseção de múltiplos conjuntos de regras de compatibilidade por linha.
+
+#####  Impacto na modelagem matemática:
+- A matriz de decisão se torna extremamente dimensional, tornando a resolução via programação menos performática.
+- Dificulta a escalabilidade do modelo e pode causar explosões de tempo de execução conforme o volume de testes cresce.
+- Reduz a viabilidade de soluções ótimas em tempo hábil em cenários maiores.
+
+#### Limitação 2: Interdependência lógica complexa entre regras de agrupamento e sequência
+
+##### Descrição:
+
+Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
+- Agrupamento por “Car/Body” e “Local”.
+- Exclusividade de testes “Exclusive”.
+- Sequenciamento obrigatório (ex: testes destrutivos no final).
+- Respeito aos prazos máximos por fase.
+- Compatibilidade lógica entre TE-Pool e Durability.
+
+Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinadas:
+- A modelagem exige regras condicionais e variáveis binárias de dependência entre linhas.
+- Testes com múltiplos atributos interligados geram acoplamento lógico, exigindo modelagem multiobjetivo ou baseada em programação por restrições.
+
+##### Impacto na modelagem matemática:
+- Cria um problema com dependência cruzada entre decisões (ex: agrupar teste A e B depende de C e D não estarem juntos).
+- Torna o modelo mais propenso a inconsistências se qualquer dependência lógica for negligenciada.
 
 ### Expressões Matemáticas
+
+#### Função Objetivo
+
+A função objetivo busca minimizar a quantidade total de veículos utilizados para executar os testes técnicos exigidos pelo projeto.
+
+\[
+\text{min} \sum_{i} y_i
+\]
+
+##### Explicação detalhada:
+- **\(y_i\)**: Variável que representa a quantidade de veículos do tipo \(i\) utilizados.
+- **Objetivo**: Reduzir o número de veículos empregados, gerando economia operacional e otimizando o uso dos recursos disponíveis.
+
+
+### Restrições do Modelo
+
+A seguir estão detalhadas as restrições que garantem que o modelo respeite as condições técnicas e operacionais definidas.
+
+#### Restrição 1 – Compatibilidade Técnica dos Veículos
+
+Um veículo só pode realizar testes para os quais possui compatibilidade técnica.
+
+\[
+x_{ij} \leq a_{ij},\quad \forall i,j
+\]
+
+##### Explicação detalhada:
+- **\(x_{ij}\)**: Variável binária indicando se o veículo do tipo \(i\) executa o teste \(j\) (1 se realiza, 0 se não).
+- **\(a_{ij}\)**: Matriz binária de compatibilidade, assumindo valor 1 caso o veículo \(i\) seja compatível com o teste \(j\), e 0 caso contrário.
+- **Objetivo**: Garantir que testes sejam atribuídos apenas aos veículos que possam realizá-los adequadamente, assegurando validade técnica dos testes realizados.
+
+
+#### Restrição 2 – Limitação de Tempo por Fase
+
+A soma do tempo em dias úteis dos testes atribuídos a cada veículo não deve exceder o limite máximo permitido por fase do projeto.
+
+\[
+\sum_{j} d_j x_{ij} \leq T,\quad \forall i
+\]
+
+##### Explicação detalhada:
+- **\(T\)**: Tempo máximo permitido, em dias úteis, para a execução dos testes atribuídos a um veículo em uma fase específica do projeto.
+- **\(d_j\)**: Tempo em dias úteis necessário para executar o teste \(j\).
+- **Objetivo**: Garantir que os veículos sejam alocados de maneira a não exceder os prazos definidos por fase, otimizando a distribuição dos testes. O período \(T\) é variável conforme a fase específica do projeto, determinando quais testes podem ser alocados em cada veículo com base na restrição de tempo dessa fase.
+
+### Domínio das Variáveis
+
+Define-se o domínio das variáveis empregadas no modelo:
+
+\[
+y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
+\]
+
+#### Explicação detalhada:
+- **\(y_i\)**: Variável inteira não-negativa representando a quantidade de veículos do tipo \(i\).
+- **\(x_{ij}\)**: Variável binária que indica claramente se o veículo \(i\) realiza ou não o teste \(j\).
