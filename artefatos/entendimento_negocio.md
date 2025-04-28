@@ -19,103 +19,27 @@
 
 </div>
 
-## X.1 Explicação de cada item em ameaças
+## X.1 Ameaças e planos de ação
 
-### Atualização tecnológica inesperada
-Probabilidade: 10%
+| **Descrição**                                  | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                                       | **Plano de Ação**                                                                                                                                                          | **Responsável** | **Frequência**      |
+|------------------------------------------------|-------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|----------------|
+| Atualização tecnológica inesperada             | 10%               | Baixo         | Atualizações não previstas na Microsoft 365 podem exigir ajustes na solução, pois a integração com essa plataforma é um requisito. Apesar de geralmente limitados, os impactos podem demandar esforço extra da equipe técnica.       | Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.                                                                                 | Pedro Rodrigues                | Toda atualização da Microsoft 365              |
+| Falta de comunicação                           | 30%               | Alto          | A ausência de alinhamento entre equipe, parceiro e orientador pode gerar expectativas divergentes, dificultar decisões e comprometer a entrega.                                                | Reuniões periódicas, uso de ferramentas de colaboração (ex: Slack) e definição clara de responsabilidades na equipe.                                                      |                 | -              |
+| Resistência à adoção da ferramenta pelos usuários | 50%             | Moderado      | Mudanças de processos manuais para soluções automatizadas podem encontrar resistência, principalmente se a ferramenta não for intuitiva.                                                        | Realizar testes de usabilidade com pessoas semelhantes ao usuário final.                                                                                                   | -                | -              |
+| Escopo inadequado                              | 10%               | Muito Alto    | Caso a solução não contemple adequadamente os requisitos do parceiro, pode não ser adotada, comprometendo os objetivos do projeto.                                                              | Envolvimento ativo do parceiro na definição e validação dos requisitos.                                                                                                    | Scrum Master da sprint               | Toda sprint review              |
+| Qualidade e quantidade insuficiente de dados   | 10%               | Alto          | Inconsistência e dispersão nos dados atuais podem afetar a eficácia dos algoritmos de alocação e prejudicar o desempenho da solução.                                                            | Validação e limpeza dos dados antes do desenvolvimento, com mapeamento dos dados importantes e descarte dos irrelevantes.                                                 | Felipe               | Sprint 2              |
 
-Impacto: Baixo
+## X.2 Oportunidades
 
-Descrição: Atualizações não previstas na plataforma Microsoft 365, como mudanças em permissões, integrações ou disponibilidade de recursos, podem exigir ajustes na solução desenvolvida, uma vez que a integração com a plataforma Microsoft 365 é um requisito do projeto. Embora esses impactos geralmente sejam limitados, podem demandar esforço adicional da equipe técnica.
-
-### Falta de comunicação
-Probabilidade: 30% 
-
-Impacto: Alto 
-
-Descrição: A ausência de alinhamento entre todos os envolvidos no projeto, incluindo membros da equipe, parceiro e orientador, pode gerar expectativas divergentes, dificultar a tomada de decisões e comprometer o andamento e a qualidade da entrega.
-
-### Resistência à adoção da ferramenta pelos usuários
-Probabilidade: 50%
-
-Impacto: Moderado
-
-Descrição: A mudança de processos manuais para uma solução automatizada pode enfrentar resistência por parte de engenheiros e analistas, especialmente se a interface ou o funcionamento da ferramenta forem pouco intuitivos, dificultando sua utilização e reduzindo sua eficácia.
-
-### Escopo inadequado
-Probabilidade: 10% 
-
-Impacto: Muito Alto 
-
-Descrição: Caso a solução final não contemple de forma adequada os requisitos e expectativas do parceiro em termos de funcionalidades, desempenho ou usabilidade, há o risco de que não seja adotada, comprometendo os objetivos do projeto e os benefícios esperados.
-
-### Qualidade e Quantidade insuficiente de dados
-Probabilidade: 10% 
-
-Impacto: Alto 
-
-Descrição: A dispersão e inconsistência nos dados de veículos e testes (atualmente armazenados em planilhas e e-mails) podem comprometer a eficácia dos algoritmos de alocação, prejudicando a performance da solução.
-
-## X.2 Plano de mitigação das ameaças mapeadas
-
-&ensp;Para minimizar os impactos das ameaças identificadas, algumas ações podem ser implementadas:
-
-### Atualização tecnológica inesperada
-&ensp;Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.
-
-### Falta de comunicação
-&ensp;Reuniões periódicas, uso de ferramentas de colaboração, como o slack, e definição clara de responsabilidades dentro da equipe de desenvolvimento.
-
-### Resistência à adoção da ferramenta pelos usuários
-&ensp;Realizar testes de usabilidade com pessoas que se assemelhem ao usuario final.
-
-### Escopo inadequado
-&ensp;Envolvimento ativo do parceiro no processo de definição e validação dos requisitos, garantindo alinhamento com as necessidades reais.
-
-### Qualidade dos dados insuficiente
-&ensp;Validação e limpeza dos dados anterior ao desenvolvimento do projeto, mapeando dados importantes para a solução e descartando dados inúteis.
-
-## X.3 Explicação de cada item em oportunidades
-
-### Centralização das informações
-Probabilidade: 90%
-Impacto: Alto
-
-Descrição: A substituição do controle descentralizado (planilhas e e-mails) por uma base de dados unificada permitirá maior confiabilidade nas informações, facilidade de acesso e melhor rastreabilidade, resultando em decisões mais rápidas e embasadas.
-
-### Otimização da alocação de veículos
-
-Probabilidade: 90%
-
-Impacto: Muito Alto
-
-Descrição: Com a aplicação de algoritmos de Pesquisa Operacional, o projeto pode alcançar uma alocação mais eficiente da frota de veículos de teste, reduzindo custos operacionais e evitando subutilização ou sobrecarga de veículos.
-
-### Redução do esforço operacional
-
-Probabilidade: 50%
-
-Impacto: Alto
-
-Descrição: A automação do processo de alocação eliminará tarefas manuais repetitivas, liberando os analistas para atividades de maior valor agregado, além de reduzir erros humanos.
-
-### Suporte à tomada de decisão
-
-Probabilidade: 30%
-
-Impacto: Alto
-
-Descrição: Com dashboards e relatórios gerenciais, será possível acompanhar em tempo real o uso da frota e o andamento dos testes, melhorando o planejamento e a tomada de decisões estratégicas.
-
-### Escalabilidade da operação
-
-Probabilidade: 50%
-
-Impacto: Moderado
-
-Descrição: A estrutura proposta permite expansão futura para outras áreas da empresa, aumentando o retorno sobre o investimento inicial e promovendo padronização nos processos.
+| **Descrição**                        | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                 |
+|-------------------------------------|-------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Centralização das informações       | 90%               | Alto          | A substituição do controle descentralizado (planilhas e e-mails) por uma base de dados unificada permitirá maior confiabilidade nas informações, facilidade de acesso e melhor rastreabilidade.               |
+| Otimização da alocação de veículos  | 90%               | Muito Alto    | Com a aplicação de algoritmos de Pesquisa Operacional, o projeto pode alcançar uma alocação mais eficiente da frota de veículos de teste, reduzindo custos e evitando subutilização ou sobrecarga.           |
+| Redução do esforço operacional      | 50%               | Alto          | A automação do processo de alocação eliminará tarefas manuais repetitivas, liberando os analistas para atividades de maior valor agregado, além de reduzir erros humanos.                                      |
+| Suporte à tomada de decisão         | 30%               | Alto          | Com dashboards e relatórios gerenciais, será possível acompanhar em tempo real o uso da frota e o andamento dos testes, melhorando o planejamento e a tomada de decisões estratégicas.                        |
+| Escalabilidade da operação          | 50%               | Moderado      | A estrutura proposta permite expansão futura para outras áreas da empresa, aumentando o retorno sobre o investimento inicial e promovendo padronização nos processos.                                          |
 
 
-## X.4 Conclusão
+## X.3 Conclusão
 &ensp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
 
