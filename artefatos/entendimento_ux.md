@@ -2,24 +2,44 @@
 
 &emsp;Esse documento contém o entendimento de UX desenvolvido inicialmente na Sprint 01. Ele possui as Personas, User Stories e Jornadas de usuário do projeto.
 
+## Sumário
+1. [Personas](#sec-persona)<br>
+   1.1. [Introdução](#sec-introducao)<br>
+   1.2. [Persona 01: Consolidador](#sec-persona-01)<br>
+   1.3. [Persona 02: Requisitante](#sec-persona-02)<br>
+2. [User Stories](#sec-user-stories)<br>
+3. [Referências](#sec-referencias)<br>
+
 ## 1. Personas
 
-### 1.1 Introdução
+### <a id="sec-introducao"></a> 1.1 Introdução
 
 &emsp;Uma Persona é uma representação fictícia e detalhada do usuário típico de uma solução, criada com base em dados reais e pesquisa. Ela tem o propósito de facilitar a compreensão de suas necessidades, dores e comportamentos durante o processo de desenvolvimento de um produto ou serviço (COOPER, 2007). A importância de entender e criar personas para o desenvolvimento do projeto tem como objetivo auxiliar a equipe no entendimento desse processo, na forma com a qual é feito atualmente e como nosso produto pode ser desenvolvido a fim de atender especificamente o nosso usuário final.
 
-#### 1.2 Persona do Consolidador
+#### <a id="sec-persona-01"></a> 1.2 Persona do Consolidador
 
 
 <div align="center">
-  <p>Figura X: Legenda da imagem aqui.</p>
-  <img src="assets/PersonaConsolidador.png" alt="Descrição da Imagem" width="100%"/>
+  <p>Figura 1: Persona do Consolidador</p>
+  <img src="assets/ux/PersonaConsolidador.png" alt="Descrição da Imagem" width="100%"/>
   <p><small>Fonte: Material produzido pelos autores em 2025</small></p>
 </div>
 
 &emsp;Primeiramente, é importante afirmar que as informações/dados que originaram a persona foram retirados do TAPI e das falas e informações compartilhadas conosco pelos parceiros em momentos de encontro como o _Onboarding_ e _Workshop_.
 
 &emsp;A persona do consolidador, no contexto atual, tem como responsabilidade dentro do processo da Volkswagen a revisão de requerimentos de testes que devem ser feitos com diferentes partes de carros e a configuração de uma frota de carros responsável. Ao desenvolver a persona do Edson, podemos identificar que nosso público de "consolidadores" que vão utilizar nosso produto está insatisfeito por ser uma tarefa repetitiva e demandosa, que toma seu tempo de trabalho que poderia estar sendo destinado a outras tarefas. Além disso, a respeito do perfil do usuário, podemos levar em conta que são pessoas de alta escolaridade (ensino superior completo), majoritariamente engenheiros (sendo mecânica a maior parcela deles) e habituados ao uso de tecnologia no seu dia a dia. Essas informações serão valiosas no momento de desenvolver nosso produto, uma vez que sabemos quais são as demandas de nosso público-alvo, o que eles consideram como valor e, conhecendo seu perfil, podemos apresentar nossa solução para eles da melhor forma.
+
+
+#### <a id="sec-persona-02"></a> 1.3 Persona do Requisitor
+
+
+<div align="center">
+  <p>Figura 2: Figura do Requisitor</p>
+  <img src="assets/ux/PersonaRequisitor.png" alt="Descrição da Imagem" width="100%"/>
+  <p><small>Fonte: Material produzido pelos autores em 2025</small></p>
+</div>
+
+&emsp;Novamente considerando o contexto em que o projeto se aplica, a persona formulada para o requisitor está na posição de gerenciador de projeto na Volkswagen, sendo então encarregado em determinar e requisitar diversos testes de determinado projeto, apontando as especificidades dos veículos necessários, o tipo de teste, sua localização, a quantidade de dias úteis necessários para o teste. Desse modo, a persona de Wanderley foi criada de forma a refletir sobre as dificuldades enfrentadas ao exercer essa profissão, e assim fomos capazes de identificar que, devido à maneira desorganizada e descentralizada que as requisições são feitas atualmente, o trabalho torna-se muito desgastante e demoroso, exigindo altíssimo nível de organização e cautela por parte do profissional. Semelhante à persona do consolidador, as pessoas nesse cargo são de alto nível de escolaridade, majoritariamente engenheiros, que interagem constantemente com tecnologia, o que tornaria o projeto sendo desenvolvido não apenas viável, mas também preferível sobre a solução atual.
 
 ---
 
