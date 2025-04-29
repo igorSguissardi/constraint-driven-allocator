@@ -2,13 +2,11 @@
 
 &emsp;Esse documento contém o entendimento de UX desenvolvido inicialmente na Sprint 01. Ele possui as Personas, User Stories e Jornadas de usuário do projeto.
 
-## Sumário
-1. [Personas](#sec-persona)<br>
-   1.1. [Introdução](#sec-introducao)<br>
-   1.2. [Persona 01: Consolidador](#sec-persona-01)<br>
-   1.3. [Persona 02: Requisitante](#sec-persona-02)<br>
-2. [User Stories](#sec-user-stories)<br>
-3. [Referências](#sec-referencias)<br>
+## Introdução ao Problema e Personas
+
+&emsp;Atualmente, quando surge a necessidade de realizar testes específicos com veículos da frota, os responsáveis pelas diferentes áreas (os requisitantes) enviam individualmente suas demandas, detalhando os recursos necessários, como motor ou equipamentos específicos, por exemplo. Essas informações costumam estar dispersas em diferentes planilhas Excel ou mesmo distribuídas em e-mails trocados internamente, dificultando um entendimento sobre todas as requisições.
+
+&emsp;Após o envio dessas demandas, há a tarefa realizada pelo consolidador, que precisa agrupar, validar e configurar uma frota de carros que ficará responsável pelos testes. Como não há atualmente nenhum sistema inteligente, o processo é feito de maneira totalmente manual, exigindo grande esforço operacional e tempo, além de ser sujeito a erros e desperdícios.
 
 ## <a id="sec-persona"></a> 1. Personas
 
@@ -65,14 +63,6 @@
 **US09**: Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir um erro ou adicionar uma nova informação.
 
 **US10**: Como requisitante, eu quero visualizar outras requisições além das minhas, para evitar que eu faça a requisição de um teste que já exista ou que seja muito similar no sistema.
-
----
-
-## 3. Jornada do Usuário
-
-- **Template sugerido (Miro)**:  
-  https://miro.com/app/board/uXjVOi3EFh4=/?share_link_id=503534748467  
-
 
 ---
 
