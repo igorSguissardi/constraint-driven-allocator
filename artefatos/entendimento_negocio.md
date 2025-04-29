@@ -1,118 +1,95 @@
 # Value Proposition Canvas
 
-&emsp;A proposta de valor (value proposition) é um elemento central do Canvas, que descreve claramente como um produto ou serviço resolve os problemas dos clientes, atende suas necessidades e gera benefícios únicos em relação às alternativas disponíveis no mercado. No contexto deste projeto, a proposta de valor traduz-se em oferecer uma solução inovadora para automação, centralização e otimização da criação da frota de veículos de teste, reduzindo o esforço operacional, minimizando custos e proporcionando tomadas de decisão mais estratégicas e orientadas por dados. 
+&emsp;A proposta de valor define como o projeto soluciona, na prática, os desafios da Volkswagen no gerenciamento de sua frota de veículos de teste. Focamos em automatizar, centralizar e otimizar a criação e a alocação desses veículos, reduzindo esforço operacional, minimizando custos e apoiando decisões estratégicas fundamentadas em dados.
 
-&emsp;Definir a proposta de valor é importante, pois ela alinha os esforços do projeto para garantir que o sistema atenda de fato às dores, expectativas e objetivos dos usuários finais, tornando-se o ponto de referência para as funcionalidades, entregáveis da solução.
+&emsp;Essa proposta alinha toda a equipe às necessidades reais das áreas requisitantes e consolidadoras, servindo como referência para funcionalidades e entregáveis.
 
-<img src="assets\canvas_proposta_de_valorrr.png"  class="img-responsive" alt="parâmetros simulação" width="700">
+<img src="assets\value_proposition_canvas.png"  class="img-responsive" alt="parâmetros simulação" width="700">
 
+| Elemento              | Descrição                                                                                                                                                                                          |
+|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Pains**             | Processo manual de agrupamento de testes, decisões estratégicas pouco suportadas, dados dispersos, risco de perda de informações e baixa eficiência operacional.                                     |
+| **Gains**             | Alocação automática fundamentada em critérios técnicos, dados centralizados, redução de esforço e custos, dashboards com KPIs para decisões rápidas.                                                |
+| **Jobs dos Clientes** | Planejar a frota, organizar o cronograma de uso dos veículos, registrar e validar requisições de teste, consolidar essas requisições para análise.                                                  |
+| **Pain Relievers**    | Base de dados única para veículos/testes, algoritmo de alocação que considera fases, locais e sinergias, controle de versões e rastreabilidade de alterações.                                        |
+| **Gain Creators**     | Aplicação web com dashboards e gatilhos para rodar o algoritmo, relatórios de otimização de frota, repositório de histórico de alocações para aprendizado contínuo.                                 |
+| **Products/Services** | Algoritmo de otimização das alocações, banco de dados relacional hospedado na infraestrutura VW, aplicação web corporativa acessível na intranet.                                                    |
 
+## Customer
 
-Descrição dos pontos colocados no Canvas:
+### Pains
 
-# Customer
+#### 1. Gestão Manual e Ineficiente da Frota
+&emsp;Agrupar testes em um mesmo carro exige múltiplas planilhas e validações manuais, além de refazer cálculos sempre que surgem novas demandas.
 
-## pains
+#### 2. Dificuldade na Tomada de Decisão Estratégica
+&emsp;Sem um algoritmo que indique a melhor combinação teste-veículo, as equipes dependem de experiência individual, arriscando escolhas subótimas.
 
-### Gestão Manual e Ineficiente da Frota
+#### 3. Pouca Visibilidade e Controle de Dados
+&emsp;Especificações de motor, emissões e fases do projeto estão espalhadas em fontes distintas; isso dificulta consultas rápidas para verificar compatibilidades.
 
-&emsp;O processo de agrupamento de teste que serão realizados em um mesmo carro é feito manualmente, o que demanda muito tempo e esforço operacional e essa ausência de automação resulta em uma gestão mais demorada e suscetível a erros humanos, reduzindo a eficiência do time responsável.
+#### 4. Dificuldade para Análise Estratégica
+&emsp;Identificar sinergias (ex.: agrupar TE-Pool com durabilidade na mesma rota) demanda análise linha a linha, consumindo tempo e elevando custos.
 
-### Dificuldade na Tomada de Decisão Estratégica
+#### 5. Risco de Perda de Dados ou Informações Duplicadas
+&emsp;Planilhas diferentes podem conter versões conflitantes de um mesmo teste, gerando retrabalho na consolidação.
 
-&emsp;Falta de um sistema inteligente que oriente quais testes devem ser alocados em quais veículos a partir das demandas do banco de requisições de testes, dificultando a melhor alocação dos ativos e concepção de insights sobre novas ações a serem tomadas.
+### Gains
 
-### Pouca Visibilidade e Controle de dados
+#### 1. Otimização da Alocação de Veículos
+&emsp;O algoritmo respeita fase, local, Car/Body e demais restrições, devolvendo a lista mínima de carros que cobre todas as demandas do período de investigação.
 
-&emsp;Informações importantes, como especificações de motor, transmissão, emissões, e variáveis gerias dos dados estão dispersas em várias planilhas e e-mails mandados pelos requisitantes dos testes. Não existe um banco de dados unificado, tornando difícil acessar, cruzar ou consolidar informações sobre a frota rapidamente.
+#### 2. Centralização e Facilidade de Acesso às Informações
+&emsp;Veículos, testes e histórico de alocações ficam em um só repositório, permitindo filtros por projeto, fase ou KPIs, e exportações para apresentações executivas.
 
-### Dificuldade para Análise Estratégica
+#### 3. Redução de Esforço Operacional
+&emsp;As equipes requisitantes cadastram os testes; o consolidador aprova e dispara o algoritmo, eliminando reconciliações manuais.
 
-&emsp;A análise de sinergias entre veículos e testes é feita manualmente, o que limita a identificação de oportunidades de otimização.
-Isso impacta diretamente a capacidade de reduzir custos operacionais e maximizar o uso dos recursos disponíveis ao longo do tempo.
+#### 4. Redução de Custos Operacionais
+&emsp;Menos veículos montados, rotas unificadas e reuso de carros entre fases diminuem gastos com montagem, logística e manutenção.
 
-### Risco de Perda de Dados ou Informações Duplicadas
+#### 5. Suporte na Tomada de Decisão Estratégica
+&emsp;Dashboards exibem KPIs (ex.: % de ocupação por fase) e simulam cenários “e se”, auxiliando a diretoria a priorizar projetos.
 
-&emsp;Por depender de múltiplos arquivos e comunicações paralelas, há maior risco de inconsistências, perda de dados ou dados desatualizados.
+### Jobs dos Clientes
 
-## Gains
- 
-### Otimização da Alocação de Veículos
+#### 1. Planejamento da Criação da Frota
+&emsp;Selecionar o conjunto mínimo de veículos que atenda às demandas dentro dos prazos de cada fase.
 
-&emsp;Alocação automática, inteligente e baseada em critérios técnicos, garantindo que cada veículo seja criado da forma mais eficiente possível. Redução de conflitos nas demandas de teste e melhor aproveitamento das sinergias entre diferentes solicitações.
+#### 2. Organização da Ordem de Utilização do Carro
+&emsp;Sequenciar equipes e testes em cada veículo para aproveitar janelas de disponibilidade.
 
-### Centralização e Facilidade de Acesso às Informações
+#### 3. Envio das Requisições de Testes
+&emsp;Registrar requisitos técnicos (cilindrada, rota, durabilidade) em um formulário único e padronizado.
 
-&emsp;Todas as informações críticas dos veículos e testes organizadas de forma centralizada, facilitando consultas rápidas e decisões assertivas. Eliminação da dependência de planilhas dispersas e e-mails, reduzindo riscos de perda de dados ou informações desatualizadas.
+#### 4. Organização das Requisições Manualmente
+&emsp;Substituído pelo painel de aprovação do consolidador, que consolida tudo antes de rodar o algoritmo.
 
-### Redução de Esforço Operacional
+## Products
 
-&emsp;Processo de gestão e alocação da frota se torna automatizado, liberando o time para tarefas mais estratégicas e reduzindo significativamente o tempo e o trabalho manual.
+### Pain Relievers
 
-### Redução de Custos Operacionais
+#### 1. Centralização e Integração dos Dados da Frota e Demandas
+&emsp;Todas as colunas críticas da planilha atual (fase, local, Car/Body, rota, motor, câmbio, dias úteis) são normalizadas em tabelas relacionais, permitindo que o algoritmo consulte compatibilidades em tempo real.
 
-&emsp;Ao maximizar a eficiência de junção dos testes e reduzir desperdícios nos veículos, há uma otimização dos recursos e pessoas disponíveis, impactando diretamente na redução dos custos operacionais relacionados à escolha frota de testes.
+#### 2. Suporte Inteligente para Tomadas de Decisão Estratégica
+ &emsp;Relatórios destacam: carros ociosos por fase, testes “exclusivos” que inviabilizam outros e rotas duplicadas; sugerem ajustes antes do congelamento do cronograma.
 
-### Suporte na Tomada de Decisão Estratégica
+#### 3. Redução do Risco de Perda ou Duplicidade de Dados
+&emsp;Versões de cada teste ficam auditáveis; o sistema rejeita uploads duplicados e registra quem alterou o quê e quando.
 
-&emsp;Possibilidade de análises mais movida a dados sobre a criação da frota, permitindo identificar padrões, e pontos a serem alterados e oportunidades de melhoria contínua. Base de dados para geração de relatórios e indicadores de desempenho.
+### Gain Creators
 
-## Jobs dos Clientes
+#### 1. Aplicação Integrada ao Algoritmo e Visualização de Dados
+&emsp;O usuário requisitante submete testes; o consolidador aprova; um serviço agenda a execução do algoritmo ao fim do período de investigação; resultados aparecem em dashboards com KPIs e exportação para PowerPoint.
 
-### Planejamento da criação da Frota
+#### 2. Repositório de Dados Corporativo
+&emsp;O banco hospeda tabelas **vehicles**, **tests**, **allocations** e **projects**, além de tabelas de referência (fases, locais). Esse repositório é a fonte única de verdade para relatórios corporativos.
 
-&emsp;Planejar quais serão os carros montados com base nas requisições de testes feitas pelas equipes de enjenharia;
+### Products and Services
 
-### Organização da ordem de utilização do carro
+#### 1. Algoritmo de Otimização
+&emsp;Implementado em Python, utiliza heurísticas de pesquisa operacional (matching, decomposição por fases) para criar veículos, respeitando rotas, exclusividades e limites de dias úteis. Gera também a ordem sugerida de testes dentro de cada carro.
 
-&emsp;Organizar qual é a ordem das equipes de engenharia que utilizarão o carro de testes ao longo dos período de teste determinado;
-
-### Envio das requisições de Testes
-
-&emsp;O gestores da equipe de engenharia enviam as requisições de testes em um período determinado, para que esses testes sejam colocados em um carro e essas partes sejam testadas em testes práticos 
-
-### Organização das requisições manualmente
-
-&emsp;A Equipe de gerenciamento das requisições e testes dos carros organizam as requisições para que elas fiquem centralizadas em apenas um local, como em uma planilha.
-
-# Products
-
-## Pain Reliever
-
-### Centralização e Integração dos Dados da Frota e Demandas
-
-&emsp;Banco de dados unificado com informações dos veículos que serão montados e exigências dos testes no geral, facilitando o acesso rápido e confiável aos dados críticos. Eliminação da dependência de múltiplas planilhas e e-mails, garantindo integridade, atualização e fácil visualização das informações.
-
-### Suporte Inteligente para Tomadas de Decisão Estratégica
-
-&emsp;Disponibilização de documentações que orientam a escolha dos melhores teste para formar cada carro e sugerem oportunidades de otimização de processos. Ferramentas para análise automática dos dados, fornecendo uma base consistente para decisões estratégicas.
-
-### Redução do Risco de Perda ou Duplicidade de Dados
-
-&emsp;Sistema centralizado e controlado, com logs de atualizações e rastreabilidade, reduzindo riscos operacionais associados à dispersão e inconsistência das informações. Eliminação de retrabalho causado por divergências ou versões diferentes dos mesmos dados.
-
-## Gain Creators
-
-### Aplicação integrada ao algoritmo e a visualização de dados
-
-&emsp;Aplicação web que conterá tanto o algoritmo em seu pleno estado de funcionamento o qual irá otimizar a criação dos carros juntando os testes mais condizentes em um mesmo automóvel. Nessa mesma aplicação web estará contida a visualização dos dados que vem do banco de dados e que irão auxiliar a melhora nas tomadas de decisões.
-
-&emsp;Essa mesma Aplicação é uma das formas com que o custo e o esforço operacionais irão ser reduzidos, pois isso fará como que os projetos sejam mais automatizados e exijam menos horas por pessoas trabalhando no projeto.
-
-### Banco de Dados
-
-&emsp;Um banco de dados irá fazer com que essas informações fiquem centralizadas em um mesmo local, permitindo as consultas rápidas e execução de decisões assertivas.
-
-## Products and Services
-
-### Algoritmo de Otimização
-
-&emsp;O Algoritmo de Otimização é um dos pontos focais do projeto, responsável por analisar grandes volumes de dados e encontrar as melhores soluções para os problemas do usuário, visando economia de tempo, recursos ou aumento de eficiência.  Ele irá receber os dados enviados pelas equipes de engenharia e criar os carros de forma eficiente, também podendo ja gerar insights com relações que não são óbvias a primeira vista e podem ser percebidas por meio dos dados do algoritmo. 
-
-### Banco de dados
-
-&emsp;O Banco de Dados é a infraestrutura que armazena, organiza e mantém seguros todos os dados utilizados e gerados pela aplicação. Esse tipo de aplicação permite que seja de mais fácil acesso e a administração de dados.
-
-### Aplicação Web
-
-&emsp;A Aplicação Web é a interface amigável e acessível para o usuário final interagir com o sistema. Ela centraliza todas as funcionalidades em um só lugar, podendo ser acessada de qualquer dispositivo com internet, o que elimina a dor do cliente relacionada à necessidade de instalações, limitações geográficas ou dificuldades técnicas para usar o produto. Ela é composta por duas partes principais, chamada de Front-End, a parte que o cliente tem contato direto, e Back-End, a parte que maneja grande parte das ações que podem ser executadas na aplicação mas que não é vista pelo cliente.
+#### 2. Aplicação
+&emsp;Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.
