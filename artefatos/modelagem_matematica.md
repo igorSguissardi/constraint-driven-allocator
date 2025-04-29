@@ -87,7 +87,7 @@
 
 ### Expressões Matemáticas
 
-&nbsp;&nbsp;&nbsp;&nbsp; A fim de exemplificar minhas restrições, reuni todas aquelas que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
+&nbsp;&nbsp;&nbsp;&nbsp; A fim de exemplificar as restrições, foram reunidas todas as restrições que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
 
 &nbsp;&nbsp;&nbsp;&nbsp; Primeiramente, aplicou-se o filtro na coluna "Fase", selecionando apenas a opção "Pré-série 1", o que representa uma restrição, pois não é possível realizar a sinergia se houver divergências em qualquer uma dessas colunas abordadas. Na coluna "Classificação", foram filtrados apenas os casos de "TE-Pool", pois, a princípio, somente nesses casos a sinergia seria possível.
 
