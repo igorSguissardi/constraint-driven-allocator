@@ -21,7 +21,7 @@
 
 <div align="center">
   <p>Figura 1: Persona do Consolidador</p>
-  <img src="assets/ux/PersonaConsolidador.png" alt="Descrição da Imagem" width="100%"/>
+  <img src="assets/ux/PersonaConsolidador.png" width="100%"/>
   <p><small>Fonte: Material produzido pelos autores em 2025</small></p>
 </div>
 
@@ -44,47 +44,35 @@
 
 ---
 
-## <a id="sec-user-stories"></a> 2. User Stories
+### User Stories Consolidador e Requisitante (Ordenadas)
 
-### User Stories Do Consolidador
+**US01**: Como consolidador, eu quero receber sugestões automáticas de agrupamento de carros e datas, para diminuir o tempo gasto na apuração das requisições.
 
-1. **US01**: Como consolidador, eu quero receber sugestões automáticas de agrupamento de carros e datas, para diminuir o tempo gasto na apuração das requisições.
+**US02**: Como requisitante, eu quero fazer uma requisição para um teste, especificando os recursos necessários, para assim receber tudo que preciso para realizá-lo.
 
-2. **US02**: Como consolidador, eu quero visualizar rapidamente todos os equipamentos necessários para cada teste, para garantir que as aprovações sejam feitas de forma precisa e eficiente.
+**US03**: Como consolidador, eu quero visualizar rapidamente todos os equipamentos necessários para cada teste, para garantir que as aprovações sejam feitas de forma precisa e eficiente.
 
-3. **US03**: Como consolidador, eu quero editar/revisar facilmente as sugestões recebidas pela solução, para ajustar os carros conforme minha análise.
+**US04**: Como consolidador, eu quero editar/revisar facilmente as sugestões recebidas pela solução, para ajustar os carros conforme minha análise.
 
-4. **US04**: Como consolidador, eu quero visualizar facilmente quais carros definidos no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo.
+**US05**: Como requisitante, eu quero fazer múltiplas requisições para diferentes testes, para reduzir o tempo gasto enviando requisições individualmente.
 
-5. **US05**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
+**US06**: Como requisitante, eu quero rapidamente visualizar quais requisições já foram realizadas, e as informações de cada uma, para poder me organizar melhor e fazer as requisições de forma mais eficiente, evitando erros.
 
-### User Stories Do Requisitante
+**US07**: Como consolidador, eu quero visualizar facilmente quais carros definidos no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo.
 
-6. **US06**: Como requisitante, eu quero fazer uma requisição para um teste, especificando os recursos necessários, para assim receber tudo que preciso para realizá-lo.
+**US08**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
 
-7. **US07**: Como requisitante, eu quero fazer múltiplas requisições para diferentes testes, para reduzir o tempo gasto enviando requisições individualmente.
+**US09**: Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir um erro ou adicionar uma nova informação.
 
-8. **US08**: Como requisitante, eu quero rapidamente visualizar quais requisições já foram realizadas, e as informações de cada uma, para poder me organizar melhor e fazer as requisições de forma mais eficiente, evitando erros.
-
-9. **US09**: Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir um erro ou adicionar uma nova informação.
-
-10. **US10**: Como requisitante, eu quero visualizar outras requisições além das minhas, para evitar que eu faça a requisição de um teste que já exista ou que seja muito similar no sistema.
+**US10**: Como requisitante, eu quero visualizar outras requisições além das minhas, para evitar que eu faça a requisição de um teste que já exista ou que seja muito similar no sistema.
 
 ---
 
-## 3. Jornada do Usuário (Opcional)
-> Mapa de rotinas de ocorrência do problema e uso da solução.
+## 3. Jornada do Usuário
 
 - **Template sugerido (Miro)**:  
   https://miro.com/app/board/uXjVOi3EFh4=/?share_link_id=503534748467  
 
-- **Estrutura básica**  
-    1. **Fase / Etapa**  
-        - Ação do usuário  
-        - Ponto de contato / canal  
-        - Emoção / comentário  
-    2. …  
-    3. …  
 
 ---
 
