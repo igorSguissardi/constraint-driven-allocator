@@ -17,7 +17,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, através da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando restrições técnicas e operacionais do processo de testes.
 
-#### 2.1. Variáveis eliminatórias (parâmetro)
+#### 2.1. Parâmetros eliminatórias
 ##### Colunas iniciais (1ª a 3ª colunas)
 &nbsp;&nbsp;&nbsp;&nbsp; Contêm marcadores que indicam se determinado teste pode ou não ser incluído na sinergia.
 
@@ -32,7 +32,7 @@
 
 - Representa uma condição básica de elegibilidade.
 
-#### 2.2. Variáveis de compatibilidade (parâmetro de igualdade)
+#### 2.2. Parâmtros de compatibilidade
 ##### Coluna fase
 &nbsp;&nbsp;&nbsp;&nbsp;  Agrupamento de testes só é permitido entre testes que estejam na mesma fase.
 
@@ -82,7 +82,12 @@
 
 ### Restrições e Limitações
 
-##### Descrição:
+A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, potência, câmbio, emissões), e o modelo precisa avaliar todas as combinações possíveis entre eles para formar grupos de testes compatíveis. A complexidade aumenta porque:
+- Cada teste pode exigir uma combinação específica ou múltiplas possíveis.
+- Mesmo com os dados disponíveis, é necessário calcular a interseção de múltiplos conjuntos de regras de compatibilidade por linha.
+
+#### Limitação 1: Alta dimensionalidade entre atributos técnicos do veículo
+
 A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, potência, câmbio, emissões), e o modelo precisa avaliar todas as combinações possíveis entre eles para formar grupos de testes compatíveis. A complexidade aumenta porque:
 - Cada teste pode exigir uma combinação específica ou múltiplas possíveis.
 - Mesmo com os dados disponíveis, é necessário calcular a interseção de múltiplos conjuntos de regras de compatibilidade por linha.
@@ -94,7 +99,17 @@ A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, pot�
 
 #### Limitação 2: Interdependência lógica complexa entre regras de agrupamento e sequência
 
-##### Descrição:
+Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
+- Agrupamento por “Car/Body” e “Local”.
+- Exclusividade de testes “Exclusive”.
+- Sequenciamento obrigatório (ex: testes destrutivos no final).
+- Respeito aos prazos máximos por fase.
+- Compatibilidade lógica entre TE-Pool e Durability.
+
+Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinadas:
+- A modelagem exige regras condicionais e variáveis binárias de dependência entre linhas.
+- Testes com múltiplos atributos interligados geram acoplamento lógico, exigindo modelagem multiobjetivo ou baseada em programação por restrições.
+
 
 Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
 - Agrupamento por “Car/Body” e “Local”.
@@ -168,3 +183,23 @@ y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 #### Explicação detalhada:
 - **\(y_i\)**: Variável inteira não-negativa representando a quantidade de veículos do tipo \(i\).
 - **\(x_{ij}\)**: Variável binária que indica claramente se o veículo \(i\) realiza ou não o teste \(j\).
+
+
+### Exemplificação de uma possível sinergia
+
+&nbsp;&nbsp;&nbsp;&nbsp; A fim de exemplificar as restrições, foram reunidas todas as restrições que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Primeiramente, aplicou-se o filtro na coluna "Fase", selecionando apenas a opção "Pré-série 1", o que representa uma restrição, pois não é possível realizar a sinergia se houver divergências em qualquer uma dessas colunas abordadas. Na coluna "Classificação", foram filtrados apenas os casos de "TE-Pool", pois, a princípio, somente nesses casos a sinergia seria possível.
+
+&nbsp;&nbsp;&nbsp;&nbsp; O local selecionado foi o Brasil. Em "Car/Body", foi escolhido o "Car"; já na "Cilindrada", filtrou-se para os casos em que o carro possui cilindrada igual a 1.4. O "Modelo do motor" selecionado foi o TSI, com potência de 100 kW. O câmbio filtrado foi o "Automático 1". Em "Emissões", foram consideradas as normas EU6 e EU4, pois, a princípio, o parceiro informou que essa coluna não teria impacto na restrição das possibilidades.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Somando os dias úteis, o total é de 90 dias, o que, inicialmente, está abaixo do dado fictício de 200 dias fornecido pelo parceiro na sexta-feira, 25/04/2025. Sendo assim, neste caso de sinergia de testes, seria necessário apenas um carro.
+
+<div align="center">
+<sub>Restrições matemáticas</sub>
+<img src="../assets/restricoes_filtradas.png" width="100%" >
+<sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, a aplicação criteriosa dos filtros e o alinhamento das restrições permitiram identificar uma configuração ideal para a execução dos testes, garantindo a máxima eficiência no uso dos recursos disponíveis. A análise demonstrou que, respeitando todos os parâmetros definidos, é possível realizar os testes com apenas um veículo, otimizando custos e tempo de desenvolvimento. 
+
