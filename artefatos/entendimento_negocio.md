@@ -6,7 +6,7 @@
 
 # <a name="c1"></a> X. Matriz de Avaliação de Valor Oceano Azul
 
-A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
+A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente e diminuam os custos associados na sua operação. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
 
 </div>
 
@@ -16,7 +16,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 | Atributo                              | Reduzir / Eliminar / Aumentar / Criar | Nosso Projeto | Concorrente A | Concorrente B | Justificativa |
 |---------------------------------------|----------------------------------------|----------------|----------------|----------------|----------------|
-| Preço Operacional                     | Reduzir                                | 5              | 8              | 7              | Ao automatizar a alocação, o custo com horas de trabalho manuais é reduzido. |
+| Preço Operacional                     | Reduzir                                | 5              | 8              | 7              | Ao automatizar a alocação, reduzem-se os custos com horas de trabalho manuais e com erros humanos. |
 | Descentralização de Dados            | Eliminar                               | 0              | 6              | 4              | Elimina-se planilhas e e-mails com dados dispersos, centralizando tudo num banco de dados unificado. |
 | Tempo de Alocação                    | Reduzir                                | 2              | 7              | 6              | O algoritmo reduz drasticamente o tempo necessário para encontrar o veículo certo. |
 | Precisão na Alocação                 | Aumentar                               | 9              | 5              | 4              | Algoritmos baseados em critérios técnicos garantem a melhor correspondência possível. |
@@ -35,7 +35,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 <sub>Imagem X - Grafico de comparação, Oceano azul</sub>
 
-![gaficoOceanoAzul](assets/negocio/graficoOceanoAzul.png)
+![graficoOceanoAzul](assets/negocio/graficoOceanoAzul.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -43,7 +43,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 ## X.1 Reduzir:
 
-- **Preço Operacional:** Com a automação do processo de alocação de veículos, os custos com atividades manuais e retrabalho são significativamente reduzidos, proporcionando uma operação mais enxuta e eficiente.
+- **Preço Operacional:** Com a automação do processo de alocação de veículos, os custos com atividades manuais e retrabalho são significativamente reduzidos. Além disso, a otimização e a menor interferência humana tornam os erros menos frequentes, proporcionando uma operação mais eficiente e barata.
 - **Tempo de Alocação:** A substituição do processo manual por algoritmos inteligentes reduz drasticamente o tempo necessário para alocar veículos corretamente.
 
 ## X.2 Eliminar:
