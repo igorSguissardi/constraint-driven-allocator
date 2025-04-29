@@ -86,3 +86,19 @@
 
 
 ### Expressões Matemáticas
+
+&nbsp;&nbsp;&nbsp;&nbsp; A fim de exemplificar minhas restrições, reuni todas aquelas que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Primeiramente, aplicou-se o filtro na coluna "Fase", selecionando apenas a opção "Pré-série 1", o que representa uma restrição, pois não é possível realizar a sinergia se houver divergências em qualquer uma dessas colunas abordadas. Na coluna "Classificação", foram filtrados apenas os casos de "TE-Pool", pois, a princípio, somente nesses casos a sinergia seria possível.
+
+&nbsp;&nbsp;&nbsp;&nbsp; O local selecionado foi o Brasil. Em "Car/Body", foi escolhido o "Car"; já na "Cilindrada", filtrou-se para os casos em que o carro possui cilindrada igual a 1.4. O "Modelo do motor" selecionado foi o TSI, com potência de 100 kW. O câmbio filtrado foi o "Automático 1". Em "Emissões", foram consideradas as normas EU6 e EU4, pois, a princípio, o parceiro informou que essa coluna não teria impacto na restrição das possibilidades.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Somando os dias úteis, o total é de 90 dias, o que, inicialmente, está abaixo do dado fictício de 200 dias fornecido pelo parceiro na sexta-feira, 25/04/2025. Sendo assim, neste caso de sinergia de testes, seria necessário apenas um carro.
+
+<div align="center">
+<sub>Restrições matemáticas</sub>
+<img src="../assets/restricoes_filtradas.png" width="100%" >
+<sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, a aplicação criteriosa dos filtros e o alinhamento das restrições permitiram identificar uma configuração ideal para a execução dos testes, garantindo a máxima eficiência no uso dos recursos disponíveis. A análise demonstrou que, respeitando todos os parâmetros definidos, é possível realizar os testes com apenas um veículo, otimizando custos e tempo de desenvolvimento. 
