@@ -82,9 +82,12 @@
 
 ### Restrições e Limitações
 
+A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, potência, câmbio, emissões), e o modelo precisa avaliar todas as combinações possíveis entre eles para formar grupos de testes compatíveis. A complexidade aumenta porque:
+- Cada teste pode exigir uma combinação específica ou múltiplas possíveis.
+- Mesmo com os dados disponíveis, é necessário calcular a interseção de múltiplos conjuntos de regras de compatibilidade por linha.
+
 #### Limitação 1: Alta dimensionalidade entre atributos técnicos do veículo
 
-##### Descrição:
 A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, potência, câmbio, emissões), e o modelo precisa avaliar todas as combinações possíveis entre eles para formar grupos de testes compatíveis. A complexidade aumenta porque:
 - Cada teste pode exigir uma combinação específica ou múltiplas possíveis.
 - Mesmo com os dados disponíveis, é necessário calcular a interseção de múltiplos conjuntos de regras de compatibilidade por linha.
@@ -96,7 +99,17 @@ A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, pot�
 
 #### Limitação 2: Interdependência lógica complexa entre regras de agrupamento e sequência
 
-##### Descrição:
+Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
+- Agrupamento por “Car/Body” e “Local”.
+- Exclusividade de testes “Exclusive”.
+- Sequenciamento obrigatório (ex: testes destrutivos no final).
+- Respeito aos prazos máximos por fase.
+- Compatibilidade lógica entre TE-Pool e Durability.
+
+Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinadas:
+- A modelagem exige regras condicionais e variáveis binárias de dependência entre linhas.
+- Testes com múltiplos atributos interligados geram acoplamento lógico, exigindo modelagem multiobjetivo ou baseada em programação por restrições.
+
 
 Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
 - Agrupamento por “Car/Body” e “Local”.
@@ -115,6 +128,65 @@ Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinad
 
 ### Expressões Matemáticas
 
+#### Função Objetivo
+
+A função objetivo busca minimizar a quantidade total de veículos utilizados para executar os testes técnicos exigidos pelo projeto.
+
+\[
+\text{min} \sum_{i} y_i
+\]
+
+##### Explicação detalhada:
+- **\(y_i\)**: Variável que representa a quantidade de veículos do tipo \(i\) utilizados.
+- **Objetivo**: Reduzir o número de veículos empregados, gerando economia operacional e otimizando o uso dos recursos disponíveis.
+
+
+### Restrições do Modelo
+
+A seguir estão detalhadas as restrições que garantem que o modelo respeite as condições técnicas e operacionais definidas.
+
+#### Restrição 1 – Compatibilidade Técnica dos Veículos
+
+Um veículo só pode realizar testes para os quais possui compatibilidade técnica.
+
+\[
+x_{ij} \leq a_{ij},\quad \forall i,j
+\]
+
+##### Explicação detalhada:
+- **\(x_{ij}\)**: Variável binária indicando se o veículo do tipo \(i\) executa o teste \(j\) (1 se realiza, 0 se não).
+- **\(a_{ij}\)**: Matriz binária de compatibilidade, assumindo valor 1 caso o veículo \(i\) seja compatível com o teste \(j\), e 0 caso contrário.
+- **Objetivo**: Garantir que testes sejam atribuídos apenas aos veículos que possam realizá-los adequadamente, assegurando validade técnica dos testes realizados.
+
+
+#### Restrição 2 – Limitação de Tempo por Fase
+
+A soma do tempo em dias úteis dos testes atribuídos a cada veículo não deve exceder o limite máximo permitido por fase do projeto.
+
+\[
+\sum_{j} d_j x_{ij} \leq T,\quad \forall i
+\]
+
+##### Explicação detalhada:
+- **\(T\)**: Tempo máximo permitido, em dias úteis, para a execução dos testes atribuídos a um veículo em uma fase específica do projeto.
+- **\(d_j\)**: Tempo em dias úteis necessário para executar o teste \(j\).
+- **Objetivo**: Garantir que os veículos sejam alocados de maneira a não exceder os prazos definidos por fase, otimizando a distribuição dos testes. O período \(T\) é variável conforme a fase específica do projeto, determinando quais testes podem ser alocados em cada veículo com base na restrição de tempo dessa fase.
+
+### Domínio das Variáveis
+
+Define-se o domínio das variáveis empregadas no modelo:
+
+\[
+y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
+\]
+
+#### Explicação detalhada:
+- **\(y_i\)**: Variável inteira não-negativa representando a quantidade de veículos do tipo \(i\).
+- **\(x_{ij}\)**: Variável binária que indica claramente se o veículo \(i\) realiza ou não o teste \(j\).
+
+
+### Exemplificação de uma possível sinergia
+
 &nbsp;&nbsp;&nbsp;&nbsp; A fim de exemplificar as restrições, foram reunidas todas as restrições que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
 
 &nbsp;&nbsp;&nbsp;&nbsp; Primeiramente, aplicou-se o filtro na coluna "Fase", selecionando apenas a opção "Pré-série 1", o que representa uma restrição, pois não é possível realizar a sinergia se houver divergências em qualquer uma dessas colunas abordadas. Na coluna "Classificação", foram filtrados apenas os casos de "TE-Pool", pois, a princípio, somente nesses casos a sinergia seria possível.
@@ -130,3 +202,4 @@ Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinad
 </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, a aplicação criteriosa dos filtros e o alinhamento das restrições permitiram identificar uma configuração ideal para a execução dos testes, garantindo a máxima eficiência no uso dos recursos disponíveis. A análise demonstrou que, respeitando todos os parâmetros definidos, é possível realizar os testes com apenas um veículo, otimizando custos e tempo de desenvolvimento. 
+
