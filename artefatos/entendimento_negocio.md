@@ -29,7 +29,6 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 </div>
 
-</div>
 
 <div align="center">
 
