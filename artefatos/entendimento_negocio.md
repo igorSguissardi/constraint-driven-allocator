@@ -2,11 +2,11 @@
 
 # Sumário
 
-[X. Matriz de Avaliação de Valor Oceano Azul](#c1)
-[X. Matriz de risco](#c2)
-[X. Canvas Proposta de valor](#c3)
+[1. Matriz de Avaliação de Valor Oceano Azul](#c1)<br>
+[2. Matriz de risco](#c2)<br>
+[3. Canvas Proposta de valor](#c3)<br>
 
-# <a name="c1"></a> X. Matriz de Avaliação de Valor Oceano Azul
+# <a name="c1"></a> 1. Matriz de Avaliação de Valor Oceano Azul
 
 A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
 
@@ -14,7 +14,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 <div align="center">
 
-<sub>Tabela X - Tabela de Avaliação de Valor Oceano Azul</sub>
+<sub>Tabela 1 - Tabela de Avaliação de Valor Oceano Azul</sub>
 
 | Atributo                              | Reduzir / Eliminar / Aumentar / Criar | Nosso Projeto | Concorrente A | Concorrente B | Justificativa |
 |---------------------------------------|----------------------------------------|----------------|----------------|----------------|----------------|
@@ -35,7 +35,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 <div align="center">
 
-<sub>Imagem X - Grafico de comparação, Oceano azul</sub>
+<sub>Imagem 1 - Grafico de comparação, Oceano azul</sub>
 
 ![gaficoOceanoAzul](assets/negocio/graficoOceanoAzul.png)
 
@@ -43,28 +43,28 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 </div>
 
-## X.1 Reduzir:
+## 1.1 Reduzir:
 
 - **Preço Operacional:** Com a automação do processo de alocação de veículos, os custos com atividades manuais e retrabalho são significativamente reduzidos, proporcionando uma operação mais enxuta e eficiente.
 - **Tempo de Alocação:** A substituição do processo manual por algoritmos inteligentes reduz drasticamente o tempo necessário para alocar veículos corretamente.
 
-## X.2 Eliminar:
+## 1.2 Eliminar:
 
 - **Descentralização de Dados:** A solução propõe um banco de dados centralizado, eliminando a necessidade de planilhas e e-mails com informações dispersas, que hoje dificultam a gestão eficiente.
 - **Processos Manuais de Compatibilidade:** Ao automatizar a correspondência entre veículos e testes, elimina-se o trabalho manual e propenso a erros na verificação de critérios técnicos.
 
-## X.3 Aumentar:
+## 1.3 Aumentar:
 
 - **Precisão na Alocação:** A utilização de algoritmos baseados em critérios técnicos aumenta a qualidade das decisões de alocação.
 - **Visibilidade e Monitoramento:** A implementação de dashboards melhora a gestão visual da frota, fornecendo informações em tempo real para tomada de decisões.
 - **Capacidade de Reutilização da Frota:** A identificação de sinergias entre os testes permite maior reutilização de veículos em diferentes demandas.
 
-## X.4 Criar:
+## 1.4 Criar:
 
 - **Praticidade na Gestão de Testes:** O sistema traz uma interface amigável que permite o registro e consolidação das demandas de forma simples e intuitiva, facilitando a operação para requisitantes e consolidadores.
 - **Inteligência na Alocação:** A solução cria um diferencial competitivo ao incorporar lógica de otimização e análise de sinergias, inexistente nas soluções tradicionais do setor.
 
-# <a name="c2"></a>X. Matriz de risco
+# <a name="c2"></a>2. Matriz de risco
 
 &ensp;A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
 
@@ -72,7 +72,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 <div align="center">
 
-<sub>Figura X - Matriz de Risco</sub>
+<sub>Figura 2 - Matriz de Risco</sub>
 
 ![Matriz de Risco](assets/negocio/matrizDeRisco.png)
 
@@ -80,7 +80,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 </div>
 
-## X.1 Ameaças e planos de ação
+## 2.1 Ameaças e planos de ação
 
 | **Descrição**                                  | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                                       | **Plano de Ação**                                                                                                                                                          | **Responsável** | **Frequência**      |
 |------------------------------------------------|-------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|----------------|
@@ -90,7 +90,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 | Escopo inadequado                              | 10%               | Muito Alto    | Caso a solução não contemple adequadamente os requisitos do parceiro, pode não ser adotada, comprometendo os objetivos do projeto.                                                              | Envolvimento ativo do parceiro na definição e validação dos requisitos.                                                                                                    | Scrum Master da sprint               | Toda sprint review              |
 | Qualidade e quantidade insuficiente de dados   | 10%               | Alto          | Inconsistência e dispersão nos dados atuais podem afetar a eficácia dos algoritmos de alocação e prejudicar o desempenho da solução.                                                            | Validação e limpeza dos dados antes do desenvolvimento, com mapeamento dos dados importantes e descarte dos irrelevantes.                                                 | Felipe               | Sprint 2              |
 
-## X.2 Oportunidades
+## 2.2 Oportunidades
 
 | **Descrição**                        | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                 |
 |-------------------------------------|-------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -101,16 +101,20 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 | Escalabilidade da operação          | 50%               | Moderado      | A estrutura proposta permite expansão futura para outras áreas da empresa, aumentando o retorno sobre o investimento inicial e promovendo padronização nos processos.                                          |
 
 
-## X.3 Conclusão
+## 2.3 Conclusão
 &ensp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
 
-# <a name="c3"></a> Value Proposition Canvas
+# <a name="c3"></a> 3. Value Proposition Canvas
 
 &emsp;A proposta de valor define como o projeto soluciona, na prática, os desafios da Volkswagen no gerenciamento de sua frota de veículos de teste. Focamos em automatizar, centralizar e otimizar a criação e a alocação desses veículos, reduzindo esforço operacional, minimizando custos e apoiando decisões estratégicas fundamentadas em dados.
 
 &emsp;Essa proposta alinha toda a equipe às necessidades reais das áreas requisitantes e consolidadoras, servindo como referência para funcionalidades e entregáveis.
 
+<div align="center">
+<sub>Figura 3 - Canvas Proposta de Valor</sub>
 <img src="assets\value_proposition_canvas.png"  class="img-responsive" alt="canvas proposta de valor" width="100%">
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+</div>
 
 | Elemento              | Descrição                                                                                                                                                                                          |
 |-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
