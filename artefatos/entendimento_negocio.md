@@ -1,41 +1,37 @@
 # Entendimento de negócio
 
-# Sumário
+## Sumário
 
-[1. Matriz de Avaliação de Valor Oceano Azul](#c1)<br>
-[2. Matriz de risco](#c2)<br>
-[3. Canvas Proposta de valor](#c3)<br>
+[1. Matriz de Avaliação de Valor Oceano Azul](#c1)  
+[2. Matriz de risco](#c2)  
+[3. Value Proposition Canvas](#c3)  
 
-# <a name="c1"></a> 1. Matriz de Avaliação de Valor Oceano Azul
+### <a name="c1"></a>1. Matriz de Avaliação de Valor Oceano Azul
 
-A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
-
-</div>
+&emsp;A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
 
 <div align="center">
 
 <sub>Tabela 1 - Tabela de Avaliação de Valor Oceano Azul</sub>
 
-| Atributo                              | Reduzir / Eliminar / Aumentar / Criar | Nosso Projeto | Concorrente A | Concorrente B | Justificativa |
-|---------------------------------------|----------------------------------------|----------------|----------------|----------------|----------------|
-| Preço Operacional                     | Reduzir                                | 5              | 8              | 7              | Ao automatizar a alocação, o custo com horas de trabalho manuais é reduzido. |
-| Descentralização de Dados            | Eliminar                               | 0              | 6              | 4              | Elimina-se planilhas e e-mails com dados dispersos, centralizando tudo num banco de dados unificado. |
-| Tempo de Alocação                    | Reduzir                                | 2              | 7              | 6              | O algoritmo reduz drasticamente o tempo necessário para encontrar o veículo certo. |
-| Precisão na Alocação                 | Aumentar                               | 9              | 5              | 4              | Algoritmos baseados em critérios técnicos garantem a melhor correspondência possível. |
-| Visibilidade e Monitoramento         | Aumentar                               | 9              | 4              | 5              | Dashboard interativo e relatórios claros melhoram o acompanhamento e a tomada de decisões. |
-| Capacidade de Reutilização de Veículos | Aumentar                               | 8              | 4              | 3              | Identificação automática de sinergias permite melhor reaproveitamento da frota. |
-| Praticidade na Gestão de Testes      | Criar                                  | 10             | 3              | 4              | Interface simples e centralizada para requisitantes e consolidadores. |
-| Inteligência na Alocação             | Criar                                  | 10             | 2              | 3              | A lógica de sinergia e algoritmos de otimização não está presente nas soluções concorrentes. |
+| Atributo                               | Reduzir / Eliminar / Aumentar / Criar | Nosso Projeto | Concorrente A | Concorrente B | Justificativa |
+|----------------------------------------|---------------------------------------|---------------|---------------|---------------|---------------|
+| Preço Operacional                      | Reduzir                               | 5             | 8             | 7             | Ao automatizar a alocação, o custo com horas de trabalho manuais é reduzido. |
+| Descentralização de Dados              | Eliminar                              | 0             | 6             | 4             | Elimina-se planilhas e e-mails com dados dispersos, centralizando tudo num banco de dados unificado. |
+| Tempo de Alocação                      | Reduzir                               | 2             | 7             | 6             | O algoritmo reduz drasticamente o tempo necessário para encontrar o veículo certo. |
+| Precisão na Alocação                   | Aumentar                              | 9             | 5             | 4             | Algoritmos baseados em critérios técnicos garantem a melhor correspondência possível. |
+| Visibilidade e Monitoramento           | Aumentar                              | 9             | 4             | 5             | Dashboard interativo e relatórios claros melhoram o acompanhamento e a tomada de decisões. |
+| Capacidade de Reutilização de Veículos | Aumentar                              | 8             | 4             | 3             | Identificação automática de sinergias permite melhor reaproveitamento da frota. |
+| Praticidade na Gestão de Testes       | Criar                                 | 10            | 3             | 4             | Interface simples e centralizada para requisitantes e consolidadores. |
+| Inteligência na Alocação               | Criar                                 | 10            | 2             | 3             | A lógica de sinergia e algoritmos de otimização não está presente nas soluções concorrentes. |
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
 
-</div>
-
 <div align="center">
 
-<sub>Imagem 1 - Grafico de comparação, Oceano azul</sub>
+<sub>Imagem 1 - Gráfico de comparação, Oceano azul</sub>
 
 ![gaficoOceanoAzul](assets/negocio/graficoOceanoAzul.png)
 
@@ -43,32 +39,30 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 </div>
 
-## 1.1 Reduzir:
+#### 1.1 Reduzir
 
 - **Preço Operacional:** Com a automação do processo de alocação de veículos, os custos com atividades manuais e retrabalho são significativamente reduzidos, proporcionando uma operação mais enxuta e eficiente.
 - **Tempo de Alocação:** A substituição do processo manual por algoritmos inteligentes reduz drasticamente o tempo necessário para alocar veículos corretamente.
 
-## 1.2 Eliminar:
+#### 1.2 Eliminar
 
 - **Descentralização de Dados:** A solução propõe um banco de dados centralizado, eliminando a necessidade de planilhas e e-mails com informações dispersas, que hoje dificultam a gestão eficiente.
 - **Processos Manuais de Compatibilidade:** Ao automatizar a correspondência entre veículos e testes, elimina-se o trabalho manual e propenso a erros na verificação de critérios técnicos.
 
-## 1.3 Aumentar:
+#### 1.3 Aumentar
 
 - **Precisão na Alocação:** A utilização de algoritmos baseados em critérios técnicos aumenta a qualidade das decisões de alocação.
 - **Visibilidade e Monitoramento:** A implementação de dashboards melhora a gestão visual da frota, fornecendo informações em tempo real para tomada de decisões.
 - **Capacidade de Reutilização da Frota:** A identificação de sinergias entre os testes permite maior reutilização de veículos em diferentes demandas.
 
-## 1.4 Criar:
+#### 1.4 Criar
 
 - **Praticidade na Gestão de Testes:** O sistema traz uma interface amigável que permite o registro e consolidação das demandas de forma simples e intuitiva, facilitando a operação para requisitantes e consolidadores.
 - **Inteligência na Alocação:** A solução cria um diferencial competitivo ao incorporar lógica de otimização e análise de sinergias, inexistente nas soluções tradicionais do setor.
 
-# <a name="c2"></a>2. Matriz de risco
+### <a name="c2"></a>2. Matriz de risco
 
-&ensp;A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
-
-</div>
+&emsp;A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
 
 <div align="center">
 
@@ -80,31 +74,31 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 </div>
 
-## 2.1 Ameaças e planos de ação
+#### 2.1 Ameaças e planos de ação
 
-| **Descrição**                                  | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                                       | **Plano de Ação**                                                                                                                                                          | **Responsável** | **Frequência**      |
-|------------------------------------------------|-------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|----------------|
-| Atualização tecnológica inesperada             | 10%               | Baixo         | Atualizações não previstas na Microsoft 365 podem exigir ajustes na solução, pois a integração com essa plataforma é um requisito. Apesar de geralmente limitados, os impactos podem demandar esforço extra da equipe técnica.       | Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.                                                                                 | Pedro Rodrigues                | Toda atualização da Microsoft 365              |
-| Falta de comunicação                           | 30%               | Alto          | A ausência de alinhamento entre equipe, parceiro e orientador pode gerar expectativas divergentes, dificultar decisões e comprometer a entrega.                                                | Reuniões periódicas, uso de ferramentas de colaboração (ex: Slack) e definição clara de responsabilidades na equipe.                                                      |                 | -              |
-| Resistência à adoção da ferramenta pelos usuários | 50%             | Moderado      | Mudanças de processos manuais para soluções automatizadas podem encontrar resistência, principalmente se a ferramenta não for intuitiva.                                                        | Realizar testes de usabilidade com pessoas semelhantes ao usuário final.                                                                                                   | -                | -              |
-| Escopo inadequado                              | 10%               | Muito Alto    | Caso a solução não contemple adequadamente os requisitos do parceiro, pode não ser adotada, comprometendo os objetivos do projeto.                                                              | Envolvimento ativo do parceiro na definição e validação dos requisitos.                                                                                                    | Scrum Master da sprint               | Toda sprint review              |
-| Qualidade e quantidade insuficiente de dados   | 10%               | Alto          | Inconsistência e dispersão nos dados atuais podem afetar a eficácia dos algoritmos de alocação e prejudicar o desempenho da solução.                                                            | Validação e limpeza dos dados antes do desenvolvimento, com mapeamento dos dados importantes e descarte dos irrelevantes.                                                 | Felipe               | Sprint 2              |
+| **Descrição**                                   | **Probabilidade** | **Impacto**  | **Explicação**                                                                                                                                                                                                                  | **Plano de Ação**                                                                                                                        | **Responsável**                   | **Frequência**                   |
+|-------------------------------------------------|-------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------|----------------------------------|
+| Atualização tecnológica inesperada              | 10%               | Baixo        | Atualizações não previstas na Microsoft 365 podem exigir ajustes na solução, pois a integração com essa plataforma é um requisito. Apesar de geralmente limitados, os impactos podem demandar esforço extra da equipe técnica. | Realizar testes de funcionamento com a plataforma Microsoft 365 quando ela for atualizada.                                                 | Pedro Rodrigues                    | Toda atualização da Microsoft 365 |
+| Falta de comunicação                            | 30%               | Alto         | A ausência de alinhamento entre equipe, parceiro e orientador pode gerar expectativas divergentes, dificultar decisões e comprometer a entrega.                                                                                | Reuniões periódicas, uso de ferramentas de colaboração (ex: Slack) e definição clara de responsabilidades na equipe.                       | -                                  | -                                |
+| Resistência à adoção da ferramenta pelos usuários| 50%               | Moderado     | Mudanças de processos manuais para soluções automatizadas podem encontrar resistência, principalmente se a ferramenta não for intuitiva.                                                                                        | Realizar testes de usabilidade com pessoas semelhantes ao usuário final.                                                                  | -                                  | -                                |
+| Escopo inadequado                               | 10%               | Muito Alto   | Caso a solução não contemple adequadamente os requisitos do parceiro, pode não ser adotada, comprometendo os objetivos do projeto.                                                                                               | Envolvimento ativo do parceiro na definição e validação dos requisitos.                                                                   | Scrum Master da sprint             | Toda sprint review               |
+| Qualidade e quantidade insuficiente de dados    | 10%               | Alto         | Inconsistência e dispersão nos dados atuais podem afetar a eficácia dos algoritmos de alocação e prejudicar o desempenho da solução.                                                                                              | Validação e limpeza dos dados antes do desenvolvimento, com mapeamento dos dados importantes e descarte dos irrelevantes.                    | Felipe                             | Sprint 2                       |
 
-## 2.2 Oportunidades
+#### 2.2 Oportunidades
 
-| **Descrição**                        | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                 |
-|-------------------------------------|-------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Descrição**                        | **Probabilidade** | **Impacto**   | **Explicação**                                                                                                                                                                                                   |
+|-------------------------------------|-------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Centralização das informações       | 90%               | Alto          | A substituição do controle descentralizado (planilhas e e-mails) por uma base de dados unificada permitirá maior confiabilidade nas informações, facilidade de acesso e melhor rastreabilidade.               |
 | Otimização da alocação de veículos  | 90%               | Muito Alto    | Com a aplicação de algoritmos de Pesquisa Operacional, o projeto pode alcançar uma alocação mais eficiente da frota de veículos de teste, reduzindo custos e evitando subutilização ou sobrecarga.           |
 | Redução do esforço operacional      | 50%               | Alto          | A automação do processo de alocação eliminará tarefas manuais repetitivas, liberando os analistas para atividades de maior valor agregado, além de reduzir erros humanos.                                      |
 | Suporte à tomada de decisão         | 30%               | Alto          | Com dashboards e relatórios gerenciais, será possível acompanhar em tempo real o uso da frota e o andamento dos testes, melhorando o planejamento e a tomada de decisões estratégicas.                        |
 | Escalabilidade da operação          | 50%               | Moderado      | A estrutura proposta permite expansão futura para outras áreas da empresa, aumentando o retorno sobre o investimento inicial e promovendo padronização nos processos.                                          |
 
+#### 2.3 Conclusão
 
-## 2.3 Conclusão
-&ensp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
+&emsp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
 
-# <a name="c3"></a> 3. Value Proposition Canvas
+### <a name="c3"></a>3. Value Proposition Canvas
 
 &emsp;A proposta de valor define como o projeto soluciona, na prática, os desafios da Volkswagen no gerenciamento de sua frota de veículos de teste. Focamos em automatizar, centralizar e otimizar a criação e a alocação desses veículos, reduzindo esforço operacional, minimizando custos e apoiando decisões estratégicas fundamentadas em dados.
 
@@ -112,7 +106,7 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 
 <div align="center">
 <sub>Figura 3 - Canvas Proposta de Valor</sub>
-<img src="assets\value_proposition_canvas.png"  class="img-responsive" alt="canvas proposta de valor" width="100%">
+<img src="assets/value_proposition_canvas.png" class="img-responsive" alt="canvas proposta de valor" width="100%">
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 </div>
 
@@ -125,81 +119,81 @@ A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica esse
 | **Gain Creators**     | Aplicação web com dashboards e gatilhos para rodar o algoritmo, relatórios de otimização de frota, repositório de histórico de alocações para aprendizado contínuo.                                 |
 | **Products/Services** | Algoritmo de otimização das alocações, banco de dados relacional hospedado na infraestrutura VW, aplicação web corporativa acessível na intranet.                                                    |
 
-## Customer
+#### Customer
 
-### Pains
+##### Pains
 
-#### 1. Gestão Manual e Ineficiente da Frota
-&emsp;Agrupar testes em um mesmo carro exige múltiplas planilhas e validações manuais, além de refazer cálculos sempre que surgem novas demandas.
+1. **Gestão Manual e Ineficiente da Frota**  
+    Agrupar testes em um mesmo carro exige múltiplas planilhas e validações manuais, além de refazer cálculos sempre que surgem novas demandas.
 
-#### 2. Dificuldade na Tomada de Decisão Estratégica
-&emsp;Sem um algoritmo que indique a melhor combinação teste-veículo, as equipes dependem de experiência individual, arriscando escolhas subótimas.
+2. **Dificuldade na Tomada de Decisão Estratégica**  
+    Sem um algoritmo que indique a melhor combinação teste-veículo, as equipes dependem de experiência individual, arriscando escolhas subótimas.
 
-#### 3. Pouca Visibilidade e Controle de Dados
-&emsp;Especificações de motor, emissões e fases do projeto estão espalhadas em fontes distintas; isso dificulta consultas rápidas para verificar compatibilidades.
+3. **Pouca Visibilidade e Controle de Dados**  
+    Especificações de motor, emissões e fases do projeto estão espalhadas em fontes distintas; isso dificulta consultas rápidas para verificar compatibilidades.
 
-#### 4. Dificuldade para Análise Estratégica
-&emsp;Identificar sinergias (ex.: agrupar TE-Pool com durabilidade na mesma rota) demanda análise linha a linha, consumindo tempo e elevando custos.
+4. **Dificuldade para Análise Estratégica**  
+    Identificar sinergias (ex.: agrupar TE-Pool com durabilidade na mesma rota) demanda análise linha a linha, consumindo tempo e elevando custos.
 
-#### 5. Risco de Perda de Dados ou Informações Duplicadas
-&emsp;Planilhas diferentes podem conter versões conflitantes de um mesmo teste, gerando retrabalho na consolidação.
+5. **Risco de Perda de Dados ou Informações Duplicadas**  
+    Planilhas diferentes podem conter versões conflitantes de um mesmo teste, gerando retrabalho na consolidação.
 
-### Gains
+##### Gains
 
-#### 1. Otimização da Alocação de Veículos
-&emsp;O algoritmo respeita fase, local, Car/Body e demais restrições, devolvendo a lista mínima de carros que cobre todas as demandas do período de investigação.
+1. **Otimização da Alocação de Veículos**  
+    O algoritmo respeita fase, local, Car/Body e demais restrições, devolvendo a lista mínima de carros que cobre todas as demandas do período de investigação.
 
-#### 2. Centralização e Facilidade de Acesso às Informações
-&emsp;Veículos, testes e histórico de alocações ficam em um só repositório, permitindo filtros por projeto, fase ou KPIs, e exportações para apresentações executivas.
+2. **Centralização e Facilidade de Acesso às Informações**  
+    Veículos, testes e histórico de alocações ficam em um só repositório, permitindo filtros por projeto, fase ou KPIs, e exportações para apresentações executivas.
 
-#### 3. Redução de Esforço Operacional
-&emsp;As equipes requisitantes cadastram os testes; o consolidador aprova e dispara o algoritmo, eliminando reconciliações manuais.
+3. **Redução de Esforço Operacional**  
+    As equipes requisitantes cadastram os testes; o consolidador aprova e dispara o algoritmo, eliminando reconciliações manuais.
 
-#### 4. Redução de Custos Operacionais
-&emsp;Menos veículos montados, rotas unificadas e reuso de carros entre fases diminuem gastos com montagem, logística e manutenção.
+4. **Redução de Custos Operacionais**  
+    Menos veículos montados, rotas unificadas e reuso de carros entre fases diminuem gastos com montagem, logística e manutenção.
 
-#### 5. Suporte na Tomada de Decisão Estratégica
-&emsp;Dashboards exibem KPIs (ex.: % de ocupação por fase) e simulam cenários “e se”, auxiliando a diretoria a priorizar projetos.
+5. **Suporte na Tomada de Decisão Estratégica**  
+    Dashboards exibem KPIs (ex.: % de ocupação por fase) e simulam cenários “e se”, auxiliando a diretoria a priorizar projetos.
 
-### Jobs dos Clientes
+##### Jobs dos Clientes
 
-#### 1. Planejamento da Criação da Frota
-&emsp;Selecionar o conjunto mínimo de veículos que atenda às demandas dentro dos prazos de cada fase.
+1. **Planejamento da Criação da Frota**  
+    Selecionar o conjunto mínimo de veículos que atenda às demandas dentro dos prazos de cada fase.
 
-#### 2. Organização da Ordem de Utilização do Carro
-&emsp;Sequenciar equipes e testes em cada veículo para aproveitar janelas de disponibilidade.
+2. **Organização da Ordem de Utilização do Carro**  
+    Sequenciar equipes e testes em cada veículo para aproveitar janelas de disponibilidade.
 
-#### 3. Envio das Requisições de Testes
-&emsp;Registrar requisitos técnicos (cilindrada, rota, durabilidade) em um formulário único e padronizado.
+3. **Envio das Requisições de Testes**  
+    Registrar requisitos técnicos (cilindrada, rota, durabilidade) em um formulário único e padronizado.
 
-#### 4. Organização das Requisições Manualmente
-&emsp;Substituído pelo painel de aprovação do consolidador, que consolida tudo antes de rodar o algoritmo.
+4. **Organização das Requisições Manualmente**  
+    Substituído pelo painel de aprovação do consolidador, que consolida tudo antes de rodar o algoritmo.
 
-## Products
+#### Products
 
-### Pain Relievers
+##### Pain Relievers
 
-#### 1. Centralização e Integração dos Dados da Frota e Demandas
-&emsp;Todas as colunas críticas da planilha atual (fase, local, Car/Body, rota, motor, câmbio, dias úteis) são normalizadas em tabelas relacionais, permitindo que o algoritmo consulte compatibilidades em tempo real.
+1. **Centralização e Integração dos Dados da Frota e Demandas**  
+    Todas as colunas críticas da planilha atual (fase, local, Car/Body, rota, motor, câmbio, dias úteis) são normalizadas em tabelas relacionais, permitindo que o algoritmo consulte compatibilidades em tempo real.
 
-#### 2. Suporte Inteligente para Tomadas de Decisão Estratégica
- &emsp;Relatórios destacam: carros ociosos por fase, testes “exclusivos” que inviabilizam outros e rotas duplicadas; sugerem ajustes antes do congelamento do cronograma.
+2. **Suporte Inteligente para Tomadas de Decisão Estratégica**  
+    Relatórios destacam: carros ociosos por fase, testes “exclusivos” que inviabilizam outros e rotas duplicadas; sugerem ajustes antes do congelamento do cronograma.
 
-#### 3. Redução do Risco de Perda ou Duplicidade de Dados
-&emsp;Versões de cada teste ficam auditáveis; o sistema rejeita uploads duplicados e registra quem alterou o quê e quando.
+3. **Redução do Risco de Perda ou Duplicidade de Dados**  
+    Versões de cada teste ficam auditáveis; o sistema rejeita uploads duplicados e registra quem alterou o quê e quando.
 
-### Gain Creators
+##### Gain Creators
 
-#### 1. Aplicação Integrada ao Algoritmo e Visualização de Dados
-&emsp;O usuário requisitante submete testes; o consolidador aprova; um serviço agenda a execução do algoritmo ao fim do período de investigação; resultados aparecem em dashboards com KPIs e exportação para PowerPoint.
+1. **Aplicação Integrada ao Algoritmo e Visualização de Dados**  
+    O usuário requisitante submete testes; o consolidador aprova; um serviço agenda a execução do algoritmo ao fim do período de investigação; os resultados aparecem em dashboards com KPIs e exportação para PowerPoint.
 
-#### 2. Repositório de Dados Corporativo
-&emsp;O banco hospeda tabelas **vehicles**, **tests**, **allocations** e **projects**, além de tabelas de referência (fases, locais). Esse repositório é a fonte única de verdade para relatórios corporativos.
+2. **Repositório de Dados Corporativo**  
+    O banco hospeda tabelas **vehicles**, **tests**, **allocations** e **projects**, além de tabelas de referência (fases, locais). Esse repositório é a fonte única de verdade para relatórios corporativos.
 
-### Products and Services
+##### Products and Services
 
-#### 1. Algoritmo de Otimização
-&emsp;Implementado em Python, utiliza heurísticas de pesquisa operacional (matching, decomposição por fases) para criar veículos, respeitando rotas, exclusividades e limites de dias úteis. Gera também a ordem sugerida de testes dentro de cada carro.
+1. **Algoritmo de Otimização**  
+    Implementado em Python, utiliza heurísticas de pesquisa operacional (matching, decomposição por fases) para criar veículos, respeitando rotas, exclusividades e limites de dias úteis. Gera também a ordem sugerida de testes dentro de cada carro.
 
-#### 2. Aplicação
-&emsp;Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.
+2. **Aplicação**  
+    Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.
