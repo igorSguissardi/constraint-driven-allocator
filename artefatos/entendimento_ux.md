@@ -2,19 +2,28 @@
 
 &emsp;Esse documento contém o entendimento de UX desenvolvido inicialmente na Sprint 01. Ele possui as Personas, User Stories e Jornadas de usuário do projeto.
 
-## Introdução ao Problema e Personas
+## Sumário
+1. [Introdução ao Problema e Personas](#sec-introproblema)<br>
+2. [Personas](#sec-persona)<br>
+   2.1. [Introdução](#sec-introducao)<br>
+   2.2. [Persona 01: Consolidador](#sec-persona-01)<br>
+   2.3. [Persona 02: Requisitante](#sec-persona-02)<br>
+3. [User Stories](#sec-user-stories)<br>
+[Referências](#sec-referencias)<br>
+
+## <a id="sec-introproblema"></a> 1. Introdução ao Problema e Personas
 
 &emsp;Atualmente, quando surge a necessidade de realizar testes específicos com veículos da frota, os responsáveis pelas diferentes áreas (os requisitantes) enviam individualmente suas demandas, detalhando os recursos necessários, como motor ou equipamentos específicos, por exemplo. Essas informações costumam estar dispersas em diferentes planilhas Excel ou mesmo distribuídas em e-mails trocados internamente, dificultando um entendimento sobre todas as requisições.
 
 &emsp;Após o envio dessas demandas, há a tarefa realizada pelo consolidador, que precisa agrupar, validar e configurar uma frota de carros que ficará responsável pelos testes. Como não há atualmente nenhum sistema inteligente, o processo é feito de maneira totalmente manual, exigindo grande esforço operacional e tempo, além de ser sujeito a erros e desperdícios.
 
-## <a id="sec-persona"></a> 1. Personas
+## <a id="sec-persona"></a> 2. Personas
 
-### <a id="sec-introducao"></a> 1.1 Introdução
+### <a id="sec-introducao"></a> 2.1 Introdução
 
 &emsp;Uma Persona é uma representação fictícia e detalhada do usuário típico de uma solução, criada com base em dados reais e pesquisa. Ela tem o propósito de facilitar a compreensão de suas necessidades, dores e comportamentos durante o processo de desenvolvimento de um produto ou serviço (COOPER, 2007). A importância de entender e criar personas para o desenvolvimento do projeto tem como objetivo auxiliar a equipe no entendimento desse processo, na forma com a qual é feito atualmente e como nosso produto pode ser desenvolvido a fim de atender especificamente o nosso usuário final.
 
-#### <a id="sec-persona-01"></a> 1.2 Persona do Consolidador
+#### <a id="sec-persona-01"></a> 2.2 Persona do Consolidador
 
 
 <div align="center">
@@ -29,7 +38,7 @@
 
 ---
 
-#### <a id="sec-persona-02"></a> 1.3 Persona do Requisitor
+#### <a id="sec-persona-02"></a> 2.3 Persona do Requisitor
 
 
 <div align="center">
@@ -42,7 +51,7 @@
 
 ---
 
-### User Stories Consolidador e Requisitante (Ordenadas)
+### <a id="sec-user-stories"></a> 3. User Stories Consolidador e Requisitante
 
 **US01**: Como consolidador, eu quero receber sugestões automáticas de agrupamento de carros e datas, para diminuir o tempo gasto na apuração das requisições.
 
