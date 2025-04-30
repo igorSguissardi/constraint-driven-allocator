@@ -177,7 +177,7 @@ $$
 Define-se o domínio das variáveis empregadas no modelo:
 
 $$
-y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
+y_i \in \mathbb{Z}\_{\geq 0},\quad x_{ij} \in \lbrace 0,1 \rbrace
 $$
 
 #### Explicação detalhada:
