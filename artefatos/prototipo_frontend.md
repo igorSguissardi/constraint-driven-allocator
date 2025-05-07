@@ -12,7 +12,11 @@
 
 ### 1.3 Visão do consololidador
 
-### 1.3.1 Tela do dashboard
+### 1.3.1 Tela de homebase
+
+### 1.3.2 Tela do dashboard v.1
+
+### 1.3.3 Tela do dashboard v.2
 
 ### 1.4 Visão do requisitante
 
