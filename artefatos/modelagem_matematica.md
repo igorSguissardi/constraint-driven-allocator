@@ -45,6 +45,7 @@
 
 #### 2.3. Parâmetros relacionados à classificação dos testes
 ##### Coluna classificação
+
 &nbsp;&nbsp;&nbsp;&nbsp; Determina o tipo de teste e a flexibilidade na sua alocação em sinergias:
 
 - Testes classificados como “Te-pool” podem ser livremente agrupados, desde que respeitadas as demais condições de igualdade e eliminação.
@@ -187,13 +188,13 @@ y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 
 ### Exemplificação de uma possível sinergia
 
-&nbsp;&nbsp;&nbsp;&nbsp; A fim de exemplificar as restrições, foram reunidas todas as restrições que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
+&nbsp;&nbsp;&nbsp;&nbsp;A fim de exemplificar as restrições, foram reunidas todas as restrições que foram abordadas anteriormente, levando em consideração os parâmetros necessários para que haja sinergia entre os testes, de modo a minimizar o número de carros utilizados. Com isso, na imagem abaixo é possível visualizar todas as colunas que foram filtradas para viabilizar o teste.
 
-&nbsp;&nbsp;&nbsp;&nbsp; Primeiramente, aplicou-se o filtro na coluna "Fase", selecionando apenas a opção "Pré-série 1", o que representa uma restrição, pois não é possível realizar a sinergia se houver divergências em qualquer uma dessas colunas abordadas. Na coluna "Classificação", foram filtrados apenas os casos de "TE-Pool", pois, a princípio, somente nesses casos a sinergia seria possível.
+&nbsp;&nbsp;&nbsp;&nbsp;Primeiramente, aplicou-se o filtro na coluna "Fase", selecionando apenas a opção "Pré-série 1", o que representa uma restrição, pois não é possível realizar a sinergia se houver divergências em qualquer uma dessas colunas abordadas. Na coluna "Classificação", foram filtrados apenas os casos de "TE-Pool", pois, a princípio, somente nesses casos a sinergia seria possível.
 
-&nbsp;&nbsp;&nbsp;&nbsp; O local selecionado foi o Brasil. Em "Car/Body", foi escolhido o "Car"; já na "Cilindrada", filtrou-se para os casos em que o carro possui cilindrada igual a 1.4. O "Modelo do motor" selecionado foi o TSI, com potência de 100 kW. O câmbio filtrado foi o "Automático 1". Em "Emissões", foram consideradas as normas EU6 e EU4, pois, a princípio, o parceiro informou que essa coluna não teria impacto na restrição das possibilidades.
+&nbsp;&nbsp;&nbsp;&nbsp;O local selecionado foi o Brasil. Em "Car/Body", foi escolhido o "Car"; já na "Cilindrada", filtrou-se para os casos em que o carro possui cilindrada igual a 1.4. O "Modelo do motor" selecionado foi o TSI, com potência de 100 kW. O câmbio filtrado foi o "Automático 1". Em "Emissões", foram consideradas as normas EU6 e EU4, pois, a princípio, o parceiro informou que essa coluna não teria impacto na restrição das possibilidades.
 
-&nbsp;&nbsp;&nbsp;&nbsp; Somando os dias úteis, o total é de 90 dias, o que, inicialmente, está abaixo do dado fictício de 200 dias fornecido pelo parceiro na sexta-feira, 25/04/2025. Sendo assim, neste caso de sinergia de testes, seria necessário apenas um carro.
+&nbsp;&nbsp;&nbsp;&nbsp;Somando os dias úteis, o total é de 90 dias, o que, inicialmente, está abaixo do dado fictício de 200 dias fornecido pelo parceiro na sexta-feira, 25/04/2025. Sendo assim, neste caso de sinergia de testes, seria necessário apenas um carro.
 
 <div align="center">
 <sub>Restrições matemáticas</sub>
@@ -201,5 +202,14 @@ y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 <sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, a aplicação criteriosa dos filtros e o alinhamento das restrições permitiram identificar uma configuração ideal para a execução dos testes, garantindo a máxima eficiência no uso dos recursos disponíveis. A análise demonstrou que, respeitando todos os parâmetros definidos, é possível realizar os testes com apenas um veículo, otimizando custos e tempo de desenvolvimento. 
+&nbsp;&nbsp;&nbsp;&nbsp;Dessa forma, a aplicação criteriosa dos filtros e o alinhamento das restrições permitiram identificar uma configuração ideal para a execução dos testes, garantindo a máxima eficiência no uso dos recursos disponíveis. A análise demonstrou que, respeitando todos os parâmetros definidos, é possível realizar os testes com apenas um veículo, otimizando custos e tempo de desenvolvimento. 
 
+## Análise de Sensibilidade
+
+&nbsp;&nbsp;&nbsp;&nbsp;A análise de sensibilidade, é uma etapa que vem após o desenvolvimento do algoritmo e tem como objetivo investigar como essa solução e o valor da função objetivo são afetados por variações nos parâmetros do modelo. Esses parâmetros incluem os coeficientes da função objetivo (no contexto do projeto, a quantidade de testes ou quantidade de parâmetros elementos para testel por exemplo) e os limites das restrições (a disponibilidade total de tempo que cada carro pode ser utilizado como ferramenta de testes).
+
+&nbsp;&nbsp;&nbsp;&nbsp;A principal contribuição da análise de sensibilidade para nosso problema é sua capacidade de fornecer informações sobre a solução fornecida, a fim de melhor entender como o algoritmo atua e orientar uma tomada de decisão. A análise de sensibilidade permite ao tomador de decisão entender quão sensível é a solução atual a variações de seus parâmetros, sem a necessidade de resolver o problema do zero a cada alteração. Isso economiza tempo e recursos computacionais, além de oferecer _insights_.
+
+### Qual o impacto de pequenas variações nos coeficientes da função objetivo sobre a solução ótima?
+
+&nbsp;&nbsp;&nbsp;&nbsp;
