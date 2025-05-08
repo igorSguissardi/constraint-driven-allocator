@@ -38,7 +38,7 @@
 
 </div>
 
-&ensp;Essa tela de criação de conta será utilizada para que um novo funcioario consiga se cadastrar, ela é bem similar a tela de login com a dição de um campo para colocar o email do funcionario
+&ensp;Essa tela de criação de conta será utilizada para que um novo funcioario consiga se cadastrar, ela é bem similar a tela de login com a adição de um campo para colocar o email do funcionario
 
 ### 1.3 Visão do consololidador
 
