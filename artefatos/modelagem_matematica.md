@@ -15,7 +15,7 @@
 
 ### Dados Relevantes para a Modelagem
 
-&nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, através da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando restrições técnicas e operacionais do processo de testes.
+&nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, por meio da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando as restrições técnicas e operacionais do processo de testes. Os dados analisados foram extraídos de uma planilha fornecida pelo parceiro do projeto.
 
 #### 2.1. Parâmetros eliminatórias
 ##### Colunas iniciais (1ª a 3ª colunas)
@@ -38,8 +38,8 @@
 
 - Essa igualdade é necessária para manter a consistência técnica entre os testes realizados conjuntamente.
 
-##### Colunas de I até M
-&nbsp;&nbsp;&nbsp;&nbsp; Conjunto de parâmetros técnicos que devem estar iguais entre os testes.
+#####  Bloco Técnico de Agrupamento (9° até 13° coluna)
+&nbsp;&nbsp;&nbsp;&nbsp; Conjunto de parâmetros técnicos (Cilindrada, Modelo Motor, Potência, Câmbio, Emissões) que devem estar idênticos entre os testes para que exista possibilidade de sinergia.
 
 - A sinergia só é viável caso todas essas colunas apresentem os mesmos valores entre as linhas comparadas.
 
@@ -196,8 +196,8 @@ y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 &nbsp;&nbsp;&nbsp;&nbsp; Somando os dias úteis, o total é de 90 dias, o que, inicialmente, está abaixo do dado fictício de 200 dias fornecido pelo parceiro na sexta-feira, 25/04/2025. Sendo assim, neste caso de sinergia de testes, seria necessário apenas um carro.
 
 <div align="center">
-<sub>Restrições matemáticas</sub>
-<img src="../assets/restricoes_filtradas.png" width="100%" >
+<sub>Figura X - Restrições matemáticas</sub>
+<img src="assets/matematica/restricoes_filtradas.png" width="100%" >
 <sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
 </div>
 
