@@ -80,48 +80,36 @@ def organizeTests(df):
 
 def local_search(organized_tests, max_iter_per_group=10000):
     """
-    organized_tests: dict no formato
-    {
-      grupo_id: {
-        carro_id: {
-          "testes": [ {'index': idx, 'dias': dias}, ... ],
-          "somatoria": somatoria_dos_dias
-        },
-        ...
-      },
-      ...
-    }
-    max_iter_per_group: número máximo de tentativas de swap por grupo
+    Função para aplicar a busca local.
+    Realiza trocas de testes entre carros do mesmo grupo, respeitando a restrição de 200 dias.
     """
+
     for grupo, carros in organized_tests.items():
+        # Verifica se há apenas um carro no grupo
+        if len(carros) == 1:
+            continue
         it = 0
-        # enquanto todas as listas de testes tiverem ao menos 1 teste e não exceder max iter
+
         while it < max_iter_per_group and all(len(info["testes"]) > 0 for info in carros.values()):
-            # escolhe aleatoriamente dois carros distintos
+
             a, b = random.sample(list(carros.keys()), 2)
             info_a = carros[a]
             info_b = carros[b]
 
-            # pula se algum carro estiver sem testes
             if not info_a["testes"] or not info_b["testes"]:
                 break
 
-            # escolhe um teste de cada carro
             teste_a = random.choice(info_a["testes"])
             teste_b = random.choice(info_b["testes"])
 
-            # calcula as somatórias após o swap
             nova_soma_a = info_a["somatoria"] - teste_a["dias"] + teste_b["dias"]
             nova_soma_b = info_b["somatoria"] - teste_b["dias"] + teste_a["dias"]
 
-            # verifica restrição de 200 dias
             if nova_soma_a <= 200 and nova_soma_b <= 200:
-                # realiza o swap
                 info_a["testes"].remove(teste_a)
                 info_b["testes"].remove(teste_b)
                 info_a["testes"].append(teste_b)
                 info_b["testes"].append(teste_a)
-                # atualiza as somatórias
                 info_a["somatoria"] = nova_soma_a
                 info_b["somatoria"] = nova_soma_b
 
