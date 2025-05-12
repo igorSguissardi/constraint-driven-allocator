@@ -38,7 +38,7 @@
 
 - Essa igualdade é necessária para manter a consistência técnica entre os testes realizados conjuntamente.
 
-#####  Bloco Técnico de Agrupamento (9° até 13° coluna)
+#####  Bloco Técnico de Agrupamento (9ª até 13ª coluna)
 &nbsp;&nbsp;&nbsp;&nbsp; Conjunto de parâmetros técnicos (Cilindrada, Modelo Motor, Potência, Câmbio, Emissões) que devem estar idênticos entre os testes para que exista possibilidade de sinergia.
 
 - A sinergia só é viável caso todas essas colunas apresentem os mesmos valores entre as linhas comparadas.
@@ -160,8 +160,7 @@ x_{ij} \leq a_{ij},\quad \forall i,j
 
 
 #### Restrição 2 – Limitação de Tempo por Fase
-
-A soma do tempo em dias úteis dos testes atribuídos a cada veículo não deve exceder o limite máximo permitido por fase do projeto.
+&nbsp;&nbsp;&nbsp;&nbsp; A soma do tempo necessário (em dias úteis) para os testes atribuídos a cada veículo não deve ultrapassar o limite permitido para a fase em que esses testes serão realizados.
 
 \[
 \sum_{j} d_j x_{ij} \leq T,\quad \forall i
@@ -170,6 +169,8 @@ A soma do tempo em dias úteis dos testes atribuídos a cada veículo não deve 
 ##### Explicação detalhada:
 - **\(T\)**: Tempo máximo permitido, em dias úteis, para a execução dos testes atribuídos a um veículo em uma fase específica do projeto.
 - **\(d_j\)**: Tempo em dias úteis necessário para executar o teste \(j\).
+- **\(x_{ij}\)**: Variável binária indicando se o veículo do tipo \(i\) executa o teste \(j\) (1 se realiza, 0 se não).
+- **Observação**: O valor de \(T\) varia conforme a fase. Ou seja, a restrição considera implicitamente que há um valor diferente de \(T\) para cada fase do projeto.
 - **Objetivo**: Garantir que os veículos sejam alocados de maneira a não exceder os prazos definidos por fase, otimizando a distribuição dos testes. O período \(T\) é variável conforme a fase específica do projeto, determinando quais testes podem ser alocados em cada veículo com base na restrição de tempo dessa fase.
 
 ### Domínio das Variáveis
