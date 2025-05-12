@@ -1,7 +1,7 @@
 import pandas as pd
 import random
 
-df = pd.read_csv("../dados/dadosvolks.csv")
+data = pd.read_csv("dados/dadosvolks.csv")
 
 def limpeza(df):
     """
@@ -78,15 +78,14 @@ def organizeTests(df):
     
     return organized_tests
 
-def local_search(organized_tests, max_iter_per_group=10000):
+def local_search(organized_tests, max_iter_per_group=100000):
     """
     Função para aplicar a busca local.
     Realiza trocas de testes entre carros do mesmo grupo, respeitando a restrição de 200 dias.
     """
-
     for grupo, carros in organized_tests.items():
         # Verifica se há apenas um carro no grupo
-        if len(carros) == 1:
+        if len(carros) <= 1:
             continue
         it = 0
 
@@ -94,25 +93,65 @@ def local_search(organized_tests, max_iter_per_group=10000):
 
             a, b = random.sample(list(carros.keys()), 2)
             info_a = carros[a]
-            info_b = carros[b]
+            carro_b = carros[b]
 
-            if not info_a["testes"] or not info_b["testes"]:
+            if carro_b["somatoria"] == 0 or info_a["somatoria"] == 0:
+                continue
+
+            if not info_a["testes"]:
                 break
 
             teste_a = random.choice(info_a["testes"])
-            teste_b = random.choice(info_b["testes"])
 
-            nova_soma_a = info_a["somatoria"] - teste_a["dias"] + teste_b["dias"]
-            nova_soma_b = info_b["somatoria"] - teste_b["dias"] + teste_a["dias"]
+            nova_soma_a = info_a["somatoria"] - teste_a["dias"]
+            nova_soma_b = carro_b["somatoria"] + teste_a["dias"]
 
             if nova_soma_a <= 200 and nova_soma_b <= 200:
                 info_a["testes"].remove(teste_a)
-                info_b["testes"].remove(teste_b)
-                info_a["testes"].append(teste_b)
-                info_b["testes"].append(teste_a)
                 info_a["somatoria"] = nova_soma_a
-                info_b["somatoria"] = nova_soma_b
 
             it += 1
 
     return organized_tests
+
+def re_organize_df(organized_tests, original_df):
+    """
+    Reorganiza o DataFrame original com base na estrutura de dados organizada,
+    atualizando as informações de acordo com os índices.
+    """
+    # Criar cópia do DataFrame original
+    new_df = original_df.copy()
+    
+    # Atualizar as atribuições no DataFrame
+    for grupo, carros in organized_tests.items():
+        for carro, info in carros.items():
+            for teste in info["testes"]:
+                # Obter o índice original do teste
+                idx = teste['index']
+                # Atualizar a atribuição de carro no DataFrame
+                new_df.loc[idx, 'carro'] = carro
+                # Garantir que o grupo se mantenha o mesmo
+                new_df.loc[idx, 'grupo'] = grupo
+    
+    return new_df
+
+def main():
+    """
+    Função principal para executar o algoritmo.
+    """
+    df = data.copy()
+    df = limpeza(df)
+    df = greedyCar(df)
+    organized_tests = organizeTests(df)
+    organized_tests = local_search(organized_tests)
+
+    # Exibir os resultados
+    for grupo, carros in organized_tests.items():
+        print(f"Grupo {grupo}:")
+        for carro, info in carros.items():
+            print(f"  Carro {carro}:")
+            print(f"    Somatória: {info['somatoria']}")
+            print(f"    Testes: {info['testes']}")
+        print()
+if __name__ == "__main__":
+    main()
