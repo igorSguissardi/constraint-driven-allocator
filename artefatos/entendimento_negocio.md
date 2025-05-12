@@ -119,81 +119,149 @@
 | **Gain Creators**     | Aplicação web com dashboards e gatilhos para rodar o algoritmo, relatórios de otimização de frota, repositório de histórico de alocações para aprendizado contínuo.                                 |
 | **Products/Services** | Algoritmo de otimização das alocações, banco de dados relacional hospedado na infraestrutura VW, aplicação web corporativa acessível na intranet.                                                    |
 
-#### Customer
+### Customer
 
-##### Pains
+#### Pains
 
-1. **Gestão Manual e Ineficiente da Frota**  
+1. **Gestão Manual e Ineficiente da Frota**
     Agrupar testes em um mesmo carro exige múltiplas planilhas e validações manuais, além de refazer cálculos sempre que surgem novas demandas.
+    
+    Motivação emocional: frustração com retrabalhos e risco de erro humano.
+    
+    Variável objetiva: número de planilhas por projeto; tempo médio de consolidação.
 
-2. **Dificuldade na Tomada de Decisão Estratégica**  
+2. **Dificuldade na Tomada de Decisão Estratégica**
     Sem um algoritmo que indique a melhor combinação teste-veículo, as equipes dependem de experiência individual, arriscando escolhas subótimas.
+    
+    Motivação comportamental: insegurança ao justificar decisões perante a gestão.
+    
+    Variável objetiva: percentual de decisões manuais alteradas posteriormente.
 
-3. **Pouca Visibilidade e Controle de Dados**  
+3. **Pouca Visibilidade e Controle de Dados**
     Especificações de motor, emissões e fases do projeto estão espalhadas em fontes distintas; isso dificulta consultas rápidas para verificar compatibilidades.
+    
+    Motivação emocional: ansiedade causada por perda de tempo e incerteza nas análises.
+    
+    Variável objetiva: número médio de fontes consultadas por tomada de decisão.
 
-4. **Dificuldade para Análise Estratégica**  
+4. **Dificuldade para Análise Estratégica**
     Identificar sinergias (ex.: agrupar TE-Pool com durabilidade na mesma rota) demanda análise linha a linha, consumindo tempo e elevando custos.
+    
+    Motivação comportamental: sensação de sobrecarga analítica.
+    
+    Variável objetiva: tempo médio para identificar uma sinergia viável.
 
-5. **Risco de Perda de Dados ou Informações Duplicadas**  
+5. **Risco de Perda de Dados ou Informações Duplicadas**
     Planilhas diferentes podem conter versões conflitantes de um mesmo teste, gerando retrabalho na consolidação.
+    
+    Motivação emocional: medo de falhas operacionais e perda de confiança dos gestores.
+    
+    Variável objetiva: número de duplicidades por ciclo de planejamento.
 
-##### Gains
+#### Gains
 
-1. **Otimização da Alocação de Veículos**  
+1. **Otimização da Alocação de Veículos**
     O algoritmo respeita fase, local, Car/Body e demais restrições, devolvendo a lista mínima de carros que cobre todas as demandas do período de investigação.
 
-2. **Centralização e Facilidade de Acesso às Informações**  
+    Motivação emocional: alívio ao garantir que todas as demandas foram atendidas com o menor esforço.
+
+    Variável objetiva: quantidade de veículos utilizados vs. quantidade planejada.
+
+2. **Centralização e Facilidade de Acesso às Informações**
     Veículos, testes e histórico de alocações ficam em um só repositório, permitindo filtros por projeto, fase ou KPIs, e exportações para apresentações executivas.
 
-3. **Redução de Esforço Operacional**  
+    Motivação comportamental: confiança e agilidade em reuniões de tomada de decisão.
+
+    Variável objetiva: tempo médio de resposta a uma consulta estratégica.
+
+3. **Redução de Esforço Operacional**
     As equipes requisitantes cadastram os testes; o consolidador aprova e dispara o algoritmo, eliminando reconciliações manuais.
 
-4. **Redução de Custos Operacionais**  
+    Motivação emocional: satisfação por automatizar uma tarefa repetitiva.
+
+    Variável objetiva: número de tarefas manuais substituídas; tempo médio de aprovação.
+
+4. **Redução de Custos Operacionais**
     Menos veículos montados, rotas unificadas e reuso de carros entre fases diminuem gastos com montagem, logística e manutenção.
 
-5. **Suporte na Tomada de Decisão Estratégica**  
+    Motivação comportamental: reconhecimento por iniciativas de eficiência.
+
+    Variável objetiva: percentual de redução de veículos e rotas por ciclo.
+
+5. **Suporte na Tomada de Decisão Estratégica**
     Dashboards exibem KPIs (ex.: % de ocupação por fase) e simulam cenários “e se”, auxiliando a diretoria a priorizar projetos.
 
-##### Jobs dos Clientes
+   Motivação emocional: segurança na priorização e na defesa de decisões frente à alta gestão.
 
-1. **Planejamento da Criação da Frota**  
-    Selecionar o conjunto mínimo de veículos que atenda às demandas dentro dos prazos de cada fase.
+    Variável objetiva: número de cenários simulados por fase; tempo médio de decisão.
 
-2. **Organização da Ordem de Utilização do Carro**  
-    Sequenciar equipes e testes em cada veículo para aproveitar janelas de disponibilidade.
+#### Jobs dos Clientes
 
-3. **Envio das Requisições de Testes**  
-    Registrar requisitos técnicos (cilindrada, rota, durabilidade) em um formulário único e padronizado.
+1. **Planejamento da Criação da Frota**
+    Selecionar o conjunto mínimo de veículos que atenda às demandas dentro dos prazos de cada fase, evitando o desperdício de recursos e garantindo o cumprimento dos cronogramas.
 
-4. **Organização das Requisições Manualmente**  
+    Variáveis objetivas: número de veículos necessários, dias úteis disponíveis.
+
+2. **Organização da Ordem de Utilização do Carro**
+    Sequenciar equipes e testes em cada veículo para aproveitar janelas de disponibilidade e evitar conflitos logísticos.
+
+    Motivação comportamental: desejo de previsibilidade e controle sobre o uso da frota.
+
+3. **Envio das Requisições de Testes**
+    Registrar requisitos técnicos (cilindrada, rota, durabilidade) em um formulário único e padronizado, reduzindo ruídos de comunicação.
+    
+    Motivação emocional: evitar frustração causada por retrabalhos ou preenchimento duplicado.
+
+    Variáveis objetivas: tempo médio para preenchimento, taxa de erro por campo incompleto.
+
+4. **Organização das Requisições Manualmente**
     Substituído pelo painel de aprovação do consolidador, que consolida tudo antes de rodar o algoritmo.
+    
+    Motivação emocional: alívio com a eliminação de tarefas repetitivas e manuais.
 
-#### Products
+    Variáveis objetivas: número de interações manuais eliminadas, tempo médio de consolidação antes e depois.
 
-##### Pain Relievers
+
+
+### Products
+
+#### Pain Relievers
 
 1. **Centralização e Integração dos Dados da Frota e Demandas**  
-    Todas as colunas críticas da planilha atual (fase, local, Car/Body, rota, motor, câmbio, dias úteis) são normalizadas em tabelas relacionais, permitindo que o algoritmo consulte compatibilidades em tempo real.
+    Todas as colunas críticas da planilha atual (fase, local, Car/Body, rota, motor, câmbio, dias úteis) são normalizadas em tabelas relacionais, permitindo que o algoritmo consulte compatibilidades em tempo real.  
+    
+    Diferencial competitivo: essa estrutura foi modelada especificamente para refletir a lógica operacional da engenharia da VW, com maior precisão do que soluções genéricas.
 
 2. **Suporte Inteligente para Tomadas de Decisão Estratégica**  
-    Relatórios destacam: carros ociosos por fase, testes “exclusivos” que inviabilizam outros e rotas duplicadas; sugerem ajustes antes do congelamento do cronograma.
+    Relatórios destacam: carros ociosos por fase, testes “exclusivos” que inviabilizam outros e rotas duplicadas; sugerem ajustes antes do congelamento do cronograma.  
+    
+    Diferencial competitivo: os relatórios foram desenhados com base em critérios reais de priorização e restrição, oferecendo insights que ferramentas de mercado não contemplam nativamente.
 
 3. **Redução do Risco de Perda ou Duplicidade de Dados**  
-    Versões de cada teste ficam auditáveis; o sistema rejeita uploads duplicados e registra quem alterou o quê e quando.
+    Versões de cada teste ficam auditáveis; o sistema rejeita uploads duplicados e registra quem alterou o quê e quando.  
+    
+    Diferencial competitivo: o controle de versões foi desenvolvido a partir dos riscos observados no processo atual da VW, aumentando a confiabilidade sem exigir adaptações externas.
 
-##### Gain Creators
+#### Gain Creators
 
 1. **Aplicação Integrada ao Algoritmo e Visualização de Dados**  
-    O usuário requisitante submete testes; o consolidador aprova; um serviço agenda a execução do algoritmo ao fim do período de investigação; os resultados aparecem em dashboards com KPIs e exportação para PowerPoint.
+    O usuário requisitante submete testes; o consolidador aprova; um serviço agenda a execução do algoritmo ao fim do período de investigação; os resultados aparecem em dashboards com KPIs e exportação para PowerPoint.  
+    
+    Diferencial competitivo: a jornada do usuário foi cocriada com as áreas envolvidas, respeitando os papéis reais de Requisitante e Consolidador, o que amplia a aderência e reduz a curva de adoção.
 
 2. **Repositório de Dados Corporativo**  
-    O banco hospeda tabelas **vehicles**, **tests**, **allocations** e **projects**, além de tabelas de referência (fases, locais). Esse repositório é a fonte única de verdade para relatórios corporativos.
+    O banco hospeda tabelas **vehicles**, **tests**, **allocations** e **projects**, além de tabelas de referência (fases, locais). Esse repositório é a fonte única de verdade para relatórios corporativos.  
+    
+    Diferencial competitivo: o modelo de dados reflete diretamente o domínio da engenharia de testes da VW, permitindo análises específicas e alinhadas ao contexto técnico do negócio.
 
-##### Products and Services
+#### Products and Services
 
 1. **Algoritmo de Otimização**  
-    Implementado em Python, utiliza heurísticas de pesquisa operacional (matching, decomposição por fases) para criar veículos, respeitando rotas, exclusividades e limites de dias úteis. Gera também a ordem sugerida de testes dentro de cada carro.
+    Implementado em Python, utiliza heurísticas de pesquisa operacional (matching, decomposição por fases) para criar veículos, respeitando rotas, exclusividades e limites de dias úteis. Gera também a ordem sugerida de testes dentro de cada carro.  
+    
+    Diferencial competitivo: ao contrário de algoritmos genéricos, este foi calibrado com dados reais da VW e otimiza tanto o número de veículos quanto o encadeamento técnico dos testes, promovendo economia e eficiência estratégica.
 
 2. **Aplicação**  
-    Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.
+    Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.  
+    
+    Diferencial competitivo: a interface foi desenhada com base em feedbacks diretos dos usuários finais, garantindo alinhamento funcional com os fluxos reais da engenharia da empresa.
