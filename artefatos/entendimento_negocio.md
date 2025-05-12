@@ -14,16 +14,16 @@
 
 <sub>Tabela 1 - Tabela de Avaliação de Valor Oceano Azul</sub>
 
-| Atributo                               | Reduzir / Eliminar / Aumentar / Criar | Nosso Projeto | Concorrente A | Concorrente B | Justificativa |
-|----------------------------------------|---------------------------------------|---------------|---------------|---------------|---------------|
-| Preço Operacional                      | Reduzir                               | 5             | 8             | 7             | Ao automatizar a alocação, o custo com horas de trabalho manuais é reduzido. |
-| Descentralização de Dados              | Eliminar                              | 0             | 6             | 4             | Elimina-se planilhas e e-mails com dados dispersos, centralizando tudo num banco de dados unificado. |
-| Tempo de Alocação                      | Reduzir                               | 2             | 7             | 6             | O algoritmo reduz drasticamente o tempo necessário para encontrar o veículo certo. |
-| Precisão na Alocação                   | Aumentar                              | 9             | 5             | 4             | Algoritmos baseados em critérios técnicos garantem a melhor correspondência possível. |
-| Visibilidade e Monitoramento           | Aumentar                              | 9             | 4             | 5             | Dashboard interativo e relatórios claros melhoram o acompanhamento e a tomada de decisões. |
-| Capacidade de Reutilização de Veículos | Aumentar                              | 8             | 4             | 3             | Identificação automática de sinergias permite melhor reaproveitamento da frota. |
-| Praticidade na Gestão de Testes       | Criar                                 | 10            | 3             | 4             | Interface simples e centralizada para requisitantes e consolidadores. |
-| Inteligência na Alocação               | Criar                                 | 10            | 2             | 3             | A lógica de sinergia e algoritmos de otimização não está presente nas soluções concorrentes. |
+| Atributo de Valor                     | REAC (R/E/A/C) | Nosso Projeto | Gestão Manual | Software Genérico | Justificativa |
+|--------------------------------------|----------------|----------------|----------------|--------------------|----------------|
+| **Facilidade de Solicitação**        | Criar          | 10             | 3              | 5                  | Interface intuitiva para requisitantes, inexistente nas alternativas. |
+| **Velocidade de Alocação**           | Aumentar       | 9              | 2              | 6                  | Algoritmo automatiza decisões em segundos. |
+| **Confiabilidade na Alocação**       | Aumentar       | 9              | 4              | 5                  | Baseada em critérios técnicos e históricos, reduz erros. |
+| **Centralização da Informação**      | Criar          | 10             | 2              | 4                  | Elimina dispersão entre planilhas e e-mails. |
+| **Transparência do Processo**        | Aumentar       | 8              | 3              | 5                  | Dashboards e histórico detalhado disponíveis. |
+| **Complexidade Operacional**         | Reduzir        | 2              | 8              | 6                  | Menos passos e menos intervenções humanas. |
+| **Custo de Gestão Operacional**      | Reduzir        | 3              | 9              | 7                  | Redução de trabalho manual reduz custo. |
+| **Sobrecarga de E-mails/Planilhas**  | Eliminar       | 0              | 9              | 6                  | Comunicação integrada ao sistema. |
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -41,24 +41,23 @@
 
 #### 1.1 Reduzir
 
-- **Preço Operacional:** Com a automação do processo de alocação de veículos, os custos com atividades manuais e retrabalho são significativamente reduzidos, proporcionando uma operação mais enxuta e eficiente.
-- **Tempo de Alocação:** A substituição do processo manual por algoritmos inteligentes reduz drasticamente o tempo necessário para alocar veículos corretamente.
+- **Complexidade Operacional:** O fluxo de trabalho é simplificado, com menos etapas manuais e menos intervenções humanas, tornando todo o processo mais ágil e menos sujeito a gargalos.  
+- **Custo de Gestão Operacional:** Ao substituir tarefas repetitivas por automações inteligentes, diminui-se significativamente o gasto com horas de equipe e retrabalho.
 
 #### 1.2 Eliminar
 
-- **Descentralização de Dados:** A solução propõe um banco de dados centralizado, eliminando a necessidade de planilhas e e-mails com informações dispersas, que hoje dificultam a gestão eficiente.
-- **Processos Manuais de Compatibilidade:** Ao automatizar a correspondência entre veículos e testes, elimina-se o trabalho manual e propenso a erros na verificação de critérios técnicos.
+- **Sobrecarga de E-mails/Planilhas:** Toda a comunicação e registro de demandas é feita diretamente no sistema, eliminando o uso paralelo de planilhas dispersas e caixas de e-mail lotadas.
 
 #### 1.3 Aumentar
 
-- **Precisão na Alocação:** A utilização de algoritmos baseados em critérios técnicos aumenta a qualidade das decisões de alocação.
-- **Visibilidade e Monitoramento:** A implementação de dashboards melhora a gestão visual da frota, fornecendo informações em tempo real para tomada de decisões.
-- **Capacidade de Reutilização da Frota:** A identificação de sinergias entre os testes permite maior reutilização de veículos em diferentes demandas.
+- **Velocidade de Alocação:** O algoritmo processa as regras de negócio em segundos, reduzindo drasticamente o tempo entre a solicitação e a confirmação do veículo certo.  
+- **Confiabilidade na Alocação:** Critérios técnicos e históricos de uso garantem correspondências mais precisas, diminuindo falhas e retrabalhos.  
+- **Transparência do Processo:** Dashboards em tempo real e relatórios detalhados permitem ao gestor acompanhar cada etapa e histórico de alocações sem “caixa-preta”.
 
 #### 1.4 Criar
 
-- **Praticidade na Gestão de Testes:** O sistema traz uma interface amigável que permite o registro e consolidação das demandas de forma simples e intuitiva, facilitando a operação para requisitantes e consolidadores.
-- **Inteligência na Alocação:** A solução cria um diferencial competitivo ao incorporar lógica de otimização e análise de sinergias, inexistente nas soluções tradicionais do setor.
+- **Facilidade de Solicitação:** Interface intuitiva para requisitantes, com formulários guiados e validações automáticas, simplificando o pedido de veículos.  
+- **Centralização da Informação:** Um único repositório armazena todas as solicitações, regras e resultados de alocação, criando um “ponto único de verdade” para toda a operação.
 
 ### <a name="c2"></a>2. Matriz de risco
 
@@ -105,9 +104,13 @@
 &emsp;Essa proposta alinha toda a equipe às necessidades reais das áreas requisitantes e consolidadoras, servindo como referência para funcionalidades e entregáveis.
 
 <div align="center">
+
 <sub>Figura 3 - Canvas Proposta de Valor</sub>
-<img src="assets/value_proposition_canvas.png" class="img-responsive" alt="canvas proposta de valor" width="100%">
+
+![Canvas Proposta de valor](assets/negocio/value_proposition_canvas.png)
+
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
 </div>
 
 | Elemento              | Descrição                                                                                                                                                                                          |
