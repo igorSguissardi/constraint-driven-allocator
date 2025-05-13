@@ -2,21 +2,30 @@
 
 ## Sumário
 
-1. [Wireframe](#c1)
+1. [Wireframe](#c1)<br>
+    1.1 [Tela de Login](#c11)<br>
+    1.2 [Tela de Criação de Conta](#c1.2)<br>
+    1.3 [Visão do Consolidador](#c1.3)<br>
+&ensp;&ensp;1.3.1 [Tela inicial (Consolidador)](#c1.3.1)<br>
+&ensp;&ensp;1.3.2 [Tela do dashboard v.1](#c1.3.2)<br>
+&ensp;&ensp;1.3.3 [Tela do dashboard v.2](#c1.3.3)<br>
+&ensp;&ensp;1.3.4 [Tela Edição dos Testes do Carro](#c1.3.4)<br>
+1.4 [Visão do Requisitante](#c1.4)<br>
+&ensp;&ensp;1.4.1 [Tela inicial (Consolidador)](#c1.4.1)<br>
+&ensp;&ensp;1.4.2 [Tela do dashboard v.1](#c1.4.2)<br>
 
-## <a name="c1"></a> 1. Wireframe
+
+## <a id="c1"></a> 1. Wireframe
 
 &ensp;Essa seção busca demonstrar os primeiros rascunhos do front-end, para conseguir delinear as funções base de cada pagina e servir de guia para as proximas etapas 
 
-### 1.1 Tela de login
-
-</div>
+### <a id="c1.1"></a> 1.1 Tela de login
 
 <div align="center">
 
 <sub>Figura X - Tela de login</sub>
 
-![Matriz de Risco](assets/desing/telaLogin.png)
+![Matriz de Risco](assets/UX/wireframe-telaLogin.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -24,15 +33,13 @@
 
 &ensp;Essa tela de login será utilizada para que os consolidadores e requisitantes consigam entrar na pagina, ela tem um desing simples e intuitivo, com dois campos de escrita para o nome do usuario e sua senha, caso o usuario não tenha uma conta existe um botão para que ele crie uma nova
 
-### 1.2 Tela de criação de conta
-
-</div>
+### <a id="c1.2"></a> 1.2 Tela de criação de conta
 
 <div align="center">
 
 <sub>Figura X - Tela de criação de conta</sub>
 
-![Matriz de Risco](assets/desing/telaCriacaoConta.png)
+![Matriz de Risco](assets/UX/wireframe-telaCriacaoConta.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -40,12 +47,13 @@
 
 &ensp;Essa tela de criação de conta será utilizada para que um novo funcioario consiga se cadastrar, ela é bem similar a tela de login com a adição de um campo para colocar o email do funcionario
 
-### 1.3 Visão do consololidador
+### <a id="c1.3"></a> 1.3 Visão do consolidador
 
-### 1.3.1 Tela de home page
+### <a id="c1.3.1"></a> 1.3.1 Tela inicial (Consolidador)
+
 <div align="center">
 
-<sub>Figura X - Tela de homebase v.2</sub>
+<sub>Figura X - Homepage v.2</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaDeHomebase.png)
 
@@ -59,15 +67,13 @@ Na área principal da tela, título é “Projetos abertos”, seguido de uma li
 
 Tendo em vista a User Story 4 (US4), onde o Consolidador quer editar quais testes foram alocados em cada protótipo de carro, o consolidador irá entrar nesse projeto aberto (Projeto XX) para que ele veja quais foram os protótipos montados pelo algoritmo;
 
-### 1.3.2 Tela do dashboard v.1
-
-</div>
+### <a id="c1.3.2"></a> 1.3.2 Tela do dashboard v.1
 
 <div align="center">
 
 <sub>Figura X - Tela de criação de conta</sub>
 
-![Matriz de Risco](assets/desing/telaDashboard.png)
+![Matriz de Risco](assets/UX/wireframe-telaDashboard.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -75,7 +81,7 @@ Tendo em vista a User Story 4 (US4), onde o Consolidador quer editar quais teste
 
 &ensp;Essa tela de dashboard serve para o consolidador visualizar as informações sobre os projetos como quantidade de carros que serão feitos e como se compara com a media, os tipos de carro que serão feitos e uma tabela com cada linha sendo um teste e as colunas sendo informações sobre o teste após a alocação, como o carro ou carroceria ao qual o teste está vinculado, data e duração do teste, local de realização e área responsável pela requisição.
 
-### 1.3.3 Tela do dashboard v.2
+### <a id="c1.3.3"></a> 1.3.3 Tela do dashboard v.2
 
 <div align="center">
 
@@ -93,7 +99,7 @@ No centro da página, há uma listagem vertical dos protótipos, onde cada item 
 
 Na extremidade direita da página, estão representados retângulos cinzas, que simbolizam testes que foram manualmente retirados de seus protótipos originais e estão em processo de realocação. Essa interface permite ao Consolidador ajustar manualmente o agrupamento que foi previamente feito pelo algoritmo, contribuindo para maior customização e controle.
 
-### 1.3.4 Tela Edição dos Testes do Carro (referente à Tela do dashboard v.2)
+### <a id="c1.3.4"></a> 1.3.4 Tela Edição dos Testes do Carro (referente à Tela do dashboard v.2)
 
 <div align="center">
 
@@ -112,8 +118,34 @@ Na parte superior central da tela, destacam-se as características do carro prot
 No canto superior esquerdo, há um botão de voltar, que permite retornar à tela anterior com a listagem geral de todos os protótipos. Essa funcionalidade facilita a navegação do usuário entre os diferentes níveis de detalhe do sistema. A tela é estruturada de maneira simples e funcional, garantindo que os dados mais relevantes sejam apresentados de forma lógica e acessível, com foco em facilitar o entendimento e a manipulação das informações associadas a cada protótipo. A barra de navegação lateral e o cabeçalho permanecem visíveis, mantendo a consistência visual do sistema e proporcionando atalhos para outras funcionalidades.
 
 
-### 1.4 Visão do requisitante
+### <a id="c1.4"></a> 1.4 Visão do requisitante
 
-### 1.4.1 Tela de requisição
+### <a id="c1.4.1"></a> 1.4.1 Tela de home page (requisitante)
+
+<div align="center">
+
+<sub>Figura X - Tela de requisição</sub>
+
+![Matriz de Risco](assets/UX/wireframe-telaHomeRequisitante.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&ensp;Agora, levando em consideração o perfil do requisitante, a construção da página de home não é muito diferente da outra persona, uma vez que para o requisitante o acesso aos diferentes projetos também é importante. Dito isso, uma diferença notável é a ausência de um botão de criação de projeto, já que esse cargo não consta com essa responsabilidade. Mas além disso, outros elementos como o header e a sidebar são exatamente iguais. Essa página serve mais como uma maneira de transicionar o usuário da tela de login para o seu ambiente de trabalho, dependendo do projeto no qual irá realizar as requisições.
+
+### <a id="c1.4.2"></a> 1.4.2 Tela de requisição
+
+<div align="center">
+
+<sub>Figura X - Tela de requisição</sub>
+
+![Matriz de Risco](assets/UX/wireframe-telaRequisicao.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&ensp;Ao clicar em um dos projetos, o requisitante é levado para esta tela, que fornece a ele uma maneira simples e centralizada de cumprir suas funções, permitindo a criação de uma nova requisição, assim como a visualização e alteração de requisições já enviadas. O ideal é que o usuário tenha acesso ao máximo de ferramentas possível em um só lugar, sem que a experiência torne-se confusa ou complexa, então é essencial que essa página seja construída de forma simples porém efetiva. A página consta então com uma lista de todas as requisições de determinado projeto, exibindo brevemente as informações relevantes de cada uma. Acima, o usuário tem acesso à uma barra de pesquisa para a lista, assim como um botão que permite a criação de uma requisição. Desse modo, é possível atender as User Stories US02, US05, e US09 em apenas uma página, e ainda assim mantendo a página fácil de entender e utilizar.
 
 ### Conclusão
