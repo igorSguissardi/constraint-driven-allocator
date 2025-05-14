@@ -70,7 +70,7 @@ class TestAlgoritmo(unittest.TestCase):
         }
         self.large_df = pd.DataFrame(large_data)
 
-    def test_limpeza(self):
+    def test_01_limpeza(self):
         """
         Teste 1: Verifica se a função de limpeza está filtrando corretamente os dados.
         """
@@ -90,13 +90,11 @@ class TestAlgoritmo(unittest.TestCase):
         print("-"*80)
         print(f"Colunas originais: {list(self.df.columns)}")
         print(f"Colunas após limpeza: {list(result.columns)}")
-        print(f"Linhas originais: {len(self.df)}")
-        print(f"Linhas após limpeza: {len(result)}")
         
         print("\nTESTE 1: A função de limpeza está filtrando os dados corretamente.")
         print("="*80)
 
-    def test_greedyCar_respects_constraints(self):
+    def test_02_greedyCar_respects_constraints(self):
         """
         Teste 2: Verifica se o algoritmo guloso respeita a restrição de 200 dias por carro.
         """
@@ -122,7 +120,7 @@ class TestAlgoritmo(unittest.TestCase):
         print("\nTESTE 2: O algoritmo guloso respeita a restrição de 200 dias por carro.")
         print("="*80)
 
-    def test_algorithm_performance(self):
+    def test_03_algorithm_performance(self):
         """
         Teste 3: Mede o desempenho do algoritmo com a base de dados real vs. simulada.
         """
@@ -186,7 +184,7 @@ class TestAlgoritmo(unittest.TestCase):
         print("\nTESTE 3: Comparação de desempenho entre base simulada e real realizada com sucesso.")
         print("="*80)
         
-    def test_visual_metrics_comparison(self):
+    def test_04_visual_metrics_comparison(self):
         """
         Teste 4: Realiza uma comparação visual entre dados simulados e reais,
         focando em métricas relevantes para o agrupamento de carros.
