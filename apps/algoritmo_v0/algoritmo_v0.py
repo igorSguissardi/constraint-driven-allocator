@@ -25,15 +25,13 @@ def greedyCar(df):
     controle = 0
     for grupo in df["grupo"].unique():
         valortotal = 0
-        i = 1
         controle += 1
         for index, row in df[df["grupo"] == grupo].iterrows():
-            if valortotal + row["Dias [úteis]"] < 200 * i:
+            if valortotal + row["Dias [úteis]"] < 200:
                 valortotal += row["Dias [úteis]"]
                 df.loc[index, "carro"] = controle
             else:
                 controle += 1
-                i += 1
                 valortotal = row["Dias [úteis]"]
                 df.loc[index, "carro"] = controle
 
@@ -93,9 +91,9 @@ def local_search(organized_tests, max_iter_per_group=100000):
 
             a, b = random.sample(list(carros.keys()), 2)
             info_a = carros[a]
-            carro_b = carros[b]
+            info_b = carros[b]
 
-            if carro_b["somatoria"] == 0 or info_a["somatoria"] == 0:
+            if info_b["somatoria"] == 0 or info_a["somatoria"] == 0:
                 continue
 
             if not info_a["testes"]:
@@ -104,11 +102,13 @@ def local_search(organized_tests, max_iter_per_group=100000):
             teste_a = random.choice(info_a["testes"])
 
             nova_soma_a = info_a["somatoria"] - teste_a["dias"]
-            nova_soma_b = carro_b["somatoria"] + teste_a["dias"]
+            nova_soma_b = info_b["somatoria"] + teste_a["dias"]
 
             if nova_soma_a <= 200 and nova_soma_b <= 200:
                 info_a["testes"].remove(teste_a)
+                info_b["testes"].append(teste_a)
                 info_a["somatoria"] = nova_soma_a
+                info_b["somatoria"] = nova_soma_b
 
             it += 1
 
