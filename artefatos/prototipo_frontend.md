@@ -149,3 +149,37 @@ No canto superior esquerdo, há um botão de voltar, que permite retornar à tel
 &ensp;Ao clicar em um dos projetos, o requisitante é levado para esta tela, que fornece a ele uma maneira simples e centralizada de cumprir suas funções, permitindo a criação de uma nova requisição, assim como a visualização e alteração de requisições já enviadas. O ideal é que o usuário tenha acesso ao máximo de ferramentas possível em um só lugar, sem que a experiência torne-se confusa ou complexa, então é essencial que essa página seja construída de forma simples porém efetiva. A página consta então com uma lista de todas as requisições de determinado projeto, exibindo brevemente as informações relevantes de cada uma. Acima, o usuário tem acesso à uma barra de pesquisa para a lista, assim como um botão que permite a criação de uma requisição. Desse modo, é possível atender as User Stories US02, US05, e US09 em apenas uma página, e ainda assim mantendo a página fácil de entender e utilizar.
 
 ### Conclusão
+
+# 2. Protótipo de Alta Fidelidade
+
+## Introdução
+
+As user stories: US01, US02, US03, US04, US07 e US09 — foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
+
+Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
+
+## Descrição das Telas
+
+### 2.1 Tela de login
+
+A tela de login Apresenta fundo branco como grande parte do projeto do protótipo e contém um elemento central em azul escuro onde estão localizadas as suas funcionalidades principais. Nela está reprensentado o espaço de colocar o e-mail do usuário e a senha que está vinculada a ele. Caso o usuário ainda não tenha uma senha na plataforma, ele pode clicar no botão de criar senha. Caso o usuário seja um requisitante, ele pode clicar no botão mais inferior que irá direcioná-lo para a visulização do login de requisitante.
+
+### 2.2 Tela de criação de conta
+
+A tela de criação de conta é parecida com a tela de login, nela você pode colocar seu nome, e-mail e senha para fazer o cadastro do usuário que está entrando pela primeira vez na plataforma.
+
+### 2.3 Visão do consolidador
+
+### 2.3.1 Telas Inicial 
+A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto. 
+
+### 2.3.2 Tela Inicial aberta
+Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle. 
+
+### 2.3.3 Tela do resultado do algoritmo
+
+### 2.3.4 Tela Edição dos Testes do Carro
+
+## 2.4 Visão do requisitante
+
+###  1.4.1 Tela de home page/requisição
