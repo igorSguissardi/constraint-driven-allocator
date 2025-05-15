@@ -1,0 +1,5 @@
+.env
+.csv
+__pycache__
+/__pycache__/
+/apps/algoritmo_v0/__pycache__/
