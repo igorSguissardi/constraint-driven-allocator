@@ -61,11 +61,11 @@
 
 </div>
 
-A tela inicial, exibida logo após o login, tem como principal objetivo centralizar o acesso rápido e direto aos projetos existentes ou permitir a criação de novos projetos. Ela apresenta uma interface organizada, com uma barra de navegação lateral posicionada à esquerda, possibilitando que o usuário se desloque entre diferentes páginas no sistema. Na parte superior, o header contém a logo da empresa Vowskwagen, mais ao lado esquerdo, e botões adicionais que, apesar de ainda não terem suas funções definidas, poderão desempenhar funções complementares de suporte e navegação.
+&emsp;A tela inicial, exibida logo após o login, tem como principal objetivo centralizar o acesso rápido e direto aos projetos existentes ou permitir a criação de novos projetos. Ela apresenta uma interface organizada, com uma barra de navegação lateral posicionada à esquerda, possibilitando que o usuário se desloque entre diferentes páginas no sistema. Na parte superior, o header contém a logo da empresa Vowskwagen, mais ao lado esquerdo, e botões adicionais que, apesar de ainda não terem suas funções definidas, poderão desempenhar funções complementares de suporte e navegação.
 
-Na área principal da tela, título é “Projetos abertos”, seguido de uma listagem dos projetos já iniciados, nesse wireframe foi representado apenas um projeto aberto de nome "Projeto XX", representados por caixas clicáveis. Abaixo, está representado um botão que indica a possibilidade de criar novos projetos.
+&emsp;Na área principal da tela, título é “Projetos abertos”, seguido de uma listagem dos projetos já iniciados, nesse wireframe foi representado apenas um projeto aberto de nome "Projeto XX", representados por caixas clicáveis. Abaixo, está representado um botão que indica a possibilidade de criar novos projetos.
 
-Tendo em vista a User Story 4 (US4), onde o Consolidador quer editar quais testes foram alocados em cada protótipo de carro, o consolidador irá entrar nesse projeto aberto (Projeto XX) para que ele veja quais foram os protótipos montados pelo algoritmo;
+&emsp;Tendo em vista a User Story 4 (US4), onde o Consolidador quer editar quais testes foram alocados em cada protótipo de carro, o consolidador irá entrar nesse projeto aberto (Projeto XX) para que ele veja quais foram os protótipos montados pelo algoritmo;
 
 ### <a id="c1.3.2"></a> 1.3.2 Tela do dashboard v.1
 
@@ -93,11 +93,11 @@ Tendo em vista a User Story 4 (US4), onde o Consolidador quer editar quais teste
 
 </div>
 
-Essa tela apresenta a visão do usuário após o algoritmo ter sido executado, quando os protótipos de carros já foram processados e os testes correspondentes agrupados em cada protótipo. O objetivo principal da tela é listar os protótipos existentes, juntamente com suas características básicas e os testes que foram designados automaticamente pelo algoritmo. Essa listagem centraliza o fluxo de trabalho do Consolidador, permitindo análise e manipulação manual desses dados.
+&emsp;Essa tela apresenta a visão do usuário após o algoritmo ter sido executado, quando os protótipos de carros já foram processados e os testes correspondentes agrupados em cada protótipo. O objetivo principal da tela é listar os protótipos existentes, juntamente com suas características básicas e os testes que foram designados automaticamente pelo algoritmo. Essa listagem centraliza o fluxo de trabalho do Consolidador, permitindo análise e manipulação manual desses dados.
 
-No centro da página, há uma listagem vertical dos protótipos, onde cada item apresenta informações resumidas, como as características principais de cada protótipo e os testes designados automaticamente pelo algoritmo. Para lidar com a potencial extensão dessa lista, um recurso de scroll vertical foi implementado. Acima da listagem, uma barra de busca facilita a localização de protótipos específicos, otimizando o acesso em casos de projetos com alta quantidade de dados. Ao lado da área de busca, o botão "Export Output" permite ao usuário exportar os dados exibidos no formato CSV para fins de análise externa ou geração de relatórios.
+&emsp;No centro da página, há uma listagem vertical dos protótipos, onde cada item apresenta informações resumidas, como as características principais de cada protótipo e os testes designados automaticamente pelo algoritmo. Para lidar com a potencial extensão dessa lista, um recurso de scroll vertical foi implementado. Acima da listagem, uma barra de busca facilita a localização de protótipos específicos, otimizando o acesso em casos de projetos com alta quantidade de dados. Ao lado da área de busca, o botão "Export Output" permite ao usuário exportar os dados exibidos no formato CSV para fins de análise externa ou geração de relatórios.
 
-Na extremidade direita da página, estão representados retângulos cinzas, que simbolizam testes que foram manualmente retirados de seus protótipos originais e estão em processo de realocação. Essa interface permite ao Consolidador ajustar manualmente o agrupamento que foi previamente feito pelo algoritmo, contribuindo para maior customização e controle.
+&emsp;Na extremidade direita da página, estão representados retângulos cinzas, que simbolizam testes que foram manualmente retirados de seus protótipos originais e estão em processo de realocação. Essa interface permite ao Consolidador ajustar manualmente o agrupamento que foi previamente feito pelo algoritmo, contribuindo para maior customização e controle.
 
 ### <a id="c1.3.4"></a> 1.3.4 Tela Edição dos Testes do Carro (referente à Tela do dashboard v.2)
 
@@ -111,11 +111,11 @@ Na extremidade direita da página, estão representados retângulos cinzas, que 
 
 </div>
 
-Essa tela apresenta uma visualização expandida de um protótipo de carro e é exibida ao usuário quando ele seleciona um protótipo específico da lista. O principal objetivo dessa tela é fornecer detalhes mais aprofundados sobre o protótipo selecionado, incluindo informações ampliadas sobre suas características e uma listagem mais detalhada dos testes associados, acompanhados pelas descrições fornecidas pelos requisitantes.
+&emsp;Essa tela apresenta uma visualização expandida de um protótipo de carro e é exibida ao usuário quando ele seleciona um protótipo específico da lista. O principal objetivo dessa tela é fornecer detalhes mais aprofundados sobre o protótipo selecionado, incluindo informações ampliadas sobre suas características e uma listagem mais detalhada dos testes associados, acompanhados pelas descrições fornecidas pelos requisitantes.
 
-Na parte superior central da tela, destacam-se as características do carro protótipo, apresentadas de forma clara e em maior destaque (se comparada a tela normal do Dashboard), permitindo que o usuário visualize rapidamente informações essenciais. Logo abaixo, encontra-se uma listagem vertical com os testes designados ao protótipo. Cada teste é exibido com o nome em destaque e a descrição detalhada abaixo, oferecendo maior contexto sobre o que será avaliado. Além disso, um recurso de scroll foi implementado para que o usuário possa navegar facilmente pela lista, especialmente em casos de grande volume de informações.
+&emsp;Na parte superior central da tela, destacam-se as características do carro protótipo, apresentadas de forma clara e em maior destaque (se comparada a tela normal do Dashboard), permitindo que o usuário visualize rapidamente informações essenciais. Logo abaixo, encontra-se uma listagem vertical com os testes designados ao protótipo. Cada teste é exibido com o nome em destaque e a descrição detalhada abaixo, oferecendo maior contexto sobre o que será avaliado. Além disso, um recurso de scroll foi implementado para que o usuário possa navegar facilmente pela lista, especialmente em casos de grande volume de informações.
 
-No canto superior esquerdo, há um botão de voltar, que permite retornar à tela anterior com a listagem geral de todos os protótipos. Essa funcionalidade facilita a navegação do usuário entre os diferentes níveis de detalhe do sistema. A tela é estruturada de maneira simples e funcional, garantindo que os dados mais relevantes sejam apresentados de forma lógica e acessível, com foco em facilitar o entendimento e a manipulação das informações associadas a cada protótipo. A barra de navegação lateral e o cabeçalho permanecem visíveis, mantendo a consistência visual do sistema e proporcionando atalhos para outras funcionalidades.
+&emsp;No canto superior esquerdo, há um botão de voltar, que permite retornar à tela anterior com a listagem geral de todos os protótipos. Essa funcionalidade facilita a navegação do usuário entre os diferentes níveis de detalhe do sistema. A tela é estruturada de maneira simples e funcional, garantindo que os dados mais relevantes sejam apresentados de forma lógica e acessível, com foco em facilitar o entendimento e a manipulação das informações associadas a cada protótipo. A barra de navegação lateral e o cabeçalho permanecem visíveis, mantendo a consistência visual do sistema e proporcionando atalhos para outras funcionalidades.
 
 
 ### <a id="c1.4"></a> 1.4 Visão do requisitante
@@ -157,40 +157,40 @@ No canto superior esquerdo, há um botão de voltar, que permite retornar à tel
 
 ## Introdução
 
-As user stories: US01, US02, US03, US04, US07 e US09 — foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
+&emsp;As user stories: US01, US02, US03, US04, US07 e US09 — foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
 
-Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
+&emsp;Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
 
 ## Descrição das Telas
 
 ### 2.1 Tela de login
 
-A tela de login Apresenta fundo branco como grande parte do projeto do protótipo e contém um elemento central em azul escuro onde estão localizadas as suas funcionalidades principais. Nela está reprensentado o espaço de colocar o e-mail do usuário e a senha que está vinculada a ele. Caso o usuário ainda não tenha uma senha na plataforma, ele pode clicar no botão de criar senha. Caso o usuário seja um requisitante, ele pode clicar no botão mais inferior que irá direcioná-lo para a visulização do login de requisitante.
+&emsp;A tela de login Apresenta fundo branco como grande parte do projeto do protótipo e contém um elemento central em azul escuro onde estão localizadas as suas funcionalidades principais. Nela está reprensentado o espaço de colocar o e-mail do usuário e a senha que está vinculada a ele. Caso o usuário ainda não tenha uma senha na plataforma, ele pode clicar no botão de criar senha. Caso o usuário seja um requisitante, ele pode clicar no botão mais inferior que irá direcioná-lo para a visulização do login de requisitante.
 
 ### 2.2 Tela de criação de conta
 
-A tela de criação de conta é parecida com a tela de login, nela você pode colocar seu nome, e-mail e senha para fazer o cadastro do usuário que está entrando pela primeira vez na plataforma.
+&emsp;A tela de criação de conta é parecida com a tela de login, nela você pode colocar seu nome, e-mail e senha para fazer o cadastro do usuário que está entrando pela primeira vez na plataforma.
 
-### 2.3 Visão do consolidador
+## 2.3 Visão do consolidador
 
 ### 2.3.1 Telas Inicial 
-A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto.
+&emsp;A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto.
 
 ### 2.3.2 Tela Inicial aberta
-Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle sobre quando ele deseja fechar um projeto. 
+&emsp;Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle sobre quando ele deseja fechar um projeto. 
 
-É bom também frizar que quando o consolidador fechar o projeto manualmente, ou o projeto ser fechado automaticamente pelo contador de tempo que está correndo desde o momento que o consolidador cria o projeto, o algoritmo será rodado e os protótipos de carros serão gerados.
+&emsp;É bom também frizar que quando o consolidador fechar o projeto manualmente, ou o projeto ser fechado automaticamente pelo contador de tempo que está correndo desde o momento que o consolidador cria o projeto, o algoritmo será rodado e os protótipos de carros serão gerados.
 
 ### 2.3.3 Tela do resultado do algoritmo/ Lista de veículos
-Quando o consolidador entrar pela página inicial em um projeto existente, que ja foi fechado, ele cairá direto nessa página. Nela ele pode ver todos os protótipos que foram gerados por meio do algoritmo, cada protótipo possuem algumas informações sendo mostradas como a fase, dias úteis de utilização e testes que serão executados naquele protótipo. 
+&emsp;Quando o consolidador entrar pela página inicial em um projeto existente, que ja foi fechado, ele cairá direto nessa página. Nela ele pode ver todos os protótipos que foram gerados por meio do algoritmo, cada protótipo possuem algumas informações sendo mostradas como a fase, dias úteis de utilização e testes que serão executados naquele protótipo. 
 
-Também, acima da descrição dos protótipos existe uma barra de busca para que o consolidador consiga pesquisar pelo nome dos protótipos caso ele queira achar um protótipo específico. Existe também um botão de exportar os dados do veículo em arquivo .CSV.
+&emsp;Também, acima da descrição dos protótipos existe uma barra de busca para que o consolidador consiga pesquisar pelo nome dos protótipos caso ele queira achar um protótipo específico. Existe também um botão de exportar os dados do veículo em arquivo .CSV.
 
-Mais à direita na tela ficam contidos os testes que forma retirados manualmente pelo consolidador de cada veículo, visando dar a ele a possibilidade de editar os testes contidos nos protótipos caso necessário.
+&emsp;Mais à direita na tela ficam contidos os testes que forma retirados manualmente pelo consolidador de cada veículo, visando dar a ele a possibilidade de editar os testes contidos nos protótipos caso necessário.
 
 
 ### 2.3.4 Tela do Veículo
-Assim que o consolidador clicar em um dos protótipos gerados, com objetivo de ver informações mais detalhadamente, ele entra nessa tela do Veículo, na qual ele irá conseguir visualizar com mais detalhes as específicação do protótipo, assim como, ele poderá visualizar todos os testes que serão visualizados e suas respectivas descrições escritas pelo requisitante
+&emsp;Assim que o consolidador clicar em um dos protótipos gerados, com objetivo de ver informações mais detalhadamente, ele entra nessa tela do Veículo, na qual ele irá conseguir visualizar com mais detalhes as específicação do protótipo, assim como, ele poderá visualizar todos os testes que serão visualizados e suas respectivas descrições escritas pelo requisitante
 
 
 ## 2.4 Visão do requisitante
@@ -199,7 +199,9 @@ Assim que o consolidador clicar em um dos protótipos gerados, com objetivo de v
 
 
 ## Link de visualização 
+&emsp;Segue o link de visualização do Protótipo de Alta Fidelidade realizado do aplicativo Figma,interaja com ele e veja como o front-end deverá funcinar:
 
+[Link do Figma](https://www.figma.com/design/0yYKtn3YuFmIDZVy2IsJJZ/Golbolinha---Desenvolvimento-Front?node-id=108-2702&t=Uw7w5SOOgGWjMIoi-1)
 
 ## Conclusão 
 
