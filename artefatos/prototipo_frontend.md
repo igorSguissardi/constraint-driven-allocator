@@ -29,7 +29,7 @@
   - [2.4 Visão do requisitante](#24-visão-do-requisitante)
     - [2.4.1 Tela de home page/requisição](#241-tela-de-home-pagerequisição)
     - [2.4.2 Tela de home page/requisição Aberta](#242-tela-de-home-pagerequisição-aberta)
-    - [2.4.3 Tela de criar requisições/aequisições antigas](#243-tela-de-criar-requisiçõesaequisições-antigas)
+    - [2.4.3 Tela de criar requisições/requisições antigas](#243-tela-de-criar-requisiçõesrequisições-antigas)
     - [2.4.4 Tela de criar requisições](#244-tela-de-criar-requisições)
   - [Link de visualização](#link-de-visualização)
   - [Conclusão](#conclusão-1)
@@ -288,7 +288,7 @@
 
 ###  2.4.2 Tela de home page/requisição Aberta
 
-###  2.4.3 Tela de criar requisições/aequisições antigas
+###  2.4.3 Tela de criar requisições/requisições antigas
 
 ###  2.4.4 Tela de criar requisições
 
