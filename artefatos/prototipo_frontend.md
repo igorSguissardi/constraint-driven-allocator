@@ -150,4 +150,50 @@ No canto superior esquerdo, há um botão de voltar, que permite retornar à tel
 
 ### Conclusão
 
+
 &ensp;Os wireframes apresentados neste documento desempenham um papel fundamental no processo de desenvolvimento do sistema, pois permitem visualizar, planejar e alinhar as funcionalidades essenciais de cada tela antes do início da implementação. Eles facilitam a comunicação entre a equipe de desenvolvimento e os stakeholders, garantindo que as expectativas estejam claras e que as necessidades do usuário final sejam priorizadas desde as etapas iniciais do projeto. Com base nesses protótipos, será possível avançar para as próximas fases de design detalhado e desenvolvimento, reduzindo retrabalho e aumentando a eficiência na entrega da solução final.
+
+# 2. Protótipo de Alta Fidelidade
+
+## Introdução
+
+As user stories: US01, US02, US03, US04, US07 e US09 — foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
+
+Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
+
+## Descrição das Telas
+
+### 2.1 Tela de login
+
+A tela de login Apresenta fundo branco como grande parte do projeto do protótipo e contém um elemento central em azul escuro onde estão localizadas as suas funcionalidades principais. Nela está reprensentado o espaço de colocar o e-mail do usuário e a senha que está vinculada a ele. Caso o usuário ainda não tenha uma senha na plataforma, ele pode clicar no botão de criar senha. Caso o usuário seja um requisitante, ele pode clicar no botão mais inferior que irá direcioná-lo para a visulização do login de requisitante.
+
+### 2.2 Tela de criação de conta
+
+A tela de criação de conta é parecida com a tela de login, nela você pode colocar seu nome, e-mail e senha para fazer o cadastro do usuário que está entrando pela primeira vez na plataforma.
+
+### 2.3 Visão do consolidador
+
+### 2.3.1 Telas Inicial 
+A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto.
+
+### 2.3.2 Tela Inicial aberta
+Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle sobre quando ele deseja fechar um projeto. 
+
+É bom também frizar que quando o consolidador fechar o projeto manualmente, ou o projeto ser fechado automaticamente pelo contador de tempo que está correndo desde o momento que o consolidador cria o projeto, o algoritmo será rodado e os protótipos de carros serão gerados.
+
+### 2.3.3 Tela do resultado do algoritmo/ Lista de veículos
+Quando o consolidador entrar pela página inicial em um projeto existente, que ja foi fechado, ele cairá direto nessa página. Nela ele pode ver todos os protótipos que foram gerados por meio do algoritmo, cada protótipo possuem algumas informações sendo mostradas como a fase, dias úteis de utilização e testes que serão executados naquele protótipo. 
+
+Também, acima da descrição dos protótipos existe uma barra de busca para que o consolidador consiga pesquisar pelo nome dos protótipos caso ele queira achar um protótipo específico. Existe também um botão de exportar os dados do veículo em arquivo .CSV.
+
+Mais à direita na tela ficam contidos os testes que forma retirados manualmente pelo consolidador de cada veículo, visando dar a ele a possibilidade de editar os testes contidos nos protótipos caso necessário.
+
+
+### 2.3.4 Tela do Veículo
+Assim que o consolidador clicar em um dos protótipos gerados, com objetivo de ver informações mais detalhadamente, ele entra nessa tela do Veículo, na qual ele irá conseguir visualizar com mais detalhes as específicação do protótipo, assim como, ele poderá visualizar todos os testes que serão visualizados e suas respectivas descrições escritas pelo requisitante
+
+
+## 2.4 Visão do requisitante
+
+###  1.4.1 Tela de home page/requisição
+
