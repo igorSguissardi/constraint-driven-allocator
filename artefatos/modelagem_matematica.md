@@ -206,9 +206,72 @@ y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 
 ## Análise de Sensibilidade
 
-&nbsp;&nbsp;&nbsp;&nbsp;A análise de sensibilidade, é uma etapa que vem após o desenvolvimento do algoritmo e tem como objetivo investigar como essa solução e o valor da função objetivo são afetados por variações nos parâmetros do modelo. Esses parâmetros incluem os coeficientes da função objetivo (no contexto do projeto, a quantidade de testes ou quantidade de parâmetros elementos para testel por exemplo) e os limites das restrições (a disponibilidade total de tempo que cada carro pode ser utilizado como ferramenta de testes).
+&nbsp;&nbsp;&nbsp;&nbsp;A análise de sensibilidade, é uma etapa que vem após o desenvolvimento do algoritmo e tem como objetivo investigar como essa solução e o valor da função objetivo são afetados por variações nos parâmetros do modelo. Esses parâmetros incluem os coeficientes da função (no contexto do projeto, a quantidade de testes ou quantidade de parâmetros elementos para testel por exemplo) e os limites das restrições (a disponibilidade total de tempo que cada carro pode ser utilizado como ferramenta de testes).
 
 &nbsp;&nbsp;&nbsp;&nbsp;A principal contribuição da análise de sensibilidade para nosso problema é sua capacidade de fornecer informações sobre a solução fornecida, a fim de melhor entender como o algoritmo atua e orientar uma tomada de decisão. A análise de sensibilidade permite ao tomador de decisão entender quão sensível é a solução atual a variações de seus parâmetros, sem a necessidade de resolver o problema do zero a cada alteração. Isso economiza tempo e recursos computacionais, além de oferecer _insights_.
+
+### Dados de Exemplo para Modelagem
+
+<div align="center">
+<sub>Dados de Exemplo</sub>
+<img src="../assets/dadosexemplo.png" width="100%" >
+<sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
+</div>
+
+#### Modelagem dos Dados
+
+- **Função Objetivo:**  
+  A função objetivo busca **minimizar** a somatória dos ($y_i$) durante a modelagem do problema:
+
+    $$
+    \min \sum_i y_i
+    $$
+
+- **Definição da Minimização do $y_i$:**  
+  Para cada grupo de testes $i$, $y_i$ é a quantidade de carros mínima necessária, calculada a partir dos dias úteis $d_i$ de cada teste:
+  
+  $$
+    y_i = \left\lceil \frac{\sum d_i}{200} \right\rceil
+  $$
+  
+  Onde:
+  - $\sum d_i$ = soma dos dias úteis de todos os testes do grupo $i$.  
+  - $\lceil \cdot \rceil$ = arredondamento para cima (inteiro), de modo que:
+    - se $\sum d_i \leq 200$, então $y_i = 1$;  
+    - se $200 < \sum d_i \leq 400$, então $y_i = 2$;  
+    - e assim por diante.
+
+- **Restrições**
+    
+    1. 
+        Cada veículo possui uma limitação de disponibilidade em dias úteis que não pode ser excedida pelo total de testes atribuídos a ele.
+
+        $$
+        \sum_{j} d_j x_{ij} \leq 200 \cdot y_i,\quad \forall i
+        $$
+
+        ##### Explicação detalhada:
+        - **$d_j$**: Representa a duração em dias úteis do teste $j$.
+        - **$200$**: Limite máximo de dias úteis disponíveis para cada veículo.
+        - **Objetivo**: Garantir que nenhum veículo seja designado para realizar testes cuja soma de dias úteis supere sua capacidade operacional máxima de 200 dias, respeitando assim as limitações de tempo de uso e disponibilidade da frota.
+        - **Funcionamento**: A restrição vincula diretamente a quantidade de veículos utilizados ($y_i$) à capacidade de absorver testes dentro do limite temporal 
+        estabelecido, assegurando uma alocação viável.
+
+    -----
+
+    2. 
+        Para cada par de testes $(j, k)$ ser alocado ao mesmo grupo $i$, eles devem compartilhar os mesmos requisitos técnicos.
+
+        $$
+        x_{ij} + x_{ik} \leq 1 + c_{jk},\quad \forall i, j, k \text{ onde } j \neq k
+        $$
+
+        ##### Explicação detalhada:
+        - **$c_{jk}$**: Indicador de compatibilidade entre os testes $j$ e $k$, onde:
+            - $c_{jk} = 1$ se os testes $j$ e $k$ têm requisitos idênticos (mesma fase, cilindrada, modelo do motor, etc.)
+            - $c_{jk} = 0$ caso contrário
+        - **Objetivo**: Assegurar que apenas testes com requisitos técnicos compatíveis sejam agrupados para execução no mesmo veículo, impedindo combinações tecnicamente inviáveis.
+        - **Funcionamento**: Quando dois testes não são compatíveis ($c_{jk} = 0$), a restrição força que no máximo um deles seja atribuído ao grupo $i$ ($x_{ij} + x_{ik} \leq 1$). Quando são compatíveis ($c_{jk} = 1$), permite-se que ambos sejam atribuídos ao mesmo grupo ($x_{ij} + x_{ik} \leq 2$).
 
 ### Qual o impacto de pequenas variações nos coeficientes da função objetivo sobre a solução ótima?
 
