@@ -2,17 +2,34 @@
 
 ## Sumário
 
-1. [Wireframe](#c1)<br>
-    1.1 [Tela de Login](#c11)<br>
-    1.2 [Tela de Criação de Conta](#c1.2)<br>
-    1.3 [Visão do Consolidador](#c1.3)<br>
-&ensp;&ensp;1.3.1 [Tela inicial (Consolidador)](#c1.3.1)<br>
-&ensp;&ensp;1.3.2 [Tela do dashboard v.1](#c1.3.2)<br>
-&ensp;&ensp;1.3.3 [Tela do dashboard v.2](#c1.3.3)<br>
-&ensp;&ensp;1.3.4 [Tela Edição dos Testes do Carro](#c1.3.4)<br>
-1.4 [Visão do Requisitante](#c1.4)<br>
-&ensp;&ensp;1.4.1 [Tela inicial (Consolidador)](#c1.4.1)<br>
-&ensp;&ensp;1.4.2 [Tela do dashboard v.1](#c1.4.2)<br>
+- [Protótipo Front-End](#protótipo-front-end)
+  - [Sumário](#sumário)
+  - [ 1. Wireframe](#-1-wireframe)
+    - [ 1.1 Tela de login](#-11-tela-de-login)
+    - [ 1.2 Tela de criação de conta](#-12-tela-de-criação-de-conta)
+    - [ 1.3 Visão do consolidador](#-13-visão-do-consolidador)
+    - [ 1.3.1 Tela inicial (Consolidador)](#-131-tela-inicial-consolidador)
+    - [ 1.3.2 Tela do dashboard v.1](#-132-tela-do-dashboard-v1)
+    - [ 1.3.3 Tela do dashboard v.2](#-133-tela-do-dashboard-v2)
+    - [ 1.3.4 Tela Edição dos Testes do Carro (referente à Tela do dashboard v.2)](#-134-tela-edição-dos-testes-do-carro-referente-à-tela-do-dashboard-v2)
+    - [ 1.4 Visão do requisitante](#-14-visão-do-requisitante)
+    - [ 1.4.1 Tela de home page (requisitante)](#-141-tela-de-home-page-requisitante)
+    - [ 1.4.2 Tela de requisição](#-142-tela-de-requisição)
+    - [Conclusão](#conclusão)
+- [2. Protótipo de Alta Fidelidade](#2-protótipo-de-alta-fidelidade)
+  - [Introdução](#introdução)
+  - [1 Descrição das Telas](#1-descrição-das-telas)
+    - [1.1 Tela de login](#11-tela-de-login)
+    - [1.2 Tela de criação de conta](#12-tela-de-criação-de-conta)
+  - [2.3 Visão do consolidador](#23-visão-do-consolidador)
+    - [2.3.1 Telas Inicial](#231-telas-inicial)
+    - [2.3.2 Tela Inicial aberta](#232-tela-inicial-aberta)
+    - [2.3.3 Tela do resultado do algoritmo/ Lista de veículos](#233-tela-do-resultado-do-algoritmo-lista-de-veículos)
+    - [2.3.4 Tela do Veículo](#234-tela-do-veículo)
+  - [2.4 Visão do requisitante](#24-visão-do-requisitante)
+    - [1.4.1 Tela de home page/requisição](#141-tela-de-home-pagerequisição)
+  - [Link de visualização](#link-de-visualização)
+  - [Conclusão](#conclusão-1)
 
 
 ## <a id="c1"></a> 1. Wireframe
@@ -161,13 +178,13 @@
 
 &emsp;Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
 
-## Descrição das Telas
+## 1 Descrição das Telas
 
-### 2.1 Tela de login
+###  1.1 Tela de login
 
 &emsp;A tela de login Apresenta fundo branco como grande parte do projeto do protótipo e contém um elemento central em azul escuro onde estão localizadas as suas funcionalidades principais. Nela está reprensentado o espaço de colocar o e-mail do usuário e a senha que está vinculada a ele. Caso o usuário ainda não tenha uma senha na plataforma, ele pode clicar no botão de criar senha. Caso o usuário seja um requisitante, ele pode clicar no botão mais inferior que irá direcioná-lo para a visulização do login de requisitante.
 
-### 2.2 Tela de criação de conta
+### 1.2 Tela de criação de conta
 
 &emsp;A tela de criação de conta é parecida com a tela de login, nela você pode colocar seu nome, e-mail e senha para fazer o cadastro do usuário que está entrando pela primeira vez na plataforma.
 
