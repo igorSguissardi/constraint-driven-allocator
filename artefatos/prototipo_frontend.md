@@ -171,14 +171,24 @@ A tela de criação de conta é parecida com a tela de login, nela você pode co
 ### 2.3 Visão do consolidador
 
 ### 2.3.1 Telas Inicial 
-A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto. 
+A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto.
 
 ### 2.3.2 Tela Inicial aberta
-Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle. 
+Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle sobre quando ele deseja fechar um projeto. 
 
-### 2.3.3 Tela do resultado do algoritmo
+É bom também frizar que quando o consolidador fechar o projeto manualmente, ou o projeto ser fechado automaticamente pelo contador de tempo que está correndo desde o momento que o consolidador cria o projeto, o algoritmo será rodado e os protótipos de carros serão gerados.
 
-### 2.3.4 Tela Edição dos Testes do Carro
+### 2.3.3 Tela do resultado do algoritmo/ Lista de veículos
+Quando o consolidador entrar pela página inicial em um projeto existente, que ja foi fechado, ele cairá direto nessa página. Nela ele pode ver todos os protótipos que foram gerados por meio do algoritmo, cada protótipo possuem algumas informações sendo mostradas como a fase, dias úteis de utilização e testes que serão executados naquele protótipo. 
+
+Também, acima da descrição dos protótipos existe uma barra de busca para que o consolidador consiga pesquisar pelo nome dos protótipos caso ele queira achar um protótipo específico. Existe também um botão de exportar os dados do veículo em arquivo .CSV.
+
+Mais à direita na tela ficam contidos os testes que forma retirados manualmente pelo consolidador de cada veículo, visando dar a ele a possibilidade de editar os testes contidos nos protótipos caso necessário.
+
+
+### 2.3.4 Tela do Veículo
+Assim que o consolidador clicar em um dos protótipos gerados, com objetivo de ver informações mais detalhadamente, ele entra nessa tela do Veículo, na qual ele irá conseguir visualizar com mais detalhes as específicação do protótipo, assim como, ele poderá visualizar todos os testes que serão visualizados e suas respectivas descrições escritas pelo requisitante
+
 
 ## 2.4 Visão do requisitante
 
