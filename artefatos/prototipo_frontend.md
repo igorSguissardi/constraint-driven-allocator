@@ -17,7 +17,7 @@
 
 ## <a id="c1"></a> 1. Wireframe
 
-&ensp;Essa seção busca demonstrar os primeiros rascunhos do front-end, para conseguir delinear as funções base de cada pagina e servir de guia para as proximas etapas 
+&ensp;Esta seção apresenta os wireframes iniciais do front-end do sistema, com o objetivo de ilustrar visualmente a estrutura e o fluxo das principais páginas da aplicação. Eles servem como guia para o desenvolvimento, permitindo definir as funcionalidades essenciais de cada tela, validar a experiência do usuário e alinhar as expectativas da equipe para as próximas etapas do projeto. Além disso, são fundamentais para a visualização do que foi proposto nas user stories, uma vez que é essencial alinhar as ideias abordadas nelas com os wireframes, que representam o primeiro passo para a criação de toda a aplicação.
 
 ### <a id="c1.1"></a> 1.1 Tela de login
 
@@ -149,3 +149,5 @@ No canto superior esquerdo, há um botão de voltar, que permite retornar à tel
 &ensp;Ao clicar em um dos projetos, o requisitante é levado para esta tela, que fornece a ele uma maneira simples e centralizada de cumprir suas funções, permitindo a criação de uma nova requisição, assim como a visualização e alteração de requisições já enviadas. O ideal é que o usuário tenha acesso ao máximo de ferramentas possível em um só lugar, sem que a experiência torne-se confusa ou complexa, então é essencial que essa página seja construída de forma simples porém efetiva. A página consta então com uma lista de todas as requisições de determinado projeto, exibindo brevemente as informações relevantes de cada uma. Acima, o usuário tem acesso à uma barra de pesquisa para a lista, assim como um botão que permite a criação de uma requisição. Desse modo, é possível atender as User Stories US02, US05, e US09 em apenas uma página, e ainda assim mantendo a página fácil de entender e utilizar.
 
 ### Conclusão
+
+&ensp;Os wireframes apresentados neste documento desempenham um papel fundamental no processo de desenvolvimento do sistema, pois permitem visualizar, planejar e alinhar as funcionalidades essenciais de cada tela antes do início da implementação. Eles facilitam a comunicação entre a equipe de desenvolvimento e os stakeholders, garantindo que as expectativas estejam claras e que as necessidades do usuário final sejam priorizadas desde as etapas iniciais do projeto. Com base nesses protótipos, será possível avançar para as próximas fases de design detalhado e desenvolvimento, reduzindo retrabalho e aumentando a eficiência na entrega da solução final.
