@@ -17,17 +17,20 @@
     - [ 1.4.2 Tela de requisição](#-142-tela-de-requisição)
     - [Conclusão](#conclusão)
 - [2. Protótipo de Alta Fidelidade](#2-protótipo-de-alta-fidelidade)
-  - [Introdução](#introdução)
-  - [1 Descrição das Telas](#1-descrição-das-telas)
-    - [1.1 Tela de login](#11-tela-de-login)
-    - [1.2 Tela de criação de conta](#12-tela-de-criação-de-conta)
+  - [2.1 Introdução](#21-introdução)
+  - [2.2 Descrição das Telas](#22-descrição-das-telas)
+    - [2.2.1 Tela de login](#221-tela-de-login)
+    - [2.2.1 Tela de criação de conta](#221-tela-de-criação-de-conta)
   - [2.3 Visão do consolidador](#23-visão-do-consolidador)
     - [2.3.1 Telas Inicial](#231-telas-inicial)
     - [2.3.2 Tela Inicial aberta](#232-tela-inicial-aberta)
     - [2.3.3 Tela do resultado do algoritmo/ Lista de veículos](#233-tela-do-resultado-do-algoritmo-lista-de-veículos)
     - [2.3.4 Tela do Veículo](#234-tela-do-veículo)
   - [2.4 Visão do requisitante](#24-visão-do-requisitante)
-    - [1.4.1 Tela de home page/requisição](#141-tela-de-home-pagerequisição)
+    - [2.4.1 Tela de home page/requisição](#241-tela-de-home-pagerequisição)
+    - [2.4.2 Tela de home page/requisição Aberta](#242-tela-de-home-pagerequisição-aberta)
+    - [2.4.3 Tela de criar requisições/aequisições antigas](#243-tela-de-criar-requisiçõesaequisições-antigas)
+    - [2.4.4 Tela de criar requisições](#244-tela-de-criar-requisições)
   - [Link de visualização](#link-de-visualização)
   - [Conclusão](#conclusão-1)
 
@@ -40,7 +43,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela de login</sub>
+<sub>Figura 1 - Tela de login</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaLogin.png)
 
@@ -54,7 +57,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela de criação de conta</sub>
+<sub>Figura 2 - Tela de criação de conta</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaCriacaoConta.png)
 
@@ -70,7 +73,7 @@
 
 <div align="center">
 
-<sub>Figura X - Homepage v.2</sub>
+<sub>Figura 3 - Homepage v.2</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaDeHomebase.png)
 
@@ -88,7 +91,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela de criação de conta</sub>
+<sub>Figura 4 - Tela de criação de conta</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaDashboard.png)
 
@@ -102,7 +105,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela do dashboard v.2</sub>
+<sub>Figura 5 - Tela do dashboard v.2</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-dashboardV2.png)
 
@@ -120,7 +123,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela de Edição de Testes v.2</sub>
+<sub>Figura 6 - Tela de Edição de Testes v.2</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-TelaDeEdiçãoDeTestes.png)
 
@@ -141,7 +144,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela de requisição</sub>
+<sub>Figura 7 - Tela de requisição</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaHomeRequisitante.png)
 
@@ -155,7 +158,7 @@
 
 <div align="center">
 
-<sub>Figura X - Tela de requisição</sub>
+<sub>Figura 8 - Tela de requisição</sub>
 
 ![Matriz de Risco](assets/UX/wireframe-telaRequisicao.png)
 
@@ -172,33 +175,91 @@
 
 # 2. Protótipo de Alta Fidelidade
 
-## Introdução
+## 2.1 Introdução
 
 &emsp;As user stories: US01, US02, US03, US04, US07 e US09 — foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
 
 &emsp;Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
 
-## 1 Descrição das Telas
+## 2.2 Descrição das Telas
 
-###  1.1 Tela de login
+###  2.2.1 Tela de login
+
+<div align="center">
+
+<sub>Figura 9 - Tela de login</sub>
+
+![Matriz de Risco](assets/UX/Tela%20de%20Login.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
 
 &emsp;A tela de login Apresenta fundo branco como grande parte do projeto do protótipo e contém um elemento central em azul escuro onde estão localizadas as suas funcionalidades principais. Nela está reprensentado o espaço de colocar o e-mail do usuário e a senha que está vinculada a ele. Caso o usuário ainda não tenha uma senha na plataforma, ele pode clicar no botão de criar senha. Caso o usuário seja um requisitante, ele pode clicar no botão mais inferior que irá direcioná-lo para a visulização do login de requisitante.
 
-### 1.2 Tela de criação de conta
+### 2.2.1 Tela de criação de conta
+
+
+
+<div align="center">
+
+<sub>Figura 10 - Tela de criação de conta</sub>
+
+![Matriz de Risco](assets/UX/TelaCriarConta.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
 
 &emsp;A tela de criação de conta é parecida com a tela de login, nela você pode colocar seu nome, e-mail e senha para fazer o cadastro do usuário que está entrando pela primeira vez na plataforma.
 
 ## 2.3 Visão do consolidador
 
 ### 2.3.1 Telas Inicial 
+
+
+<div align="center">
+
+<sub>Figura 11 - Tela Inicial</sub>
+
+![Matriz de Risco](assets/UX/CriaçãoDeProjetos-Consolidador.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
 &emsp;A tela inicial é a tela de visualização dos projetos, nela o usuário pode visualizar os projetos abertos ou também criar um projeto novo clicando no botão azul escrito "Criar Novo Projeto". No projeto ja aberto, é possível visualizar informações referentes ao projeto, que são:  ID,  nome, país de execução, família pertencente, testes ja requisitados até o momento pelos requisitantes, status do projeto (se ele está aberto ou não ), e tempo restante no qual ele ainda ficará aberto.
 
 ### 2.3.2 Tela Inicial aberta
+
+<div align="center">
+
+<sub>Figura 12 - Tela Inicial aberta</sub>
+
+![Matriz de Risco](assets/UX/TelaInicialAberta-Consolidador.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+
 &emsp;Essa é a mesma tela inicial, no entanto mostra a visualização do elemento central, quando ele é pressionado é possível ver a descrição do projeto que foi adicionado pelo consolidador, também aparecerá um botão para que o consolidador feche o projeto antes do contador de tempo chegar ao fim, assim ele tem mais controle sobre quando ele deseja fechar um projeto. 
 
 &emsp;É bom também frizar que quando o consolidador fechar o projeto manualmente, ou o projeto ser fechado automaticamente pelo contador de tempo que está correndo desde o momento que o consolidador cria o projeto, o algoritmo será rodado e os protótipos de carros serão gerados.
 
 ### 2.3.3 Tela do resultado do algoritmo/ Lista de veículos
+
+<div align="center">
+
+<sub>Figura 13 - Tela resultado do algoritmo/ Lista de veículos</sub>
+
+![Matriz de Risco](assets/UX/PáginadoResultadodoAlgoritmo-consolidador.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
 &emsp;Quando o consolidador entrar pela página inicial em um projeto existente, que ja foi fechado, ele cairá direto nessa página. Nela ele pode ver todos os protótipos que foram gerados por meio do algoritmo, cada protótipo possuem algumas informações sendo mostradas como a fase, dias úteis de utilização e testes que serão executados naquele protótipo. 
 
 &emsp;Também, acima da descrição dos protótipos existe uma barra de busca para que o consolidador consiga pesquisar pelo nome dos protótipos caso ele queira achar um protótipo específico. Existe também um botão de exportar os dados do veículo em arquivo .CSV.
@@ -207,12 +268,29 @@
 
 
 ### 2.3.4 Tela do Veículo
+
+<div align="center">
+
+<sub>Figura 14 - Tela do Veículo</sub>
+
+![Matriz de Risco](assets/UX/PáginadoVeículo-consolidador.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
 &emsp;Assim que o consolidador clicar em um dos protótipos gerados, com objetivo de ver informações mais detalhadamente, ele entra nessa tela do Veículo, na qual ele irá conseguir visualizar com mais detalhes as específicação do protótipo, assim como, ele poderá visualizar todos os testes que serão visualizados e suas respectivas descrições escritas pelo requisitante
 
 
 ## 2.4 Visão do requisitante
 
-###  1.4.1 Tela de home page/requisição
+###  2.4.1 Tela de home page/requisição
+
+###  2.4.2 Tela de home page/requisição Aberta
+
+###  2.4.3 Tela de criar requisições/aequisições antigas
+
+###  2.4.4 Tela de criar requisições
 
 
 ## Link de visualização 
