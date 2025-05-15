@@ -1,7 +1,7 @@
 import pandas as pd
 import random
 
-data = pd.read_csv("dados/dadosvolks.csv")
+data = pd.read_csv("../../dados/dadosvolks.csv")
 
 def limpeza(df):
     """
