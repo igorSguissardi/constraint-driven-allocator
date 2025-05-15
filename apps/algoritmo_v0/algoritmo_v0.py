@@ -27,7 +27,7 @@ def greedyCar(df):
         valortotal = 0
         controle += 1
         for index, row in df[df["grupo"] == grupo].iterrows():
-            if valortotal + row["Dias [úteis]"] < 200:
+            if valortotal + row["Dias [úteis]"] <= 200:
                 valortotal += row["Dias [úteis]"]
                 df.loc[index, "carro"] = controle
             else:
