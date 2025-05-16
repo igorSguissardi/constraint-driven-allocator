@@ -40,14 +40,15 @@
    ```
 
 **Para executar o algoritmo:**  
-1. Navegue até a pasta `apps`:
+1. Navegue até a pasta `apps/algoritmo_v0`:
    ```
-   cd apps
+   cd apps/algoritmo_v0
    ```
 2. Execute o código principal do algoritmo:
    ```
    python algoritmo_v0.py
    ```
+
 
 
 
