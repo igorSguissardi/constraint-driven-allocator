@@ -21,14 +21,14 @@
 ##### Colunas iniciais (1ª a 3ª colunas)
 &nbsp;&nbsp;&nbsp;&nbsp; Contêm marcadores que indicam se determinado teste pode ou não ser incluído na sinergia.
 
-- Caso contenham o valor “S”, o teste é automaticamente eliminado da possibilidade de agrupamento.
+- Caso contenham o valor "S", o teste é automaticamente eliminado da possibilidade de agrupamento.
 
 - São consideradas filtros iniciais para a viabilidade de sinergia.
 
 ##### Coluna car/body
 &nbsp;&nbsp;&nbsp;&nbsp; Determina se o teste será realizado com um carro.
 
-- Somente testes com valor igual a “car” podem ser considerados para sinergias.
+- Somente testes com valor igual a "car" podem ser considerados para sinergias.
 
 - Representa uma condição básica de elegibilidade.
 
@@ -48,9 +48,9 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; Determina o tipo de teste e a flexibilidade na sua alocação em sinergias:
 
-- Testes classificados como “Te-pool” podem ser livremente agrupados, desde que respeitadas as demais condições de igualdade e eliminação.
+- Testes classificados como "Te-pool" podem ser livremente agrupados, desde que respeitadas as demais condições de igualdade e eliminação.
 
-- Testes classificados como “Exclusive” podem, em alguns casos, ser reutilizados em sinergias, caso se verifique compatibilidade técnica nos demais campos.
+- Testes classificados como "Exclusive" podem, em alguns casos, ser reutilizados em sinergias, caso se verifique compatibilidade técnica nos demais campos.
 
 #### 2.4. Restrições operacionais (parâmetro limitador)
 ##### Dias úteis disponíveis por carro
@@ -101,8 +101,8 @@ A base contém múltiplos atributos técnicos (cilindrada, modelo do motor, pot�
 #### Limitação 2: Interdependência lógica complexa entre regras de agrupamento e sequência
 
 Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
-- Agrupamento por “Car/Body” e “Local”.
-- Exclusividade de testes “Exclusive”.
+- Agrupamento por "Car/Body" e "Local".
+- Exclusividade de testes "Exclusive".
 - Sequenciamento obrigatório (ex: testes destrutivos no final).
 - Respeito aos prazos máximos por fase.
 - Compatibilidade lógica entre TE-Pool e Durability.
@@ -113,8 +113,8 @@ Cada regra pode, isoladamente, ser modelada matematicamente. Mas quando combinad
 
 
 Embora os dados estejam estruturados, há múltiplas regras que precisam ser consideradas simultaneamente:
-- Agrupamento por “Car/Body” e “Local”.
-- Exclusividade de testes “Exclusive”.
+- Agrupamento por "Car/Body" e "Local".
+- Exclusividade de testes "Exclusive".
 - Sequenciamento obrigatório (ex: testes destrutivos no final).
 - Respeito aos prazos máximos por fase.
 - Compatibilidade lógica entre TE-Pool e Durability.
@@ -210,69 +210,121 @@ y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 
 &nbsp;&nbsp;&nbsp;&nbsp;A principal contribuição da análise de sensibilidade para nosso problema é sua capacidade de fornecer informações sobre a solução fornecida, a fim de melhor entender como o algoritmo atua e orientar uma tomada de decisão. A análise de sensibilidade permite ao tomador de decisão entender quão sensível é a solução atual a variações de seus parâmetros, sem a necessidade de resolver o problema do zero a cada alteração. Isso economiza tempo e recursos computacionais, além de oferecer _insights_.
 
-### Dados de Exemplo para Modelagem
+## Relaxação das Variáveis para Formulação Linear
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para aplicar a análise de sensibilidade da programação linear, as restrições de integralidade das variáveis de decisão são relaxadas. As variáveis passam a ser definidas da seguinte forma:
+
+\[
+y_i \in \mathbb{R}_{\ge 0}
+\]
+A quantidade de veículos do tipo \(i\) (\(y_i\)) passa a ser uma variável contínua não-negativa.
+
+\[
+0 \;\le\; x_{ij} \;\le\; 1
+\]
+A variável que indica se o veículo \(i\) realiza o teste \(j\) é relaxada de binária para contínua em \([0,1]\).
+
+Com essa relaxação, o problema se torna um Programa Linear (PL) e podemos utilizar as ferramentas clássicas de análise de sensibilidade.
+
+
+### Exemplo Usando um Pequeno Grupo de Dados
 
 <div align="center">
 <sub>Dados de Exemplo</sub>
-<img src="../assets/dadosexemplo.png" width="100%" >
+<img src="../assets/dadosanalsie.png" width="100%" >
 <sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
 </div>
 
-#### Modelagem dos Dados
+#### 1. Introdução
 
-- **Função Objetivo:**  
-  A função objetivo busca **minimizar** a somatória dos ($y_i$) durante a modelagem do problema:
+&nbsp;&nbsp;&nbsp;&nbsp;O objetivo dessa análise é entender como variações nos custos dos veículos, nas demandas de dias de teste e na capacidade individual dos veículos podem impactar a solução ótima (quantidade de cada tipo de veículo) e o custo total da frota na versão relaxada do problema.
 
-    $$
-    \min \sum_i y_i
-    $$
+#### 2. Revisão do Modelo Linear Resumido e Custos
 
-- **Definição da Minimização do $y_i$:**  
-  Para cada grupo de testes $i$, $y_i$ é a quantidade de carros mínima necessária, calculada a partir dos dias úteis $d_i$ de cada teste:
-  
-  $$
-    y_i = \left\lceil \frac{\sum d_i}{200} \right\rceil
-  $$
-  
-  Onde:
-  - $\sum d_i$ = soma dos dias úteis de todos os testes do grupo $i$.  
-  - $\lceil \cdot \rceil$ = arredondamento para cima (inteiro), de modo que:
-    - se $\sum d_i \leq 200$, então $y_i = 1$;  
-    - se $200 < \sum d_i \leq 400$, então $y_i = 2$;  
-    - e assim por diante.
+**Tipo 1 (V1):**
 
-- **Restrições**
-    
-    1. 
-        Cada veículo possui uma limitação de disponibilidade em dias úteis que não pode ser excedida pelo total de testes atribuídos a ele.
+    - Demanda (D₁): 200 dias
 
-        $$
-        \sum_{j} d_j x_{ij} \leq 200 \cdot y_i,\quad \forall i
-        $$
+    - Custo (c₁): 100
 
-        ##### Explicação detalhada:
-        - **$d_j$**: Representa a duração em dias úteis do teste $j$.
-        - **$200$**: Limite máximo de dias úteis disponíveis para cada veículo.
-        - **Objetivo**: Garantir que nenhum veículo seja designado para realizar testes cuja soma de dias úteis supere sua capacidade operacional máxima de 200 dias, respeitando assim as limitações de tempo de uso e disponibilidade da frota.
-        - **Funcionamento**: A restrição vincula diretamente a quantidade de veículos utilizados ($y_i$) à capacidade de absorver testes dentro do limite temporal 
-        estabelecido, assegurando uma alocação viável.
+**Tipo 2 (V2):**
 
-    -----
+    - Demanda (D₂): 200 dias
 
-    2. 
-        Para cada par de testes $(j, k)$ ser alocado ao mesmo grupo $i$, eles devem compartilhar os mesmos requisitos técnicos.
+    - Custo (c₂): 110
 
-        $$
-        x_{ij} + x_{ik} \leq 1 + c_{jk},\quad \forall i, j, k \text{ onde } j \neq k
-        $$
+**Tipo 3 (V3):**
 
-        ##### Explicação detalhada:
-        - **$c_{jk}$**: Indicador de compatibilidade entre os testes $j$ e $k$, onde:
-            - $c_{jk} = 1$ se os testes $j$ e $k$ têm requisitos idênticos (mesma fase, cilindrada, modelo do motor, etc.)
-            - $c_{jk} = 0$ caso contrário
-        - **Objetivo**: Assegurar que apenas testes com requisitos técnicos compatíveis sejam agrupados para execução no mesmo veículo, impedindo combinações tecnicamente inviáveis.
-        - **Funcionamento**: Quando dois testes não são compatíveis ($c_{jk} = 0$), a restrição força que no máximo um deles seja atribuído ao grupo $i$ ($x_{ij} + x_{ik} \leq 1$). Quando são compatíveis ($c_{jk} = 1$), permite-se que ambos sejam atribuídos ao mesmo grupo ($x_{ij} + x_{ik} \leq 2$).
+    - Demanda (D₃): 5 dias
+
+    - Custo (c₃): 120
+
+**Tipo 4 (V4):**
+
+    - Demanda (D₄): 15 dias
+
+    - Custo (c₄): 130
+
+**Tipo 5 (V5):**
+
+    - Demanda (D₅): 25 dias
+
+    - Custo (c₅): 140
+
+**Capacidade por Veículo (T):** 200 dias
+
+#### 3. Solução Ótima do Problema Linear Relaxado
+
+Dado que o objetivo é minimizar Z e todas as restrições são do tipo "maior ou igual", a solução ótima para cada yᵢ será o valor mínimo que satisfaz sua respectiva restrição:
+
+- y₁* = 200/200 = 1 veículo do Tipo 1
+- y₂* = 200/200 = 1 veículo do Tipo 2
+- y₃* = 5/200 = 0.025 veículos do Tipo 3
+- y₄* = 15/200 = 0.075 veículos do Tipo 4
+- y₅* = 25/200 = 0.125 veículos do Tipo 5
+
+**Custo Total Ótimo (Z*):**
+Z* = 100(1) + 110(1) + 120(0.025) + 130(0.075) + 140(0.125)
+Z* = 100 + 110 + 3 + 9.75 + 17.5
+Z* = **240.25 unidades monetárias**
+
+Esta solução representa a quantidade fracionária mínima de cada tipo de veículo necessária para atender exatamente às demandas de teste, minimizando o custo total hipotético. Na prática, esses valores fracionários precisariam ser arredondados para cima para determinar o número real de veículos, o que aumentaria o custo real.
+
+## Resultados da Análise de Sensibilidade
+
+A tabela abaixo apresenta os resultados da análise de sensibilidade, mostrando a quantidade ótima relaxada de cada tipo de veículo (xᵢ) e o custo total (Z) para diferentes valores de T. Aqui, "T (Dias)" representa o número máximo de dias disponíveis por veículo para realizar os testes.
+
+| T (Dias) | x (V1 - Manual PL8) | x (V2 - Auto PL8) | x (V3 - Auto EU4) | x (V4 - Auto EU5) | x (V5 - Auto EU6) | Custo Total (Z) |
+|----------|-------------------|-----------------|-----------------|-----------------|-----------------|-----------------|
+| 250      | 0.80              | 0.80            | 0.02            | 0.06            | 0.10            | 192.20          |
+| 225      | 0.89              | 0.89            | 0.02            | 0.07            | 0.11            | 213.56          |
+| 200      | 1.00              | 1.00            | 0.03            | 0.08            | 0.13            | 240.25          |
+| 175      | 1.14              | 1.14            | 0.03            | 0.09            | 0.14            | 274.57          |
+| 150      | 1.33              | 1.33            | 0.03            | 0.10            | 0.17            | 320.33          |
+| 125      | 1.60              | 1.60            | 0.04            | 0.12            | 0.20            | 384.40          |
+| 100      | 2.00              | 2.00            | 0.05            | 0.15            | 0.25            | 480.50          |
+| 75       | 2.67              | 2.67            | 0.07            | 0.20            | 0.33            | 640.67          |
+| 50       | 4.00              | 4.00            | 0.10            | 0.30            | 0.50            | 961.00          |
+
+
+Aqui mostra a relação da demanda (di) de um tipo de teste comparado com sua disponibilidade em um carro.
+
+| Recurso / Restrição                     | Preço Dual | Intervalo de Validade de \(D_i\)  |
+|----------------------------------------|------------|------------------------------------|
+| Demanda \(D_1\) (200 \(y_1\) ≥ \(D_1\)) | 0,50       | \(0 \le D_1 \le 200\)             |
+| Demanda \(D_2\) (200 \(y_2\) ≥ \(D_2\)) | 0,55       | \(0 \le D_2 \le 200\)             |
+| Demanda \(D_3\) (200 \(y_3\) ≥ \(D_3\)) | 0,60       | \(0 \le D_3 \le 200\)             |
+| Demanda \(D_4\) (200 \(y_4\) ≥ \(D_4\)) | 0,65       | \(0 \le D_4 \le 200\)             |
+| Demanda \(D_5\) (200 \(y_5\) ≥ \(D_5\)) | 0,70       | \(0 \le D_5 \le 200\)             |
 
 ### Qual o impacto de pequenas variações nos coeficientes da função objetivo sobre a solução ótima?
 
-&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;Em nosso modelo linear, as quantidades ótimas de veículos \(y_i^*\) são determinadas exclusivamente pelas demandas individuais \(D_i\) e pela capacidade \(T\), de modo que pequenas variações nos custos unitários \(c_i\) não alteram essas quantidades: continua valendo \(y_i^* = D_i/T\). Já o custo total ótimo \(Z^*\) varia de forma estritamente linear com cada \(c_i\), obedecendo à relação \(\partial Z^*/\partial c_i = y_i^*\). Assim, um acréscimo \(\Delta c_i\) no custo do tipo \(i\) eleva \(Z^*\) em exatamente \(y_i^* \times \Delta c_i\).
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por exemplo, suponha que \(y_1^* = 2\) veículos do tipo 1 e \(c_1 = 100\). Se o custo unitário \(c_1\) aumentar em 10 unidades (\(\Delta c_1 = 10\)), o impacto no custo total será \(2 \times 10 = 20\) unidades monetárias. Esse impacto é mais significativo para os tipos de veículo mais utilizados (com \(y_i^*\) mais alto), como V1 e V2, e quase desprezível para os usados apenas em pequena fração, como V3, V4 e V5.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Dessa forma, o controle de custos deve se concentrar nos veículos de maior uso, pois são eles que mais influenciam o custo total da solução.
+
+### Que tipo de informação pode ser extraída da análise dos limites das restrições e dos valores sombra (ou preços duais)?
+
+&nbsp;&nbsp;&nbsp;&nbsp;Cada valor sombra \(\pi_i\) indica o custo marginal por dia adicional de demanda para cada veículo, e varia de acordo com o custo unitário \(c_i\) dividido pela capacidade máxima \(T = 200\). Assim, para o primeiro recurso, \(\pi_1 = 100/200 = 0{,}50\) mostra que, se quisermos aumentar a demanda em um dia para esse veículo, o custo total cresce em 0,50. Da mesma forma, \(\pi_2 = 110/200 = 0{,}55\) até \(\pi_5 = 140/200 = 0{,}70\) revelam que veículos mais caros têm preço sombra maior, refletindo maior sensibilidade do custo total a variações em sua demanda. Esses valores permanecem válidos enquanto a demanda \(D_i\) estiver entre 0 e 200 dias — limite imposto pela capacidade do veículo — e mostram que, quanto mais elevado \(c_i\), maior o impacto de cada dia extra de utilização sobre o custo ótimo.
