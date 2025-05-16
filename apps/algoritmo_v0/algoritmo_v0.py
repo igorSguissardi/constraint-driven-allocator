@@ -1,7 +1,7 @@
 import pandas as pd
 import random
 
-data = pd.read_csv("dados/dadosvolks.csv")
+data = pd.read_csv("../../dados/dadosvolks.csv")
 
 def limpeza(df):
     """
@@ -145,13 +145,24 @@ def main():
     organized_tests = organizeTests(df)
     organized_tests = local_search(organized_tests)
 
-    # Exibir os resultados
+    # Exibir os resultados e salvar em arquivo txt
+    output_lines = []
     for grupo, carros in organized_tests.items():
-        print(f"Grupo {grupo}:")
+        output_lines.append(f"Grupo {grupo}:")
         for carro, info in carros.items():
-            print(f"  Carro {carro}:")
-            print(f"    Somatória: {info['somatoria']}")
-            print(f"    Testes: {info['testes']}")
-        print()
+            output_lines.append(f"  Carro {carro}:")
+            output_lines.append(f"    Somatória: {info['somatoria']}")
+            output_lines.append(f"    Testes: {info['testes']}")
+        output_lines.append("")
+
+    # Print no terminal
+    for line in output_lines:
+        print(line)
+
+    # Salvar em arquivo txt na pasta dados
+    with open("../../dados/output_algoritmo.txt", "w", encoding="utf-8") as f:
+        for line in output_lines:
+            f.write(line + "\n")
+
 if __name__ == "__main__":
     main()
