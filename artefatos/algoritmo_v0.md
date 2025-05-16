@@ -40,21 +40,24 @@
    ```
 
 **Para executar o algoritmo:**  
+
 1. Baixe a base de dados (arquivo .csv) disponível apenas para usuários do email Inteli, através do link:  
    https://drive.google.com/file/d/1ZtDpZd1BST2YEFZg29-75R_kVGNa9yUD/view?usp=sharing
 
 2. Coloque o arquivo .csv baixado na pasta `dados` dentro do projeto.
 
 3. Navegue até a pasta do algoritmo:
+
    ```
    cd apps/algoritmo_v0
    ```
-
+   
 4. Execute o código principal do algoritmo:
    ```
    python algoritmo_v0.py
    ```
 5. Após a execução do algoritmo, será gerado um arquivo .txt dentro da pasta dados.
+
 
 
 
