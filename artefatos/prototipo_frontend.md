@@ -4,17 +4,17 @@
 
 - [Protótipo Front-End](#protótipo-front-end)
   - [Sumário](#sumário)
-  - [ 1. Wireframe](#-1-wireframe)
-    - [ 1.1 Tela de login](#-11-tela-de-login)
-    - [ 1.2 Tela de criação de conta](#-12-tela-de-criação-de-conta)
-    - [ 1.3 Visão do consolidador](#-13-visão-do-consolidador)
-    - [ 1.3.1 Tela inicial (Consolidador)](#-131-tela-inicial-consolidador)
-    - [ 1.3.2 Tela do dashboard v.1](#-132-tela-do-dashboard-v1)
-    - [ 1.3.3 Tela do dashboard v.2](#-133-tela-do-dashboard-v2)
-    - [ 1.3.4 Tela Edição dos Testes do Carro (referente à Tela do dashboard v.2)](#-134-tela-edição-dos-testes-do-carro-referente-à-tela-do-dashboard-v2)
-    - [ 1.4 Visão do requisitante](#-14-visão-do-requisitante)
-    - [ 1.4.1 Tela de home page (requisitante)](#-141-tela-de-home-page-requisitante)
-    - [ 1.4.2 Tela de requisição](#-142-tela-de-requisição)
+  - [ 1. Wireframe](#1-wireframe)
+    - [ 1.1 Tela de login](#11-tela-de-login)
+    - [ 1.2 Tela de criação de conta](#12-tela-de-criação-de-conta)
+    - [ 1.3 Visão do consolidador](#13-visão-do-consolidador)
+    - [ 1.3.1 Tela inicial (Consolidador)](#131-tela-inicial-consolidador)
+    - [ 1.3.2 Tela do dashboard v.1](#132-tela-do-dashboard-v1)
+    - [ 1.3.3 Tela do dashboard v.2](#133-tela-do-dashboard-v2)
+    - [ 1.3.4 Tela Edição dos Testes do Carro (referente à Tela do dashboard v.2)](#134-tela-edição-dos-testes-do-carro-referente-à-tela-do-dashboard-v2)
+    - [ 1.4 Visão do requisitante](#14-visão-do-requisitante)
+    - [ 1.4.1 Tela de home page (requisitante)](#141-tela-de-home-page-requisitante)
+    - [ 1.4.2 Tela de requisição](#142-tela-de-requisição)
     - [Conclusão](#conclusão)
 - [2. Protótipo de Alta Fidelidade](#2-protótipo-de-alta-fidelidade)
   - [2.1 Introdução](#21-introdução)
@@ -27,15 +27,15 @@
     - [2.3.3 Tela do resultado do algoritmo/ Lista de veículos](#233-tela-do-resultado-do-algoritmo-lista-de-veículos)
     - [2.3.4 Tela do Veículo](#234-tela-do-veículo)
   - [2.4 Visão do requisitante](#24-visão-do-requisitante)
-    - [2.4.1 Tela de home page/requisição](#241-tela-de-home-pagerequisição)
-    - [2.4.2 Tela de home page/requisição Aberta](#242-tela-de-home-pagerequisição-aberta)
-    - [2.4.3 Tela de criar requisições/requisições antigas](#243-tela-de-criar-requisiçõesrequisições-antigas)
-    - [2.4.4 Tela de criar requisições](#244-tela-de-criar-requisições)
+    - [2.4.1 Tela de home page/requisitante](#241-tela-de-home-page/requisitante)
+    - [2.4.2 Tela de home page/requisitante Aberta](#242-tela-de-home-page/requisitante-aberta)
+    - [2.4.3 Tela de requisições](#243-tela-de-requisições)
+    - [2.4.4 Tela de criação de requisição](#244-tela-de-criação-de-requisição)
   - [Link de visualização](#link-de-visualização)
   - [Conclusão](#conclusão-1)
 
 
-## <a id="c1"></a> 1. Wireframe
+## 1. Wireframe
 
 &ensp;Esta seção apresenta os wireframes iniciais do front-end do sistema, com o objetivo de ilustrar visualmente a estrutura e o fluxo das principais páginas da aplicação. Eles servem como guia para o desenvolvimento, permitindo definir as funcionalidades essenciais de cada tela, validar a experiência do usuário e alinhar as expectativas da equipe para as próximas etapas do projeto. Além disso, são fundamentais para a visualização do que foi proposto nas user stories, uma vez que é essencial alinhar as ideias abordadas nelas com os wireframes, que representam o primeiro passo para a criação de toda a aplicação.
 
@@ -45,7 +45,7 @@
 
 <sub>Figura 1 - Tela de login</sub>
 
-![Matriz de Risco](assets/UX/wireframe-telaLogin.png)
+![Screenshot wireframe tela login](assets/UX/wireframe-telaLogin.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -59,7 +59,7 @@
 
 <sub>Figura 2 - Tela de criação de conta</sub>
 
-![Matriz de Risco](assets/UX/wireframe-telaCriacaoConta.png)
+![Screenshot wireframe tela criação de conta](assets/UX/wireframe-telaCriacaoConta.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -75,7 +75,7 @@
 
 <sub>Figura 3 - Homepage v.2</sub>
 
-![Matriz de Risco](assets/UX/wireframe-telaDeHomebase.png)
+![Screenshot wireframe homepage](assets/UX/wireframe-telaDeHomebase.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -93,7 +93,7 @@
 
 <sub>Figura 4 - Tela de criação de conta</sub>
 
-![Matriz de Risco](assets/UX/wireframe-telaDashboard.png)
+![Screenshot wireframe tela dashboard](assets/UX/wireframe-telaDashboard.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -107,7 +107,7 @@
 
 <sub>Figura 5 - Tela do dashboard v.2</sub>
 
-![Matriz de Risco](assets/UX/wireframe-dashboardV2.png)
+![Screenshot wireframe tela dashboard v2](assets/UX/wireframe-dashboardV2.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -125,7 +125,7 @@
 
 <sub>Figura 6 - Tela de Edição de Testes v.2</sub>
 
-![Matriz de Risco](assets/UX/wireframe-TelaDeEdiçãoDeTestes.png)
+![Screenshot wireframe tela de edição de testes v2](assets/UX/wireframe-TelaDeEdiçãoDeTestes.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -146,7 +146,7 @@
 
 <sub>Figura 7 - Tela de requisição</sub>
 
-![Matriz de Risco](assets/UX/wireframe-telaHomeRequisitante.png)
+![Screenshot wireframe homepage requisitante](assets/UX/wireframe-telaHomeRequisitante.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -160,13 +160,18 @@
 
 <sub>Figura 8 - Tela de requisição</sub>
 
-![Matriz de Risco](assets/UX/wireframe-telaRequisicao.png)
+![Screenshot wireframe tela de requisição](assets/UX/wireframe-telaRequisicao.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
 
 &ensp;Ao clicar em um dos projetos, o requisitante é levado para esta tela, que fornece a ele uma maneira simples e centralizada de cumprir suas funções, permitindo a criação de uma nova requisição, assim como a visualização e alteração de requisições já enviadas. O ideal é que o usuário tenha acesso ao máximo de ferramentas possível em um só lugar, sem que a experiência torne-se confusa ou complexa, então é essencial que essa página seja construída de forma simples porém efetiva. A página consta então com uma lista de todas as requisições de determinado projeto, exibindo brevemente as informações relevantes de cada uma. Acima, o usuário tem acesso à uma barra de pesquisa para a lista, assim como um botão que permite a criação de uma requisição. Desse modo, é possível atender as User Stories US02, US05, e US09 em apenas uma página, e ainda assim mantendo a página fácil de entender e utilizar.
+
+&emsp;Segue o link de visualização do wireframe:
+
+[Link do Figma](https://www.figma.com/design/0yYKtn3YuFmIDZVy2IsJJZ/Golbolinha---Desenvolvimento-Front?node-id=0-1&p=f&t=FKhxI63JqxI5F0j7-0)
+
 
 ### Conclusão
 
@@ -177,7 +182,7 @@
 
 ## 2.1 Introdução
 
-&emsp;As user stories: US01, US02, US03, US04, US07 e US09 — foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
+&emsp;As user stories: US01, US02, US03, US04, US07 e US09, foram contempladas e representadas no protótipo de alta fidelidade do projeto. O protótipo foi desenvolvido com foco na experiência do usuário, refletindo as principais necessidades tanto dos consolidadores quanto dos requisitantes, conforme identificado nas etapas de levantamento de requisitos.
 
 &emsp;Com base nas user stories implementadas, os requisitantes terão a possibilidade de registrar e editar requisições de testes, incluindo informações detalhadas sobre recursos e objetivos. Os consolidadores, por sua vez, conseguirão visualizar sugestões automáticas de agrupamento, revisar e ajustar alocações de veículos, acessar listas de equipamentos por teste e acompanhar relatórios de desempenho baseados em indicadores-chave (KPIs). Dessa forma, o sistema proporciona um fluxo de trabalho ágil, eficiente e baseado em dados, otimizando tanto a tomada de decisão quanto o uso de recursos.
 
@@ -189,7 +194,7 @@
 
 <sub>Figura 9 - Tela de login</sub>
 
-![Matriz de Risco](assets/UX/Tela%20de%20Login.png)
+![Screenshot protótipo tela de login](assets/UX/Tela%20de%20Login.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -206,7 +211,7 @@
 
 <sub>Figura 10 - Tela de criação de conta</sub>
 
-![Matriz de Risco](assets/UX/TelaCriarConta.png)
+![Screenshot protótipo tela de criação de conta](assets/UX/TelaCriarConta.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -216,14 +221,14 @@
 
 ## 2.3 Visão do consolidador
 
-### 2.3.1 Telas Inicial 
+### 2.3.1 Telas Iniciais 
 
 
 <div align="center">
 
 <sub>Figura 11 - Tela Inicial</sub>
 
-![Matriz de Risco](assets/UX/CriaçãoDeProjetos-Consolidador.png)
+![Screenshot protótipo tela inicial consolidador](assets/UX/CriaçãoDeProjetos-Consolidador.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -237,7 +242,7 @@
 
 <sub>Figura 12 - Tela Inicial aberta</sub>
 
-![Matriz de Risco](assets/UX/TelaInicialAberta-Consolidador.png)
+![Screenshot protótipo tela inicial consolidador com projeto aberto](assets/UX/TelaInicialAberta-Consolidador.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -254,7 +259,7 @@
 
 <sub>Figura 13 - Tela resultado do algoritmo/ Lista de veículos</sub>
 
-![Matriz de Risco](assets/UX/PáginadoResultadodoAlgoritmo-consolidador.png)
+![Screenshot protótipo lista de veículos](assets/UX/PáginadoResultadodoAlgoritmo-consolidador.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -273,7 +278,7 @@
 
 <sub>Figura 14 - Tela do Veículo</sub>
 
-![Matriz de Risco](assets/UX/PáginadoVeículo-consolidador.png)
+![Screenshot protótipo tela do veículo](assets/UX/PáginadoVeículo-consolidador.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
@@ -284,14 +289,76 @@
 
 ## 2.4 Visão do requisitante
 
-###  2.4.1 Tela de home page/requisição
+###  2.4.1 Tela de home page/requisitante
 
-###  2.4.2 Tela de home page/requisição Aberta
+<div align="center">
 
-###  2.4.3 Tela de criar requisições/requisições antigas
+<sub>Figura 15 - Tela de home page (requisitante)</sub>
 
-###  2.4.4 Tela de criar requisições
+![Screenshot protótipo tela inicial requisitante](/artefatos/assets/UX/Seleção_de_Projeto.png)
 
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp; A ideia é que o requisitante visualize todos os projetos que estão em andamento e para os quais ele tem permissão de fazer requisições. Para isso, criamos a seguinte tela, na qual é possível visualizar todos os projetos abertos, permitindo que ele realize suas solicitações de demanda.
+
+&emsp; Além disso, é possível visualizar informações do projeto, como, por exemplo, a família (que representa uma subclassificação dos projetos que pode ser criada), o número de testes já requisitados por todos os requisitantes e o tempo restante em que o projeto permanecerá aberto, para que ele possa solicitar todas as suas requisições dentro do prazo.
+
+###  2.4.2 Tela de home page/requisitante Aberta
+
+
+<div align="center">
+
+<sub>Figura 16 - Tela de home page (requisitante) aberta</sub>
+
+![Screenshot protótipo tela inicial requisitante com projeto aberto](/artefatos/assets/UX/Seleção_de_Projeto_Aberto.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp; Alinhada ao objetivo da tela apresentada anteriormente, esta nova tela é exibida após a interação do usuário com o dropdown de cada projeto listado. Nela, é apresentado um campo de descrição que fornece um briefing sobre o propósito do projeto, além de informações adicionais, que podem variar conforme o conteúdo definido pelo consolidador, sendo ele o responsável por indicar quais dados são relevantes para o requisitante, que é o usuário que terá acesso a visualização da tela em questão.
+
+###  2.4.3 Tela de requisições
+
+<div align="center">
+
+<sub>Figura 17 - Tela de requisições</sub>
+
+![Screenshot protótipo tela de requisições](/artefatos/assets/UX/Página_de_Requisições.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;Seguindo a estrutura determinada no wireframe, a tela de requisições pode ser formulada de modo a atender as necessidades do requisitante, permitindo uma maneira centralizada e eficiente de criar e enviar requisições. A tela é extremamente simples, exibindo uma grande lista com todas as requisições que o usuário fez para o projeto selecionado, cada uma com sua data de criação, nome do teste, especificações do veículo necessário para o teste, e a quantidade de dias úteis para a finalização do teste. Acima, o usuário possui acesso à uma barra de pesquisa, caso deseje procurar por algum teste em específico, assim como um botão para a criação de uma requisição. Observa-se que as requisições possuem uma seta para baixo, indicando que podem ser clicadas com função de drop-down.
+
+<div align="center">
+
+<sub>Figura 18 - Tela de requisições com requisição aberta</sub>
+
+![Screenshot protótipo tela de requisições com requisição aberta](/artefatos/assets/UX/Página_de_Requisições_Aberta.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;Ao clicar em uma requisição já existente (e o projeto ainda aceitar requisições), ela expande e permite que o usuário edite suas informações, possibilitando a alteração do teste, da especificação do veículo necessário, e a quantidade de dias úteis necessários. Além disso, há um botão para excluir a requisição, dando ao requisitante liberdade e controle sobre todas as requisições que já fez e que fará futuramente.
+
+###  2.4.4 Tela de criação de requisição
+
+<div align="center">
+
+<sub>Figura 19 - Tela de criação de requisição</sub>
+
+![Screenshot protótipo tela de requisições com pop-up de criação de requisição](/artefatos/assets/UX/Criar_Requisição.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;Interação com o botão de criar requisição traz uma janela pop-up acima do ambiente de trabalho, com caixas de dropdown para o preenchimento das informações da nova requisição. O objetivo é que a interface seja o mais simples suficiente, para garantir que o requisitante não enfrente obstáculos ao realizar essa tarefa, uma vez que ele terá de faze-la repetidas vezes. O usuário então seleciona o tipo de teste a ser realizado, o período de teste, a especificação do veículo, e possivelmente até a localização do teste. Inserindo as informações e clicando o botão "Criar" faz com que essa nova requisição seja exibida na lista das requisições, tanto para o requisitante quanto para o consolidador.
 
 ## Link de visualização 
 &emsp;Segue o link de visualização do Protótipo de Alta Fidelidade realizado do aplicativo Figma,interaja com ele e veja como o front-end deverá funcinar:
@@ -299,4 +366,11 @@
 [Link do Figma](https://www.figma.com/design/0yYKtn3YuFmIDZVy2IsJJZ/Golbolinha---Desenvolvimento-Front?node-id=108-2702&t=Uw7w5SOOgGWjMIoi-1)
 
 ## Conclusão 
+
+&emsp;O desenvolvimento do protótipo de alta fidelidade apresentado neste documento representa um passo fundamental para o alinhamento entre as necessidades dos usuários e as soluções propostas pela equipe do projeto. Através da representação visual detalhada das principais telas e fluxos, foi possível validar e refinar os requisitos levantados nas user stories, garantindo que tanto consolidadores quanto requisitantes tenham suas demandas atendidas de forma clara, intuitiva e eficiente.
+
+&emsp;O protótipo evidencia a preocupação com a experiência do usuário, priorizando a simplicidade na navegação, a centralização das informações relevantes. A separação clara entre as visões de consolidador e requisitante, bem como a inclusão de funcionalidades como exportação de dados, busca, edição e acompanhamento de projetos, reforça o compromisso com a usabilidade e a produtividade dos diferentes perfis de usuários.
+
+
+
 
