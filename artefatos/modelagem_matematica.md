@@ -306,9 +306,9 @@ Aqui mostra a relação da demanda ($d_i$) de um tipo de teste comparado com sua
 
 ### Qual o impacto de pequenas variações nos coeficientes da função objetivo sobre a solução ótima?
 
-  Em nosso modelo linear, as quantidades ótimas de veículos $y_i$ são determinadas exclusivamente pelas demandas individuais $D_i$ e pela capacidade $T$, de modo que pequenas variações nos custos unitários $c_i$ não alteram essas quantidades: continua valendo $y_i^* = D_i/T$. Já o custo total ótimo $Z^*$ varia de forma estritamente linear com cada $c_i$, obedecendo à relação $\frac{\partial Z^*}{\partial c_i} = y_i$ Assim, um acréscimo $\Delta c_i$ no custo do tipo $i$ eleva $Z^*$ em exatamente $y_i^* \times \Delta c_i$.
+  Em nosso modelo linear, as quantidades ótimas de veículos $y_i$ são determinadas exclusivamente pelas demandas individuais $D_i$ e pela capacidade $T$, de modo que pequenas variações nos custos unitários $c_i$ não alteram essas quantidades: continua valendo $y_i = D_i/T$. Já o custo total ótimo $Z$ varia de forma estritamente linear com cada $c_i$, obedecendo à relação $\frac{\partial Z}{\partial c_i} = y_i$ Assim, um acréscimo $\Delta c_i$ no custo do tipo $i$ eleva $Z$ em exatamente $y_i \times \Delta c_i$.
 
-  Por exemplo, suponha que $y_1^* = 2$ veículos do Tipo 1 e $c_1 = 100$. Se o custo unitário $c_1$ aumentar em 10 unidades ($\Delta c_1 = 10$), o impacto no custo total será $2 \times 10 = 20$ unidades monetárias. Esse impacto é mais significativo para os tipos de veículo mais utilizados (com $y_i^*$ mais alto), como V1 e V2, e quase desprezível para os usados apenas em pequena fração, como V3, V4 e V5.
+  Por exemplo, suponha que $y_1 = 2$ veículos do Tipo 1 e $c_1 = 100$. Se o custo unitário $c_1$ aumentar em 10 unidades ($\Delta c_1 = 10$), o impacto no custo total será $2 \times 10 = 20$ unidades monetárias. Esse impacto é mais significativo para os tipos de veículo mais utilizados (com $y_i$ mais alto), como V1 e V2, e quase desprezível para os usados apenas em pequena fração, como V3, V4 e V5.
 
   Dessa forma, o controle de custos deve se concentrar nos veículos de maior uso, pois são eles que mais influenciam o custo total da solução.
 
