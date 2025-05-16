@@ -15,7 +15,8 @@
 
 ### Dados Relevantes para a Modelagem
 
-  A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, através da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando restrições técnicas e operacionais do processo de testes.
+
+&nbsp;&nbsp;&nbsp;&nbsp; A modelagem matemática da sinergia entre testes tem como objetivo principal otimizar o uso dos recursos, especialmente veículos de teste, por meio da junção de testes compatíveis. Para isso, é necessário identificar e estruturar os dados disponíveis que impactam diretamente a possibilidade de sinergia, considerando as restrições técnicas e operacionais do processo de testes. Os dados analisados foram extraídos de uma planilha fornecida pelo parceiro do projeto.
 
 #### 2.1. Parâmetros eliminatórias
 ##### Colunas iniciais (1ª a 3ª colunas)
@@ -38,8 +39,10 @@
 
 - Essa igualdade é necessária para manter a consistência técnica entre os testes realizados conjuntamente.
 
-##### Colunas de I até M
-  Conjunto de parâmetros técnicos que devem estar iguais entre os testes.
+
+#####  Bloco Técnico de Agrupamento (9ª até 13ª coluna)
+&nbsp;&nbsp;&nbsp;&nbsp; Conjunto de parâmetros técnicos (Cilindrada, Modelo Motor, Potência, Câmbio, Emissões) que devem estar idênticos entre os testes para que exista possibilidade de sinergia.
+
 
 - A sinergia só é viável caso todas essas colunas apresentem os mesmos valores entre as linhas comparadas.
 
@@ -142,17 +145,19 @@ $$
 - Objetivo: Garantir que testes sejam atribuídos apenas aos veículos que possam realizá-los adequadamente, assegurando validade técnica dos testes realizados.
 
 #### Restrição 2 – Limitação de Tempo por Fase
-
-A soma do tempo em dias úteis dos testes atribuídos a cada veículo não deve exceder o limite máximo permitido por fase do projeto.
+&nbsp;&nbsp;&nbsp;&nbsp; A soma do tempo necessário (em dias úteis) para os testes atribuídos a cada veículo não deve ultrapassar o limite permitido para a fase em que esses testes serão realizados.
 
 $$
 \sum_{j} d_j x_{ij} \leq T,\quad \forall i
 $$
 
 ##### Explicação detalhada:
-- $T$: Tempo máximo permitido, em dias úteis, para a execução dos testes atribuídos a um veículo em uma fase específica do projeto.
-- $d_j$: Tempo em dias úteis necessário para executar o teste $j$.
-- Objetivo: Garantir que os veículos sejam alocados de maneira a não exceder os prazos definidos por fase, otimizando a distribuição dos testes. O período $T$ é variável conforme a fase específica do projeto, determinando quais testes podem ser alocados em cada veículo com base na restrição de tempo dessa fase.
+
+- **\(T\)**: Tempo máximo permitido, em dias úteis, para a execução dos testes atribuídos a um veículo em uma fase específica do projeto.
+- **\(d_j\)**: Tempo em dias úteis necessário para executar o teste \(j\).
+- **\(x_{ij}\)**: Variável binária indicando se o veículo do tipo \(i\) executa o teste \(j\) (1 se realiza, 0 se não).
+- **Observação**: O valor de \(T\) varia conforme a fase. Ou seja, a restrição considera implicitamente que há um valor diferente de \(T\) para cada fase do projeto.
+- **Objetivo**: Garantir que os veículos sejam alocados de maneira a não exceder os prazos definidos por fase, otimizando a distribuição dos testes. O período \(T\) é variável conforme a fase específica do projeto, determinando quais testes podem ser alocados em cada veículo com base na restrição de tempo dessa fase.
 
 ### Domínio das Variáveis
 
@@ -177,8 +182,8 @@ $$
   Somando os dias úteis, o total é de 90 dias, o que, inicialmente, está abaixo do dado fictício de 200 dias fornecido pelo parceiro na sexta-feira, 25/04/2025. Sendo assim, neste caso de sinergia de testes, seria necessário apenas um carro.
 
 <div align="center">
-<sub>Restrições matemáticas</sub>
-<img src="../assets/restricoes_filtradas.png" width="100%" >
+<sub>Figura X - Restrições matemáticas</sub>
+<img src="assets/matematica/restricoes_filtradas.png" width="100%" >
 <sup>Fonte: Conteúdo desenvolvido pelos autores</sup>
 </div>
 
