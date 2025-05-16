@@ -1,16 +1,16 @@
 ### Descrição do algoritmo implementado
 
-&emsp; Para a resolução desta versão simplificada do problema, optou-se inicialmente pela utilização de um algoritmo de busca local, principalmente devido à sua facilidade de implementação e à possibilidade de encontrar uma solução sub-ótima, que seja aproximada da ideal, que são as soluções ótimas.
+&emsp; Para a resolução desta versão simplificada do problema, optou-se inicialmente pela utilização de um algoritmo de busca local, principalmente devido à sua facilidade de implementação e à capacidade de encontrar soluções subótimas próximas da ideal.
 
-&emsp; Além disso, a busca local se mostra uma boa escolha para esse tipo de problema, pois permite encontrar soluções próximas do ótimo em espaços de busca grandes e complexos — como é o caso da alocação de testes em carros, considerando o limite de dias úteis. Como o objetivo é minimizar o número de carros utilizados, respeitando uma restrição rígida de até 200 dias por carro, o uso de métodos exatos se torna inviável com o aumento da quantidade de testes. Nesse contexto, a busca local é capaz de navegar de forma eficiente entre soluções viáveis, realizando pequenas alterações iterativas e progressivamente melhorando a solução.
+&emsp;  A busca local se mostra particularmente adequada para esse tipo de problema, pois permite encontrar boas soluções em espaços de busca grandes e complexos, como é o caso da alocação de testes em carros, considerando a restrição de até 200 dias úteis por carro. Como o objetivo é minimizar o número de veículos utilizados, e o uso de métodos exatos se torna inviável à medida que a quantidade de testes cresce, a busca local se destaca por navegar eficientemente entre soluções viáveis, realizando pequenas alterações iterativas que melhoram progressivamente a qualidade da solução.
 
-&emsp; Além disso, técnicas como Simulated Annealing introduzem aleatoriedade controlada, o que ajuda a escapar de soluções locais ruins e aumenta a chance de encontrar soluções melhores ao longo do tempo. Isso torna a abordagem flexível e adaptável a novas restrições ou ajustes, sendo uma boa primeira abordagem, principalmente porque nesse problema, equilíbrio entre qualidade da solução e tempo de execução é essencial.
+&emsp; Técnicas como o Simulated Annealing (SA) introduzem aleatoriedade controlada, o que ajuda a escapar de mínimos locais e aumenta a chance de alcançar soluções mais próximas do ótimo global. Isso torna a abordagem não apenas eficiente, mas também flexível e adaptável a novas restrições, sendo uma boa escolha inicial, especialmente quando se busca equilíbrio entre qualidade da solução e tempo de execução.
 
-&emsp; Esse algoritmo foi inspirado pelas abordagens clássicas do problema do empacotamento unidimensional (PEU), conforme discutido na literatura, especialmente nas soluções baseadas em modelos matemáticos e metaheurísticas, como o Simulated Annealing (SA). Embora a essência do problema seja semelhante, nossa aplicação difere em um ponto importante: enquanto o PEU tradicional trata de empacotamento de itens com pesos fracionários, a nossa abordagem se baseia exclusivamente em valores inteiros. Essa diferença reflete na modelagem, já que o detalhamento dos dados influencia tanto na formulação matemática quanto na estrutura de codificação.
+&emsp; O algoritmo desenvolvido foi inspirado nas abordagens clássicas do Problema de Empacotamento Unidimensional (PEU), conforme discutido na literatura, especialmente em soluções baseadas em modelos matemáticos e metaheurísticas como o SA. Embora a essência do problema seja semelhante, nossa aplicação difere em um aspecto importante: enquanto o PEU tradicional lida com pesos fracionários, nosso modelo opera exclusivamente com valores inteiros. Essa característica impacta diretamente a modelagem matemática e a estrutura de codificação, exigindo adaptações específicas.
 
-&emsp;  A utilização do PEU como base é um ponto importante, pois o problema apresenta desafios de otimização combinatória próximos ao abordado, sendo igualmente classificado como NP-difícil. As estratégias de modelagem utilizadas na resolução do PEU serviram como ponto de partida para a definição de variáveis, restrições e a função objetivo implementada. Especificamente, a ideia de minimizar o número de subconjuntos respeitando uma capacidade máxima foi aproveitada diretamente, ajustando somente para o contexto inteiro da nossa aplicação.
+&emsp;   A escolha do PEU como base foi estratégica, uma vez que ambos os problemas compartilham desafios típicos de otimização combinatória e são classificados como NP-difíceis. As estratégias de modelagem empregadas no PEU serviram como ponto de partida para a definição das variáveis, restrições e função objetivo da nossa implementação. Especificamente, aproveitou-se a ideia de minimizar o número de subconjuntos respeitando uma capacidade máxima, ajustando-a ao contexto discreto da aplicação.
 
-&emsp; Outro ponto, é que as abordagens de codificação propostas para o PEU, como a heurística First Fit Decreasing (FFD) combinada ao Simulated Annealing, também foram analisadas para a possível implementação do nosso algoritmo. Sendo assim, ao alinhar essa heurística com a metaheurística, o objetivo é, primeiramente, utilizar o FFD para obter uma boa solução inicial de forma rápida. Em seguida, aplicarmos o SA para tentar refinar essa solução, buscando melhorias e, o mais importante, evitando ficar preso em soluções subótimas, que é justamente uma das principais limitações da busca local, ao encontrar uma solução ruim e não conseguir sair dela.
+&emsp;  Por fim, abordagens heurísticas como o First Fit Decreasing (FFD), amplamente utilizadas no PEU, foram combinadas com o SA para a construção do nosso algoritmo. O FFD é empregado inicialmente para gerar uma boa solução de forma rápida, que depois é refinada por meio do SA, buscando melhorias adicionais e, principalmente, evitando que o algoritmo fique preso em soluções subótimas, uma das limitações clássicas da busca local.
 
 ### Testes do algoritmo
 
@@ -40,14 +40,23 @@
    ```
 
 **Para executar o algoritmo:**  
-1. Navegue até a pasta `apps/algoritmo_v0`:
+
+1. Baixe a base de dados (arquivo .csv) disponível apenas para usuários do email Inteli, através do link:  
+   https://drive.google.com/file/d/1ZtDpZd1BST2YEFZg29-75R_kVGNa9yUD/view?usp=sharing
+
+2. Coloque o arquivo .csv baixado na pasta `dados` dentro do projeto.
+
+3. Navegue até a pasta do algoritmo:
+
    ```
    cd apps/algoritmo_v0
    ```
-2. Execute o código principal do algoritmo:
+   
+4. Execute o código principal do algoritmo:
    ```
    python algoritmo_v0.py
    ```
+5. Após a execução do algoritmo, será gerado um arquivo .txt dentro da pasta dados.
 
 
 
