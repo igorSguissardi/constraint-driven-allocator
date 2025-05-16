@@ -128,8 +128,15 @@ $$
 $$
 
 ##### Explicação detalhada:
-- $y_i$: Variável que representa a quantidade de veículos do tipo $i$ utilizados.
-- Objetivo: Reduzir o número de veículos empregados, gerando economia operacional e otimizando o uso dos recursos disponíveis.
+
+- **$y_i$**: Variável que representa a quantidade de veículos do tipo $i$ utilizados.
+- **Objetivo**: Reduzir o número de veículos empregados, gerando economia operacional e otimizando o uso dos recursos disponíveis.
+
+
+### Restrições do Modelo
+
+A seguir estão detalhadas as restrições que garantem que o modelo respeite as condições técnicas e operacionais definidas.
+
 
 #### Restrição 1 – Compatibilidade Técnica dos Veículos
 
@@ -140,12 +147,17 @@ x_{ij} \leq a_{ij},\quad \forall i,j
 $$
 
 ##### Explicação detalhada:
+
 - $x_{ij}$: Variável binária indicando se o veículo do tipo $i$ executa o teste $j$ (1 se realiza, 0 se não).
 - $a_{ij}$: Matriz binária de compatibilidade, assumindo valor 1 caso o veículo $i$ seja compatível com o teste $j$, e 0 caso contrário.
 - Objetivo: Garantir que testes sejam atribuídos apenas aos veículos que possam realizá-los adequadamente, assegurando validade técnica dos testes realizados.
 
+
 #### Restrição 2 – Limitação de Tempo por Fase
 &nbsp;&nbsp;&nbsp;&nbsp; A soma do tempo necessário (em dias úteis) para os testes atribuídos a cada veículo não deve ultrapassar o limite permitido para a fase em que esses testes serão realizados.
+
+
+A soma do tempo em dias úteis dos testes atribuídos a cada veículo não deve exceder o limite máximo permitido por fase do projeto.
 
 $$
 \sum_{j} d_j x_{ij} \leq T,\quad \forall i
@@ -166,6 +178,7 @@ Define-se o domínio das variáveis empregadas no modelo:
 $$
 y_i \in \mathbb{Z}_{\geq 0},\quad x_{ij} \in \{0,1\}
 $$
+
 
 ##### Explicação detalhada:
 - $y_i$: Variável inteira não-negativa representando a quantidade de veículos do tipo $i$.
