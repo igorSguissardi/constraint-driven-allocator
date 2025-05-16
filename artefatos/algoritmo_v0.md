@@ -54,6 +54,7 @@
    ```
    python algoritmo_v0.py
    ```
+5. Após a execução do algoritmo, será gerado um arquivo .txt dentro da pasta dados.
 
 
 
