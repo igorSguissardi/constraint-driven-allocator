@@ -85,6 +85,10 @@
   gap: 1rem;
 }
 
+.cardRowText {
+  color: black;
+}
+
 .statusError {
   width: 16px;
   height: 16px;
