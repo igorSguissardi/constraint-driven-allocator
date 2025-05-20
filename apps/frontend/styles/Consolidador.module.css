@@ -1,0 +1,105 @@
+.wrapper {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 60px 1fr;
+  height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo, .user {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background: #f0f2f7;
+  padding: 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.sidebar .active {
+  font-weight: bold;
+}
+
+.main {
+  grid-area: main;
+  background: #001f4d;
+  padding: 1.5rem;
+  color: #fff;
+  overflow-y: auto;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.newBtn {
+  background: #3366cc;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  background: #f5f9ff;
+  padding: 0.75rem;
+  border-radius: 4px;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.statusError {
+  width: 16px;
+  height: 16px;
+  background: red;
+  border-radius: 50%;
+}
+
+.statusOk {
+  width: 16px;
+  height: 16px;
+  background: green;
+  border-radius: 50%;
+}
+
+.expand {
+  margin-left: auto;
+  cursor: pointer;
+}
