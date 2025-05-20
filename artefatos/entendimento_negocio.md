@@ -268,3 +268,64 @@
     Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.  
     
     Diferencial competitivo: a interface foi desenhada com base em feedbacks diretos dos usuários finais, garantindo alinhamento funcional com os fluxos reais da engenharia da empresa.
+
+### <a name="c4"></a>4. Análise financeira do projeto
+
+&emsp;A análise financeira do projeto tem como objetivo final agregar valor ao projeto produzido, ao calcular o Return on Investment (ROI). O ROI é calculado subtraindo-se o retorno gerado pelo projeto do investimento necessário, e dividindo-se esse resultado pelo investimento, chegando assim a uma porcentagem final. Esse processo pode ser dividido em três passos: definição de valores, aplicação da fórmula e análise dos resultados.
+
+#### 4.1 Definição de valores
+
+&emsp;Dentro da fórmula temos duas variáveis principais: Investimento e Retorno. Ambos requerem estimativas específicas para que o cálculo do ROI reflita a realidade do projeto.
+
+#### 4.1.1 Investimento
+
+&emsp;Durante os encontros com o parceiro, não foi fornecido um valor específico de investimento. No entanto, é possível fazer uma aproximação, considerando:
+
+- Equipe de 6 pessoas
+
+- 2 horas por dia durante 50 dias = 100 horas por pessoa
+
+- Custo médio de R$ 80,00/hora por desenvolvedor freelancer (Fonte: [Glassdoor/Freelancer.com])
+
+Investimento em pessoal:
+- 6 pessoas × 100 horas × R$ 80,00/hora = R$ 48.000,00
+
+Custos adicionais estimados:
+
+- Servidores e infraestrutura (cloud, rede, banco de dados): R$ 1.500,00
+
+-Licenças de software e ferramentas (Ex: Office 365, ferramentas de BI, versionamento): R$ 1.000,00
+
+- Testes e garantia da qualidade (QA): R$ 2.000,00
+
+Investimento total aproximado:
+- R$ 48.000,00 (pessoal) + R$ 4.500,00 (infraestrutura e QA) = R$ 52.500,00
+
+#### 4.1.2 Retorno
+
+&emsp;O retorno do projeto é baseado na economia gerada pela redução do número de veículos necessários para testes, especialmente os de alto custo.
+
+&emsp;A alocação manual realizada pelo parceiro resultava, no melhor cenário, em 393 carros/características, enquanto o modelo desenvolvido pelo grupo conseguiu otimizar esse número para 375 carros/características, uma redução de 18 unidades. Em comparação com o pior cenário (sem otimização), a redução chega a 290 unidades.
+
+Para estimar o retorno, consideramos que:
+
+* 24% dos testes são em veículos protótipos, os quais custam em média R\$ 200.000,00 por unidade
+* Os demais 76% são veículos de pré-fase, com custo estimado em R\$ 50.000,00 por unidade
+
+Aplicando essa proporção sobre os 375 veículos otimizados, temos:
+
+* Protótipos: 24% de 375 ≈ 90 veículos
+* Pré-fase: 76% de 375 ≈ 285 veículos
+
+Agora, comparando com o cenário anterior (393 veículos):
+
+* Protótipos evitados: 24% de 18 ≈ 4 veículos
+* Pré-fase evitados: 76% de 18 ≈ 14 veículos
+
+**Economia estimada:**
+
+* Protótipos: 4 × R\$ 200.000,00 = **R\$ 800.000,00**
+* Pré-fase: 14 × R\$ 50.000,00 = **R\$ 700.000,00**
+
+**Retorno total estimado:**
+R\$ 1.500.000,00
