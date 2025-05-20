@@ -40,15 +40,15 @@ export default function Consolidador() {
           {[1, 2].map((_, idx) => (
             <div key={idx} className={styles.card}>
               <div className={styles.cardRow}>
-                <span>01/01/2026</span>
+                <div className={styles.cardRowText}>01/01/2026</div>
                 <Image src="/alemanha.png" alt="DE" width={24} height={16} />
-                <span>ID: 23</span>
-                <span>Projeto XX</span>
-                <span>Família <strong>VW222/2</strong></span>
-                <span>Testes já requisitados: <strong>144</strong></span>
+                <div className={styles.cardRowText}>ID: 23</div>
+                <div className={styles.cardRowText}>Projeto XX</div>
+                <div className={styles.cardRowText}>Família <strong>VW222/2</strong></div>
+                <div className={styles.cardRowText}>Testes já requisitados: <strong>144</strong></div>
                 {/* Indicador de status */}
                 <div className={idx === 0 ? styles.statusError : styles.statusOk} />
-                <span>Tempo restante: <strong>20 dias</strong></span>
+                <div className={styles.cardRowText}>Tempo restante: <strong>20 dias</strong></div>
                 <div className={styles.expand}>&#x25BE;</div>
               </div>
             </div>
