@@ -285,7 +285,7 @@
 
 - 2 horas por dia durante 50 dias = 100 horas por pessoa
 
-- Custo médio de R$ 80,00/hora por desenvolvedor freelancer (Fonte: [Glassdoor/Freelancer.com])
+- Custo médio de R$ 80,00/hora por desenvolvedor freelancer
 
 Investimento em pessoal:
 - 6 pessoas × 100 horas × R$ 80,00/hora = R$ 48.000,00
@@ -329,3 +329,50 @@ Agora, comparando com o cenário anterior (393 veículos):
 
 **Retorno total estimado:**
 R\$ 1.500.000,00
+
+---
+
+#### 4.2 Aplicação da fórmula
+
+Agora, com os valores de Investimento e Retorno definidos, é possível seguir para o segundo passo: a aplicação da fórmula do ROI.
+
+A fórmula do *Return on Investment* é dada por:
+
+$$
+\text{ROI (\%)} = \left( \frac{\text{Retorno} - \text{Investimento}}{\text{Investimento}} \right) \times 100
+$$
+
+Substituindo pelos valores estimados:
+
+* **Retorno:** R\$ 1.500.000,00
+* **Investimento:** R\$ 52.500,00
+
+$$
+\text{ROI (\%)} = \left( \frac{1.500.000 - 52.500}{52.500} \right) \times 100
+$$
+
+$$
+\text{ROI (\%)} = \left( \frac{1.447.500}{52.500} \right) \times 100
+$$
+
+$$
+\text{ROI (\%)} \approx 27,57 \times 100 = 2.757\%
+$$
+
+#### Resultado final:
+
+O ROI estimado do projeto é de aproximadamente 2.757%, o que indica um retorno extremamente elevado sobre o valor investido.
+
+#### 4.3 Análise dos Resultados
+
+O terceiro passo da análise de ROI consiste na interpretação crítica do valor obtido. O cálculo realizado indica um ROI estimado de 2.757%, um valor bastante elevado.
+
+Esse número pode ser influenciado por dois fatores principais:
+
+Subestimação do investimento:O valor de R$ 52.500,00 foi estimado com base em uma carga horária limitada (100h por pessoa) e uma taxa de R$ 80,00/h, além de custos moderados para infraestrutura e QA. Caso haja custos ocultos ou esforços adicionais (por exemplo, integração com sistemas internos da empresa, manutenção futura ou envolvimento de mais especialistas), o investimento real pode ser mais alto.
+
+Superestimação do retorno:O retorno foi baseado em valores fictícios fornecidos pelo parceiro, considerando que um veículo protótipo custa R$ 200.000,00 e um de pré-fase R$ 50.000,00. Embora plausíveis, esses números não foram validados com dados contábeis reais. Além disso, a estimativa de economia se baseia em uma redução de apenas 18 veículos inicialmente — ou seja, o retorno imediato depende diretamente da acurácia dessas suposições.
+
+No entanto, mesmo que esses valores estejam parcialmente superestimados, o potencial econômico do projeto permanece evidente. A natureza do problema — redução de redundância e melhor aproveitamento de recursos físicos extremamente caros — sugere que os ganhos podem se acumular com o tempo.
+
+Ou seja, mesmo que o ROI real seja inferior ao estimado, o impacto de evitar a produção desnecessária de veículos de teste se multiplicaria a cada ciclo de planejamento e alocação, gerando economias contínuas. Isso torna o projeto muito lucrativo no curto e médio prazo, com grande potencial de escalabilidade para outras áreas da empresa.
