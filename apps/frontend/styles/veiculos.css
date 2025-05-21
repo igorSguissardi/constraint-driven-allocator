@@ -4,13 +4,11 @@
 *::after {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     font-family: Inter, sans-serif;
     background-color: #f0f2f5;
 }
-
 /* Content container */
 .content {
     display: flex;
@@ -22,7 +20,6 @@ body {
     min-width: 300px;
     margin: 0 auto;
 }
-
 /* Title */
 .title {
     display: flex;
@@ -30,7 +27,6 @@ body {
     align-items: center;
     gap: 10px;
     align-self: stretch;
-
     font-feature-settings: 'calt' off;
     font-size: 20px;
     font-style: normal;
@@ -38,19 +34,31 @@ body {
     line-height: 24px;
     letter-spacing: -0.2px;
 }
-
 /* Workspace box */
 .workspace {
     display: flex;
-    max-width: 1120px;
     flex-direction: column;
     align-items: flex-start;
     flex: 1 0 0;
     align-self: stretch;
     border-radius: 9px;
     background: #001E50;
+    /* Removed max-width constraint here */
 }
-
+.double-workspace {
+    display: flex;
+    justify-content: space-between; /* Changed from center to space-between */
+    align-items: stretch; /* Changed from center to stretch */
+    gap: 10px;
+    align-self: stretch;
+    width: 100%; /* Ensure it takes full width */
+}
+.double-workspace > .workspace {
+    flex: 1; /* Default flex value */
+}
+.double-workspace > .workspace:first-child {
+    flex: 2; /* First workspace takes 2/3 of the space */
+}
 /* List collection container */
 .listcollection {
     display: flex;
@@ -60,7 +68,6 @@ body {
     flex: 1 0 0;
     align-self: stretch;
 }
-
 .top {
     display: flex;
     height: 73px;
@@ -70,7 +77,6 @@ body {
     gap: 10px;
     align-self: stretch;
 }
-
 /* List itself */
 .list {
     display: flex;
@@ -79,16 +85,15 @@ body {
     gap: 10px;
     flex: 1 0 0;
     align-self: stretch;
-    max-height: 500;
+    max-height: 500px; /* Added 'px' unit that was missing */
     overflow-y: auto;
     scrollbar-color: #3E69BF #001E50;
     scrollbar-width: thin;
 }
-
 /* Each request item */
 .req {
     display: flex;
-    min-height: 70px; 
+    min-height: 70px;
     padding: 4px 10px;
     align-items: center;
     gap: 10px;
@@ -97,10 +102,10 @@ body {
     background: #FFF;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
-
 button {
     display: flex;
-    width: 581px;
+    max-width: 581px; /* Changed from fixed width to max-width */
+    width: 100%; /* Make it responsive */
     height: 30px;
     padding: 4px 27px;
     justify-content: center;

@@ -2,6 +2,8 @@ import Head from 'next/head';
 import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
+import ListContainer, { DoubleListContainer } from '../components/listcontainer';
+
 
 export default function Home() {
   const [year, setYear] = useState('');
@@ -13,26 +15,13 @@ export default function Home() {
   return (
 <Layout>
 <body>
-  <main class="content">
-    <div class="title">Projeto 1</div>
-    <section class="workspace">
-    <div class="top"><button>Click Me</button></div>
-      <div class="listcollection">
-        <div class="list">
-          <li class="req">Item One</li>
-          <li class="req">Item Two</li>
-          <li class="req">Item Three</li>
-          <li class="req">Item Four</li>
-          <li class="req">Item Four</li>
-          <li class="req">Item Four</li>
-          <li class="req">Item Four</li>
-          <li class="req">Item Four</li>
-          <li class="req">Item Four</li>
-          <li class="req">Item Four</li>
-        </div>
-      </div>
-    </section>
-  </main>
+  <DoubleListContainer title="Projeto 1" onButtonClick={() => alert('Button clicked!')}>
+          <div className="list">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <li className="req" key={i}>Item {i + 1}</li>
+            ))}
+          </div>
+  </DoubleListContainer>
 </body>
 
 </Layout>
