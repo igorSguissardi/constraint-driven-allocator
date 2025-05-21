@@ -1,0 +1,174 @@
+/* ────────────────────────────────────────────────────────────────
+   Veiculo.module.css – estilos modulares para a página de Veículo
+   © 2025 – ajustado para Next.js (CSS Modules)
+   ----------------------------------------------------------------
+   Como usar:  import styles from "./Veiculo.module.css";
+               <div className={styles.layout}>...</div>
+   ----------------------------------------------------------------*/
+
+/* ====== Layout principal ====== */
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+/* ====== Sidebar ====== */
+.sidebar {
+  width: 14rem;               /* 224 px */
+  background: #F5F7FA;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebarLogo {
+  height: 5rem;               /* 80 px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav {
+  padding: 1.5rem 1rem;       /* 24 px 16 px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;                /* 8 px */
+}
+
+.navLink {
+  color: #475569;             /* slate-600 */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.navLink:hover,
+.navLink--active {
+  color: #1d4ed8;             /* blue-700 */
+}
+
+.sidebarFooter {
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;        /* text-sm */
+  color: #9ca3af;             /* gray-400 */
+}
+
+/* ====== Conteúdo principal ====== */
+.main {
+  flex: 1;
+  padding: 2rem;              /* 32 px */
+  overflow-y: auto;
+  background: #fff;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;      /* 24 px */
+}
+
+.backButton {
+  padding: 0.25rem 0.75rem;   /* 4 px 12 px */
+  border-radius: 0.375rem;    /* rounded */
+  background: #e5e7eb;        /* gray-200 */
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.backButton:hover {
+  background: #d1d5db;        /* gray-300 */
+}
+
+.avatar {
+  height: 2rem;               /* 32 px */
+  width: 2rem;
+  border-radius: 9999px;      /* rounded-full */
+  object-fit: cover;
+}
+
+/* ====== Painel do Veículo ====== */
+.vehiclePanel {
+  background: #001f52;        /* azul VW */
+  color: #fff;
+  padding: 2.5rem;            /* 40 px */
+  border-radius: 0.5rem;      /* rounded-lg */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.carIcon {
+  font-size: 7.5rem;          /* ~120 px */
+  margin-right: 2.5rem;       /* 40 px */
+  user-select: none;
+}
+
+.vehicleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;               /* 4 px */
+  font-size: 0.875rem;        /* text-sm */
+}
+
+.vehicleTitle {
+  font-size: 1.5rem;          /* text-2xl */
+  font-weight: 600;
+  margin-bottom: 0.5rem;      /* 8 px */
+}
+
+/* ====== Tabela de Requisições ====== */
+.reqTable {
+  margin-top: 2rem;           /* 32 px */
+  max-height: 15rem;          /* 240 px */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;                /* 8 px */
+}
+
+.reqRow {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #001f52;
+  padding: 0.5rem 1rem;       /* 8 px 16 px */
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.reqCell {
+  padding-left: 1rem;         /* 16 px */
+  border-left: 1px solid #e5e7eb;
+  flex: 1;
+}
+
+.reqCell:first-child {
+  border-left: none;
+  padding-left: 0;
+  max-width: 6rem;            /* ID col */
+  font-weight: 600;
+}
+
+.detachButton {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ea580c;        /* orange-600 */
+  color: #fff;
+  padding: 0.25rem 0.75rem;   /* 4 px 12 px */
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.detachButton:hover {
+  background: #c2410c;        /* orange-700 */
+}
