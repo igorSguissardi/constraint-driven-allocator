@@ -1,15 +1,127 @@
-.container{
-    width: 100%;
+/* Apply border-box to all elements */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background-color: #f0f2f5;
+}
+
+/* Content container */
+.content {
     display: flex;
     flex-direction: column;
-    margin: 150px 150px
+    align-items: center;
+    padding: 50px 30px 10px 30px;
+    gap: 10px;
+    max-width: 1120px;
+    min-width: 300px;
+    margin: 0 auto;
 }
-/* lembre sobre o que o Yanomã falou do max width limitar o width total, e sobre como estou com pading e margin, estou diplicando  
-os dois*/
-.quadradoAzul{
-    width: 100%;
-    height: 200px; /* Adicione uma altura */
-    width: 200px;
-    background-color: #001E50;
-    
+
+/* Title */
+.title {
+    display: flex;
+    max-width: 1120px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+
+    font-feature-settings: 'calt' off;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+}
+
+/* Workspace box */
+.workspace {
+    display: flex;
+    max-width: 1120px;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 9px;
+    background: #001E50;
+}
+
+/* List collection container */
+.listcollection {
+    display: flex;
+    padding: 0px 10px 10px 20px;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+
+.top {
+    display: flex;
+    height: 73px;
+    max-width: 230px;
+    padding: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+
+.top input[type=text] {
+    display: flex;
+    height: 30px;
+    padding: 4px 10px;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+}
+
+/* List itself */
+.list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+    max-height: 500;
+    overflow-y: auto;
+    scrollbar-color: #3E69BF #001E50;
+    scrollbar-width: thin;
+}
+
+/* Each request item */
+.req {
+    display: flex;
+    min-height: 70px; 
+    padding: 4px 10px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 5px;
+    background: #FFF;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+button {
+    display: flex;
+    width: 581px;
+    height: 30px;
+    padding: 4px 27px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    background: var(--cor2, #3E69BF);
+    color: white;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
 }
