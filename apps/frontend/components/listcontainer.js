@@ -1,7 +1,9 @@
+import { TestDrag } from "./CardReq";
+
 // components/ListContainer.js
 export default function ListContainer({ title, children, onButtonClick, buttonLabel = "Click Me" }) {
   return (
-    <main className="content">
+    <div className="content">
       <div className="title">{title}</div>
       <section className="workspace">
         <div className="top">
@@ -11,13 +13,13 @@ export default function ListContainer({ title, children, onButtonClick, buttonLa
           {children}
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 
 export function DoubleListContainer({ title, children, onButtonClick, buttonLabel = "Click Me" }) {
   return (
-    <main className="content">
+    <div className="content">
       <div className="title">{title}</div>
       <div className="double-workspace">
         <section className="workspace">
@@ -33,10 +35,13 @@ export function DoubleListContainer({ title, children, onButtonClick, buttonLabe
             Testes sem Veículos
           </div>
           <div className="listcollection">
-            {children}
+            <div className="list">
+              <TestDrag></TestDrag>
+              <TestDrag></TestDrag>
+            </div>
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
