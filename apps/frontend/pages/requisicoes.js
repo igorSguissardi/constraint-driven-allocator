@@ -3,6 +3,7 @@ import styles from "../styles/PaginaRequisicoes.css";
 import { useState, useEffect } from "react";
 import Layout from "./layout";
 import SearchBar from "../components/searchBar";
+import CardProjetos from "../pages/componentes/card_projetos"
 // Depois adicionar a página em css
 
 export default function PaginaRequisicoes() {
@@ -19,12 +20,15 @@ export default function PaginaRequisicoes() {
           <div class="title">Projeto 1</div>
           <section class="workspace">
             <div class="top">
-              <SearchBar placeholder="Buscar requisições"/>
-              <button>Click Me</button>
+              <div class="topnav">
+                <input type="text" placeholder="Buscar..."></input>
+              </div>
+              <button>Adicionar Requisição</button>
             </div>
             <div class="listcollection">
               <div class="list">
-                <li class="req">Item One</li>
+
+                <CardProjetos></CardProjetos>
                 <li class="req">Item Two</li>
                 <li class="req">Item Three</li>
                 <li class="req">Item Four</li>
