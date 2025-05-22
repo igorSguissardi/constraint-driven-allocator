@@ -13,6 +13,7 @@ const app_service_1 = require("./app.service");
 const typeorm_1 = require("@nestjs/typeorm");
 const config_1 = require("@nestjs/config");
 const users_module_1 = require("./modules/users.module");
+const auth_module_1 = require("./modules/auth.module");
 const Users_1 = require("./models/entities/Users");
 const Displacements_1 = require("./models/entities/Displacements");
 const Emissions_1 = require("./models/entities/Emissions");
@@ -72,6 +73,7 @@ exports.AppModule = AppModule = __decorate([
                 },
             }),
             users_module_1.UsersModule,
+            auth_module_1.AuthModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

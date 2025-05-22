@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { UsersService } from '../service/users';
 
 @Controller('api/users')
@@ -9,5 +9,13 @@ export class UsersController {
   @Get()
   async findAll() {
     return this.usersService.findAll();
+  }
+
+  @Post()
+  async create(@Body() body: { name?: string; email: string; password: string; role?: number; requestArea?: any }) {
+    return this.usersService.create({
+      ...body,
+      createdAt: new Date(),
+    });
   }
 }
