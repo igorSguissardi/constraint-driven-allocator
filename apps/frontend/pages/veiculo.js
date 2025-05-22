@@ -1,13 +1,15 @@
 import Image from 'next/image';
 import styles from '../styles/Veiculo.module.css';
+import Layout from './layout';
 import CardVeiculo from './componentes/cardVeiculo';
 
 export default function Veiculo() {
     return (
-        <>
+        <Layout>
             {/* Layout principal */}
             {/* ─────────── Conteúdo */}
             <main className={styles.main}>
+                
                 {/* Top bar */}
                 <div className={styles.topBar}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#475569', fontWeight: 500, fontFamily: 'Inter', fontSize: '1.5rem' }}>
@@ -53,6 +55,6 @@ export default function Veiculo() {
                     </div>
                 </div>
             </main>
-        </>
+        </Layout>
     );
 }
