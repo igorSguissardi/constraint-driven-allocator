@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './modules/users.module';
+import { AuthModule } from './modules/auth.module';
 import { Users } from './models/entities/Users';
 import { Displacements } from './models/entities/Displacements';
 import { Emissions } from './models/entities/Emissions';
@@ -60,6 +61,7 @@ import { ProjectsPowers } from './models/entities/ProjectsPowers';
       },
     }),
     UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
