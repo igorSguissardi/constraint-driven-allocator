@@ -3,6 +3,8 @@ import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from '../components/listcontainer';
+import CardProjetos from './componentes/card_projetos';
+import CardReq from '../components/CardReq';
 
 
 export default function Home() {
@@ -14,11 +16,11 @@ export default function Home() {
 
   return (
 <Layout>
-<body>
+  <body>
   <DoubleListContainer title="Projeto 1" onButtonClick={() => alert('Button clicked!')}>
           <div className="list">
             {Array.from({ length: 10 }).map((_, i) => (
-              <li className="req" key={i}>Item {i + 1}</li>
+              <CardReq></CardReq>
             ))}
           </div>
   </DoubleListContainer>

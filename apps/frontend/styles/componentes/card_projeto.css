@@ -1,3 +1,10 @@
+/* Apply border-box to all elements */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 .card {
   width: 90%;
   background: #fff;
