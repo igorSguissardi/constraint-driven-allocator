@@ -11,24 +11,6 @@
   display: flex;
   height: 100vh;
   overflow: hidden;
-  font-family: system-ui, sans-serif;
-}
-
-/* ====== Sidebar ====== */
-.sidebar {
-  width: 14rem;               /* 224 px */
-  background: #F5F7FA;
-  border-right: 1px solid #e5e7eb;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.sidebarLogo {
-  height: 5rem;               /* 80 px */
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .nav {
@@ -71,7 +53,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;      /* 24 px */
+  margin-bottom: .5rem;      /* 24 px */
 }
 
 .backButton {
@@ -87,18 +69,13 @@
   background: #d1d5db;        /* gray-300 */
 }
 
-.avatar {
-  height: 2rem;               /* 32 px */
-  width: 2rem;
-  border-radius: 9999px;      /* rounded-full */
-  object-fit: cover;
-}
-
 /* ====== Painel do Veículo ====== */
 .vehiclePanel {
   background: #001f52;        /* azul VW */
   color: #fff;
-  padding: 2.5rem;            /* 40 px */
+  padding-left: 3.5rem;
+  padding-bottom: 3.5rem;
+  padding-top: 1.5rem;           /* 40 px */
   border-radius: 0.5rem;      /* rounded-lg */
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
@@ -112,14 +89,8 @@
 .vehicleInfo {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;               /* 4 px */
+  gap: 0;               /* 4 px */
   font-size: 0.875rem;        /* text-sm */
-}
-
-.vehicleTitle {
-  font-size: 1.5rem;          /* text-2xl */
-  font-weight: 600;
-  margin-bottom: 0.5rem;      /* 8 px */
 }
 
 /* ====== Tabela de Requisições ====== */
