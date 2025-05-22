@@ -1,0 +1,13 @@
+[
+  {
+    "name": "default",
+    "type": "postgres",
+    "host": "dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com",
+    "port": 5432,
+    "username": "db_volks_project_user",
+    "password": "BFIGQf2MT5FT5hxxafLhm5b31XNqK0SJ",
+    "database": "",
+    "synchronize": false,
+    "entities": ["entities/*.js"]
+  }
+]
