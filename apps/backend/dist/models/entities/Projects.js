@@ -23,7 +23,8 @@ let Projects = class Projects {
     id;
     name;
     model;
-    investigationTime;
+    startInvestigationTime;
+    endInvestigationTime;
     phasesTime;
     status;
     local;
@@ -52,9 +53,13 @@ __decorate([
     __metadata("design:type", Object)
 ], Projects.prototype, "model", void 0);
 __decorate([
-    (0, typeorm_1.Column)("character varying", { name: "investigation_time", nullable: true }),
+    (0, typeorm_1.Column)("timestamp without time zone", { name: "start_investigation_time", nullable: true }),
     __metadata("design:type", Object)
-], Projects.prototype, "investigationTime", void 0);
+], Projects.prototype, "startInvestigationTime", void 0);
+__decorate([
+    (0, typeorm_1.Column)("timestamp without time zone", { name: "end_investigation_time", nullable: true }),
+    __metadata("design:type", Object)
+], Projects.prototype, "endInvestigationTime", void 0);
 __decorate([
     (0, typeorm_1.Column)("character varying", { name: "phases_time", nullable: true }),
     __metadata("design:type", Object)
