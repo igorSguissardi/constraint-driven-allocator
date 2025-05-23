@@ -14,6 +14,9 @@ const auth_service_1 = require("../service/auth.service");
 const users_1 = require("../service/users");
 const typeorm_1 = require("@nestjs/typeorm");
 const Users_1 = require("../models/entities/Users");
+const protected_1 = require("../controller/protected");
+const jwt_auth_guard_1 = require("./jwt-auth.guard");
+const auth_service_2 = require("./auth.service");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
@@ -26,8 +29,8 @@ exports.AuthModule = AuthModule = __decorate([
             }),
             typeorm_1.TypeOrmModule.forFeature([Users_1.Users]),
         ],
-        controllers: [auth_1.AuthController],
-        providers: [auth_service_1.AuthService, users_1.UsersService],
+        controllers: [auth_1.AuthController, protected_1.ProtectedController],
+        providers: [auth_service_1.AuthService, users_1.UsersService, jwt_auth_guard_1.JwtAuthGuard, auth_service_2.JwtStrategy],
         exports: [auth_service_1.AuthService],
     })
 ], AuthModule);
