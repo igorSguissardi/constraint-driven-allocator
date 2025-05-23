@@ -1,0 +1,60 @@
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Displacements } from '../models/entities/Displacements';
+import { CreateDisplacementDto, UpdateDisplacementDto } from '../dto/displacement.dto';
+
+@Injectable()
+export class DisplacementsService {
+  constructor(
+    @InjectRepository(Displacements)
+    private readonly displacementsRepository: Repository<Displacements>,
+  ) {}
+
+  findAll(): Promise<Displacements[]> {
+    return this.displacementsRepository.find();
+  }
+
+  async findById(id: number): Promise<Displacements> {
+    const displacement = await this.displacementsRepository.findOne({
+      where: { id },
+      relations: ['cars', 'user', 'projectsDisplacements', 'requests'],
+    });
+    
+    if (!displacement) {
+      throw new NotFoundException(`Displacement with ID ${id} not found`);
+    }
+    
+    return displacement;
+  }
+
+  async create(displacementDto: CreateDisplacementDto): Promise<Displacements> {
+    if (!displacementDto.name) {
+      throw new BadRequestException('O nome do deslocamento é obrigatório');
+    }
+    
+    const newDisplacement = this.displacementsRepository.create({
+      ...displacementDto,
+      status: displacementDto.status ?? true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+    return this.displacementsRepository.save(newDisplacement);
+  }
+
+  async update(id: number, displacementDto: UpdateDisplacementDto): Promise<Displacements> {
+    await this.findById(id);
+    await this.displacementsRepository.update(id, {
+      ...displacementDto,
+      updatedAt: new Date(),
+    });
+    return this.findById(id);
+  }
+
+  async delete(id: number): Promise<void> {
+    const result = await this.displacementsRepository.delete(id);
+    if (result.affected === 0) {
+      throw new NotFoundException(`Displacement with ID ${id} not found`);
+    }
+  }
+}

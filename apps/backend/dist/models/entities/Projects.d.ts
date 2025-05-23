@@ -10,7 +10,8 @@ export declare class Projects {
     id: number;
     name: string | null;
     model: string | null;
-    investigationTime: string | null;
+    startInvestigationTime: Date | null;
+    endInvestigationTime: Date | null;
     phasesTime: string | null;
     status: boolean | null;
     local: string | null;

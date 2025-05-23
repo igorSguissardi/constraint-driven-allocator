@@ -9,9 +9,10 @@ import { Users } from "./Users";
 export declare class Requests {
     id: number;
     workingDays: number | null;
+    description: string | null;
     phase: number | null;
     classification: string | null;
-    carbody: string | null;
+    carbody: boolean | null;
     local: string | null;
     destructive: boolean | null;
     createdAt: Date | null;

@@ -4,6 +4,15 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './modules/users.module';
+import { EnginesModule } from './modules/engines.module';
+import { DisplacementsModule } from './modules/displacements.module';
+import { PowersModule } from './modules/powers.module';
+import { ExchangesModule } from './modules/exchanges.module';
+import { EmissionsModule } from './modules/emissions.module';
+import { TestsModule } from './modules/tests.module';
+import { ProjectsModule } from './modules/projects.module';
+import { RequestAreasModule } from './modules/request-areas.module';
+import { DocsController } from './controller/docs.controller';
 import { Users } from './models/entities/Users';
 import { Displacements } from './models/entities/Displacements';
 import { Emissions } from './models/entities/Emissions';
@@ -21,6 +30,8 @@ import { ProjectsEmissions } from './models/entities/ProjectsEmissions';
 import { ProjectsEngines } from './models/entities/ProjectsEngines';
 import { ProjectsExchanges } from './models/entities/ProjectsExchanges';
 import { ProjectsPowers } from './models/entities/ProjectsPowers';
+import { RequestsModule } from './modules/requests.module';
+import { CarsModule } from './modules/cars.module';
 
 @Module({
   imports: [
@@ -60,8 +71,18 @@ import { ProjectsPowers } from './models/entities/ProjectsPowers';
       },
     }),
     UsersModule,
+    EnginesModule,
+    DisplacementsModule,
+    PowersModule,
+    ExchangesModule,
+    EmissionsModule,
+    TestsModule,
+    ProjectsModule,
+    RequestAreasModule,
+    RequestsModule,
+    CarsModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, DocsController],
   providers: [AppService],
 })
 export class AppModule {}
