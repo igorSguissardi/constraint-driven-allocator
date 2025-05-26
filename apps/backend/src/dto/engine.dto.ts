@@ -18,13 +18,6 @@ export class CreateEngineDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que cadastrou o motor',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }
 
 export class UpdateEngineDto {
@@ -43,11 +36,4 @@ export class UpdateEngineDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que atualizou o motor',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }

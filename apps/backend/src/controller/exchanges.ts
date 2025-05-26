@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { ExchangesService } from '../service/exchanges';
 import { Exchanges } from '../models/entities/Exchanges';
 import { CreateExchangeDto, UpdateExchangeDto } from '../dto/exchange.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { User } from '../decorators/user.decorator';
 
 @ApiTags('Câmbios')
 @Controller('api/exchanges')
@@ -26,14 +30,18 @@ export class ExchangesController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Criar novo câmbio', description: 'Cria um novo câmbio com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Câmbio criado com sucesso', type: Exchanges })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
-  async create(@Body() exchangeDto: CreateExchangeDto) {
-    return this.exchangesService.create(exchangeDto);
+  async create(@Body() exchangeDto: CreateExchangeDto, @User() user: any) {
+    return this.exchangesService.create(exchangeDto, user.userId);
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Atualizar câmbio', description: 'Atualiza os dados de um câmbio existente' })
   @ApiParam({ name: 'id', description: 'ID do câmbio', type: 'number' })
   @ApiResponse({ status: 200, description: 'Câmbio atualizado com sucesso', type: Exchanges })
@@ -41,11 +49,14 @@ export class ExchangesController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() exchangeDto: UpdateExchangeDto,
+    @User() user: any,
   ) {
-    return this.exchangesService.update(id, exchangeDto);
+    return this.exchangesService.update(id, exchangeDto, user.userId);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Remover câmbio', description: 'Remove um câmbio do sistema' })
   @ApiParam({ name: 'id', description: 'ID do câmbio', type: 'number' })
   @ApiResponse({ status: 204, description: 'Câmbio removido com sucesso' })

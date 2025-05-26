@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { EnginesService } from '../service/engines';
 import { Engines } from '../models/entities/Engines';
 import { CreateEngineDto, UpdateEngineDto } from '../dto/engine.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { User } from '../decorators/user.decorator';
 
 @ApiTags('Motores')
 @Controller('api/engines')
@@ -26,14 +30,18 @@ export class EnginesController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Criar novo motor', description: 'Cria um novo motor com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Motor criado com sucesso', type: Engines })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
-  async create(@Body() engineDto: CreateEngineDto) {
-    return this.enginesService.create(engineDto);
+  async create(@Body() engineDto: CreateEngineDto, @User() user: any) {
+    return this.enginesService.create(engineDto, user.userId);
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Atualizar motor', description: 'Atualiza os dados de um motor existente' })
   @ApiParam({ name: 'id', description: 'ID do motor', type: 'number' })
   @ApiResponse({ status: 200, description: 'Motor atualizado com sucesso', type: Engines })
@@ -41,11 +49,14 @@ export class EnginesController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() engineDto: UpdateEngineDto,
+    @User() user: any,
   ) {
-    return this.enginesService.update(id, engineDto);
+    return this.enginesService.update(id, engineDto, user.userId);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Remover motor', description: 'Remove um motor do sistema' })
   @ApiParam({ name: 'id', description: 'ID do motor', type: 'number' })
   @ApiResponse({ status: 204, description: 'Motor removido com sucesso' })

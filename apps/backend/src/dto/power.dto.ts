@@ -18,13 +18,6 @@ export class CreatePowerDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que cadastrou a potência',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }
 
 export class UpdatePowerDto {
@@ -43,11 +36,4 @@ export class UpdatePowerDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que atualizou a potência',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }

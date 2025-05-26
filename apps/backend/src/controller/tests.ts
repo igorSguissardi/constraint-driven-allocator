@@ -1,8 +1,11 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { TestsService } from '../service/tests';
 import { Tests } from '../models/entities/Tests';
 import { CreateTestDto, UpdateTestDto } from '../dto/test.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
 
 @ApiTags('Testes')
 @Controller('api/tests')
@@ -26,6 +29,8 @@ export class TestsController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Criar novo teste', description: 'Cria um novo teste com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Teste criado com sucesso', type: Tests })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
@@ -34,6 +39,8 @@ export class TestsController {
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Atualizar teste', description: 'Atualiza os dados de um teste existente' })
   @ApiParam({ name: 'id', description: 'ID do teste', type: 'number' })
   @ApiResponse({ status: 200, description: 'Teste atualizado com sucesso', type: Tests })
@@ -46,6 +53,8 @@ export class TestsController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Remover teste', description: 'Remove um teste do sistema' })
   @ApiParam({ name: 'id', description: 'ID do teste', type: 'number' })
   @ApiResponse({ status: 204, description: 'Teste removido com sucesso' })

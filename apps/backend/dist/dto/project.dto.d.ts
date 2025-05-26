@@ -9,7 +9,6 @@ export declare class CreateProjectDto {
     phasesTime: number[];
     status?: boolean;
     local?: string;
-    userId?: number;
     engines?: ProjectRelationshipDto[];
     displacements?: ProjectRelationshipDto[];
     powers?: ProjectRelationshipDto[];
@@ -24,7 +23,6 @@ export declare class UpdateProjectDto {
     phasesTime?: number[];
     status?: boolean;
     local?: string;
-    userId?: number;
     engines?: ProjectRelationshipDto[];
     displacements?: ProjectRelationshipDto[];
     powers?: ProjectRelationshipDto[];

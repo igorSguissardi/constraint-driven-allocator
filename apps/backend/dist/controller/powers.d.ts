@@ -6,7 +6,7 @@ export declare class PowersController {
     constructor(powersService: PowersService);
     findAll(): Promise<Powers[]>;
     findById(id: number): Promise<Powers>;
-    create(powerDto: CreatePowerDto): Promise<Powers>;
-    update(id: number, powerDto: UpdatePowerDto): Promise<Powers>;
+    create(powerDto: CreatePowerDto, user: any): Promise<Powers>;
+    update(id: number, powerDto: UpdatePowerDto, user: any): Promise<Powers>;
     delete(id: number): Promise<void>;
 }

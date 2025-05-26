@@ -18,6 +18,10 @@ const powers_1 = require("../service/powers");
 const Powers_1 = require("../models/entities/Powers");
 const power_dto_1 = require("../dto/power.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
+const user_decorator_1 = require("../decorators/user.decorator");
 let PowersController = class PowersController {
     powersService;
     constructor(powersService) {
@@ -29,11 +33,11 @@ let PowersController = class PowersController {
     async findById(id) {
         return this.powersService.findById(id);
     }
-    async create(powerDto) {
-        return this.powersService.create(powerDto);
+    async create(powerDto, user) {
+        return this.powersService.create(powerDto, user.userId);
     }
-    async update(id, powerDto) {
-        return this.powersService.update(id, powerDto);
+    async update(id, powerDto, user) {
+        return this.powersService.update(id, powerDto, user.userId);
     }
     async delete(id) {
         return this.powersService.delete(id);
@@ -61,28 +65,36 @@ __decorate([
 ], PowersController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Criar nova potência', description: 'Cria uma nova potência com os dados fornecidos' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Potência criada com sucesso', type: Powers_1.Powers }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [power_dto_1.CreatePowerDto]),
+    __metadata("design:paramtypes", [power_dto_1.CreatePowerDto, Object]),
     __metadata("design:returntype", Promise)
 ], PowersController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Atualizar potência', description: 'Atualiza os dados de uma potência existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da potência', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Potência atualizada com sucesso', type: Powers_1.Powers }),
     (0, swagger_1.ApiResponse)({ status: 404, description: 'Potência não encontrada' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, power_dto_1.UpdatePowerDto]),
+    __metadata("design:paramtypes", [Number, power_dto_1.UpdatePowerDto, Object]),
     __metadata("design:returntype", Promise)
 ], PowersController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover potência', description: 'Remove uma potência do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da potência', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Potência removida com sucesso' }),

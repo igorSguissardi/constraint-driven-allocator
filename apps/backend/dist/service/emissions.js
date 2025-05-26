@@ -35,22 +35,24 @@ let EmissionsService = class EmissionsService {
         }
         return emission;
     }
-    async create(emissionDto) {
+    async create(emissionDto, userId) {
         if (!emissionDto.name) {
             throw new common_1.BadRequestException('O nome da emissão é obrigatório');
         }
         const newEmission = this.emissionsRepository.create({
             ...emissionDto,
+            user: { id: userId },
             status: emissionDto.status ?? true,
             createdAt: new Date(),
             updatedAt: new Date(),
         });
         return this.emissionsRepository.save(newEmission);
     }
-    async update(id, emissionDto) {
+    async update(id, emissionDto, userId) {
         await this.findById(id);
         await this.emissionsRepository.update(id, {
             ...emissionDto,
+            user: { id: userId },
             updatedAt: new Date(),
         });
         return this.findById(id);
