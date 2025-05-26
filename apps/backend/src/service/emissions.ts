@@ -1,0 +1,60 @@
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Emissions } from '../models/entities/Emissions';
+import { CreateEmissionDto, UpdateEmissionDto } from '../dto/emission.dto';
+
+@Injectable()
+export class EmissionsService {
+  constructor(
+    @InjectRepository(Emissions)
+    private readonly emissionsRepository: Repository<Emissions>,
+  ) {}
+
+  findAll(): Promise<Emissions[]> {
+    return this.emissionsRepository.find();
+  }
+
+  async findById(id: number): Promise<Emissions> {
+    const emission = await this.emissionsRepository.findOne({
+      where: { id },
+      relations: ['cars', 'user', 'projectsEmissions', 'requests'],
+    });
+    
+    if (!emission) {
+      throw new NotFoundException(`Emission with ID ${id} not found`);
+    }
+    
+    return emission;
+  }
+
+  async create(emissionDto: CreateEmissionDto): Promise<Emissions> {
+    if (!emissionDto.name) {
+      throw new BadRequestException('O nome da emissão é obrigatório');
+    }
+    
+    const newEmission = this.emissionsRepository.create({
+      ...emissionDto,
+      status: emissionDto.status ?? true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+    return this.emissionsRepository.save(newEmission);
+  }
+
+  async update(id: number, emissionDto: UpdateEmissionDto): Promise<Emissions> {
+    await this.findById(id);
+    await this.emissionsRepository.update(id, {
+      ...emissionDto,
+      updatedAt: new Date(),
+    });
+    return this.findById(id);
+  }
+
+  async delete(id: number): Promise<void> {
+    const result = await this.emissionsRepository.delete(id);
+    if (result.affected === 0) {
+      throw new NotFoundException(`Emission with ID ${id} not found`);
+    }
+  }
+}
