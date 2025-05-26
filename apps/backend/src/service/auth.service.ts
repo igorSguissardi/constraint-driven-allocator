@@ -13,7 +13,8 @@ export class AuthService {
   constructor(private usersService: UsersService, private jwtService: JwtService) {}
 
   async signIn(email: string, password: string) {
-    const user = await this.usersService.findOneBy(email);
+    
+    const user = await this.usersService.findOneBy(email); 
     if (!user || !user.password) {
       throw new UnauthorizedException();
     }

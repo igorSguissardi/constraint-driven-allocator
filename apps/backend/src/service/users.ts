@@ -19,12 +19,13 @@ export class UsersService {
         'engines',
         'exchanges',
         'powers',
-        'projects',
+        // 'projects', // Removido para evitar erro de coluna inexistente
         'requests',
         'requestArea',
       ],
     });
   }
+
   findOneBy(email: string): Promise<Users | null> {
     return this.usersRepository.findOne({
       where: { email },
@@ -34,12 +35,13 @@ export class UsersService {
         'engines',
         'exchanges',
         'powers',
-        'projects',
+        // 'projects', // Removido para evitar erro de coluna inexistente
         'requests',
         'requestArea',
       ],
     });
   }
+
   async create(user: Partial<Users>): Promise<Users> {
     if (user.password) {
       const saltOrRounds = 10;
