@@ -1,15 +1,42 @@
 .container {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Centraliza horizontalmente */
+  align-items: flex-start; 
   width: 100%;
 }
 
 .card-container {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Centraliza os cards */
+  align-items: flex-start;
   width: 100%;
+  height: 70vh;
+  max-height: 70vh;
+  background-color: #001E50;
+  border-radius: 8px;
+  padding-top: 2%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding-bottom: 2%;
+}
+
+.card-container::-webkit-scrollbar {
+  width: 12px;
+  background: transparent;
+}
+
+.card-container::-webkit-scrollbar-thumb {
+  background: #3a6edb;
+  border-radius: 16px;
+}
+
+.card-container::-webkit-scrollbar-thumb:hover {
+  background: #5b8eea;
+}
+
+.card-container::-webkit-scrollbar-button {
+  display: none;
 }
 
 h2 {
