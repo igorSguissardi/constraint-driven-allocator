@@ -17,7 +17,7 @@ body {
     align-items: center;
     padding: 50px 30px 10px 30px;
     gap: 10px;
-    max-width: 1120px;
+    max-width: 80vw;
     min-width: 300px;
     margin: 0 auto;
 }
@@ -94,8 +94,9 @@ body {
 /* Each request item */
 .req {
     display: flex;
-    min-height: 70px;
+    min-height: 5rem;
     padding: 4px 10px;
+    flex-direction: column;
     align-items: center;
     gap: 10px;
     align-self: stretch;
@@ -108,12 +109,33 @@ body {
     display: flex;
     padding-right: 10px;
     align-items: center;
-    gap: 10px;
+    align-self: stretch;
+    text-align: center;
+    gap: 6%;
     flex: 1 0 0;
     justify-content: space-between;
     align-items: center;
 }
 
+.infobox {
+    display: flex;
+    padding-right: 10px;
+    align-items: center;
+    gap: 10px;
+    flex: 1 0 0;
+}
+
+.addinfo {
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: #D7E6FF;
+}
 
 
 button {
