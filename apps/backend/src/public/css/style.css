@@ -1,0 +1,426 @@
+/* Base */
+:root {
+    --primary-color: #004D98;
+    --secondary-color: #1D2C4D;
+    --accent-color: #00B2A9;
+    --light-bg: #f5f7fa;
+    --text-color: #333;
+    --sidebar-width: 280px;
+    --sidebar-bg: #ffffff;
+    --main-bg: #f8f9fa;
+    --border-color: #e1e4e8;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --get-color: #61affe;
+    --post-color: #49cc90;
+    --put-color: #fca130;
+    --delete-color: #f93e3e;
+    --get-color-bg: rgba(97, 175, 254, 0.1);
+    --post-color-bg: rgba(73, 204, 144, 0.1);
+    --put-color-bg: rgba(252, 161, 48, 0.1);
+    --delete-color-bg: rgba(249, 62, 62, 0.1);
+    --disabled-color: #ebebeb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--main-bg);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    background-color: #f1f1f1;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+pre {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    padding: 15px;
+    overflow: auto;
+    margin: 10px 0;
+    border: 1px solid var(--border-color);
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+    white-space: pre;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+table th, table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+table th {
+    background-color: var(--light-bg);
+    font-weight: 600;
+}
+
+/* Layout */
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    height: 100vh;
+    overflow-y: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 1px 0 5px var(--shadow-color);
+    padding: 20px 0;
+}
+
+.content {
+    margin-left: var(--sidebar-width);
+    padding: 30px;
+    overflow-y: auto;
+    height: 100vh;
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* Sidebar */
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    background: var(--sidebar-bg);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.logo svg {
+    margin-right: 10px;
+}
+
+.logo span {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.nav-section {
+    margin-bottom: 20px;
+}
+
+.nav-section h3 {
+    padding: 10px 20px;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.nav-menu ul {
+    list-style-type: none;
+}
+
+.nav-menu li {
+    margin: 5px 0;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 8px 20px;
+    color: var(--secondary-color);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-menu a:hover {
+    background-color: var(--light-bg);
+    color: var(--primary-color);
+}
+
+.nav-menu a.active, .nav-menu li.active > a {
+    background-color: var(--primary-color);
+    color: #fff !important;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.submenu li.active > a {
+    background-color: var(--accent-color);
+    color: #fff !important;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+/* Submenu item active: cor do método */
+.submenu li.active > a.get {
+    background-color: var(--get-color) !important;
+}
+.submenu li.active > a.post {
+    background-color: var(--post-color) !important;
+}
+.submenu li.active > a.put {
+    background-color: var(--put-color) !important;
+}
+.submenu li.active > a.delete {
+    background-color: var(--delete-color) !important;
+}
+
+.submenu {
+    border-left: 2px solid var(--primary-color);
+    margin-left: 8px;
+    padding-left: 7px;
+}
+
+/* Margin maior entre tópicos principais */
+.nav-menu > ul > li {
+    margin-bottom: 18px;
+}
+
+/* Todos submenus fechados por padrão */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.submenu.active {
+    max-height: 500px;
+}
+
+.nav-toggle {
+    position: relative;
+}
+
+.nav-toggle:after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.2s;
+}
+
+.nav-toggle.active:after {
+    content: "-";
+}
+
+/* Content */
+header {
+    margin-bottom: 40px;
+}
+
+h1 {
+    color: var(--secondary-color);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 16px;
+}
+
+.doc-section {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.doc-section h2 {
+    color: var(--secondary-color);
+    font-size: 24px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.doc-section p {
+    margin-bottom: 15px;
+}
+
+/* Endpoints */
+.endpoint {
+    margin-bottom: 30px;
+    background-color: white;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.endpoint.get {
+    border: 1px solid var(--get-color);
+    background-color: var(--get-color-bg);
+}
+
+.endpoint.post {
+    border: 1px solid var(--post-color);
+    background-color: var(--post-color-bg);
+}
+
+.endpoint.put {
+    border: 1px solid var(--put-color);
+    background-color: var(--put-color-bg);
+}
+
+.endpoint.delete {
+    border: 1px solid var(--delete-color);
+    background-color: var(--delete-color-bg);
+}
+
+.endpoint-heading {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    position: relative;
+}
+
+.endpoint-heading::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s;
+    font-size: 12px;
+}
+
+.endpoint-heading.active::after {
+    transform: translateY(-50%) rotate(-180deg);
+}
+
+.endpoint-heading .method {
+    display: inline-block;
+    width: 70px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 15px;
+    color: white;
+}
+
+.endpoint-heading .method.get {
+    background-color: var(--get-color);
+}
+
+.endpoint-heading .method.post {
+    background-color: var(--post-color);
+}
+
+.endpoint-heading .method.put {
+    background-color: var(--put-color);
+}
+
+.endpoint-heading .method.delete {
+    background-color: var(--delete-color);
+}
+
+.endpoint-heading .path {
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-right: 15px;
+}
+
+.endpoint-heading .description {
+    font-size: 14px;
+    color: #666;
+}
+
+.endpoint-content {
+    padding: 20px;
+    display: none;
+    background-color: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.endpoint-example {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.request, .response {
+    flex: 1;
+    min-width: 300px;
+    margin-right: 15px;
+}
+
+.request h4, .response h4, .parameters h4 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 240px;
+    }
+    
+    .content {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .content {
+        margin-left: 0;
+        width: 100%;
+        height: auto;
+    }
+    
+    .endpoint-example {
+        flex-direction: column;
+    }
+    
+    .request, .response {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}

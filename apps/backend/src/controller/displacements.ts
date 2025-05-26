@@ -1,0 +1,56 @@
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { DisplacementsService } from '../service/displacements';
+import { Displacements } from '../models/entities/Displacements';
+import { CreateDisplacementDto, UpdateDisplacementDto } from '../dto/displacement.dto';
+import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+
+@ApiTags('Cilindradas')
+@Controller('api/displacements')
+export class DisplacementsController {
+  constructor(private readonly displacementsService: DisplacementsService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'Listar todas as cilindradas', description: 'Retorna uma lista de todas as cilindradas cadastradas' })
+  @ApiResponse({ status: 200, description: 'Lista de cilindradas retornada com sucesso', type: [Displacements] })
+  async findAll() {
+    return this.displacementsService.findAll();
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Buscar cilindrada por ID', description: 'Retorna uma cilindrada pelo seu ID' })
+  @ApiParam({ name: 'id', description: 'ID da cilindrada', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Cilindrada encontrada com sucesso', type: Displacements })
+  @ApiResponse({ status: 404, description: 'Cilindrada não encontrada' })
+  async findById(@Param('id', ParseIntPipe) id: number) {
+    return this.displacementsService.findById(id);
+  }
+
+  @Post()
+  @ApiOperation({ summary: 'Criar nova cilindrada', description: 'Cria uma nova cilindrada com os dados fornecidos' })
+  @ApiResponse({ status: 201, description: 'Cilindrada criada com sucesso', type: Displacements })
+  @ApiResponse({ status: 400, description: 'Dados inválidos' })
+  async create(@Body() displacementDto: CreateDisplacementDto) {
+    return this.displacementsService.create(displacementDto);
+  }
+
+  @Put(':id')
+  @ApiOperation({ summary: 'Atualizar cilindrada', description: 'Atualiza os dados de uma cilindrada existente' })
+  @ApiParam({ name: 'id', description: 'ID da cilindrada', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Cilindrada atualizada com sucesso', type: Displacements })
+  @ApiResponse({ status: 404, description: 'Cilindrada não encontrada' })
+  async update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() displacementDto: UpdateDisplacementDto,
+  ) {
+    return this.displacementsService.update(id, displacementDto);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Remover cilindrada', description: 'Remove uma cilindrada do sistema' })
+  @ApiParam({ name: 'id', description: 'ID da cilindrada', type: 'number' })
+  @ApiResponse({ status: 204, description: 'Cilindrada removida com sucesso' })
+  @ApiResponse({ status: 404, description: 'Cilindrada não encontrada' })
+  async delete(@Param('id', ParseIntPipe) id: number) {
+    return this.displacementsService.delete(id);
+  }
+}

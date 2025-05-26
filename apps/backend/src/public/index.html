@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API do Projeto - Documentação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" style="padding-bottom: 20px;padding-top: 0px;padding-left: 15px;padding-right: 15px;">
+            <div class="logo" style="margin-top: 20px;">
+                <svg width="57" height="57" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M28.5 54.378C14.307 54.378 2.679 42.693 2.679 28.5C2.679 25.308 3.249 22.287 4.332 19.437L19.437 49.818C19.608 50.217 19.893 50.559 20.349 50.559C20.805 50.559 21.09 50.217 21.261 49.818L28.215 34.257C28.272 34.086 28.386 33.915 28.557 33.915C28.728 33.915 28.785 34.086 28.899 34.257L35.853 49.818C36.024 50.217 36.309 50.559 36.765 50.559C37.221 50.559 37.506 50.217 37.677 49.818L52.782 19.437C53.865 22.287 54.435 25.308 54.435 28.5C54.321 42.693 42.693 54.378 28.5 54.378ZM28.5 22.629C28.329 22.629 28.272 22.458 28.158 22.287L20.064 4.047C22.686 3.078 25.536 2.565 28.5 2.565C31.464 2.565 34.314 3.078 36.936 4.047L28.842 22.287C28.728 22.515 28.671 22.629 28.5 22.629ZM20.235 41.382C20.064 41.382 20.007 41.211 19.893 41.04L6.783 14.592C9.12 11.001 12.255 7.98 16.074 5.871L25.536 26.904C25.65 27.246 25.935 27.36 26.22 27.36H30.78C31.122 27.36 31.35 27.303 31.521 26.904L40.983 5.871C44.745 7.98 47.937 11.001 50.274 14.592L37.05 41.04C36.993 41.211 36.879 41.382 36.708 41.382C36.537 41.382 36.48 41.211 36.366 41.04L31.407 29.754C31.236 29.355 31.008 29.298 30.666 29.298H26.106C25.764 29.298 25.536 29.355 25.365 29.754L20.577 41.04C20.52 41.211 20.406 41.382 20.235 41.382ZM28.5 57C44.289 57 57 44.289 57 28.5C57 12.711 44.289 0 28.5 0C12.711 0 0 12.711 0 28.5C0 44.289 12.711 57 28.5 57Z" fill="#001E50"/>
+                </svg>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <h3>APIs</h3>
+                    <ul>
+                        <li>
+                            <a href="#request-areas" class="nav-toggle">Áreas de Requisição (Request Areas)</a>
+                            <ul class="submenu">
+                                <li><a href="#request-areas-getall">Listar todas</a></li>
+                                <li><a href="#request-areas-getbyid">Buscar por ID</a></li>
+                                <li><a href="#request-areas-create">Criar nova</a></li>
+                                <li><a href="#request-areas-update">Atualizar</a></li>
+                                <li><a href="#request-areas-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#engines" class="nav-toggle">Motores (Engines)</a>
+                            <ul class="submenu">
+                                <li><a href="#engines-getall">Listar todos</a></li>
+                                <li><a href="#engines-getbyid">Buscar por ID</a></li>
+                                <li><a href="#engines-create">Criar novo</a></li>
+                                <li><a href="#engines-update">Atualizar</a></li>
+                                <li><a href="#engines-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#displacements" class="nav-toggle">Cilindradas (Displacements)</a>
+                            <ul class="submenu">
+                                <li><a href="#displacements-getall">Listar todos</a></li>
+                                <li><a href="#displacements-getbyid">Buscar por ID</a></li>
+                                <li><a href="#displacements-create">Criar novo</a></li>
+                                <li><a href="#displacements-update">Atualizar</a></li>
+                                <li><a href="#displacements-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#powers" class="nav-toggle">Potências (Powers)</a>
+                            <ul class="submenu">
+                                <li><a href="#powers-getall">Listar todos</a></li>
+                                <li><a href="#powers-getbyid">Buscar por ID</a></li>
+                                <li><a href="#powers-create">Criar novo</a></li>
+                                <li><a href="#powers-update">Atualizar</a></li>
+                                <li><a href="#powers-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#exchanges" class="nav-toggle">Câmbios (Exchanges)</a>
+                            <ul class="submenu">
+                                <li><a href="#exchanges-getall">Listar todos</a></li>
+                                <li><a href="#exchanges-getbyid">Buscar por ID</a></li>
+                                <li><a href="#exchanges-create">Criar novo</a></li>
+                                <li><a href="#exchanges-update">Atualizar</a></li>
+                                <li><a href="#exchanges-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#emissions" class="nav-toggle">Emissões (Emissions)</a>
+                            <ul class="submenu">
+                                <li><a href="#emissions-getall">Listar todos</a></li>
+                                <li><a href="#emissions-getbyid">Buscar por ID</a></li>
+                                <li><a href="#emissions-create">Criar novo</a></li>
+                                <li><a href="#emissions-update">Atualizar</a></li>
+                                <li><a href="#emissions-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#tests" class="nav-toggle">Testes (Tests)</a>
+                            <ul class="submenu">
+                                <li><a href="#tests-getall">Listar todos</a></li>
+                                <li><a href="#tests-getbyid">Buscar por ID</a></li>
+                                <li><a href="#tests-create">Criar novo</a></li>
+                                <li><a href="#tests-update">Atualizar</a></li>
+                                <li><a href="#tests-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#projects" class="nav-toggle">Projetos (Projects)</a>
+                            <ul class="submenu">
+                                <li><a href="#projects-getall">Listar todos</a></li>
+                                <li><a href="#projects-getbyid">Buscar por ID</a></li>
+                                <li><a href="#projects-constraints">Restrições</a></li>
+                                <li><a href="#projects-create">Criar novo</a></li>
+                                <li><a href="#projects-update">Atualizar</a></li>
+                                <li><a href="#projects-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#requests" class="nav-toggle">Demandas de Teste (Requests)</a>
+                            <ul class="submenu">
+                                <li><a href="#requests-getall">Listar todas</a></li>
+                                <li><a href="#requests-getbyid">Buscar por ID</a></li>
+                                <li><a href="#requests-create">Criar nova</a></li>
+                                <li><a href="#requests-update">Atualizar</a></li>
+                                <li><a href="#requests-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#cars" class="nav-toggle">Carros (Cars)</a>
+                            <ul class="submenu">
+                                <li><a href="#cars-getall">Listar todos</a></li>
+                                <li><a href="#cars-getbyid">Buscar por ID</a></li>
+                                <li><a href="#cars-create">Criar novo</a></li>
+                                <li><a href="#cars-update">Atualizar</a></li>
+                                <li><a href="#cars-delete">Remover</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1>Documentação da API do Projeto</h1>
+                <p class="subtitle">Versão 1.0.0</p>
+            </header>
+
+            <section id="introduction" class="doc-section">
+                <h2>Introdução</h2>
+                <p>
+                    Bem-vindo à documentação oficial da API do Projeto Volks. Esta API fornece acesso aos dados
+                    relacionados do backend em relação à integração com o frontend.
+                </p>
+                <p>
+                    Você encontrará informações detalhadas sobre as rotas disponíveis, os formatos de requisição e 
+                    resposta, bem como exemplos práticos de utilização.
+                </p>
+            </section>
+
+            <!-- Request Areas API Documentation -->
+            <section id="request-areas" class="doc-section">
+                <h2>API de Áreas de Requisição (Request Areas)</h2>
+                <p>
+                    Esta API permite gerenciar as áreas de requisição utilizadas no sistema.
+                </p>
+                
+                <div id="request-areas-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/request-areas</span>
+                        <span class="description">Listar todas as áreas de requisição</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todas as áreas de requisição cadastradas no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Engenharia",
+    "createdAt": "2025-05-20T10:00:00.000Z",
+    "users": []
+  },
+  {
+    "id": 2,
+    "name": "Design",
+    "createdAt": "2025-05-20T11:30:00.000Z",
+    "users": [
+      {
+        "id": 3,
+        "name": "Ana Silva"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Marketing",
+    "createdAt": "2025-05-21T09:15:00.000Z",
+    "users": []
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="request-areas-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/request-areas/{id}</span>
+                        <span class="description">Buscar área de requisição por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma área de requisição específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da área de requisição</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Engenharia",
+  "createdAt": "2025-05-20T10:00:00.000Z",
+  "users": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="request-areas-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/request-areas</span>
+                        <span class="description">Criar nova área de requisição</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria uma nova área de requisição com os dados fornecidos.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>name</td>
+                                        <td>string</td>
+                                        <td>Nome da área de requisição</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Desenvolvimento de Produto"
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 4,
+  "name": "Desenvolvimento de Produto",
+  "createdAt": "2025-05-22T15:30:00.000Z",
+  "users": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="request-areas-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/request-areas/{id}</span>
+                        <span class="description">Atualizar área de requisição</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de uma área de requisição existente.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da área de requisição</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>name</td>
+                                        <td>string</td>
+                                        <td>Nome da área de requisição</td>
+                                        <td>Não</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Engenharia de Motores"
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Engenharia de Motores",
+  "createdAt": "2025-05-20T10:00:00.000Z",
+  "users": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="request-areas-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/request-areas/{id}</span>
+                        <span class="description">Remover área de requisição</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove uma área de requisição específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da área de requisição</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "message": "Área de requisição removida com sucesso"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="engines" class="doc-section">
+                <h2>API de Motores (Engines)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de motores disponíveis no sistema.
+                </p>
+                
+                <div id="engines-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/engines</span>
+                        <span class="description">Listar todos os motores</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os motores cadastrados no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Motor 1.0 TSI",
+    "status": true,
+    "createdAt": "2025-04-10T14:00:00.000Z",
+    "updatedAt": "2025-04-10T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Motor 2.0 TFSI",
+    "status": true,
+    "createdAt": "2025-04-12T16:30:00.000Z",
+    "updatedAt": "2025-04-12T16:30:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="engines-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/engines/{id}</span>
+                        <span class="description">Buscar motor por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de um motor específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do motor</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Motor 1.0 TSI",
+  "status": true,
+  "createdAt": "2025-04-10T14:00:00.000Z",
+  "updatedAt": "2025-04-10T14:00:00.000Z",
+  "cars": [],
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  },
+  "projectsEngines": [],
+  "requests": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="engines-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/engines</span>
+                        <span class="description">Criar novo motor</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria um novo motor com os dados fornecidos.</p>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Motor 1.5 TSI EVO",
+  "status": true,
+  "userId": 1
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Motor 1.5 TSI EVO",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="engines-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/engines/{id}</span>
+                        <span class="description">Atualizar motor</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de um motor específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do motor</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Motor 1.5 TSI EVO Atualizado",
+  "status": true
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Motor 1.5 TSI EVO Atualizado",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:45:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  },
+  "cars": [],
+  "projectsEngines": [],
+  "requests": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="engines-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/engines/{id}</span>
+                        <span class="description">Remover motor</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove um motor específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do motor</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>204 No Content</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Displacements API Documentation -->
+            <section id="displacements" class="doc-section">
+                <h2>API de Cilindradas (Displacements)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de cilindradas disponíveis no sistema.
+                </p>
+                
+                <div id="displacements-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/displacements</span>
+                        <span class="description">Listar todas as cilindradas</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todas as cilindradas cadastradas no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "1.0L",
+    "status": true,
+    "createdAt": "2025-04-10T14:00:00.000Z",
+    "updatedAt": "2025-04-10T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "2.0L",
+    "status": true,
+    "createdAt": "2025-04-12T16:30:00.000Z",
+    "updatedAt": "2025-04-12T16:30:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="displacements-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/displacements/{id}</span>
+                        <span class="description">Buscar cilindrada por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de uma cilindrada específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da cilindrada</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "1.0L",
+  "status": true,
+  "createdAt": "2025-04-10T14:00:00.000Z",
+  "updatedAt": "2025-04-10T14:00:00.000Z",
+  "engines": [],
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="displacements-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/displacements</span>
+                        <span class="description">Criar nova cilindrada</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria uma nova cilindrada com os dados fornecidos.</p>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "1.6L",
+  "status": true,
+  "userId": 1
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "1.6L",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="displacements-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/displacements/{id}</span>
+                        <span class="description">Atualizar cilindrada</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de uma cilindrada específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da cilindrada</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "1.6L Atualizado",
+  "status": true
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "1.6L Atualizado",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:45:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  },
+  "engines": [],
+  "projectsEngines": [],
+  "requests": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="displacements-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/displacements/{id}</span>
+                        <span class="description">Remover cilindrada</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove uma cilindrada específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da cilindrada</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>204 No Content</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Powers API Documentation -->
+            <section id="powers" class="doc-section">
+                <h2>API de Potências (Powers)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de potências disponíveis no sistema.
+                </p>
+                
+                <div id="powers-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/powers</span>
+                        <span class="description">Listar todas as potências</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todas as potências cadastradas no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "110 cv",
+    "status": true,
+    "createdAt": "2025-04-10T14:00:00.000Z",
+    "updatedAt": "2025-04-10T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "150 cv",
+    "status": true,
+    "createdAt": "2025-04-12T16:30:00.000Z",
+    "updatedAt": "2025-04-12T16:30:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="powers-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/powers/{id}</span>
+                        <span class="description">Buscar potência por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de uma potência específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da potência</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "110 cv",
+  "status": true,
+  "createdAt": "2025-04-10T14:00:00.000Z",
+  "updatedAt": "2025-04-10T14:00:00.000Z",
+  "engines": [],
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="powers-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/powers</span>
+                        <span class="description">Criar nova potência</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria uma nova potência com os dados fornecidos.</p>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "200 cv",
+  "status": true,
+  "userId": 1
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "200 cv",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="powers-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/powers/{id}</span>
+                        <span class="description">Atualizar potência</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de uma potência específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da potência</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "220 cv",
+  "status": true
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "220 cv",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:45:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  },
+  "engines": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="powers-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/powers/{id}</span>
+                        <span class="description">Remover potência</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove uma potência específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da potência</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>204 No Content</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exchanges API Documentation -->
+            <section id="exchanges" class="doc-section">
+                <h2>API de Câmbios (Exchanges)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de câmbios disponíveis no sistema.
+                </p>
+                
+                <div id="exchanges-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/exchanges</span>
+                        <span class="description">Listar todos os câmbios</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os câmbios cadastrados no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Manual de 5 marchas",
+    "status": true,
+    "createdAt": "2025-04-10T14:00:00.000Z",
+    "updatedAt": "2025-04-10T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Automático DSG de 7 marchas",
+    "status": true,
+    "createdAt": "2025-04-12T16:30:00.000Z",
+    "updatedAt": "2025-04-12T16:30:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exchanges-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/exchanges/{id}</span>
+                        <span class="description">Buscar câmbio por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de um câmbio específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do câmbio</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Manual de 5 marchas",
+  "status": true,
+  "createdAt": "2025-04-10T14:00:00.000Z",
+  "updatedAt": "2025-04-10T14:00:00.000Z",
+  "engines": [],
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exchanges-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/exchanges</span>
+                        <span class="description">Criar novo câmbio</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria um novo câmbio com os dados fornecidos.</p>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Manual de 6 marchas",
+  "status": true,
+  "userId": 1
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Manual de 6 marchas",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exchanges-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/exchanges/{id}</span>
+                        <span class="description">Atualizar câmbio</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de um câmbio específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do câmbio</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Manual de 6 marchas (atualizado)",
+  "status": false
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Manual de 6 marchas (atualizado)",
+  "status": false,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:45:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  },
+  "engines": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exchanges-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/exchanges/{id}</span>
+                        <span class="description">Remover câmbio</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove um câmbio específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do câmbio</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>204 No Content</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emissions API Documentation -->
+            <section id="emissions" class="doc-section">
+                <h2>API de Emissões (Emissions)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de padrões de emissão disponíveis no sistema.
+                </p>
+                
+                <div id="emissions-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/emissions</span>
+                        <span class="description">Listar todas as emissões</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os padrões de emissão cadastrados no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Euro 6",
+    "status": true,
+    "createdAt": "2025-04-10T14:00:00.000Z",
+    "updatedAt": "2025-04-10T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Proconve L7",
+    "status": true,
+    "createdAt": "2025-04-12T16:30:00.000Z",
+    "updatedAt": "2025-04-12T16:30:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="emissions-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/emissions/{id}</span>
+                        <span class="description">Buscar emissão por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de um padrão de emissão específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da emissão</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Euro 6",
+  "status": true,
+  "createdAt": "2025-04-10T14:00:00.000Z",
+  "updatedAt": "2025-04-10T14:00:00.000Z",
+  "engines": [],
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="emissions-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/emissions</span>
+                        <span class="description">Criar nova emissão</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria um novo padrão de emissão com os dados fornecidos.</p>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Euro 7",
+  "status": true,
+  "userId": 1
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Euro 7",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="emissions-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/emissions/{id}</span>
+                        <span class="description">Atualizar emissão</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de um padrão de emissão específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da emissão</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Euro 7 (atualizado)",
+  "status": true
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Euro 7 (atualizado)",
+  "status": true,
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:45:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "Admin"
+  },
+  "engines": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="emissions-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/emissions/{id}</span>
+                        <span class="description">Remover emissão</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove um padrão de emissão específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID da emissão</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>204 No Content</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tests API Documentation -->
+            <section id="tests" class="doc-section">
+                <h2>API de Testes (Tests)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de testes disponíveis no sistema.
+                </p>
+                
+                <div id="tests-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/tests</span>
+                        <span class="description">Listar todos os testes</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os testes cadastrados no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Teste de Emissões Euro 6",
+    "status": "active",
+    "createdAt": "2025-04-10T14:00:00.000Z",
+    "updatedAt": "2025-04-10T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Teste de Desempenho Motor 2.0",
+    "status": "active",
+    "createdAt": "2025-04-12T16:30:00.000Z",
+    "updatedAt": "2025-04-12T16:30:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tests-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/tests/{id}</span>
+                        <span class="description">Buscar teste por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de um teste específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do teste</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Teste de Emissões Euro 6",
+  "status": "active",
+  "createdAt": "2025-04-10T14:00:00.000Z",
+  "updatedAt": "2025-04-10T14:00:00.000Z",
+  "requests": [],
+  "testsCars": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tests-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/tests</span>
+                        <span class="description">Criar novo teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria um novo teste com os dados fornecidos.</p>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Teste de Consumo",
+  "status": "active"
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Teste de Consumo",
+  "status": "active",
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tests-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/tests/{id}</span>
+                        <span class="description">Atualizar teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de um teste específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do teste</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Teste de Consumo Urbano",
+  "status": "active"
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 3,
+  "name": "Teste de Consumo Urbano",
+  "status": "active",
+  "createdAt": "2025-05-22T14:30:00.000Z",
+  "updatedAt": "2025-05-22T14:45:00.000Z",
+  "requests": [],
+  "testsCars": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tests-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/tests/{id}</span>
+                        <span class="description">Remover teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove um teste específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do teste</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>204 No Content</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects API Documentation -->
+            <section id="projects" class="doc-section">
+                <h2>API de Projetos (Projects)</h2>
+                <p>
+                    Permite gerenciar os projetos do sistema, incluindo suas relações com motores, cilindradas, potências, câmbios e emissões.
+                </p>
+                
+                <div id="projects-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/projects</span>
+                        <span class="description">Listar todos os projetos</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os projetos cadastrados com seus relacionamentos.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Projeto T-Cross 2026",
+    "model": "T-Cross",
+    "startInvestigationTime": "2025-01-15T00:00:00.000Z",
+    "endInvestigationTime": "2025-07-15T00:00:00.000Z",
+    "phasesTime": "[30, 45, 60, 30]",
+    "status": true,
+    "local": "Brasil",
+    "createdAt": "2025-05-22T12:00:00.000Z",
+    "updatedAt": "2025-05-22T12:00:00.000Z",
+    "user": {
+      "id": 1,
+      "name": "João Silva"
+    },
+    "projectsEngines": [
+      {
+        "engine": {
+          "id": 1,
+          "name": "EA211"
+        }
+      },
+      {
+        "engine": {
+          "id": 2,
+          "name": "TSI"
+        }
+      }
+    ],
+    "projectsDisplacements": [
+      {
+        "displacement": {
+          "id": 1,
+          "value": "1.0"
+        }
+      }
+    ],
+    "projectsPowers": [
+      {
+        "power": {
+          "id": 3,
+          "value": "128cv"
+        }
+      }
+    ],
+    "projectsExchanges": [
+      {
+        "exchange": {
+          "id": 1,
+          "name": "Manual"
+        }
+      }
+    ],
+    "projectsEmissions": [
+      {
+        "emission": {
+          "id": 2,
+          "name": "Proconve L8"
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Projeto Polo Track 2027",
+    "model": "Polo Track",
+    "startInvestigationTime": "2025-02-01T00:00:00.000Z",
+    "endInvestigationTime": "2025-10-01T00:00:00.000Z",
+    "phasesTime": "[40, 60, 45, 20]",
+    "status": true,
+    "local": "Brasil",
+    "createdAt": "2025-05-21T10:00:00.000Z",
+    "updatedAt": "2025-05-21T10:00:00.000Z",
+    "user": {
+      "id": 2,
+      "name": "Maria Souza"
+    },
+    "projectsEngines": [],
+    "projectsDisplacements": [],
+    "projectsPowers": [],
+    "projectsExchanges": [],
+    "projectsEmissions": []
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="projects-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/projects/{id}</span>
+                        <span class="description">Buscar projeto por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna um projeto específico com base no ID fornecido, incluindo suas relações.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do projeto</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Projeto T-Cross 2026",
+  "model": "T-Cross",
+  "startInvestigationTime": "2025-01-15T00:00:00.000Z",
+  "endInvestigationTime": "2025-07-15T00:00:00.000Z",
+  "phasesTime": "[30, 45, 60, 30]",
+  "phasesTimeArray": [30, 45, 60, 30],
+  "status": true,
+  "local": "Brasil",
+  "createdAt": "2025-05-22T12:00:00.000Z",
+  "updatedAt": "2025-05-22T12:00:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "João Silva"
+  },
+  "projectsEngines": [
+    {
+      "engine": {
+        "id": 1,
+        "name": "EA211"
+      }
+    },
+    {
+      "engine": {
+        "id": 2,
+        "name": "TSI"
+      }
+    }
+  ],
+  "projectsDisplacements": [
+    {
+      "displacement": {
+        "id": 1,
+        "value": "1.0"
+      }
+    }
+  ],
+  "projectsPowers": [
+    {
+      "power": {
+        "id": 3,
+        "value": "128cv"
+      }
+    }
+  ],
+  "projectsExchanges": [
+    {
+      "exchange": {
+        "id": 1,
+        "name": "Manual"
+      }
+    }
+  ],
+  "projectsEmissions": [
+    {
+      "emission": {
+        "id": 2,
+        "name": "Proconve L8"
+      }
+    }
+  ],
+  "cars": [],
+  "requests": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                                <div id="projects-constraints" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/projects/{id}/constraints</span>
+                        <span class="description">Listar restrições do projeto</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna todas as restrições associadas a um projeto específico, organizadas por tipo: engines, displacements, powers, exchanges e emissions.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do projeto</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "engines": [
+    {
+      "id": 1,
+      "name": "EA211",
+      "status": true
+    },
+    {
+      "id": 2,
+      "name": "TSI",
+      "status": true
+    }
+  ],
+  "displacements": [
+    {
+      "id": 1,
+      "name": "1.0",
+      "status": true
+    }
+  ],
+  "powers": [
+    {
+      "id": 3,
+      "name": "128cv",
+      "status": true
+    }
+  ],
+  "exchanges": [
+    {
+      "id": 1,
+      "name": "Manual",
+      "status": true
+    }
+  ],
+  "emissions": [
+    {
+      "id": 2,
+      "name": "Proconve L8",
+      "status": true
+    }
+  ]
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="projects-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/projects</span>
+                        <span class="description">Criar novo projeto</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria um novo projeto com os dados fornecidos, incluindo seus relacionamentos com outras entidades.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>name</td>
+                                        <td>string</td>
+                                        <td>Nome do projeto</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>model</td>
+                                        <td>string</td>
+                                        <td>Modelo do veículo</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startInvestigationTime</td>
+                                        <td>string (ISO date)</td>
+                                        <td>Data de início da investigação</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endInvestigationTime</td>
+                                        <td>string (ISO date)</td>
+                                        <td>Data de fim da investigação</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>phasesTime</td>
+                                        <td>array</td>
+                                        <td>Tempo das fases do projeto<br><small>Array de 4 valores representando:<br>0 - Protótipo<br>1 - Pré-serie 1<br>2 - Pré-serie 2<br>3 - Pré-serie 3</small></td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>status</td>
+                                        <td>boolean</td>
+                                        <td>Status do projeto</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>local</td>
+                                        <td>string</td>
+                                        <td>Local do projeto</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>userId</td>
+                                        <td>integer</td>
+                                        <td>ID do usuário responsável</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>engines</td>
+                                        <td>array</td>
+                                        <td>IDs dos motores associados</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>displacements</td>
+                                        <td>array</td>
+                                        <td>IDs das cilindradas associadas</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>powers</td>
+                                        <td>array</td>
+                                        <td>IDs das potências associadas</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>exchanges</td>
+                                        <td>array</td>
+                                        <td>IDs dos câmbios associados</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>emissions</td>
+                                        <td>array</td>
+                                        <td>IDs das emissões associadas</td>
+                                        <td>Não</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Projeto T-Cross 2026",
+  "model": "T-Cross",
+  "startInvestigationTime": "2025-01-15T00:00:00.000Z",
+  "endInvestigationTime": "2025-07-15T00:00:00.000Z",
+  "phasesTime": [30, 45, 60, 30],
+  "status": true,
+  "local": "Brasil",
+  "userId": 1,
+  "engines": [{ "id": 1 }, { "id": 2 }],
+  "displacements": [{ "id": 1 }],
+  "powers": [{ "id": 3 }],
+  "exchanges": [{ "id": 1 }],
+  "emissions": [{ "id": 2 }]
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Projeto T-Cross 2026",
+  "model": "T-Cross",
+  "startInvestigationTime": "2025-01-15T00:00:00.000Z",
+  "endInvestigationTime": "2025-07-15T00:00:00.000Z",
+  "phasesTime": "[30,45,60,30]",
+  "phasesTimeArray": [30, 45, 60, 30],
+  "status": true,
+  "local": "Brasil",
+  "createdAt": "2025-05-22T12:00:00.000Z",
+  "updatedAt": "2025-05-22T12:00:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "João Silva"
+  },
+  "projectsEngines": [
+    {
+      "engine": {
+        "id": 1,
+        "name": "EA211"
+      }
+    },
+    {
+      "engine": {
+        "id": 2,
+        "name": "TSI"
+      }
+    }
+  ],
+  "projectsDisplacements": [
+    {
+      "displacement": {
+        "id": 1,
+        "value": "1.0"
+      }
+    }
+  ],
+  "projectsPowers": [
+    {
+      "power": {
+        "id": 3,
+        "value": "128cv"
+      }
+    }
+  ],
+  "projectsExchanges": [
+    {
+      "exchange": {
+        "id": 1,
+        "name": "Manual"
+      }
+    }
+  ],
+  "projectsEmissions": [
+    {
+      "emission": {
+        "id": 2,
+        "name": "Proconve L8"
+      }
+    }
+  ],
+  "cars": [],
+  "requests": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="projects-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/projects/{id}</span>
+                        <span class="description">Atualizar projeto</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de um projeto existente, incluindo seus relacionamentos.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do projeto</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <p>Todos os campos são opcionais para atualização.</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>name</td>
+                                        <td>string</td>
+                                        <td>Nome do projeto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>model</td>
+                                        <td>string</td>
+                                        <td>Modelo do veículo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startInvestigationTime</td>
+                                        <td>string</td>
+                                        <td>Data de início da investigação (ISO 8601)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endInvestigationTime</td>
+                                        <td>string</td>
+                                        <td>Data de fim da investigação (ISO 8601)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>phasesTime</td>
+                                        <td>array</td>
+                                        <td>Tempo das fases do projeto<br><small>Array de 4 valores representando:<br>0 - Protótipo<br>1 - Pré-serie 1<br>2 - Pré-serie 2<br>3 - Pré-serie 3</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>status</td>
+                                        <td>boolean</td>
+                                        <td>Status do projeto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>local</td>
+                                        <td>string</td>
+                                        <td>Local do projeto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>userId</td>
+                                        <td>integer</td>
+                                        <td>ID do usuário responsável</td>
+                                    </tr>
+                                    <tr>
+                                        <td>engines</td>
+                                        <td>array</td>
+                                        <td>IDs dos motores associados</td>
+                                    </tr>
+                                    <tr>
+                                        <td>displacements</td>
+                                        <td>array</td>
+                                        <td>IDs das cilindradas associadas</td>
+                                    </tr>
+                                    <tr>
+                                        <td>powers</td>
+                                        <td>array</td>
+                                        <td>IDs das potências associadas</td>
+                                    </tr>
+                                    <tr>
+                                        <td>exchanges</td>
+                                        <td>array</td>
+                                        <td>IDs dos câmbios associados</td>
+                                    </tr>
+                                    <tr>
+                                        <td>emissions</td>
+                                        <td>array</td>
+                                        <td>IDs das emissões associadas</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "name": "Projeto T-Cross 2027 (atualizado)",
+  "startInvestigationTime": "2025-02-01T00:00:00.000Z",
+  "endInvestigationTime": "2025-10-01T00:00:00.000Z",
+  "status": false,
+  "engines": [{ "id": 1 }, { "id": 3 }]
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "name": "Projeto T-Cross 2027 (atualizado)",
+  "model": "T-Cross",
+  "startInvestigationTime": "2025-02-01T00:00:00.000Z",
+  "endInvestigationTime": "2025-10-01T00:00:00.000Z",
+  "phasesTime": "[30,45,60,30]",
+  "phasesTimeArray": [30, 45, 60, 30],
+  "status": false,
+  "local": "Brasil",
+  "createdAt": "2025-05-22T12:00:00.000Z",
+  "updatedAt": "2025-05-22T14:30:00.000Z",
+  "user": {
+    "id": 1,
+    "name": "João Silva"
+  },
+  "projectsEngines": [
+    {
+      "engine": {
+        "id": 1,
+        "name": "EA211"
+      }
+    },
+    {
+      "engine": {
+        "id": 3,
+        "name": "EA888"
+      }
+    }
+  ],
+  "projectsDisplacements": [
+    {
+      "displacement": {
+        "id": 1,
+        "value": "1.0"
+      }
+    }
+  ],
+  "projectsPowers": [
+    {
+      "power": {
+        "id": 3,
+        "value": "128cv"
+      }
+    }
+  ],
+  "projectsExchanges": [
+    {
+      "exchange": {
+        "id": 1,
+        "name": "Manual"
+      }
+    }
+  ],
+  "projectsEmissions": [
+    {
+      "emission": {
+        "id": 2,
+        "name": "Proconve L8"
+      }
+    }
+  ],
+  "cars": [],
+  "requests": []
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="projects-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/projects/{id}</span>
+                        <span class="description">Remover projeto</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove um projeto específico com base no ID fornecido, incluindo todos os seus relacionamentos.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do projeto</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "message": "Projeto removido com sucesso"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Requests API Documentation -->
+            <section id="requests" class="doc-section">
+                <h2>API de Demandas de Teste (Requests)</h2>
+                <p>
+                    Esta API permite gerenciar as demandas de teste do sistema, incluindo seus relacionamentos com testes, projetos, motores, cilindradas, potências, câmbios, emissões e usuários.
+                </p>
+                <div id="requests-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/requests</span>
+                        <span class="description">Listar todas as demandas de teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todas as demandas de teste cadastradas no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "test": { "id": 1, "name": "Teste de Emissões Euro 6" },
+    "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+    "workingDays": 10,
+    "description": "Teste de emissões para homologação do motor 1.0 TSI",
+    "phase": 2,
+    "classification": "TE-Pool",
+    "carbody": "SUV",
+    "local": "Brasil",
+    "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+    "displacement": { "id": 1, "name": "1.0L" },
+    "power": { "id": 1, "name": "110 cv" },
+    "exchange": { "id": 1, "name": "Manual de 5 marchas" },
+    "emission": { "id": 1, "name": "Euro 6" },
+    "user": { "id": 1, "name": "João Silva" },
+    "destructive": false,
+    "createdAt": "2025-05-22T10:00:00.000Z",
+    "updatedAt": "2025-05-22T10:00:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="requests-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/requests/{id}</span>
+                        <span class="description">Buscar demanda de teste por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma demanda de teste específica com base no ID fornecido.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <pre><code>{
+  "id": 1,
+  "test": { "id": 1, "name": "Teste de Emissões Euro 6" },
+  "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+  "workingDays": 10,
+  "description": "Teste de emissões para homologação do motor 1.0 TSI",
+  "phase": 2,
+  "classification": "TE-Pool",
+  "carbody": "SUV",
+  "local": "Brasil",
+  "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+  "displacement": { "id": 1, "name": "1.0L" },
+  "power": { "id": 1, "name": "110 cv" },
+  "exchange": { "id": 1, "name": "Manual de 5 marchas" },
+  "emission": { "id": 1, "name": "Euro 6" },
+  "user": { "id": 1, "name": "João Silva" },
+  "destructive": false,
+  "createdAt": "2025-05-22T10:00:00.000Z",
+  "updatedAt": "2025-05-22T10:00:00.000Z"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="requests-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/requests</span>
+                        <span class="description">Criar nova demanda de teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria uma nova demanda de teste com os dados fornecidos.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <tr><td>testId</td><td>ID do teste</td></tr>
+                                <tr><td>projectId</td><td>ID do projeto</td></tr>
+                                <tr><td>workingDays</td><td>Dias úteis necessários</td></tr>
+                                <tr><td>description</td><td>Descrição da demanda de teste</td></tr>
+                                <tr><td>phase</td><td>Fase do projeto</td></tr>
+                                <tr><td>classification</td><td>Classificação</td></tr>
+                                <tr><td>carbody</td><td>Teste de carro? <br><small><b>boolean</b>: <code>true</code> para teste de carro, <code>false</code> para teste de carroceria</small></td></tr>
+                                <tr><td>local</td><td>Local</td></tr>
+                                <tr><td>engineId</td><td>ID do motor</td></tr>
+                                <tr><td>displacementId</td><td>ID da cilindrada</td></tr>
+                                <tr><td>powerId</td><td>ID da potência</td></tr>
+                                <tr><td>exchangeId</td><td>ID do câmbio</td></tr>
+                                <tr><td>emissionId</td><td>ID da emissão</td></tr>
+                                <tr><td>userId</td><td>ID do usuário solicitante</td></tr>
+                                <tr><td>destructive</td><td>É destrutivo?</td></tr>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <pre><code>{
+  "testId": 2,
+  "projectId": 1,
+  "workingDays": 10,
+  "description": "Teste de desempenho do motor XYZ",
+  "phase": 2,
+  "classification": "TE-Pool",
+  "carbody": true,
+  "local": "Brasil",
+  "engineId": 1,
+  "displacementId": 1,
+  "powerId": 1,
+  "exchangeId": 1,
+  "emissionId": 1,
+  "userId": 1,
+  "destructive": false
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 2,
+  "test": { "id": 2, "name": "Teste de Emissões" },
+  "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+  "workingDays": 10,
+  "phase": 2,
+  "classification": "TE-Pool",
+  "carbody": true,
+  "destructive": false,
+  "createdAt": "2025-05-22T10:00:00.000Z",
+  "updatedAt": "2025-05-22T10:00:00.000Z"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="requests-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/requests/{id}</span>
+                        <span class="description">Atualizar demanda de teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de uma demanda de teste existente.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <tr><td>id</td><td>ID da demanda de teste</td></tr>
+                            </table>
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <tr><td>testId</td><td>ID do teste</td></tr>
+                                <tr><td>projectId</td><td>ID do projeto</td></tr>
+                                <tr><td>workingDays</td><td>Dias úteis necessários</td></tr>
+                                <tr><td>description</td><td>Descrição da demanda de teste</td></tr>
+                                <tr><td>phase</td><td>Fase do projeto</td></tr>
+                                <tr><td>classification</td><td>Classificação</td></tr>
+                                <tr><td>carbody</td><td>Teste de carro? <br><small><b>boolean</b>: <code>true</code> para teste de carro, <code>false</code> para teste de carroceria</small></td></tr>
+                                <tr><td>local</td><td>Local</td></tr>
+                                <tr><td>engineId</td><td>ID do motor</td></tr>
+                                <tr><td>displacementId</td><td>ID da cilindrada</td></tr>
+                                <tr><td>powerId</td><td>ID da potência</td></tr>
+                                <tr><td>exchangeId</td><td>ID do câmbio</td></tr>
+                                <tr><td>emissionId</td><td>ID da emissão</td></tr>
+                                <tr><td>userId</td><td>ID do usuário solicitante</td></tr>
+                                <tr><td>destructive</td><td>É destrutivo?</td></tr>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <pre><code>{
+  "classification": "TE-Pool",
+  "phase": 3
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "classification": "TE-Pool",
+  "phase": 3,
+  "test": {
+    "id": 1,
+    "name": "Teste de Emissões Euro 6"
+  },
+  "project": {
+    "id": 1,
+    "name": "Projeto T-Cross 2026"
+  },
+  "workingDays": 10,
+  "local": "Brasil",
+  "engine": {
+    "id": 1,
+    "name": "Motor 1.0 TSI"
+  },
+  "displacement": {
+    "id": 1,
+    "name": "1.0L"
+  },
+  "power": {
+    "id": 1,
+    "name": "110 cv"
+  },
+  "exchange": {
+    "id": 1,
+    "name": "Manual de 5 marchas"
+  },
+  "emission": {
+    "id": 1,
+    "name": "Euro 6"
+  },
+  "user": {
+    "id": 1,
+    "name": "João Silva"
+  },
+  "destructive": false,
+  "createdAt": "2025-05-22T10:00:00.000Z",
+  "updatedAt": "2025-05-22T10:00:00.000Z"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="requests-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/requests/{id}</span>
+                        <span class="description">Remover demanda de teste</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove uma demanda de teste específica com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <tr><td>id</td><td>ID da demanda de teste</td></tr>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <pre><code>{
+  "message": "Demanda de teste removida com sucesso"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Novo: Listar demandas de teste por usuário -->
+                <div id="requests-getbyuser" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/requests/user/{userId}</span>
+                        <span class="description">Listar demandas de teste por usuário</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna todas as demandas de teste associadas a um usuário específico pelo seu <b>ID</b>.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <tr><td>userId</td><td>ID do usuário</td></tr>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "test": { "id": 1, "name": "Teste de Emissões Euro 6" },
+    "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+    "workingDays": 10,
+    "description": "Teste de emissões para homologação do motor 1.0 TSI",
+    "phase": 2,
+    "classification": "TE-Pool",
+    "carbody": "SUV",
+    "local": "Brasil",
+    "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+    "displacement": { "id": 1, "name": "1.0L" },
+    "power": { "id": 1, "name": "110 cv" },
+    "exchange": { "id": 1, "name": "Manual de 5 marchas" },
+    "emission": { "id": 1, "name": "Euro 6" },
+    "user": { "id": 1, "name": "João Silva" },
+    "destructive": false,
+    "createdAt": "2025-05-22T10:00:00.000Z",
+    "updatedAt": "2025-05-22T10:00:00.000Z"
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cars API Documentation -->
+            <section id="cars" class="doc-section">
+                <h2>API de Carros (Cars)</h2>
+                <p>
+                    Esta API permite gerenciar o catálogo de carros disponíveis no sistema, incluindo seus relacionamentos com motores, cilindradas, potências, câmbios, emissões, projetos e testes.
+                </p>
+                <div id="cars-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/cars</span>
+                        <span class="description">Listar todos os carros</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os carros cadastrados no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "phase": 1,
+    "classification": "TE-Pool",
+    "qtd": 5,
+    "createdAt": "2025-05-22T10:00:00.000Z",
+    "displacement": { "id": 1, "name": "1.0L" },
+    "emission": { "id": 1, "name": "Euro 6" },
+    "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+    "exchange": { "id": 1, "name": "Manual" },
+    "power": { "id": 1, "name": "110 cv" },
+    "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+    "testsCars": [
+      {
+        "id": 1,
+        "test": {
+          "id": 1,
+          "name": "Teste de Emissões Euro 6",
+          "status": true
+        }
+      },
+      {
+        "id": 2,
+        "test": {
+          "id": 2,
+          "name": "Teste de Consumo Urbano",
+          "status": true
+        }
+      }
+    ]
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="cars-getbyid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/cars/{id}</span>
+                        <span class="description">Buscar carro por ID</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna os detalhes de um carro específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do carro</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "phase": 1,
+  "classification": "TE-Pool",
+  "qtd": 5,
+  "createdAt": "2025-05-22T10:00:00.000Z",
+  "displacement": { "id": 1, "name": "1.0L" },
+  "emission": { "id": 1, "name": "Euro 6" },
+  "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+  "exchange": { "id": 1, "name": "Manual" },
+  "power": { "id": 1, "name": "110 cv" },
+  "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+  "testsCars": [
+    {
+      "id": 1,
+      "test": {
+        "id": 1,
+        "name": "Teste de Emissões Euro 6",
+        "status": true
+      }
+    },
+    {
+      "id": 2,
+      "test": {
+        "id": 2,
+        "name": "Teste de Consumo Urbano",
+        "status": true
+      }
+    }
+  ]
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="cars-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/cars</span>
+                        <span class="description">Criar novo carro</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Cria um novo carro com os dados fornecidos.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>displacementId</td>
+                                        <td>number</td>
+                                        <td>ID da cilindrada</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>emissionId</td>
+                                        <td>number</td>
+                                        <td>ID da emissão</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>engineId</td>
+                                        <td>number</td>
+                                        <td>ID do motor</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>exchangeId</td>
+                                        <td>number</td>
+                                        <td>ID do câmbio</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>powerId</td>
+                                        <td>number</td>
+                                        <td>ID da potência</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>projectId</td>
+                                        <td>number</td>
+                                        <td>ID do projeto</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>phase</td>
+                                        <td>number</td>
+                                        <td>Fase do projeto</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>classification</td>
+                                        <td>string</td>
+                                        <td>Classificação do carro</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>qtd</td>
+                                        <td>number</td>
+                                        <td>Quantidade de carros</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>testIds</td>
+                                        <td>number[]</td>
+                                        <td>IDs dos testes relacionados ao carro</td>
+                                        <td>Não</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+{
+  "displacementId": 1,
+  "emissionId": 1,
+  "engineId": 1,
+  "exchangeId": 1,
+  "powerId": 1,
+  "projectId": 1,
+  "phase": 1,
+  "classification": "TE-Pool",
+  "qtd": 5,
+  "testIds": [2, 3, 4, 5]
+}
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+{
+  "id": 2,
+  "phase": 1,
+  "classification": "TE-Pool",
+  "qtd": 5,
+  "createdAt": "2025-05-23T17:39:05.965Z",
+  "displacement": {
+    "id": 1,
+    "name": "1.0",
+    "status": true,
+    "createdAt": "2025-05-21T23:22:46.863Z",
+    "updatedAt": null
+  },
+  "emission": {
+    "id": 1,
+    "name": "EU4",
+    "status": true,
+    "createdAt": "2025-05-21T23:26:05.058Z",
+    "updatedAt": null
+  },
+  "engine": {
+    "id": 1,
+    "name": "MPI",
+    "status": true,
+    "createdAt": "2025-05-21T23:23:00.326Z",
+    "updatedAt": null
+  },
+  "exchange": {
+    "id": 1,
+    "name": "Automático 1",
+    "status": true,
+    "createdAt": "2025-05-21T23:25:15.391Z",
+    "updatedAt": null
+  },
+  "power": {
+    "id": 1,
+    "name": "100",
+    "status": true,
+    "createdAt": "2025-05-21T23:23:15.640Z",
+    "updatedAt": null
+  },
+  "project": {
+    "id": 1,
+    "name": "Projeto T-Cross 2026",
+    "model": "T-Cross",
+    "startInvestigationTime": "2025-01-15T00:00:00.000Z",
+    "endInvestigationTime": "2025-07-15T00:00:00.000Z",
+    "phasesTime": "[200,20,200,200]",
+    "status": true,
+    "local": "Brasil",
+    "createdAt": "2025-05-22T20:29:51.757Z",
+    "updatedAt": "2025-05-22T20:29:51.757Z"
+  },
+  "testsCars": [
+    {
+      "id": 1,
+      "test": {
+        "id": 2,
+        "name": "Chassi",
+        "status": "active",
+        "createdAt": "2025-05-21T23:21:44.059Z",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": 2,
+      "test": {
+        "id": 3,
+        "name": "Motor",
+        "status": "active",
+        "createdAt": "2025-05-21T23:21:44.059Z",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": 3,
+      "test": {
+        "id": 4,
+        "name": "Rota A",
+        "status": "active",
+        "createdAt": "2025-05-21T23:21:44.059Z",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": 4,
+      "test": {
+        "id": 5,
+        "name": "Rota B",
+        "status": "active",
+        "createdAt": "2025-05-21T23:21:44.059Z",
+        "updatedAt": null
+      }
+    }
+  ]
+}
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="cars-update" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/cars/{id}</span>
+                        <span class="description">Atualizar carro</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Atualiza os dados de um carro específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do carro</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>displacementId</td>
+                                        <td>number</td>
+                                        <td>ID da cilindrada</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>emissionId</td>
+                                        <td>number</td>
+                                        <td>ID da emissão</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>engineId</td>
+                                        <td>number</td>
+                                        <td>ID do motor</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>exchangeId</td>
+                                        <td>number</td>
+                                        <td>ID do câmbio</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>powerId</td>
+                                        <td>number</td>
+                                        <td>ID da potência</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>projectId</td>
+                                        <td>number</td>
+                                        <td>ID do projeto</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>phase</td>
+                                        <td>number</td>
+                                        <td>Fase do projeto</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>classification</td>
+                                        <td>string</td>
+                                        <td>Classificação do carro</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>qtd</td>
+                                        <td>number</td>
+                                        <td>Quantidade de carros</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>testIds</td>
+                                        <td>number[]</td>
+                                        <td>IDs dos testes relacionados ao carro</td>
+                                        <td>Não</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "classification": "TE-Pool",
+  "phase": 2
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 1,
+  "phase": 2,
+  "classification": "TE-Pool",
+  "qtd": 5,
+  "createdAt": "2025-05-22T10:00:00.000Z",
+  "displacement": { "id": 1, "name": "1.0L" },
+  "emission": { "id": 1, "name": "Euro 6" },
+  "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+  "exchange": { "id": 1, "name": "Manual" },
+  "power": { "id": 1, "name": "110 cv" },
+  "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+  "testsCars": [
+    {
+      "id": 1,
+      "test": {
+        "id": 1,
+        "name": "Teste de Emissões Euro 6",
+        "status": true
+      }
+    }
+  ]
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="cars-delete" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/cars/{id}</span>
+                        <span class="description">Remover carro</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Remove um carro específico com base no ID fornecido.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do carro</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "message": "Carro removido com sucesso"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
