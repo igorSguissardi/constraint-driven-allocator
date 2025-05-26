@@ -35,7 +35,8 @@ export default function Home() {
         return;
       }
       localStorage.setItem('token', data.access_token);
-      router.push('/homeRequisitante'); // ajuste para sua rota protegida
+      // Use replace ao invés de push para evitar manter a página de login no histórico
+      router.replace('/homeRequisitante'); // ajuste para sua rota protegida
     } catch (err) {
       setError(err.message || 'E-mail ou senha inválidos');
     }
