@@ -18,6 +18,10 @@ const projects_1 = require("../service/projects");
 const Projects_1 = require("../models/entities/Projects");
 const project_dto_1 = require("../dto/project.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
+const user_decorator_1 = require("../decorators/user.decorator");
 let ProjectsController = class ProjectsController {
     projectsService;
     constructor(projectsService) {
@@ -29,11 +33,11 @@ let ProjectsController = class ProjectsController {
     async findById(id) {
         return this.projectsService.findById(id);
     }
-    async create(projectDto) {
-        return this.projectsService.create(projectDto);
+    async create(projectDto, user) {
+        return this.projectsService.create(projectDto, user.userId);
     }
-    async update(id, projectDto) {
-        return this.projectsService.update(id, projectDto);
+    async update(id, projectDto, user) {
+        return this.projectsService.update(id, projectDto, user.userId);
     }
     async delete(id) {
         await this.projectsService.delete(id);
@@ -75,6 +79,8 @@ __decorate([
 ], ProjectsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Criar novo projeto',
         description: 'Cria um novo projeto com os dados fornecidos, incluindo seus relacionamentos com motores, cilindradas, potências, câmbios e emissões'
@@ -82,12 +88,15 @@ __decorate([
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Projeto criado com sucesso', type: Projects_1.Projects }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [project_dto_1.CreateProjectDto]),
+    __metadata("design:paramtypes", [project_dto_1.CreateProjectDto, Object]),
     __metadata("design:returntype", Promise)
 ], ProjectsController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Atualizar projeto',
         description: 'Atualiza os dados de um projeto existente, incluindo seus relacionamentos'
@@ -97,12 +106,15 @@ __decorate([
     (0, swagger_1.ApiResponse)({ status: 404, description: 'Projeto não encontrado' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, project_dto_1.UpdateProjectDto]),
+    __metadata("design:paramtypes", [Number, project_dto_1.UpdateProjectDto, Object]),
     __metadata("design:returntype", Promise)
 ], ProjectsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Remover projeto',
         description: 'Remove um projeto do sistema, incluindo todos seus relacionamentos'

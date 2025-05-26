@@ -15,7 +15,6 @@ const swagger_1 = require("@nestjs/swagger");
 class CreatePowerDto {
     name;
     status;
-    userId;
 }
 exports.CreatePowerDto = CreatePowerDto;
 __decorate([
@@ -37,18 +36,9 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], CreatePowerDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que cadastrou a potência',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], CreatePowerDto.prototype, "userId", void 0);
 class UpdatePowerDto {
     name;
     status;
-    userId;
 }
 exports.UpdatePowerDto = UpdatePowerDto;
 __decorate([
@@ -69,12 +59,4 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], UpdatePowerDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que atualizou a potência',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], UpdatePowerDto.prototype, "userId", void 0);
 //# sourceMappingURL=power.dto.js.map

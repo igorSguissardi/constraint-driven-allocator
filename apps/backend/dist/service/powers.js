@@ -35,22 +35,24 @@ let PowersService = class PowersService {
         }
         return power;
     }
-    async create(powerDto) {
+    async create(powerDto, userId) {
         if (!powerDto.name) {
             throw new common_1.BadRequestException('O nome da potência é obrigatório');
         }
         const newPower = this.powersRepository.create({
             ...powerDto,
+            user: { id: userId },
             status: powerDto.status ?? true,
             createdAt: new Date(),
             updatedAt: new Date(),
         });
         return this.powersRepository.save(newPower);
     }
-    async update(id, powerDto) {
+    async update(id, powerDto, userId) {
         await this.findById(id);
         await this.powersRepository.update(id, {
             ...powerDto,
+            user: { id: userId },
             updatedAt: new Date(),
         });
         return this.findById(id);

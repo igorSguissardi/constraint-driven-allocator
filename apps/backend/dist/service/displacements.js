@@ -35,22 +35,24 @@ let DisplacementsService = class DisplacementsService {
         }
         return displacement;
     }
-    async create(displacementDto) {
+    async create(displacementDto, userId) {
         if (!displacementDto.name) {
             throw new common_1.BadRequestException('O nome do deslocamento é obrigatório');
         }
         const newDisplacement = this.displacementsRepository.create({
             ...displacementDto,
+            user: { id: userId },
             status: displacementDto.status ?? true,
             createdAt: new Date(),
             updatedAt: new Date(),
         });
         return this.displacementsRepository.save(newDisplacement);
     }
-    async update(id, displacementDto) {
+    async update(id, displacementDto, userId) {
         await this.findById(id);
         await this.displacementsRepository.update(id, {
             ...displacementDto,
+            user: { id: userId },
             updatedAt: new Date(),
         });
         return this.findById(id);

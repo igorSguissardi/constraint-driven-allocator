@@ -33,7 +33,6 @@ class CreateProjectDto {
     phasesTime;
     status;
     local;
-    userId;
     engines;
     displacements;
     powers;
@@ -108,15 +107,6 @@ __decorate([
 ], CreateProjectDto.prototype, "local", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário responsável pelo projeto',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumber)({}, { message: 'O ID do usuário deve ser um número' }),
-    __metadata("design:type", Number)
-], CreateProjectDto.prototype, "userId", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
         description: 'IDs dos motores associados ao projeto',
         type: [ProjectRelationshipDto],
         example: [{ id: 1 }, { id: 2 }],
@@ -173,7 +163,6 @@ class UpdateProjectDto {
     phasesTime;
     status;
     local;
-    userId;
     engines;
     displacements;
     powers;
@@ -246,15 +235,6 @@ __decorate([
     (0, class_validator_1.IsString)({ message: 'O local deve ser uma string' }),
     __metadata("design:type", String)
 ], UpdateProjectDto.prototype, "local", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário responsável pelo projeto',
-        example: 2,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumber)({}, { message: 'O ID do usuário deve ser um número' }),
-    __metadata("design:type", Number)
-], UpdateProjectDto.prototype, "userId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'IDs dos motores associados ao projeto',

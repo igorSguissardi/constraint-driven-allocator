@@ -22,6 +22,20 @@
                     <h3>APIs</h3>
                     <ul>
                         <li>
+                            <a href="#auth" class="nav-toggle">Autenticação (Authentication)</a>
+                            <ul class="submenu">
+                                <li><a href="#auth-signin">Login</a></li>
+                                <li><a href="#auth-protected">Testar Token</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#users" class="nav-toggle">Usuários (Users)</a>
+                            <ul class="submenu">
+                                <li><a href="#users-getall">Listar todos</a></li>
+                                <li><a href="#users-create">Criar novo</a></li>
+                            </ul>
+                        </li>
+                        <li>
                             <a href="#request-areas" class="nav-toggle">Áreas de Requisição (Request Areas)</a>
                             <ul class="submenu">
                                 <li><a href="#request-areas-getall">Listar todas</a></li>
@@ -107,6 +121,7 @@
                             <ul class="submenu">
                                 <li><a href="#requests-getall">Listar todas</a></li>
                                 <li><a href="#requests-getbyid">Buscar por ID</a></li>
+                                <li><a href="#requests-getbyuser">Listar do usuário</a></li>
                                 <li><a href="#requests-create">Criar nova</a></li>
                                 <li><a href="#requests-update">Atualizar</a></li>
                                 <li><a href="#requests-delete">Remover</a></li>
@@ -117,6 +132,8 @@
                             <ul class="submenu">
                                 <li><a href="#cars-getall">Listar todos</a></li>
                                 <li><a href="#cars-getbyid">Buscar por ID</a></li>
+                                <li><a href="#cars-getbyprojectid">Listar por projeto</a></li>
+                                <li><a href="#cars-gettests">Testes do carro</a></li>
                                 <li><a href="#cars-create">Criar novo</a></li>
                                 <li><a href="#cars-update">Atualizar</a></li>
                                 <li><a href="#cars-delete">Remover</a></li>
@@ -143,6 +160,229 @@
                     Você encontrará informações detalhadas sobre as rotas disponíveis, os formatos de requisição e 
                     resposta, bem como exemplos práticos de utilização.
                 </p>
+            </section>
+            
+            <!-- Authentication API Documentation -->
+            <section id="auth" class="doc-section">
+                <h2>API de Autenticação</h2>
+                <p>
+                    Esta API permite fazer login e obter tokens de acesso para utilizar os endpoints protegidos.
+                </p>
+                
+                <div id="auth-signin" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/signin</span>
+                        <span class="description">Fazer login</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Autentica um usuário e retorna um token JWT para acesso aos endpoints protegidos.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>email</td>
+                                        <td>string</td>
+                                        <td>Email do usuário</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>password</td>
+                                        <td>string</td>
+                                        <td>Senha do usuário</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request</h4>
+                                <pre><code>{
+  "email": "admin@example.com",
+  "password": "admin123"
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoxLCJpYXQiOjE2ODczNDU2NzgsImV4cCI6MTY4NzQzMjA3OH0.signature"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="auth-protected" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/protected</span>
+                        <span class="description">Testar autenticação</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Endpoint para testar se o token JWT está válido e funcionando corretamente.</p>
+                        <div class="parameters">
+                            <h4>Headers</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Valor</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Authorization</td>
+                                        <td>Bearer {token}</td>
+                                        <td>Token JWT obtido no login</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "message": "Token válido!",
+  "user": {
+    "id": 1,
+    "email": "admin@example.com",
+    "role": 1
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users API Documentation -->
+            <section id="users" class="doc-section">
+                <h2>API de Usuários</h2>
+                <p>
+                    Esta API permite gerenciar usuários no sistema.
+                </p>
+                
+                <div id="users-getall" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/users</span>
+                        <span class="description">Listar todos os usuários</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os usuários cadastrados no sistema.</p>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@example.com",
+    "role": 1,
+    "createdAt": "2025-01-01T10:00:00.000Z",
+    "requestArea": {
+      "id": 1,
+      "name": "Engenharia"
+    }
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="users-create" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/users</span>
+                        <span class="description">Criar novo usuário</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
+                        <p>Cria um novo usuário no sistema.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de Corpo (Body)</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                        <th>Obrigatório</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>name</td>
+                                        <td>string</td>
+                                        <td>Nome do usuário</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>email</td>
+                                        <td>string</td>
+                                        <td>Email do usuário</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>password</td>
+                                        <td>string</td>
+                                        <td>Senha do usuário</td>
+                                        <td>Sim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>role</td>
+                                        <td>number</td>
+                                        <td>Role do usuário (1=Admin, 2=User)</td>
+                                        <td>Não</td>
+                                    </tr>
+                                    <tr>
+                                        <td>requestArea</td>
+                                        <td>number</td>
+                                        <td>ID da área de requisição</td>
+                                        <td>Não</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                                <h4>Request Body</h4>
+                                <pre><code>{
+  "name": "Novo Usuário",
+  "email": "novo@example.com",
+  "password": "senha123",
+  "role": 2,
+  "requestArea": 1
+}</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "id": 2,
+  "name": "Novo Usuário",
+  "email": "novo@example.com",
+  "role": 2,
+  "createdAt": "2025-05-26T14:30:00.000Z"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- Request Areas API Documentation -->
@@ -241,6 +481,7 @@
                         <span class="description">Criar nova área de requisição</span>
                     </div>
                     <div class="endpoint-content">
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
                         <p>Cria uma nova área de requisição com os dados fornecidos.</p>
                         <div class="parameters">
                             <h4>Parâmetros de Corpo (Body)</h4>
@@ -265,7 +506,10 @@
                         </div>
                         <div class="endpoint-example">
                             <div class="request">
-                                <h4>Request</h4>
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                                <h4>Request Body</h4>
                                 <pre><code>{
   "name": "Desenvolvimento de Produto"
 }</code></pre>
@@ -290,6 +534,7 @@
                         <span class="description">Atualizar área de requisição</span>
                     </div>
                     <div class="endpoint-content">
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
                         <p>Atualiza os dados de uma área de requisição existente.</p>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
@@ -332,7 +577,10 @@
                         </div>
                         <div class="endpoint-example">
                             <div class="request">
-                                <h4>Request</h4>
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                                <h4>Request Body</h4>
                                 <pre><code>{
   "name": "Engenharia de Motores"
 }</code></pre>
@@ -484,13 +732,19 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria um novo motor com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Motor 1.5 TSI EVO",
-  "status": true,
-  "userId": 1
+  "status": true
 }</code></pre>
                             </div>
                             <div class="response">
@@ -519,6 +773,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de um motor específico com base no ID fornecido.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -541,7 +798,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Motor 1.5 TSI EVO Atualizado",
   "status": true
 }</code></pre>
@@ -698,13 +959,19 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria uma nova cilindrada com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "1.6L",
-  "status": true,
-  "userId": 1
+  "status": true
 }</code></pre>
                             </div>
                             <div class="response">
@@ -733,6 +1000,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de uma cilindrada específica com base no ID fornecido.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -755,7 +1025,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "1.6L Atualizado",
   "status": true
 }</code></pre>
@@ -912,13 +1186,19 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria uma nova potência com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "200 cv",
-  "status": true,
-  "userId": 1
+  "status": true
 }</code></pre>
                             </div>
                             <div class="response">
@@ -947,6 +1227,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de uma potência específica com base no ID fornecido.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -969,7 +1252,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "220 cv",
   "status": true
 }</code></pre>
@@ -1124,13 +1411,19 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria um novo câmbio com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Manual de 6 marchas",
-  "status": true,
-  "userId": 1
+  "status": true
 }</code></pre>
                             </div>
                             <div class="response">
@@ -1159,6 +1452,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de um câmbio específico com base no ID fornecido.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -1181,7 +1477,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Manual de 6 marchas (atualizado)",
   "status": false
 }</code></pre>
@@ -1336,13 +1636,19 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria um novo padrão de emissão com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Euro 7",
-  "status": true,
-  "userId": 1
+  "status": true
 }</code></pre>
                             </div>
                             <div class="response">
@@ -1371,6 +1677,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de um padrão de emissão específico com base no ID fornecido.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -1393,7 +1702,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Euro 7 (atualizado)",
   "status": true
 }</code></pre>
@@ -1544,10 +1857,14 @@
                         <span class="description">Criar novo teste</span>
                     </div>
                     <div class="endpoint-content">
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
                         <p>Cria um novo teste com os dados fornecidos.</p>
                         <div class="endpoint-example">
                             <div class="request">
-                                <h4>Request</h4>
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                                <h4>Request Body</h4>
                                 <pre><code>{
   "name": "Teste de Consumo",
   "status": "active"
@@ -1574,6 +1891,7 @@
                         <span class="description">Atualizar teste</span>
                     </div>
                     <div class="endpoint-content">
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
                         <p>Atualiza os dados de um teste específico com base no ID fornecido.</p>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
@@ -1596,7 +1914,10 @@
                         </div>
                         <div class="endpoint-example">
                             <div class="request">
-                                <h4>Request</h4>
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                                <h4>Request Body</h4>
                                 <pre><code>{
   "name": "Teste de Consumo Urbano",
   "status": "active"
@@ -1948,6 +2269,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria um novo projeto com os dados fornecidos, incluindo seus relacionamentos com outras entidades.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de Corpo (Body)</h4>
                             <table>
@@ -2003,12 +2327,6 @@
                                         <td>Não</td>
                                     </tr>
                                     <tr>
-                                        <td>userId</td>
-                                        <td>integer</td>
-                                        <td>ID do usuário responsável</td>
-                                        <td>Não</td>
-                                    </tr>
-                                    <tr>
                                         <td>engines</td>
                                         <td>array</td>
                                         <td>IDs dos motores associados</td>
@@ -2044,7 +2362,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Projeto T-Cross 2026",
   "model": "T-Cross",
   "startInvestigationTime": "2025-01-15T00:00:00.000Z",
@@ -2052,7 +2374,6 @@
   "phasesTime": [30, 45, 60, 30],
   "status": true,
   "local": "Brasil",
-  "userId": 1,
   "engines": [{ "id": 1 }, { "id": 2 }],
   "displacements": [{ "id": 1 }],
   "powers": [{ "id": 3 }],
@@ -2140,6 +2461,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de um projeto existente, incluindo seus relacionamentos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -2206,11 +2530,6 @@
                                         <td>Local do projeto</td>
                                     </tr>
                                     <tr>
-                                        <td>userId</td>
-                                        <td>integer</td>
-                                        <td>ID do usuário responsável</td>
-                                    </tr>
-                                    <tr>
                                         <td>engines</td>
                                         <td>array</td>
                                         <td>IDs dos motores associados</td>
@@ -2241,7 +2560,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "name": "Projeto T-Cross 2027 (atualizado)",
   "startInvestigationTime": "2025-02-01T00:00:00.000Z",
   "endInvestigationTime": "2025-10-01T00:00:00.000Z",
@@ -2445,6 +2768,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria uma nova demanda de teste com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de Corpo (Body)</h4>
                             <table>
@@ -2461,13 +2787,17 @@
                                 <tr><td>powerId</td><td>ID da potência</td></tr>
                                 <tr><td>exchangeId</td><td>ID do câmbio</td></tr>
                                 <tr><td>emissionId</td><td>ID da emissão</td></tr>
-                                <tr><td>userId</td><td>ID do usuário solicitante</td></tr>
                                 <tr><td>destructive</td><td>É destrutivo?</td></tr>
                             </table>
                         </div>
                         <div class="endpoint-example">
                             <div class="request">
-                                <pre><code>{
+                                <h4>Request</h4>
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "testId": 2,
   "projectId": 1,
   "workingDays": 10,
@@ -2481,7 +2811,6 @@
   "powerId": 1,
   "exchangeId": 1,
   "emissionId": 1,
-  "userId": 1,
   "destructive": false
 }</code></pre>
                             </div>
@@ -2511,6 +2840,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de uma demanda de teste existente.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -2531,13 +2863,17 @@
                                 <tr><td>powerId</td><td>ID da potência</td></tr>
                                 <tr><td>exchangeId</td><td>ID do câmbio</td></tr>
                                 <tr><td>emissionId</td><td>ID da emissão</td></tr>
-                                <tr><td>userId</td><td>ID do usuário solicitante</td></tr>
                                 <tr><td>destructive</td><td>É destrutivo?</td></tr>
                             </table>
                         </div>
                         <div class="endpoint-example">
                             <div class="request">
-                                <pre><code>{
+                                <h4>Request</h4>
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "classification": "TE-Pool",
   "phase": 3
 }</code></pre>
@@ -2614,22 +2950,22 @@
                     </div>
                 </div>
 
-                <!-- Novo: Listar demandas de teste por usuário -->
+                <!-- Novo: Listar demandas de teste do usuário autenticado -->
                 <div id="requests-getbyuser" class="endpoint">
                     <div class="endpoint-heading">
                         <span class="method get">GET</span>
-                        <span class="path">/api/requests/user/{userId}</span>
-                        <span class="description">Listar demandas de teste por usuário</span>
+                        <span class="path">/api/requests/user</span>
+                        <span class="description">Listar demandas de teste do usuário autenticado</span>
                     </div>
                     <div class="endpoint-content">
-                        <p>Retorna todas as demandas de teste associadas a um usuário específico pelo seu <b>ID</b>.</p>
-                        <div class="parameters">
-                            <h4>Parâmetros de URL</h4>
-                            <table>
-                                <tr><td>userId</td><td>ID do usuário</td></tr>
-                            </table>
-                        </div>
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
+                        <p>Retorna todas as demandas de teste associadas ao usuário autenticado (extraído automaticamente do token JWT).</p>
                         <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                            </div>
                             <div class="response">
                                 <h4>Response</h4>
                                 <pre><code>[
@@ -2779,6 +3115,67 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="cars-getbyprojectid" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/cars/project/{projectId}</span>
+                        <span class="description">Listar carros por projeto</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna uma lista de todos os carros associados a um projeto específico.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>projectId</td>
+                                        <td>integer</td>
+                                        <td>ID do projeto</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "phase": 1,
+    "classification": "TE-Pool",
+    "qtd": 5,
+    "createdAt": "2025-05-22T10:00:00.000Z",
+    "displacement": { "id": 1, "name": "1.0L" },
+    "emission": { "id": 1, "name": "Euro 6" },
+    "engine": { "id": 1, "name": "Motor 1.0 TSI" },
+    "exchange": { "id": 1, "name": "Manual" },
+    "power": { "id": 1, "name": "110 cv" },
+    "project": { "id": 1, "name": "Projeto T-Cross 2026" },
+    "testsCars": [
+      {
+        "id": 1,
+        "test": {
+          "id": 1,
+          "name": "Teste de Emissões Euro 6",
+          "status": true
+        }
+      }
+    ]
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="cars-create" class="endpoint">
                     <div class="endpoint-heading">
                         <span class="method post">POST</span>
@@ -2787,6 +3184,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Cria um novo carro com os dados fornecidos.</p>
+                        <div class="auth-required">
+                            <strong>Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de Corpo (Body)</h4>
                             <table>
@@ -2865,7 +3265,10 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
 {
   "displacementId": 1,
   "emissionId": 1,
@@ -2877,13 +3280,11 @@
   "classification": "TE-Pool",
   "qtd": 5,
   "testIds": [2, 3, 4, 5]
-}
 }</code></pre>
                             </div>
                             <div class="response">
                                 <h4>Response</h4>
                                 <pre><code>{
-{
   "id": 2,
   "phase": 1,
   "classification": "TE-Pool",
@@ -2935,7 +3336,7 @@
     "local": "Brasil",
     "createdAt": "2025-05-22T20:29:51.757Z",
     "updatedAt": "2025-05-22T20:29:51.757Z"
-  },
+  }
   "testsCars": [
     {
       "id": 1,
@@ -2992,6 +3393,9 @@
                     </div>
                     <div class="endpoint-content">
                         <p>Atualiza os dados de um carro específico com base no ID fornecido.</p>
+                        <div class="auth-required">
+                            <strong>🔒 Autenticação necessária:</strong> Este endpoint requer um token JWT válido no header Authorization.
+                        </div>
                         <div class="parameters">
                             <h4>Parâmetros de URL</h4>
                             <table>
@@ -3087,7 +3491,11 @@
                         <div class="endpoint-example">
                             <div class="request">
                                 <h4>Request</h4>
-                                <pre><code>{
+                                <pre><code>Headers:
+Authorization: Bearer YOUR_JWT_TOKEN
+
+Body:
+{
   "classification": "TE-Pool",
   "phase": 2
 }</code></pre>

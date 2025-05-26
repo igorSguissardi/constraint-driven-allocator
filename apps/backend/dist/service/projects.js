@@ -78,7 +78,7 @@ let ProjectsService = class ProjectsService {
         }
         return project;
     }
-    async create(projectDto) {
+    async create(projectDto, userId) {
         if (!projectDto.name) {
             throw new common_1.BadRequestException('Nome do projeto é obrigatório');
         }
@@ -100,8 +100,8 @@ let ProjectsService = class ProjectsService {
                 createdAt: new Date(),
                 updatedAt: new Date(),
             });
-            if (projectDto.userId) {
-                project.user = { id: projectDto.userId };
+            if (userId) {
+                project.user = { id: userId };
             }
             const savedProject = await queryRunner.manager.save(project);
             if (projectDto.engines && projectDto.engines.length > 0) {
@@ -160,7 +160,7 @@ let ProjectsService = class ProjectsService {
             await queryRunner.release();
         }
     }
-    async update(id, projectDto) {
+    async update(id, projectDto, userId) {
         const project = await this.findById(id);
         const queryRunner = this.dataSource.createQueryRunner();
         await queryRunner.connect();
@@ -180,8 +180,8 @@ let ProjectsService = class ProjectsService {
                 project.status = projectDto.status;
             if (projectDto.local !== undefined)
                 project.local = projectDto.local;
-            if (projectDto.userId !== undefined)
-                project.user = { id: projectDto.userId };
+            if (userId !== undefined)
+                project.user = { id: userId };
             project.updatedAt = new Date();
             await queryRunner.manager.save(project);
             if (projectDto.engines !== undefined) {

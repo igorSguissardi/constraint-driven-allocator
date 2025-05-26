@@ -29,8 +29,8 @@ export declare class ProjectsService {
     constructor(projectsRepository: Repository<Projects>, projectsEnginesRepository: Repository<ProjectsEngines>, projectsDisplacementsRepository: Repository<ProjectsDisplacements>, projectsPowersRepository: Repository<ProjectsPowers>, projectsExchangesRepository: Repository<ProjectsExchanges>, projectsEmissionsRepository: Repository<ProjectsEmissions>, dataSource: DataSource);
     findAll(): Promise<Projects[]>;
     findById(id: number): Promise<Projects>;
-    create(projectDto: CreateProjectDto): Promise<Projects>;
-    update(id: number, projectDto: UpdateProjectDto): Promise<Projects>;
+    create(projectDto: CreateProjectDto, userId: number): Promise<Projects>;
+    update(id: number, projectDto: UpdateProjectDto, userId?: number): Promise<Projects>;
     delete(id: number): Promise<void>;
     getProjectConstraints(id: number): Promise<ProjectConstraints>;
 }

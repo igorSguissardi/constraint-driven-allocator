@@ -48,6 +48,19 @@ export class CarsService {
     });
   }
 
+  async findByProjectId(projectId: number) {
+    // Verifica se o projeto existe
+    const projectExists = await this.projectsRepository.findOne({ where: { id: projectId } });
+    if (!projectExists) {
+      throw new BadRequestException(`Projeto com ID ${projectId} não encontrado`);
+    }
+
+    return this.carsRepository.find({ 
+      where: { project: { id: projectId } }, 
+      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test'] 
+    });
+  }
+
   async create(dto: CreateCarDto) {
     // Validações dos relacionamentos
     const displacementExists = await this.displacementsRepository.findOne({ where: { id: dto.displacementId } });

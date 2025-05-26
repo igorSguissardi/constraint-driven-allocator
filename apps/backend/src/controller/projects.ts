@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { ProjectsService, ProjectConstraints } from '../service/projects';
 import { Projects } from '../models/entities/Projects';
 import { CreateProjectDto, UpdateProjectDto } from '../dto/project.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { User } from '../decorators/user.decorator';
 
 @ApiTags('Projetos')
 @Controller('api/projects')
@@ -36,17 +40,21 @@ export class ProjectsController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ 
     summary: 'Criar novo projeto', 
     description: 'Cria um novo projeto com os dados fornecidos, incluindo seus relacionamentos com motores, cilindradas, potências, câmbios e emissões'
   })
   @ApiResponse({ status: 201, description: 'Projeto criado com sucesso', type: Projects })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
-  async create(@Body() projectDto: CreateProjectDto) {
-    return this.projectsService.create(projectDto);
+  async create(@Body() projectDto: CreateProjectDto, @User() user: any) {
+    return this.projectsService.create(projectDto, user.userId);
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ 
     summary: 'Atualizar projeto', 
     description: 'Atualiza os dados de um projeto existente, incluindo seus relacionamentos'
@@ -57,11 +65,14 @@ export class ProjectsController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() projectDto: UpdateProjectDto,
+    @User() user: any,
   ) {
-    return this.projectsService.update(id, projectDto);
+    return this.projectsService.update(id, projectDto, user.userId);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ 
     summary: 'Remover projeto', 
     description: 'Remove um projeto do sistema, incluindo todos seus relacionamentos'

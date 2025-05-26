@@ -18,6 +18,9 @@ const request_areas_1 = require("../service/request-areas");
 const RequestAreas_1 = require("../models/entities/RequestAreas");
 const request_area_dto_1 = require("../dto/request-area.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
 let RequestAreasController = class RequestAreasController {
     requestAreasService;
     constructor(requestAreasService) {
@@ -72,6 +75,8 @@ __decorate([
 ], RequestAreasController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Criar nova área de requisição',
         description: 'Cria uma nova área de requisição com os dados fornecidos'
@@ -85,6 +90,8 @@ __decorate([
 ], RequestAreasController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Atualizar área de requisição',
         description: 'Atualiza os dados de uma área de requisição existente'
@@ -100,6 +107,8 @@ __decorate([
 ], RequestAreasController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Remover área de requisição',
         description: 'Remove uma área de requisição do sistema'

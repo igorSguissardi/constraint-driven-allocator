@@ -28,13 +28,14 @@ export class DisplacementsService {
     return displacement;
   }
 
-  async create(displacementDto: CreateDisplacementDto): Promise<Displacements> {
+  async create(displacementDto: CreateDisplacementDto, userId: number): Promise<Displacements> {
     if (!displacementDto.name) {
       throw new BadRequestException('O nome do deslocamento é obrigatório');
     }
     
     const newDisplacement = this.displacementsRepository.create({
       ...displacementDto,
+      user: { id: userId } as any,
       status: displacementDto.status ?? true,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -42,10 +43,11 @@ export class DisplacementsService {
     return this.displacementsRepository.save(newDisplacement);
   }
 
-  async update(id: number, displacementDto: UpdateDisplacementDto): Promise<Displacements> {
+  async update(id: number, displacementDto: UpdateDisplacementDto, userId: number): Promise<Displacements> {
     await this.findById(id);
     await this.displacementsRepository.update(id, {
       ...displacementDto,
+      user: { id: userId } as any,
       updatedAt: new Date(),
     });
     return this.findById(id);

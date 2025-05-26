@@ -12,7 +12,6 @@ export declare class CreateRequestDto {
     powerId?: number;
     exchangeId?: number;
     emissionId?: number;
-    userId?: number;
     destructive?: boolean;
 }
 export declare class UpdateRequestDto {
@@ -29,6 +28,5 @@ export declare class UpdateRequestDto {
     powerId?: number;
     exchangeId?: number;
     emissionId?: number;
-    userId?: number;
     destructive?: boolean;
 }

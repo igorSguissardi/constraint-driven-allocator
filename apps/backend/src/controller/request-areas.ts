@@ -1,8 +1,11 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { RequestAreasService } from '../service/request-areas';
 import { RequestAreas } from '../models/entities/RequestAreas';
 import { CreateRequestAreaDto, UpdateRequestAreaDto } from '../dto/request-area.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
 
 @ApiTags('Áreas de Requisição')
 @Controller('api/request-areas')
@@ -36,6 +39,8 @@ export class RequestAreasController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ 
     summary: 'Criar nova área de requisição', 
     description: 'Cria uma nova área de requisição com os dados fornecidos' 
@@ -47,6 +52,8 @@ export class RequestAreasController {
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ 
     summary: 'Atualizar área de requisição', 
     description: 'Atualiza os dados de uma área de requisição existente' 
@@ -62,6 +69,8 @@ export class RequestAreasController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ 
     summary: 'Remover área de requisição', 
     description: 'Remove uma área de requisição do sistema' 

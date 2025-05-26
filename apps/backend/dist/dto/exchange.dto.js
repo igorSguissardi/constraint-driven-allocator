@@ -15,7 +15,6 @@ const swagger_1 = require("@nestjs/swagger");
 class CreateExchangeDto {
     name;
     status;
-    userId;
 }
 exports.CreateExchangeDto = CreateExchangeDto;
 __decorate([
@@ -37,18 +36,9 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], CreateExchangeDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que cadastrou o câmbio',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], CreateExchangeDto.prototype, "userId", void 0);
 class UpdateExchangeDto {
     name;
     status;
-    userId;
 }
 exports.UpdateExchangeDto = UpdateExchangeDto;
 __decorate([
@@ -69,12 +59,4 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], UpdateExchangeDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que atualizou o câmbio',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], UpdateExchangeDto.prototype, "userId", void 0);
 //# sourceMappingURL=exchange.dto.js.map
