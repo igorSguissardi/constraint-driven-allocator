@@ -22,6 +22,7 @@ const tests_module_1 = require("./modules/tests.module");
 const projects_module_1 = require("./modules/projects.module");
 const request_areas_module_1 = require("./modules/request-areas.module");
 const docs_controller_1 = require("./controller/docs.controller");
+const auth_module_1 = require("./modules/auth.module");
 const Users_1 = require("./models/entities/Users");
 const Displacements_1 = require("./models/entities/Displacements");
 const Emissions_1 = require("./models/entities/Emissions");
@@ -93,6 +94,7 @@ exports.AppModule = AppModule = __decorate([
             request_areas_module_1.RequestAreasModule,
             requests_module_1.RequestsModule,
             cars_module_1.CarsModule,
+            auth_module_1.AuthModule,
         ],
         controllers: [app_controller_1.AppController, docs_controller_1.DocsController],
         providers: [app_service_1.AppService],

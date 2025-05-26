@@ -13,6 +13,7 @@ import { TestsModule } from './modules/tests.module';
 import { ProjectsModule } from './modules/projects.module';
 import { RequestAreasModule } from './modules/request-areas.module';
 import { DocsController } from './controller/docs.controller';
+import { AuthModule } from './modules/auth.module';
 import { Users } from './models/entities/Users';
 import { Displacements } from './models/entities/Displacements';
 import { Emissions } from './models/entities/Emissions';
@@ -81,6 +82,7 @@ import { CarsModule } from './modules/cars.module';
     RequestAreasModule,
     RequestsModule,
     CarsModule,
+    AuthModule,
   ],
   controllers: [AppController, DocsController],
   providers: [AppService],

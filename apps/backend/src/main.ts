@@ -8,6 +8,11 @@ import { join } from 'path';
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   
+  app.enableCors({
+    origin: 'http://localhost:3001', // ou use '*' para liberar para qualquer origem (não recomendado em produção)
+    credentials: true,
+  });
+  
   // Habilitar validação global dos DTOs
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
