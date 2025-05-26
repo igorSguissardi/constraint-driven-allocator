@@ -17,9 +17,9 @@ export default function Home() {
   return (
 <Layout>
   <body>
-  <DoubleListContainer title="Projeto 1" onButtonClick={() => alert('Button clicked!')}>
+  <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
           <div className="list">
-            {Array.from({ length: 10 }).map((_, i) => (
+            {Array.from({ length: 5 }).map((_, i) => (
               <CardReq></CardReq>
             ))}
           </div>

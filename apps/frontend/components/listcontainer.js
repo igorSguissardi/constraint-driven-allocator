@@ -36,7 +36,10 @@ export function DoubleListContainer({ title, children, onButtonClick, buttonLabe
           </div>
           <div className="listcollection">
             <div className="list">
-              <TestDrag></TestDrag>
+              <TestDrag id={42222} type="hola"></TestDrag>
+              <TestDrag id={42222} type="hola"></TestDrag>
+              <TestDrag id={42222} type="hola"></TestDrag>
+              <TestDrag id={42222} type="hola"></TestDrag>
               <TestDrag></TestDrag>
             </div>
           </div>
