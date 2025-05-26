@@ -47,10 +47,12 @@ export default function Veiculo() {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'strech', marginTop: '1rem', width: '100%' }}>
                         <h3 style={{fontSize: '1.5rem', marginBottom: '2rem', alignSelf: 'center'}}>Requisições (X)</h3>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '89%', padding: '1rem',  }}>
-                            <CardVeiculo />
-                            <CardVeiculo />
-                            <CardVeiculo />
+                        <div style={{ width: '91%'  }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '0.5rem' }}>
+                                <CardVeiculo />
+                                <CardVeiculo />
+                                <CardVeiculo />
+                            </div>
                         </div>
                     </div>
                 </div>
