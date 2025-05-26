@@ -17,8 +17,15 @@ export default function Home() {
             <div>
                 <h2>Projetos(2)</h2>
             </div>
-            <div className='card-container'>
+            <div className='card-container' style={{overflowY: 'auto', height: '70vh', maxHeight: '70vh'}}>
+                {/* Os cards agora vão respeitar o scroll da div */}
                 <CardProjetos />    
+                <CardProjetos />
+                <CardProjetos />
+                <CardProjetos />
+                <CardProjetos />
+                <CardProjetos />
+                <CardProjetos />
                 <CardProjetos />
                 <CardProjetos />
             </div>
