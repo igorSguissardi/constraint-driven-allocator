@@ -10,6 +10,10 @@ export default function Home() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
+  const handleClick = () => {
+    router.push('/homeRequisitante');
+  };
+
   async function handleLogin(e) {
     e.preventDefault();
     setError('');
@@ -36,7 +40,7 @@ export default function Home() {
       }
       localStorage.setItem('token', data.access_token);
       // Use replace ao invés de push para evitar manter a página de login no histórico
-      router.replace('/homeRequisitante'); // ajuste para sua rota protegida
+      handleClick();
     } catch (err) {
       setError(err.message || 'E-mail ou senha inválidos');
     }
