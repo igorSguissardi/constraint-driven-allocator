@@ -52,7 +52,7 @@ export class RequestsService {
     return request;
   }
 
-  async create(dto: CreateRequestDto): Promise<Requests> {
+  async create(dto: CreateRequestDto, userId: number): Promise<Requests> {
     // Validar se os IDs de relacionamento existem
     const testExists = await this.testsRepository.findOne({ where: { id: dto.testId } });
     if (!testExists) {
@@ -99,11 +99,10 @@ export class RequestsService {
       }
     }
 
-    if (dto.userId) {
-      const userExists = await this.usersRepository.findOne({ where: { id: dto.userId } });
-      if (!userExists) {
-        throw new BadRequestException(`Usuário com ID ${dto.userId} não encontrado`);
-      }
+    // Validar se o usuário existe
+    const userExists = await this.usersRepository.findOne({ where: { id: userId } });
+    if (!userExists) {
+      throw new BadRequestException(`Usuário com ID ${userId} não encontrado`);
     }
 
     // Cria o objeto request
@@ -138,14 +137,12 @@ export class RequestsService {
     if (dto.emissionId) {
       request.emission = { id: dto.emissionId } as Emissions;
     }
-    if (dto.userId) {
-      request.user = { id: dto.userId } as Users;
-    }
+    request.user = { id: userId } as Users;
 
     return this.requestsRepository.save(request);
   }
 
-  async update(id: number, dto: UpdateRequestDto): Promise<Requests> {
+  async update(id: number, dto: UpdateRequestDto, userId: number): Promise<Requests> {
     const request = await this.findById(id);
     
     // Prepara o objeto para atualização
@@ -185,9 +182,7 @@ export class RequestsService {
     if (dto.emissionId !== undefined) {
       updateData.emission = dto.emissionId ? { id: dto.emissionId } : null;
     }
-    if (dto.userId !== undefined) {
-      updateData.user = dto.userId ? { id: dto.userId } : null;
-    }
+    updateData.user = { id: userId };
     
     await this.requestsRepository.save(updateData);
     return this.findById(id);
@@ -201,6 +196,13 @@ export class RequestsService {
   async findByUserId(userId: number): Promise<Requests[]> {
     return this.requestsRepository.find({
       where: { user: { id: userId } },
+      relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+    });
+  }
+
+  async findByProjectId(projectId: number): Promise<Requests[]> {
+    return this.requestsRepository.find({
+      where: { project: { id: projectId } },
       relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
     });
   }

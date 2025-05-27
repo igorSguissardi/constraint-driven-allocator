@@ -18,6 +18,10 @@ const exchanges_1 = require("../service/exchanges");
 const Exchanges_1 = require("../models/entities/Exchanges");
 const exchange_dto_1 = require("../dto/exchange.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
+const user_decorator_1 = require("../decorators/user.decorator");
 let ExchangesController = class ExchangesController {
     exchangesService;
     constructor(exchangesService) {
@@ -29,11 +33,11 @@ let ExchangesController = class ExchangesController {
     async findById(id) {
         return this.exchangesService.findById(id);
     }
-    async create(exchangeDto) {
-        return this.exchangesService.create(exchangeDto);
+    async create(exchangeDto, user) {
+        return this.exchangesService.create(exchangeDto, user.userId);
     }
-    async update(id, exchangeDto) {
-        return this.exchangesService.update(id, exchangeDto);
+    async update(id, exchangeDto, user) {
+        return this.exchangesService.update(id, exchangeDto, user.userId);
     }
     async delete(id) {
         return this.exchangesService.delete(id);
@@ -61,28 +65,36 @@ __decorate([
 ], ExchangesController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Criar novo câmbio', description: 'Cria um novo câmbio com os dados fornecidos' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Câmbio criado com sucesso', type: Exchanges_1.Exchanges }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [exchange_dto_1.CreateExchangeDto]),
+    __metadata("design:paramtypes", [exchange_dto_1.CreateExchangeDto, Object]),
     __metadata("design:returntype", Promise)
 ], ExchangesController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Atualizar câmbio', description: 'Atualiza os dados de um câmbio existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do câmbio', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Câmbio atualizado com sucesso', type: Exchanges_1.Exchanges }),
     (0, swagger_1.ApiResponse)({ status: 404, description: 'Câmbio não encontrado' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, exchange_dto_1.UpdateExchangeDto]),
+    __metadata("design:paramtypes", [Number, exchange_dto_1.UpdateExchangeDto, Object]),
     __metadata("design:returntype", Promise)
 ], ExchangesController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover câmbio', description: 'Remove um câmbio do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do câmbio', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Câmbio removido com sucesso' }),

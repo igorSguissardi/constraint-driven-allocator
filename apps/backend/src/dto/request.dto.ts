@@ -70,11 +70,6 @@ export class CreateRequestDto {
   @IsNumber()
   emissionId?: number;
 
-  @ApiPropertyOptional({ description: 'ID do usuário solicitante', example: 1 })
-  @IsOptional()
-  @IsNumber()
-  userId?: number;
-
   @ApiPropertyOptional({ description: 'É destrutivo?', example: false })
   @IsOptional()
   @IsBoolean()
@@ -146,11 +141,6 @@ export class UpdateRequestDto {
   @IsOptional()
   @IsNumber()
   emissionId?: number;
-
-  @ApiPropertyOptional({ description: 'ID do usuário solicitante', example: 1 })
-  @IsOptional()
-  @IsNumber()
-  userId?: number;
 
   @ApiPropertyOptional({ description: 'É destrutivo?', example: false })
   @IsOptional()

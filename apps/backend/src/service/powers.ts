@@ -28,13 +28,14 @@ export class PowersService {
     return power;
   }
 
-  async create(powerDto: CreatePowerDto): Promise<Powers> {
+  async create(powerDto: CreatePowerDto, userId: number): Promise<Powers> {
     if (!powerDto.name) {
       throw new BadRequestException('O nome da potência é obrigatório');
     }
     
     const newPower = this.powersRepository.create({
       ...powerDto,
+      user: { id: userId } as any,
       status: powerDto.status ?? true,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -42,10 +43,11 @@ export class PowersService {
     return this.powersRepository.save(newPower);
   }
 
-  async update(id: number, powerDto: UpdatePowerDto): Promise<Powers> {
+  async update(id: number, powerDto: UpdatePowerDto, userId: number): Promise<Powers> {
     await this.findById(id);
     await this.powersRepository.update(id, {
       ...powerDto,
+      user: { id: userId } as any,
       updatedAt: new Date(),
     });
     return this.findById(id);

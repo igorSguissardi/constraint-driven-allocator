@@ -26,7 +26,6 @@ class CreateRequestDto {
     powerId;
     exchangeId;
     emissionId;
-    userId;
     destructive;
 }
 exports.CreateRequestDto = CreateRequestDto;
@@ -111,12 +110,6 @@ __decorate([
     __metadata("design:type", Number)
 ], CreateRequestDto.prototype, "emissionId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'ID do usuário solicitante', example: 1 }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumber)(),
-    __metadata("design:type", Number)
-], CreateRequestDto.prototype, "userId", void 0);
-__decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'É destrutivo?', example: false }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
@@ -136,7 +129,6 @@ class UpdateRequestDto {
     powerId;
     exchangeId;
     emissionId;
-    userId;
     destructive;
 }
 exports.UpdateRequestDto = UpdateRequestDto;
@@ -218,12 +210,6 @@ __decorate([
     (0, class_validator_1.IsNumber)(),
     __metadata("design:type", Number)
 ], UpdateRequestDto.prototype, "emissionId", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'ID do usuário solicitante', example: 1 }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumber)(),
-    __metadata("design:type", Number)
-], UpdateRequestDto.prototype, "userId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'É destrutivo?', example: false }),
     (0, class_validator_1.IsOptional)(),

@@ -18,6 +18,10 @@ const displacements_1 = require("../service/displacements");
 const Displacements_1 = require("../models/entities/Displacements");
 const displacement_dto_1 = require("../dto/displacement.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
+const user_decorator_1 = require("../decorators/user.decorator");
 let DisplacementsController = class DisplacementsController {
     displacementsService;
     constructor(displacementsService) {
@@ -29,11 +33,11 @@ let DisplacementsController = class DisplacementsController {
     async findById(id) {
         return this.displacementsService.findById(id);
     }
-    async create(displacementDto) {
-        return this.displacementsService.create(displacementDto);
+    async create(displacementDto, user) {
+        return this.displacementsService.create(displacementDto, user.userId);
     }
-    async update(id, displacementDto) {
-        return this.displacementsService.update(id, displacementDto);
+    async update(id, displacementDto, user) {
+        return this.displacementsService.update(id, displacementDto, user.userId);
     }
     async delete(id) {
         return this.displacementsService.delete(id);
@@ -61,28 +65,36 @@ __decorate([
 ], DisplacementsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Criar nova cilindrada', description: 'Cria uma nova cilindrada com os dados fornecidos' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Cilindrada criada com sucesso', type: Displacements_1.Displacements }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [displacement_dto_1.CreateDisplacementDto]),
+    __metadata("design:paramtypes", [displacement_dto_1.CreateDisplacementDto, Object]),
     __metadata("design:returntype", Promise)
 ], DisplacementsController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Atualizar cilindrada', description: 'Atualiza os dados de uma cilindrada existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da cilindrada', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Cilindrada atualizada com sucesso', type: Displacements_1.Displacements }),
     (0, swagger_1.ApiResponse)({ status: 404, description: 'Cilindrada não encontrada' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, displacement_dto_1.UpdateDisplacementDto]),
+    __metadata("design:paramtypes", [Number, displacement_dto_1.UpdateDisplacementDto, Object]),
     __metadata("design:returntype", Promise)
 ], DisplacementsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover cilindrada', description: 'Remove uma cilindrada do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da cilindrada', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Cilindrada removida com sucesso' }),

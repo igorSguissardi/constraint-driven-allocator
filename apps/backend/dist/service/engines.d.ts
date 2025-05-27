@@ -6,7 +6,7 @@ export declare class EnginesService {
     constructor(enginesRepository: Repository<Engines>);
     findAll(): Promise<Engines[]>;
     findById(id: number): Promise<Engines>;
-    create(engineDto: CreateEngineDto): Promise<Engines>;
-    update(id: number, engineDto: UpdateEngineDto): Promise<Engines>;
+    create(engineDto: CreateEngineDto, userId: number): Promise<Engines>;
+    update(id: number, engineDto: UpdateEngineDto, userId: number): Promise<Engines>;
     delete(id: number): Promise<void>;
 }

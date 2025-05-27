@@ -6,8 +6,8 @@ export declare class ProjectsController {
     constructor(projectsService: ProjectsService);
     findAll(): Promise<Projects[]>;
     findById(id: number): Promise<Projects>;
-    create(projectDto: CreateProjectDto): Promise<Projects>;
-    update(id: number, projectDto: UpdateProjectDto): Promise<Projects>;
+    create(projectDto: CreateProjectDto, user: any): Promise<Projects>;
+    update(id: number, projectDto: UpdateProjectDto, user: any): Promise<Projects>;
     delete(id: number): Promise<{
         message: string;
     }>;

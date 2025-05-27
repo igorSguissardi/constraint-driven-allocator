@@ -6,7 +6,7 @@ export declare class ExchangesController {
     constructor(exchangesService: ExchangesService);
     findAll(): Promise<Exchanges[]>;
     findById(id: number): Promise<Exchanges>;
-    create(exchangeDto: CreateExchangeDto): Promise<Exchanges>;
-    update(id: number, exchangeDto: UpdateExchangeDto): Promise<Exchanges>;
+    create(exchangeDto: CreateExchangeDto, user: any): Promise<Exchanges>;
+    update(id: number, exchangeDto: UpdateExchangeDto, user: any): Promise<Exchanges>;
     delete(id: number): Promise<void>;
 }

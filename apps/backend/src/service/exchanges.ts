@@ -28,13 +28,14 @@ export class ExchangesService {
     return exchange;
   }
 
-  async create(exchangeDto: CreateExchangeDto): Promise<Exchanges> {
+  async create(exchangeDto: CreateExchangeDto, userId: number): Promise<Exchanges> {
     if (!exchangeDto.name) {
       throw new BadRequestException('O nome do câmbio é obrigatório');
     }
     
     const newExchange = this.exchangesRepository.create({
       ...exchangeDto,
+      user: { id: userId } as any,
       status: exchangeDto.status ?? true,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -42,10 +43,11 @@ export class ExchangesService {
     return this.exchangesRepository.save(newExchange);
   }
 
-  async update(id: number, exchangeDto: UpdateExchangeDto): Promise<Exchanges> {
+  async update(id: number, exchangeDto: UpdateExchangeDto, userId: number): Promise<Exchanges> {
     await this.findById(id);
     await this.exchangesRepository.update(id, {
       ...exchangeDto,
+      user: { id: userId } as any,
       updatedAt: new Date(),
     });
     return this.findById(id);

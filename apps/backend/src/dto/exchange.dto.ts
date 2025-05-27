@@ -18,13 +18,6 @@ export class CreateExchangeDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que cadastrou o câmbio',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }
 
 export class UpdateExchangeDto {
@@ -43,11 +36,4 @@ export class UpdateExchangeDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que atualizou o câmbio',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }

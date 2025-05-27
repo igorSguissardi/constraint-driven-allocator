@@ -15,7 +15,6 @@ const swagger_1 = require("@nestjs/swagger");
 class CreateEngineDto {
     name;
     status;
-    userId;
 }
 exports.CreateEngineDto = CreateEngineDto;
 __decorate([
@@ -37,18 +36,9 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], CreateEngineDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que cadastrou o motor',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], CreateEngineDto.prototype, "userId", void 0);
 class UpdateEngineDto {
     name;
     status;
-    userId;
 }
 exports.UpdateEngineDto = UpdateEngineDto;
 __decorate([
@@ -69,12 +59,4 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], UpdateEngineDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que atualizou o motor',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], UpdateEngineDto.prototype, "userId", void 0);
 //# sourceMappingURL=engine.dto.js.map
