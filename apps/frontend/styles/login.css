@@ -4,7 +4,7 @@ body, main, .main-content, h1, h2, p, input, button {
     font-family: 'Inter', sans-serif;
 }
 
-.main-content {
+.main-content-login {
   display: flex;
   gap: 40px;
   padding-top: 40px;
