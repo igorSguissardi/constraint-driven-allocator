@@ -1,13 +1,16 @@
 import { TestCard, TestDrag } from "./cards";
 
 // components/ListContainer.js
-export default function ListContainer({ title, children, onButtonClick, buttonLabel = "Click Me" }) {
+export default function ListContainer({ title, children, onButtonClick, buttonLabel = "Botão", searchbar = false}) {
   return (
     <div className="content">
       <div className="title">{title}</div>
       <section className="workspace">
         <div className="top">
-          <button onClick={onButtonClick}>{buttonLabel}</button>
+          {/* <form style={{width: "60%"}}>
+            <input type="text" name="search" placeholder="Buscar..."></input>
+          </form> */}
+          <button style={{width: "40%"}} onClick={onButtonClick}>{buttonLabel}</button>
         </div>
         <div className="listcollection">
           {children}
