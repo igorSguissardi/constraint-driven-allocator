@@ -13,11 +13,22 @@
 
 ## Sumário
 
+*[Introdução](#introdução)
 * [Materiais e Métodos](#materiais-e-métodos)
 * [Trabalhos Relacionados](#trabalhos-relacionados)
 * [Referências Bibliográficas](#referências-bibliográficas)
 
 ---
+
+## Introdução
+
+Este artigo aborda a problemática da alocação manual e descentralizada de veículos de teste em projetos de engenharia automotiva. Atualmente, a ausência de um sistema inteligente para essa gestão resulta em alto esforço operacional, baixo aproveitamento da frota e dificuldade na identificação de sinergias entre os testes realizados.
+
+A relevância deste tema está na busca por maior eficiência e racionalização do uso dos recursos disponíveis. Um modelo de alocação otimizado não apenas reduz o esforço manual, como também maximiza a utilização dos veículos de teste, permitindo ganhos operacionais significativos e eliminando desperdícios. Além disso, uma gestão mais inteligente facilita o planejamento de testes simultâneos e aumenta a agilidade na tomada de decisão.
+
+O objetivo deste trabalho é desenvolver um modelo de otimização baseado em algoritmos de pesquisa operacional que automatize a alocação de veículos de teste de acordo com critérios técnicos previamente definidos. A solução proposta centraliza os dados relevantes — como motor, transmissão e emissões — e realiza a correspondência ideal entre veículos disponíveis e testes demandados, priorizando sinergias e respeitando restrições operacionais.
+
+A justificativa para esse objetivo se apoia na atual complexidade da gestão da frota de testes, que envolve diversas variáveis e fontes de dados desconectadas. A proposta visa transformar esse processo em um sistema automatizado e integrado, promovendo ganhos de eficiência e contribuindo para a escalabilidade das operações de engenharia.
 
 ## Materiais e Métodos
 
