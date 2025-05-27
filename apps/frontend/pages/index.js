@@ -24,6 +24,9 @@ export default function Home() {
         <Link href="/login">
           Acessar Login
         </Link>
+        <Link href="/inicialConsolidador">
+          Acessar cons
+        </Link>
       </main>
       <footer className={styles.footer}>
         © {year} Seu Projeto
