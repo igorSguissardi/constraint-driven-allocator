@@ -72,14 +72,6 @@ export class CreateProjectDto {
   local?: string;
 
   @ApiPropertyOptional({
-    description: 'ID do usuário responsável pelo projeto',
-    example: 1,
-  })
-  @IsOptional()
-  @IsNumber({}, { message: 'O ID do usuário deve ser um número' })
-  userId?: number;
-
-  @ApiPropertyOptional({
     description: 'IDs dos motores associados ao projeto',
     type: [ProjectRelationshipDto],
     example: [{ id: 1 }, { id: 2 }],
@@ -183,14 +175,6 @@ export class UpdateProjectDto {
   @IsOptional()
   @IsString({ message: 'O local deve ser uma string' })
   local?: string;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário responsável pelo projeto',
-    example: 2,
-  })
-  @IsOptional()
-  @IsNumber({}, { message: 'O ID do usuário deve ser um número' })
-  userId?: number;
 
   @ApiPropertyOptional({
     description: 'IDs dos motores associados ao projeto',

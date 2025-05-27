@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { PowersService } from '../service/powers';
 import { Powers } from '../models/entities/Powers';
 import { CreatePowerDto, UpdatePowerDto } from '../dto/power.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { User } from '../decorators/user.decorator';
 
 @ApiTags('Potências')
 @Controller('api/powers')
@@ -26,14 +30,18 @@ export class PowersController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Criar nova potência', description: 'Cria uma nova potência com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Potência criada com sucesso', type: Powers })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
-  async create(@Body() powerDto: CreatePowerDto) {
-    return this.powersService.create(powerDto);
+  async create(@Body() powerDto: CreatePowerDto, @User() user: any) {
+    return this.powersService.create(powerDto, user.userId);
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Atualizar potência', description: 'Atualiza os dados de uma potência existente' })
   @ApiParam({ name: 'id', description: 'ID da potência', type: 'number' })
   @ApiResponse({ status: 200, description: 'Potência atualizada com sucesso', type: Powers })
@@ -41,11 +49,14 @@ export class PowersController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() powerDto: UpdatePowerDto,
+    @User() user: any,
   ) {
-    return this.powersService.update(id, powerDto);
+    return this.powersService.update(id, powerDto, user.userId);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Remover potência', description: 'Remove uma potência do sistema' })
   @ApiParam({ name: 'id', description: 'ID da potência', type: 'number' })
   @ApiResponse({ status: 204, description: 'Potência removida com sucesso' })

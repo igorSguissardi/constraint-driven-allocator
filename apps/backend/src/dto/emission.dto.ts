@@ -18,13 +18,6 @@ export class CreateEmissionDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que cadastrou o padrão de emissão',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }
 
 export class UpdateEmissionDto {
@@ -43,11 +36,4 @@ export class UpdateEmissionDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que atualizou o padrão de emissão',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }

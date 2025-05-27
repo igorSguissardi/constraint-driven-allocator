@@ -28,13 +28,14 @@ export class EmissionsService {
     return emission;
   }
 
-  async create(emissionDto: CreateEmissionDto): Promise<Emissions> {
+  async create(emissionDto: CreateEmissionDto, userId: number): Promise<Emissions> {
     if (!emissionDto.name) {
       throw new BadRequestException('O nome da emissão é obrigatório');
     }
     
     const newEmission = this.emissionsRepository.create({
       ...emissionDto,
+      user: { id: userId } as any,
       status: emissionDto.status ?? true,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -42,10 +43,11 @@ export class EmissionsService {
     return this.emissionsRepository.save(newEmission);
   }
 
-  async update(id: number, emissionDto: UpdateEmissionDto): Promise<Emissions> {
+  async update(id: number, emissionDto: UpdateEmissionDto, userId: number): Promise<Emissions> {
     await this.findById(id);
     await this.emissionsRepository.update(id, {
       ...emissionDto,
+      user: { id: userId } as any,
       updatedAt: new Date(),
     });
     return this.findById(id);

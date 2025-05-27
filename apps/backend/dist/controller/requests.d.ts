@@ -5,10 +5,12 @@ export declare class RequestsController {
     private readonly requestsService;
     constructor(requestsService: RequestsService);
     findAll(): Promise<Requests[]>;
-    findById(id: number): Promise<Requests>;
+    findByCurrentUser(user: any): Promise<Requests[]>;
     findByUserId(userId: number): Promise<Requests[]>;
-    create(dto: CreateRequestDto): Promise<Requests>;
-    update(id: number, dto: UpdateRequestDto): Promise<Requests>;
+    findByProjectId(projectId: number): Promise<Requests[]>;
+    findById(id: number): Promise<Requests>;
+    create(dto: CreateRequestDto, user: any): Promise<Requests>;
+    update(id: number, dto: UpdateRequestDto, user: any): Promise<Requests>;
     delete(id: number): Promise<{
         message: string;
     }>;

@@ -18,13 +18,6 @@ export class CreateDisplacementDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que cadastrou a cilindrada',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }
 
 export class UpdateDisplacementDto {
@@ -43,11 +36,4 @@ export class UpdateDisplacementDto {
   @IsOptional()
   @IsBoolean({ message: 'O status deve ser um booleano' })
   status?: boolean;
-
-  @ApiPropertyOptional({
-    description: 'ID do usuário que atualizou o deslocamento',
-    example: 1,
-  })
-  @IsOptional()
-  userId?: number;
 }
