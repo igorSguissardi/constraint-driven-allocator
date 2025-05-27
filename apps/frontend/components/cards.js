@@ -102,3 +102,52 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
         </div>
     );
 }
+
+export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, auto, 1.4cc, 100kW, EU6", dias = 80}) {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="req">
+            <div className="hbox">
+                    <div className="info" style={{ width: "90%" }}>
+                        <div style={{ width: "25%" }}>{data}</div>
+                        <div>|</div>
+                        <div style={{ width: "25%" }}>Teste de {teste}</div>
+                        <div>|</div>
+                        <div style={{ width: "35%" }}>ID: {motor}</div>
+                        <div>|</div>
+                        <div style={{ width: "15%" }}><b>Dias:</b> {dias}</div>
+                    </div>
+                <button
+                    className="dropdown"
+                    style={{ width: "10%" }}
+                    onClick={() => setOpen((prev) => !prev)}
+                    aria-label="Mostrar descrição"
+                >
+                    <img
+                        src="/dropicon.svg"
+                        alt="Abrir descrição"
+                        className={`dropicon ${open ? "expanded" : "collapsed"}`}
+                    />
+                </button>
+            </div>
+
+            <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
+                {open && (
+                    <div>
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                    </div>
+                )}
+            </div>
+            {open && (
+                <div className="hbox">
+                    <button className="orange" style={{width: "30rem"}}>- Excluir Requisição</button>
+                    <button style={{width: "30rem"}}>Salvar Mudanças</button>
+                </div>
+                )}
+        </div>
+    );
+}
