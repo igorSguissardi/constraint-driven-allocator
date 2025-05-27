@@ -9,6 +9,16 @@ export default function Home() {
   const [year, setYear] = useState('');
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const doRefresh = localStorage.getItem('doRefresh');
+      if (doRefresh === 'true') {
+        localStorage.removeItem('doRefresh');
+        window.location.reload();
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
 
