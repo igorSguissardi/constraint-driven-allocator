@@ -41,20 +41,20 @@ __decorate([
     __metadata("design:type", Number)
 ], Users.prototype, "id", void 0);
 __decorate([
-    (0, typeorm_1.Column)("character varying", { name: "name", nullable: true }),
-    __metadata("design:type", Object)
+    (0, typeorm_1.Column)("character varying", { name: "name", nullable: false }),
+    __metadata("design:type", String)
 ], Users.prototype, "name", void 0);
 __decorate([
-    (0, typeorm_1.Column)("character varying", { name: "email", nullable: true, unique: true }),
-    __metadata("design:type", Object)
+    (0, typeorm_1.Column)("character varying", { name: "email", nullable: false, unique: true }),
+    __metadata("design:type", String)
 ], Users.prototype, "email", void 0);
 __decorate([
-    (0, typeorm_1.Column)("character varying", { name: "password", nullable: true }),
-    __metadata("design:type", Object)
+    (0, typeorm_1.Column)("character varying", { name: "password", nullable: false }),
+    __metadata("design:type", String)
 ], Users.prototype, "password", void 0);
 __decorate([
-    (0, typeorm_1.Column)("integer", { name: "role", nullable: true }),
-    __metadata("design:type", Object)
+    (0, typeorm_1.Column)("integer", { name: "role", nullable: false }),
+    __metadata("design:type", Number)
 ], Users.prototype, "role", void 0);
 __decorate([
     (0, typeorm_1.Column)("timestamp without time zone", { name: "created_at", nullable: true }),

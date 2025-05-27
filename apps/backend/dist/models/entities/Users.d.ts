@@ -8,10 +8,10 @@ import { Requests } from "./Requests";
 import { RequestAreas } from "./RequestAreas";
 export declare class Users {
     id: number;
-    name: string | null;
-    email: string | null;
-    password: string | null;
-    role: number | null;
+    name: string;
+    email: string;
+    password: string;
+    role: number;
     createdAt: Date | null;
     displacements: Displacements[];
     emissions: Emissions[];
