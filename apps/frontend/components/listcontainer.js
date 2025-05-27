@@ -1,4 +1,4 @@
-import { TestCard, TestDrag } from "./CardReq";
+import { TestCard, TestDrag } from "./cards";
 
 // components/ListContainer.js
 export default function ListContainer({ title, children, onButtonClick, buttonLabel = "Click Me" }) {
