@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
+import Layout from './layout';
 
 export default function Home() {
   const [year, setYear] = useState('');
@@ -10,7 +11,7 @@ export default function Home() {
   }, []);
 
   return (
-
+<Layout>
 <body>
   <main class="content">
     <div class="title">Projeto 1</div>
@@ -34,5 +35,6 @@ export default function Home() {
   </main>
 </body>
 
+</Layout>
   );
 }

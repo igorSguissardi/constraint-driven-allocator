@@ -79,9 +79,9 @@ body {
     gap: 10px;
     flex: 1 0 0;
     align-self: stretch;
-    max-height: 300;
+    max-height: 500;
     overflow-y: auto;
-    scrollbar-color: #3E69BF #fff;
+    scrollbar-color: #3E69BF #001E50;
     scrollbar-width: thin;
 }
 
