@@ -4,6 +4,7 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from "typeorm";
 import { Displacements } from "./Displacements";
@@ -24,14 +25,17 @@ export class Requests {
   @Column("integer", { name: "working_days", nullable: true })
   workingDays: number | null;
 
+  @Column("text", { name: "description", nullable: true })
+  description: string | null;
+
   @Column("integer", { name: "phase", nullable: true })
   phase: number | null;
 
   @Column("character varying", { name: "classification", nullable: true })
   classification: string | null;
 
-  @Column("character varying", { name: "carbody", nullable: true })
-  carbody: string | null;
+  @Column("boolean", { name: "carbody", nullable: true })
+  carbody: boolean | null;
 
   @Column("character varying", { name: "local", nullable: true })
   local: string | null;

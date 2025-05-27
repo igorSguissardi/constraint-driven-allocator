@@ -13,6 +13,16 @@ const app_service_1 = require("./app.service");
 const typeorm_1 = require("@nestjs/typeorm");
 const config_1 = require("@nestjs/config");
 const users_module_1 = require("./modules/users.module");
+const engines_module_1 = require("./modules/engines.module");
+const displacements_module_1 = require("./modules/displacements.module");
+const powers_module_1 = require("./modules/powers.module");
+const exchanges_module_1 = require("./modules/exchanges.module");
+const emissions_module_1 = require("./modules/emissions.module");
+const tests_module_1 = require("./modules/tests.module");
+const projects_module_1 = require("./modules/projects.module");
+const request_areas_module_1 = require("./modules/request-areas.module");
+const docs_controller_1 = require("./controller/docs.controller");
+const auth_module_1 = require("./modules/auth.module");
 const Users_1 = require("./models/entities/Users");
 const Displacements_1 = require("./models/entities/Displacements");
 const Emissions_1 = require("./models/entities/Emissions");
@@ -30,6 +40,8 @@ const ProjectsEmissions_1 = require("./models/entities/ProjectsEmissions");
 const ProjectsEngines_1 = require("./models/entities/ProjectsEngines");
 const ProjectsExchanges_1 = require("./models/entities/ProjectsExchanges");
 const ProjectsPowers_1 = require("./models/entities/ProjectsPowers");
+const requests_module_1 = require("./modules/requests.module");
+const cars_module_1 = require("./modules/cars.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -72,8 +84,19 @@ exports.AppModule = AppModule = __decorate([
                 },
             }),
             users_module_1.UsersModule,
+            engines_module_1.EnginesModule,
+            displacements_module_1.DisplacementsModule,
+            powers_module_1.PowersModule,
+            exchanges_module_1.ExchangesModule,
+            emissions_module_1.EmissionsModule,
+            tests_module_1.TestsModule,
+            projects_module_1.ProjectsModule,
+            request_areas_module_1.RequestAreasModule,
+            requests_module_1.RequestsModule,
+            cars_module_1.CarsModule,
+            auth_module_1.AuthModule,
         ],
-        controllers: [app_controller_1.AppController],
+        controllers: [app_controller_1.AppController, docs_controller_1.DocsController],
         providers: [app_service_1.AppService],
     })
 ], AppModule);
