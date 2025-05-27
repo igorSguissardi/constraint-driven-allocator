@@ -2,8 +2,8 @@ import Head from "next/head";
 import styles from "../styles/PaginaRequisicoes.css";
 import { useState, useEffect } from "react";
 import Layout from "./layout";
-import CardRequisicao from "../pages/componentes/card_requisicao";
-import DropdownReq from "./componentes/dropdown_requisicoes";
+import CardRequisicao from "./components/card_requisicao";
+import DropdownReq from "./components/dropdown_requisicoes";
 // Depois adicionar a página em css
 
 export default function PaginaRequisicoes() {
