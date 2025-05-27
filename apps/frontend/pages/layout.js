@@ -1,5 +1,10 @@
+import Head from 'next/head';
 import styles from '../styles/layout.css';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import styles from '../styles/layout.css';
+import { useState, useEffect } from 'react';
+
 
 export default function Layout({ children }) {
   const [year, setYear] = useState('');
@@ -9,6 +14,7 @@ export default function Layout({ children }) {
   }, []);
 
   return (
+
   <div className="layout-container">
     <div className='header'>
       <img className='logo_vowks' src="/logo_header.png" alt="Logo" />
@@ -25,6 +31,7 @@ export default function Layout({ children }) {
       {children}
     </div>
   </div>
+
 
   );
 }
