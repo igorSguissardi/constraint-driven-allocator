@@ -1,7 +1,3 @@
-import Head from 'next/head';
-import styles from '../styles/layout.css';
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import styles from '../styles/layout.css';
 import { useState, useEffect } from 'react';
 

@@ -11,7 +11,8 @@ export default function Home() {
   const [error, setError] = useState('');
 
   const handleClick = () => {
-    router.push('/homeRequisitante');
+    localStorage.setItem('doRefresh', 'true');
+    router.replace('/homeRequisitante');
   };
 
   async function handleLogin(e) {
@@ -65,7 +66,7 @@ export default function Home() {
 
       <main>
         <p className='texto'>Faça seu login</p>
-        <div className='main-content'>
+        <div className='main-content-login'>
             <div className="logo-title-row">
                 <img src="/logo.png" alt="Logo" className="logo-img" />
                 <h2>CENTRAL DE PROJETOS</h2>
@@ -108,7 +109,7 @@ export default function Home() {
                         <button
                           className='button-criar-conta'
                           type="button"
-                          onClick={() => router.push('/criar')}
+                          onClick={() => router.replace('/criar')}
                         >
                           Criar Conta
                         </button>
