@@ -5,12 +5,25 @@
     box-sizing: border-box;
 }
 
+:root {
+  --color-white: #fff;
+  --color-blue: #001E50;
+  --color-light-blue: #3E69BF;
+  --color-less-light-blue: #2b4aa6;
+  --color-lighter-blue: #8aa6df;
+  --color-orange: #D1703F;
+  --color-dark-orange: #ba5330;
+  --color-dropdown-bg: #e3f0ff;
+  --color-text-dark: #222;
+}
+
+
 body {
     margin: 0;
     font-family: Inter, sans-serif;
     background-color: #f0f2f5;
+    color: var(--color-blue);
 }
-
 /* Content container */
 .content {
     display: flex;
@@ -18,11 +31,10 @@ body {
     align-items: center;
     padding: 50px 30px 10px 30px;
     gap: 10px;
-    max-width: 1120px;
+    max-width: 80vw;
     min-width: 300px;
     margin: 0 auto;
 }
-
 /* Title */
 .title {
     display: flex;
@@ -30,7 +42,6 @@ body {
     align-items: center;
     gap: 10px;
     align-self: stretch;
-
     font-feature-settings: 'calt' off;
     font-size: 20px;
     font-style: normal;
@@ -38,29 +49,40 @@ body {
     line-height: 24px;
     letter-spacing: -0.2px;
 }
-
 /* Workspace box */
 .workspace {
     display: flex;
-    max-width: 1120px;
     flex-direction: column;
     align-items: flex-start;
     flex: 1 0 0;
     align-self: stretch;
     border-radius: 9px;
-    background: #001E50;
+    background: var(--color-blue);
+    /* Removed max-width constraint here */
 }
-
+.double-workspace {
+    display: flex;
+    justify-content: space-between; /* Changed from center to space-between */
+    align-items: stretch; /* Changed from center to stretch */
+    gap: 10px;
+    align-self: stretch;
+    width: 100%; /* Ensure it takes full width */
+}
+.double-workspace > .workspace {
+    flex: 1; /* Default flex value */
+}
+.double-workspace > .workspace:first-child {
+    flex: 2; /* First workspace takes 2/3 of the space */
+}
 /* List collection container */
 .listcollection {
     display: flex;
-    padding: 0px 10px 10px 20px;
+    padding: 0px 10px 10px 10px;
     align-items: flex-start;
     gap: 10px;
     flex: 1 0 0;
     align-self: stretch;
 }
-
 .top {
     display: flex;
     height: 73px;
@@ -70,7 +92,6 @@ body {
     gap: 10px;
     align-self: stretch;
 }
-
 /* List itself */
 .list {
     display: flex;
@@ -79,17 +100,18 @@ body {
     gap: 10px;
     flex: 1 0 0;
     align-self: stretch;
-    max-height: 500;
+    max-height: 500px; /* Added 'px' unit that was missing */
     overflow-y: auto;
-    scrollbar-color: #3E69BF #001E50;
+    scrollbar-color: var(--color-light-blue) var(--color-blue);
     scrollbar-width: thin;
 }
-
 /* Each request item */
 .req {
     display: flex;
-    min-height: 70px; 
-    padding: 4px 10px;
+    text-wrap: nowrap;
+    /* min-height: 5rem; */
+    padding: 10px;
+    flex-direction: column;
     align-items: center;
     gap: 10px;
     align-self: stretch;
@@ -98,20 +120,135 @@ body {
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
+.text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%; /* or a fixed width */
+}
+
+.info {
+    display: flex;
+    padding-right: 10px;
+    align-items: center;
+    align-self: stretch;
+    text-align: center;
+    flex: 1 0 0;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1 0 0;
+    width: 100%;
+}
+
+.vbox {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+    height: 100%
+}
+
+/* Alignment modifiers */
+.vbox.align-left {
+    align-items: flex-start;
+}
+
+.vbox.align-center {
+    align-items: center;
+}
+
+.vbox.align-right {
+    align-items: flex-end;
+}
+
+.addinfo {
+    transition: all 0.3s ease;
+    text-wrap: wrap;
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: #D7E6FF;
+}
+
+.addinfo.expanded {
+    overflow: visible;
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    opacity: 1;
+}
+
+.addinfo.collapsed {
+    overflow: visible;
+    height: 0px;
+    padding: 0px 10px;
+    border: 0px;
+    opacity: 0;
+}
+
 button {
     display: flex;
-    width: 581px;
+    max-width: 581px; /* Changed from fixed width to max-width */
+    width: 100%; /* Make it responsive */
     height: 30px;
     padding: 4px 27px;
     justify-content: center;
     align-items: center;
     gap: 10px;
     border-radius: 5px;
-    background: var(--cor2, #3E69BF);
+    background: var(--color-light-blue);
     color: white;
     font-family: Inter, sans-serif;
     font-size: 14px;
     border: none;
     cursor: pointer;
     text-decoration: none;
+    transition: 0.2s;
+}
+button:hover {
+    background: var(--color-less-light-blue);
+    transition: 0.2s;
+}
+
+button.orange {
+    background: var(--color-orange);
+}
+button.orange:hover {
+    background: var(--color-dark-orange);
+}
+
+button.dropdown {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 12px;
+  font-size: 1.3rem;
+  align-self: flex-start;
+}
+
+.dropicon {
+    transition: all 0.3s ease;
+    width: 20; 
+    height: 20;
+}
+
+.dropicon.expanded {
+    transform: rotate(0deg);
+}
+
+.dropicon.collapsed {
+    transform: rotate(180deg);
 }
