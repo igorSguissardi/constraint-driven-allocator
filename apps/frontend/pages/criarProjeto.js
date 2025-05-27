@@ -5,6 +5,11 @@ import '../styles/criarProjeto.css';
 
 export default function Home() {
   const [year, setYear] = useState('');
+  const [engines, setEngines] = useState([]);
+  const [displacements, setDisplacements] = useState([]);
+  const [powers, setPowers] = useState([]);
+  const [exchanges, setExchanges] = useState([]);
+  const [emissions, setEmissions] = useState([]);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -33,6 +38,27 @@ export default function Home() {
         tryInitSelect2();
       });
     }
+
+    const fetchOptions = async () => {
+      try {
+        const [eng, displ, pow, exch, emis] = await Promise.all([
+          fetch('http://localhost:3000/api/engines').then(res => res.json()),
+          fetch('http://localhost:3000/api/displacements').then(res => res.json()),
+          fetch('http://localhost:3000/api/powers').then(res => res.json()),
+          fetch('http://localhost:3000/api/exchanges').then(res => res.json()),
+          fetch('http://localhost:3000/api/emissions').then(res => res.json())
+        ]);
+        setEngines(eng);
+        setDisplacements(displ);
+        setPowers(pow);
+        setExchanges(exch);
+        setEmissions(emis);
+      } catch (error) {
+        console.error('Erro ao buscar dados:', error);
+      }
+    };
+
+    fetchOptions();
   }, []);
 
   return (
@@ -102,50 +128,39 @@ export default function Home() {
 
               <div className='terceira-fileira'>
                 <div>
-                  <label htmlFor="familias">Modelo do Veículo</label>
-                  <select
-                    id="familias"
-                    className="js-example-basic-multiple"
-                    name="familias"
-                    multiple
-                    style={{ width: '100%' }}
-                  >
-                    <option value="familia_mock_1">Família Mockada A</option>
-                    <option value="familia_mock_2">Família Mockada B</option>
-                    <option value="familia_mock_3">Família Mockada C</option>
-                    <option value="familia_mock_4">Família Mockada D</option>
+                  <label>Motores associados</label>
+                  <select id="engines" className="js-example-basic-multiple" name="engines" multiple style={{ width: '100%' }}>
+                    {engines.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
                   </select>
                 </div>
-
                 <div>
-                  <label>Motores associados</label>
-                  <select id="familias" className="js-example-basic-multiple" name="familias" multiple style={{ width: '100%' }}>
-                    <option value="familia_mock_1">Família Mockada A</option>
-                    <option value="familia_mock_2">Família Mockada B</option>
-                    <option value="familia_mock_3">Família Mockada C</option>
-                    <option value="familia_mock_4">Família Mockada D</option>
+                  <label>Emissões associadas</label>
+                  <select id="emissions" className="js-example-basic-multiple" name="emissions" multiple style={{ width: '100%' }}>
+                    {emissions.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div className='quarta-fileira'>
                 <div>
-                  <label>Silindradas associadas</label>
-                  <select id="familias" className="js-example-basic-multiple" name="familias" multiple style={{ width: '100%' }}>
-                    <option value="familia_mock_1">Família Mockada A</option>
-                    <option value="familia_mock_2">Família Mockada B</option>
-                    <option value="familia_mock_3">Família Mockada C</option>
-                    <option value="familia_mock_4">Família Mockada D</option>
+                  <label>Cilindradas associadas</label>
+                  <select id="displacements" className="js-example-basic-multiple" name="displacements" multiple style={{ width: '100%' }}>
+                    {displacements.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
                   <label>Potências associadas</label>
-                  <select id="familias" className="js-example-basic-multiple" name="familias" multiple style={{ width: '100%' }}>
-                    <option value="familia_mock_1">Família Mockada A</option>
-                    <option value="familia_mock_2">Família Mockada B</option>
-                    <option value="familia_mock_3">Família Mockada C</option>
-                    <option value="familia_mock_4">Família Mockada D</option>
+                  <select id="powers" className="js-example-basic-multiple" name="powers" multiple style={{ width: '100%' }}>
+                    {powers.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -153,21 +168,10 @@ export default function Home() {
               <div className='quinta-fileira'>
                 <div>
                   <label>Câmbios associados</label>
-                  <select id="familias" className="js-example-basic-multiple" name="familias" multiple style={{ width: '100%' }}>
-                    <option value="familia_mock_1">Família Mockada A</option>
-                    <option value="familia_mock_2">Família Mockada B</option>
-                    <option value="familia_mock_3">Família Mockada C</option>
-                    <option value="familia_mock_4">Família Mockada D</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label>Emissões associadas</label>
-                  <select id="familias" className="js-example-basic-multiple" name="familias" multiple style={{ width: '100%' }}>
-                    <option value="familia_mock_1">Família Mockada A</option>
-                    <option value="familia_mock_2">Família Mockada B</option>
-                    <option value="familia_mock_3">Família Mockada C</option>
-                    <option value="familia_mock_4">Família Mockada D</option>
+                  <select id="exchanges" className="js-example-basic-multiple" name="exchanges" multiple style={{ width: '100%' }}>
+                    {exchanges.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
                   </select>
                 </div>
               </div>
