@@ -1,26 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from 'react';
 
-export default function CardProjeto() {
-  const [projeto, setProjeto] = useState({
-    dataFim: "2023-12-31",
-    pais: "Brasil",
-    id: 1,
-    projeto: "XX",
-    familia: "VW222/2",
-    numeroTestes: 144,
-    status: "Em andamento",
-    tempoResate: "20 dias",
-    descrição:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  });
-
+export default function CardProjetos({ projeto }) {
   const [open, setOpen] = useState(false);
+  const [descricao, setDescricao] = useState(projeto.descrição || '');
 
   const handleDescricaoChange = (e) => {
-    setProjeto((prev) => ({
-      ...prev,
-      descrição: e.target.value,
-    }));
+    setDescricao(e.target.value);
   };
 
   return (
@@ -30,11 +15,11 @@ export default function CardProjeto() {
         <p className="vertical-bar">|</p>
         <div className="card-header">
           <span className="flag" title={projeto.pais}>
-            🇧🇷
+            {projeto.pais === 'Argentina' ? '🇦🇷' : projeto.pais === 'Alemanha' ? '🇩🇪' : '🇧🇷'}
           </span>
         </div>
         <p className="vertical-bar">|</p>
-        <p>Projeto: {projeto.projeto}</p>
+        <p>{projeto.projeto}</p>
         <p className="vertical-bar">|</p>
         <p>Família: {projeto.familia}</p>
         <p className="vertical-bar">|</p>
@@ -51,7 +36,7 @@ export default function CardProjeto() {
         <p>Tempo restante: {projeto.tempoResate}</p>
         <button
           className="dropdown-btn"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={() => setOpen(prev => !prev)}
           aria-label="Mostrar descrição"
         >
           <img
@@ -66,7 +51,7 @@ export default function CardProjeto() {
       {open && (
         <div className="descricao-dropdown">
           <textarea
-            value={projeto.descrição}
+            value={descricao}
             onChange={handleDescricaoChange}
             className="descricao-editavel"
             placeholder="Digite a descrição do projeto..."
@@ -80,7 +65,7 @@ export default function CardProjeto() {
           border-radius: 8px;
           padding: 16px;
           margin: 12px auto;
-          width: 90%;
+          width: 97%;
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
