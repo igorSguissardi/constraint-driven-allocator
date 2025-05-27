@@ -5,6 +5,7 @@ import Layout from './layout';
 import ListContainer, { DoubleListContainer } from '../components/listcontainer';
 import CardProjetos from './componentes/card_projetos';
 import CardReq from '../components/CardReq';
+import VehicleCard from '../components/CardReq';
 
 
 export default function Home() {
@@ -19,8 +20,8 @@ export default function Home() {
   <body>
   <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
           <div className="list">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <CardReq></CardReq>
+            {Array.from({ length: 15 }).map((_, i) => (
+              <VehicleCard></VehicleCard>
             ))}
           </div>
   </DoubleListContainer>

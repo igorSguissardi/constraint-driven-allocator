@@ -1,4 +1,4 @@
-import { TestDrag } from "./CardReq";
+import { TestCard, TestDrag } from "./CardReq";
 
 // components/ListContainer.js
 export default function ListContainer({ title, children, onButtonClick, buttonLabel = "Click Me" }) {
@@ -36,11 +36,11 @@ export function DoubleListContainer({ title, children, onButtonClick, buttonLabe
           </div>
           <div className="listcollection">
             <div className="list">
-              <TestDrag id={42222} type="hola"></TestDrag>
-              <TestDrag id={42222} type="hola"></TestDrag>
-              <TestDrag id={42222} type="hola"></TestDrag>
-              <TestDrag id={42222} type="hola"></TestDrag>
-              <TestDrag></TestDrag>
+              <TestCard id={42222} type="hola"></TestCard>
+              <TestCard id={42222} type="hola"></TestCard>
+              <TestCard id={42222} type="hola"></TestCard>
+              <TestCard id={42222} type="hola"></TestCard>
+              <TestCard></TestCard>
             </div>
           </div>
         </section>
