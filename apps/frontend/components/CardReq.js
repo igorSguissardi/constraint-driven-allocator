@@ -1,4 +1,6 @@
 // components/cardReq.js
+import { useState } from "react";
+
 export default function VehicleCard({ name = "Veículo Dummy", id = 42, fase = "Pré-Serie 2", dias = 80}) {
     return (
         <div className="req">
@@ -44,16 +46,59 @@ export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3}) {
     );
 }
 
-// export function Card({dropdown = false}) {
-//     <div className="req">
-//         <div className="infobox" style={{width: "100%"}}>
-//             <div className="info" style={{width: "80%"}}>
-//                 <div style={{width: "20%"}}><b>ID:</b> 1</div>
-//                 <div>|</div>
-//                 <div style={{width: "40%"}}>Teste de a</div>
-//                 <div>|</div>
-//                 <div style={{width: "30%"}}><b>Dias úteis:</b> 1</div>
-//             </div>
-//         </div>
-//     </div>
-// }
+export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = "Projeto XX", familia = "VW222/2", testes = 42, status = "aberto", dias = 80}) {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="req">
+            <div className="hbox">
+                    <div className="info" style={{ width: "90%" }}>
+                        <div className="text" style={{ width: "10%" }}>{data}</div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "5%" }}>{país}</div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "5%" }}>ID: {id}</div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "10%" }}><b>{nome}</b></div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "10%" }}><b>{familia}</b></div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "10%" }}>Testes: {testes}</div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "10%" }}>{status}</div>
+                        <div>|</div>
+                        <div className="text" style={{ width: "10%" }}><b>Dias:</b> {dias}</div>
+                    </div>
+                <button
+                    className="dropdown"
+                    style={{ width: "10%" }}
+                    onClick={() => setOpen((prev) => !prev)}
+                    aria-label="Mostrar descrição"
+                >
+                    <img
+                        src="/dropicon.svg"
+                        alt="Abrir descrição"
+                        className={`dropicon ${open ? "expanded" : "collapsed"}`}
+                    />
+                </button>
+            </div>
+
+            <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
+                {open && (
+                    <div>
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        blablabla muito texto muito texto muito texto muito texto muito texto
+                    </div>
+                )}
+            </div>
+            {open && (
+                <div className="hbox">
+                    <div></div>
+                    <button style={{width: "30rem"}}>Salvar Mudanças</button>
+                </div>
+                )}
+        </div>
+    );
+}
