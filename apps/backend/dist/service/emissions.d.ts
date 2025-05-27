@@ -6,7 +6,7 @@ export declare class EmissionsService {
     constructor(emissionsRepository: Repository<Emissions>);
     findAll(): Promise<Emissions[]>;
     findById(id: number): Promise<Emissions>;
-    create(emissionDto: CreateEmissionDto): Promise<Emissions>;
-    update(id: number, emissionDto: UpdateEmissionDto): Promise<Emissions>;
+    create(emissionDto: CreateEmissionDto, userId: number): Promise<Emissions>;
+    update(id: number, emissionDto: UpdateEmissionDto, userId: number): Promise<Emissions>;
     delete(id: number): Promise<void>;
 }

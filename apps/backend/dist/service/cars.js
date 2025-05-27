@@ -57,6 +57,16 @@ let CarsService = class CarsService {
             relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test']
         });
     }
+    async findByProjectId(projectId) {
+        const projectExists = await this.projectsRepository.findOne({ where: { id: projectId } });
+        if (!projectExists) {
+            throw new common_1.BadRequestException(`Projeto com ID ${projectId} não encontrado`);
+        }
+        return this.carsRepository.find({
+            where: { project: { id: projectId } },
+            relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test']
+        });
+    }
     async create(dto) {
         const displacementExists = await this.displacementsRepository.findOne({ where: { id: dto.displacementId } });
         if (!displacementExists) {

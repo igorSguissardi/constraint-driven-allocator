@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { DisplacementsService } from '../service/displacements';
 import { Displacements } from '../models/entities/Displacements';
 import { CreateDisplacementDto, UpdateDisplacementDto } from '../dto/displacement.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { User } from '../decorators/user.decorator';
 
 @ApiTags('Cilindradas')
 @Controller('api/displacements')
@@ -26,14 +30,18 @@ export class DisplacementsController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Criar nova cilindrada', description: 'Cria uma nova cilindrada com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Cilindrada criada com sucesso', type: Displacements })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
-  async create(@Body() displacementDto: CreateDisplacementDto) {
-    return this.displacementsService.create(displacementDto);
+  async create(@Body() displacementDto: CreateDisplacementDto, @User() user: any) {
+    return this.displacementsService.create(displacementDto, user.userId);
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Atualizar cilindrada', description: 'Atualiza os dados de uma cilindrada existente' })
   @ApiParam({ name: 'id', description: 'ID da cilindrada', type: 'number' })
   @ApiResponse({ status: 200, description: 'Cilindrada atualizada com sucesso', type: Displacements })
@@ -41,11 +49,14 @@ export class DisplacementsController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() displacementDto: UpdateDisplacementDto,
+    @User() user: any,
   ) {
-    return this.displacementsService.update(id, displacementDto);
+    return this.displacementsService.update(id, displacementDto, user.userId);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Remover cilindrada', description: 'Remove uma cilindrada do sistema' })
   @ApiParam({ name: 'id', description: 'ID da cilindrada', type: 'number' })
   @ApiResponse({ status: 204, description: 'Cilindrada removida com sucesso' })

@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { RequestsService } from '../service/requests';
 import { Requests } from '../models/entities/Requests';
 import { CreateRequestDto, UpdateRequestDto } from '../dto/request.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../modules/jwt-auth.guard';
+import { RolesGuard } from '../modules/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { User } from '../decorators/user.decorator';
 
 @ApiTags('Demandas de Teste')
 @Controller('api/requests')
@@ -16,13 +20,12 @@ export class RequestsController {
     return this.requestsService.findAll();
   }
 
-  @Get(':id')
-  @ApiOperation({ summary: 'Buscar demanda de teste por ID', description: 'Retorna uma demanda de teste pelo seu ID' })
-  @ApiParam({ name: 'id', description: 'ID da demanda de teste', type: 'number' })
-  @ApiResponse({ status: 200, description: 'Demanda de teste encontrada com sucesso', type: Requests })
-  @ApiResponse({ status: 404, description: 'Demanda de teste não encontrada' })
-  async findById(@Param('id', ParseIntPipe) id: number) {
-    return this.requestsService.findById(id);
+  @Get('user')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Listar demandas de teste do usuário logado', description: 'Retorna todas as demandas de teste associadas ao usuário logado com base no token de acesso.' })
+  @ApiResponse({ status: 200, description: 'Lista de demandas de teste do usuário retornada com sucesso', type: [Requests] })
+  async findByCurrentUser(@User() user: any) {
+    return this.requestsService.findByUserId(user.userId);
   }
 
   @Get('user/:userId')
@@ -33,16 +36,37 @@ export class RequestsController {
     return this.requestsService.findByUserId(userId);
   }
 
+  @Get('project/:projectId')
+  @ApiOperation({ summary: 'Listar demandas de teste por projeto', description: 'Retorna todas as demandas de teste associadas a um projeto específico pelo seu ID.' })
+  @ApiParam({ name: 'projectId', description: 'ID do projeto', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Lista de demandas de teste do projeto retornada com sucesso', type: [Requests] })
+  async findByProjectId(@Param('projectId', ParseIntPipe) projectId: number) {
+    return this.requestsService.findByProjectId(projectId);
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Buscar demanda de teste por ID', description: 'Retorna uma demanda de teste pelo seu ID' })
+  @ApiParam({ name: 'id', description: 'ID da demanda de teste', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Demanda de teste encontrada com sucesso', type: Requests })
+  @ApiResponse({ status: 404, description: 'Demanda de teste não encontrada' })
+  async findById(@Param('id', ParseIntPipe) id: number) {
+    return this.requestsService.findById(id);
+  }
+
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Criar nova demanda de teste', description: 'Cria uma nova demanda de teste com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Demanda de teste criada com sucesso', type: Requests })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
-  async create(@Body() dto: CreateRequestDto) {
-    const result = await this.requestsService.create(dto);
+  async create(@Body() dto: CreateRequestDto, @User() user: any) {
+    const result = await this.requestsService.create(dto, user.userId);
     return this.requestsService.findById(result.id); // Retorna o objeto com todas as relações carregadas
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Atualizar demanda de teste', description: 'Atualiza os dados de uma demanda de teste existente' })
   @ApiParam({ name: 'id', description: 'ID da demanda de teste', type: 'number' })
   @ApiResponse({ status: 200, description: 'Demanda de teste atualizada com sucesso', type: Requests })
@@ -50,11 +74,14 @@ export class RequestsController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateRequestDto,
+    @User() user: any,
   ) {
-    return this.requestsService.update(id, dto);
+    return this.requestsService.update(id, dto, user.userId);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(1, 2)
   @ApiOperation({ summary: 'Remover demanda de teste', description: 'Remove uma demanda de teste do sistema' })
   @ApiParam({ name: 'id', description: 'ID da demanda de teste', type: 'number' })
   @ApiResponse({ status: 204, description: 'Demanda de teste removida com sucesso' })

@@ -6,7 +6,7 @@ export declare class EmissionsController {
     constructor(emissionsService: EmissionsService);
     findAll(): Promise<Emissions[]>;
     findById(id: number): Promise<Emissions>;
-    create(emissionDto: CreateEmissionDto): Promise<Emissions>;
-    update(id: number, emissionDto: UpdateEmissionDto): Promise<Emissions>;
+    create(emissionDto: CreateEmissionDto, user: any): Promise<Emissions>;
+    update(id: number, emissionDto: UpdateEmissionDto, user: any): Promise<Emissions>;
     delete(id: number): Promise<void>;
 }

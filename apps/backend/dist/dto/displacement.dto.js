@@ -15,7 +15,6 @@ const swagger_1 = require("@nestjs/swagger");
 class CreateDisplacementDto {
     name;
     status;
-    userId;
 }
 exports.CreateDisplacementDto = CreateDisplacementDto;
 __decorate([
@@ -37,18 +36,9 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], CreateDisplacementDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que cadastrou a cilindrada',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], CreateDisplacementDto.prototype, "userId", void 0);
 class UpdateDisplacementDto {
     name;
     status;
-    userId;
 }
 exports.UpdateDisplacementDto = UpdateDisplacementDto;
 __decorate([
@@ -69,12 +59,4 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], UpdateDisplacementDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que atualizou o deslocamento',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], UpdateDisplacementDto.prototype, "userId", void 0);
 //# sourceMappingURL=displacement.dto.js.map

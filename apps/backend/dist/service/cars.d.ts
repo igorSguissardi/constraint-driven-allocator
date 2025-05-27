@@ -22,6 +22,7 @@ export declare class CarsService {
     constructor(carsRepository: Repository<Cars>, testsCarRepository: Repository<TestsCar>, testsRepository: Repository<Tests>, displacementsRepository: Repository<Displacements>, emissionsRepository: Repository<Emissions>, enginesRepository: Repository<Engines>, exchangesRepository: Repository<Exchanges>, powersRepository: Repository<Powers>, projectsRepository: Repository<Projects>);
     findAll(): Promise<Cars[]>;
     findById(id: number): Promise<Cars | null>;
+    findByProjectId(projectId: number): Promise<Cars[]>;
     create(dto: CreateCarDto): Promise<Cars | null>;
     update(id: number, dto: UpdateCarDto): Promise<Cars | null>;
     remove(id: number): Promise<{

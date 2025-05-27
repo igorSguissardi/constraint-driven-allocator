@@ -61,7 +61,7 @@ let RequestsService = class RequestsService {
         }
         return request;
     }
-    async create(dto) {
+    async create(dto, userId) {
         const testExists = await this.testsRepository.findOne({ where: { id: dto.testId } });
         if (!testExists) {
             throw new common_1.BadRequestException(`Teste com ID ${dto.testId} não encontrado`);
@@ -100,11 +100,9 @@ let RequestsService = class RequestsService {
                 throw new common_1.BadRequestException(`Emissão com ID ${dto.emissionId} não encontrada`);
             }
         }
-        if (dto.userId) {
-            const userExists = await this.usersRepository.findOne({ where: { id: dto.userId } });
-            if (!userExists) {
-                throw new common_1.BadRequestException(`Usuário com ID ${dto.userId} não encontrado`);
-            }
+        const userExists = await this.usersRepository.findOne({ where: { id: userId } });
+        if (!userExists) {
+            throw new common_1.BadRequestException(`Usuário com ID ${userId} não encontrado`);
         }
         const request = new Requests_1.Requests();
         request.workingDays = dto.workingDays;
@@ -133,12 +131,10 @@ let RequestsService = class RequestsService {
         if (dto.emissionId) {
             request.emission = { id: dto.emissionId };
         }
-        if (dto.userId) {
-            request.user = { id: dto.userId };
-        }
+        request.user = { id: userId };
         return this.requestsRepository.save(request);
     }
-    async update(id, dto) {
+    async update(id, dto, userId) {
         const request = await this.findById(id);
         const updateData = {
             id: request.id,
@@ -179,9 +175,7 @@ let RequestsService = class RequestsService {
         if (dto.emissionId !== undefined) {
             updateData.emission = dto.emissionId ? { id: dto.emissionId } : null;
         }
-        if (dto.userId !== undefined) {
-            updateData.user = dto.userId ? { id: dto.userId } : null;
-        }
+        updateData.user = { id: userId };
         await this.requestsRepository.save(updateData);
         return this.findById(id);
     }
@@ -192,6 +186,12 @@ let RequestsService = class RequestsService {
     async findByUserId(userId) {
         return this.requestsRepository.find({
             where: { user: { id: userId } },
+            relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+        });
+    }
+    async findByProjectId(projectId) {
+        return this.requestsRepository.find({
+            where: { project: { id: projectId } },
             relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
         });
     }

@@ -18,6 +18,9 @@ const tests_1 = require("../service/tests");
 const Tests_1 = require("../models/entities/Tests");
 const test_dto_1 = require("../dto/test.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
 let TestsController = class TestsController {
     testsService;
     constructor(testsService) {
@@ -61,6 +64,8 @@ __decorate([
 ], TestsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Criar novo teste', description: 'Cria um novo teste com os dados fornecidos' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Teste criado com sucesso', type: Tests_1.Tests }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
@@ -71,6 +76,8 @@ __decorate([
 ], TestsController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Atualizar teste', description: 'Atualiza os dados de um teste existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do teste', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Teste atualizado com sucesso', type: Tests_1.Tests }),
@@ -83,6 +90,8 @@ __decorate([
 ], TestsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover teste', description: 'Remove um teste do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do teste', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Teste removido com sucesso' }),

@@ -17,6 +17,9 @@ const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const cars_1 = require("../service/cars");
 const car_dto_1 = require("../dto/car.dto");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
 let CarsController = class CarsController {
     carsService;
     constructor(carsService) {
@@ -24,6 +27,9 @@ let CarsController = class CarsController {
     }
     findAll() {
         return this.carsService.findAll();
+    }
+    findByProjectId(projectId) {
+        return this.carsService.findByProjectId(projectId);
     }
     findById(id) {
         return this.carsService.findById(id);
@@ -51,6 +57,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], CarsController.prototype, "findAll", null);
 __decorate([
+    (0, common_1.Get)('project/:projectId'),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Listar carros por projeto',
+        description: 'Retorna uma lista de todos os carros associados a um projeto específico'
+    }),
+    (0, swagger_1.ApiParam)({ name: 'projectId', description: 'ID do projeto', type: 'number' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Lista de carros do projeto retornada com sucesso' }),
+    (0, swagger_1.ApiResponse)({ status: 404, description: 'Projeto não encontrado' }),
+    __param(0, (0, common_1.Param)('projectId', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], CarsController.prototype, "findByProjectId", null);
+__decorate([
     (0, common_1.Get)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Buscar carro por ID', description: 'Retorna um carro pelo seu ID' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do carro', type: 'number' }),
@@ -63,6 +83,8 @@ __decorate([
 ], CarsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Criar novo carro',
         description: 'Cria um novo carro com os dados fornecidos e associa aos testes especificados'
@@ -76,6 +98,8 @@ __decorate([
 ], CarsController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({
         summary: 'Atualizar carro',
         description: 'Atualiza os dados de um carro existente e seus relacionamentos com testes'
@@ -92,6 +116,8 @@ __decorate([
 ], CarsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover carro', description: 'Remove um carro com base no ID fornecido' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do carro', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Carro removido com sucesso' }),
