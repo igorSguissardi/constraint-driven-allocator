@@ -57,25 +57,6 @@ export default function Home() {
   }
 
   return (
-<<<<<<< HEAD
-    <div className={styles.container}>
-      <Head>
-        <title>Home Page</title>
-        <meta name="description" content="oi tudo bem?" />
-      </Head>
-      <main className={styles.main}>
-        <h1 className={styles.title}>Login</h1>
-        <p className={styles.description}>cd
-          Esta é a página inicial do seu projeto Next.js.
-        </p>
-      </main>
-      <footer className={styles.footer}>
-        © {year} Seu Projeto
-      </footer>
-    </div>
-  );
-}
-=======
     <>
       <Head>
         <title>Login</title>
@@ -140,4 +121,3 @@ export default function Home() {
     </>
   )
 }
->>>>>>> 68f6b879a722ff77a87d4d86e0ba3d27d5c9ade9
