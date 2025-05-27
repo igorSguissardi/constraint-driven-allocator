@@ -28,8 +28,11 @@ export class Projects {
   @Column("character varying", { name: "model", nullable: true })
   model: string | null;
 
-  @Column("character varying", { name: "investigation_time", nullable: true })
-  investigationTime: string | null;
+  @Column("timestamp without time zone", { name: "start_investigation_time", nullable: true })
+  startInvestigationTime: Date | null;
+
+  @Column("timestamp without time zone", { name: "end_investigation_time", nullable: true })
+  endInvestigationTime: Date | null;
 
   @Column("character varying", { name: "phases_time", nullable: true })
   phasesTime: string | null;

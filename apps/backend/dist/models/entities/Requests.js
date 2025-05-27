@@ -22,6 +22,7 @@ const Users_1 = require("./Users");
 let Requests = class Requests {
     id;
     workingDays;
+    description;
     phase;
     classification;
     carbody;
@@ -48,6 +49,10 @@ __decorate([
     __metadata("design:type", Object)
 ], Requests.prototype, "workingDays", void 0);
 __decorate([
+    (0, typeorm_1.Column)("text", { name: "description", nullable: true }),
+    __metadata("design:type", Object)
+], Requests.prototype, "description", void 0);
+__decorate([
     (0, typeorm_1.Column)("integer", { name: "phase", nullable: true }),
     __metadata("design:type", Object)
 ], Requests.prototype, "phase", void 0);
@@ -56,7 +61,7 @@ __decorate([
     __metadata("design:type", Object)
 ], Requests.prototype, "classification", void 0);
 __decorate([
-    (0, typeorm_1.Column)("character varying", { name: "carbody", nullable: true }),
+    (0, typeorm_1.Column)("boolean", { name: "carbody", nullable: true }),
     __metadata("design:type", Object)
 ], Requests.prototype, "carbody", void 0);
 __decorate([

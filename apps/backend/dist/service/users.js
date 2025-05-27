@@ -17,6 +17,7 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const Users_1 = require("../models/entities/Users");
+const bcrypt = require("bcrypt");
 let UsersService = class UsersService {
     usersRepository;
     constructor(usersRepository) {
@@ -30,11 +31,31 @@ let UsersService = class UsersService {
                 'engines',
                 'exchanges',
                 'powers',
-                'projects',
                 'requests',
                 'requestArea',
             ],
         });
+    }
+    findOneBy(email) {
+        return this.usersRepository.findOne({
+            where: { email },
+            relations: [
+                'displacements',
+                'emissions',
+                'engines',
+                'exchanges',
+                'powers',
+                'requests',
+                'requestArea',
+            ],
+        });
+    }
+    async create(user) {
+        if (user.password) {
+            const saltOrRounds = 10;
+            user.password = await bcrypt.hash(user.password, saltOrRounds);
+        }
+        return this.usersRepository.save(user);
     }
 };
 exports.UsersService = UsersService;

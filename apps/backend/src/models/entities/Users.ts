@@ -23,17 +23,17 @@ export class Users {
   @PrimaryGeneratedColumn({ type: "integer", name: "id" })
   id: number;
 
-  @Column("character varying", { name: "name", nullable: true })
-  name: string | null;
+  @Column("character varying", { name: "name", nullable: false })
+  name: string;
 
-  @Column("character varying", { name: "email", nullable: true, unique: true })
-  email: string | null;
+  @Column("character varying", { name: "email", nullable: false, unique: true })
+  email: string;
 
-  @Column("character varying", { name: "password", nullable: true })
-  password: string | null;
+  @Column("character varying", { name: "password", nullable: false })
+  password: string;
 
-  @Column("integer", { name: "role", nullable: true })
-  role: number | null;
+  @Column("integer", { name: "role", nullable: false })
+  role: number;
 
   @Column("timestamp without time zone", { name: "created_at", nullable: true })
   createdAt: Date | null;
