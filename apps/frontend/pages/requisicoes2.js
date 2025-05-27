@@ -2,10 +2,10 @@ import Head from 'next/head';
 import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
-import ListContainer, { DoubleListContainer } from '../components/listcontainer';
-import CardProjetos from './componentes/card_projetos';
-import CardReq, { ProjectCard } from '../components/cards';
-import { ReqCard } from '../components/cards';
+import ListContainer, { DoubleListContainer } from './components/listcontainer';
+import CardProjetos from './components/card_projetos';
+import CardReq, { ProjectCard } from './components/cards';
+import { ReqCard } from './components/cards';
 
 
 export default function Home() {

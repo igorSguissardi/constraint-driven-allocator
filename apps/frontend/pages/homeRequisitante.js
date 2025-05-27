@@ -2,7 +2,7 @@ import Head from 'next/head';
 import styles from '../styles/homeRequisitante.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout'; 
-import CardProjetos from './componentes/card_projetos';
+import CardProjetos from './components/card_projetos';
 
 export default function Home() {
   const [projetos, setProjetos] = useState([]);

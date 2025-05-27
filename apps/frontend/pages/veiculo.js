@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import styles from '../styles/Veiculo.module.css';
 import Layout from './layout';
-import CardVeiculo from './componentes/cardVeiculo';
+import CardVeiculo from './components/cardVeiculo';
 
 export default function Veiculo() {
     return (
