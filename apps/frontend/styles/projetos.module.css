@@ -1,0 +1,86 @@
+.container {
+  padding: 2rem;
+  background-color: #00205b;
+  color: white;
+  min-height: 100vh;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.botaoNovoProjeto {
+  background-color: #3a5fc8;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  max-width: 200rem;
+  align-self: center;
+}
+
+.listaProjetos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cardProjeto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: white;
+  color: black;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.projetoFechado {
+  border-left: 5px solid red;
+}
+
+.projetoAberto {
+  border-left: 5px solid green;
+}
+
+.vermelho, .verde {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.vermelho {
+  background-color: red;
+}
+
+.verde {
+  background-color: green;
+}
+
+.detalhesProjeto {
+  margin-top: 10px;
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.botaoFecharProjeto {
+  margin-top: 8px;
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botaoFecharProjeto:hover {
+  background-color: #c9302c;
+}
