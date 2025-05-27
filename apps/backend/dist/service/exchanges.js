@@ -35,22 +35,24 @@ let ExchangesService = class ExchangesService {
         }
         return exchange;
     }
-    async create(exchangeDto) {
+    async create(exchangeDto, userId) {
         if (!exchangeDto.name) {
             throw new common_1.BadRequestException('O nome do câmbio é obrigatório');
         }
         const newExchange = this.exchangesRepository.create({
             ...exchangeDto,
+            user: { id: userId },
             status: exchangeDto.status ?? true,
             createdAt: new Date(),
             updatedAt: new Date(),
         });
         return this.exchangesRepository.save(newExchange);
     }
-    async update(id, exchangeDto) {
+    async update(id, exchangeDto, userId) {
         await this.findById(id);
         await this.exchangesRepository.update(id, {
             ...exchangeDto,
+            user: { id: userId },
             updatedAt: new Date(),
         });
         return this.findById(id);

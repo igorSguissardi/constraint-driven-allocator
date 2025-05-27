@@ -85,7 +85,7 @@ export class ProjectsService {
     return project;
   }
 
-  async create(projectDto: CreateProjectDto): Promise<Projects> {
+  async create(projectDto: CreateProjectDto, userId: number): Promise<Projects> {
     if (!projectDto.name) {
       throw new BadRequestException('Nome do projeto é obrigatório');
     }
@@ -112,8 +112,8 @@ export class ProjectsService {
         updatedAt: new Date(),
       });
       
-      if (projectDto.userId) {
-        project.user = { id: projectDto.userId } as any;
+      if (userId) {
+        project.user = { id: userId } as any;
       }
       
       // Salvar projeto
@@ -185,7 +185,7 @@ export class ProjectsService {
     }
   }
 
-  async update(id: number, projectDto: UpdateProjectDto): Promise<Projects> {
+  async update(id: number, projectDto: UpdateProjectDto, userId?: number): Promise<Projects> {
     // Verificar se o projeto existe
     const project = await this.findById(id);
     
@@ -203,7 +203,7 @@ export class ProjectsService {
       if (projectDto.phasesTime !== undefined) project.phasesTime = JSON.stringify(projectDto.phasesTime);
       if (projectDto.status !== undefined) project.status = projectDto.status;
       if (projectDto.local !== undefined) project.local = projectDto.local;
-      if (projectDto.userId !== undefined) project.user = { id: projectDto.userId } as any;
+      if (userId !== undefined) project.user = { id: userId } as any;
       
       project.updatedAt = new Date();
       

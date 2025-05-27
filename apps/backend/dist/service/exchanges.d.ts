@@ -6,7 +6,7 @@ export declare class ExchangesService {
     constructor(exchangesRepository: Repository<Exchanges>);
     findAll(): Promise<Exchanges[]>;
     findById(id: number): Promise<Exchanges>;
-    create(exchangeDto: CreateExchangeDto): Promise<Exchanges>;
-    update(id: number, exchangeDto: UpdateExchangeDto): Promise<Exchanges>;
+    create(exchangeDto: CreateExchangeDto, userId: number): Promise<Exchanges>;
+    update(id: number, exchangeDto: UpdateExchangeDto, userId: number): Promise<Exchanges>;
     delete(id: number): Promise<void>;
 }

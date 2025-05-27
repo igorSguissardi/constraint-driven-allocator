@@ -22,8 +22,9 @@ export declare class RequestsService {
     constructor(requestsRepository: Repository<Requests>, testsRepository: Repository<Tests>, projectsRepository: Repository<Projects>, enginesRepository: Repository<Engines>, displacementsRepository: Repository<Displacements>, powersRepository: Repository<Powers>, exchangesRepository: Repository<Exchanges>, emissionsRepository: Repository<Emissions>, usersRepository: Repository<Users>);
     findAll(): Promise<Requests[]>;
     findById(id: number): Promise<Requests>;
-    create(dto: CreateRequestDto): Promise<Requests>;
-    update(id: number, dto: UpdateRequestDto): Promise<Requests>;
+    create(dto: CreateRequestDto, userId: number): Promise<Requests>;
+    update(id: number, dto: UpdateRequestDto, userId: number): Promise<Requests>;
     delete(id: number): Promise<void>;
     findByUserId(userId: number): Promise<Requests[]>;
+    findByProjectId(projectId: number): Promise<Requests[]>;
 }

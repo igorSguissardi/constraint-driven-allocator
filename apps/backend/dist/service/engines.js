@@ -35,22 +35,24 @@ let EnginesService = class EnginesService {
         }
         return engine;
     }
-    async create(engineDto) {
+    async create(engineDto, userId) {
         if (!engineDto.name) {
             throw new common_1.BadRequestException('O nome do motor é obrigatório');
         }
         const newEngine = this.enginesRepository.create({
             ...engineDto,
             status: engineDto.status ?? true,
+            user: userId ? { id: userId } : undefined,
             createdAt: new Date(),
             updatedAt: new Date(),
         });
         return this.enginesRepository.save(newEngine);
     }
-    async update(id, engineDto) {
+    async update(id, engineDto, userId) {
         await this.findById(id);
         await this.enginesRepository.update(id, {
             ...engineDto,
+            user: { id: userId },
             updatedAt: new Date(),
         });
         return this.findById(id);
