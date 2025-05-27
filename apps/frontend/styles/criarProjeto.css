@@ -1,0 +1,325 @@
+html, body {
+  height: 100%;
+  overflow: none; 
+}
+
+body {
+  background: #f4f6fa;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 90vh;
+  overflow-y: auto;
+}
+
+.container {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  background: #f4f6fa;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.main-container {
+  background: #001E50;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 30, 80, 0.15);
+  padding: 48px 40px;
+  width: 70%;
+  height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  scrollbar-width: thin;
+}
+
+
+.titulo {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.form-container {
+  width: 100%;
+}
+
+
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+/* Layout das fileiras */
+.primeira-fileira,
+.segunda-fileira,
+.terceira-fileira,
+.quarta-fileira,
+.quinta-fileira {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 8px;
+}
+
+.primeira-fileira > div,
+.segunda-fileira > div,
+.terceira-fileira > div,
+.quarta-fileira > div,
+.quinta-fileira > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Seção especial para fases do projeto */
+.w-full.max-w-2xl {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  margin: 24px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 100%;
+}
+
+.w-full.max-w-2xl label {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.flex.flex-row.gap-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.flex.flex-row.gap-3 input {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  color: #333333;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.flex.flex-row.gap-3 input::placeholder {
+  color: #999999;
+}
+
+.flex.flex-row.gap-3 input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Labels */
+.form-fields label {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-weight: 600;
+  display: block;
+}
+
+/* Inputs e selects */
+.form-fields input,
+.form-fields select {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #ffffff;
+  color: #333333;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-fields input::placeholder {
+  color: #999999;
+}
+
+.form-fields input:focus,
+.form-fields select:focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Select2 Styling */
+.select2-container--default .select2-selection--multiple {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  min-height: 50px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.select2-container--default .select2-selection--multiple:focus,
+.select2-container--default .select2-selection--multiple.select2-selection--focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: #001E50;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin: 4px 4px 0 0;
+  font-weight: 500;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  color: #ffffff;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+  color: #ff6b6b;
+}
+
+.select2-container--default .select2-search--inline .select2-search__field {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  color: #333333;
+}
+
+.select2-container--default .select2-search--inline .select2-search__field::placeholder {
+  color: #999999;
+}
+
+/* Botões */
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 20px;
+}
+
+.button-cancelar,
+.button-criar-projeto {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.button-cancelar {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.button-cancelar:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.button-criar-projeto {
+  background: #ffffff;
+  color: #001E50;
+  font-weight: 700;
+}
+
+.button-criar-projeto:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .main-container {
+    max-width: 95%;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .main-container {
+    padding: 32px 24px;
+  }
+  
+  .titulo {
+    font-size: 1.8rem;
+    margin-bottom: 32px;
+  }
+  
+  .primeira-fileira,
+  .segunda-fileira,
+  .terceira-fileira,
+  .quarta-fileira,
+  .quinta-fileira {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .form-fields {
+    gap: 24px;
+  }
+  
+  .w-full.max-w-2xl {
+    padding: 24px 20px;
+  }
+  
+  .flex.flex-row.gap-3 {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-container {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+  
+  .titulo {
+    font-size: 1.6rem;
+  }
+  
+  .flex.flex-row.gap-3 {
+    grid-template-columns: 1fr;
+  }
+  
+  .button-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .button-cancelar,
+  .button-criar-projeto {
+    width: 100%;
+  }
+}
