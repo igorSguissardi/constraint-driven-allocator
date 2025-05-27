@@ -94,8 +94,9 @@ body {
 /* Each request item */
 .req {
     display: flex;
-    min-height: 5rem;
-    padding: 4px 10px;
+    text-wrap: nowrap;
+    /* min-height: 5rem; */
+    padding: 10px;
     flex-direction: column;
     align-items: center;
     gap: 10px;
@@ -117,12 +118,36 @@ body {
     align-items: center;
 }
 
-.infobox {
+.hbox {
     display: flex;
-    padding-right: 10px;
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
     flex: 1 0 0;
+    width: 100%;
+}
+
+.vbox {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+    height: 100%
+}
+
+/* Alignment modifiers */
+.vbox.align-left {
+    align-items: flex-start;
+}
+
+.vbox.align-center {
+    align-items: center;
+}
+
+.vbox.align-right {
+    align-items: flex-end;
 }
 
 .addinfo {
