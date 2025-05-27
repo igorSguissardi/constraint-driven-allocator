@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from '../components/listcontainer';
 import CardProjetos from './componentes/card_projetos';
-import CardReq from '../components/CardReq';
-import VehicleCard from '../components/CardReq';
+import CardReq from '../components/cards';
+import VehicleCard from '../components/cards';
 
 
 export default function Home() {

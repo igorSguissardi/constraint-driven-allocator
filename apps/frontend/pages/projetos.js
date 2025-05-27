@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from '../components/listcontainer';
 import CardProjetos from './componentes/card_projetos';
-import CardReq, { ProjectCard } from '../components/CardReq';
-import VehicleCard from '../components/CardReq';
+import CardReq, { ProjectCard } from '../components/cards';
+import VehicleCard from '../components/cards';
 
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
   return (
 <Layout>
   <body>
-  <ListContainer title="Projeto 1" buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Button clicked!')}>
+  <ListContainer title="Projetos (2)" buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Projeto Criado!')}>
           <div className="list">
             {Array.from({ length: 3 }).map((_, i) => (
               <ProjectCard></ProjectCard>

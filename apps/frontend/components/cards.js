@@ -53,21 +53,21 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
         <div className="req">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
-                        <div className="text" style={{ width: "10%" }}>{data}</div>
+                        <div style={{ width: "10%" }}>{data}</div>
                         <div>|</div>
-                        <div className="text" style={{ width: "5%" }}>{país}</div>
+                        <div style={{ width: "5%" }}>{país}</div>
                         <div>|</div>
-                        <div className="text" style={{ width: "5%" }}>ID: {id}</div>
+                        <div style={{ width: "5%" }}>ID: {id}</div>
                         <div>|</div>
-                        <div className="text" style={{ width: "10%" }}><b>{nome}</b></div>
+                        <div style={{ width: "10%" }}><b>{nome}</b></div>
                         <div>|</div>
-                        <div className="text" style={{ width: "10%" }}><b>{familia}</b></div>
+                        <div style={{ width: "10%" }}><b>{familia}</b></div>
                         <div>|</div>
-                        <div className="text" style={{ width: "10%" }}>Testes: {testes}</div>
+                        <div style={{ width: "10%" }}>Testes: {testes}</div>
                         <div>|</div>
-                        <div className="text" style={{ width: "10%" }}>{status}</div>
+                        <div style={{ width: "10%" }}>{status}</div>
                         <div>|</div>
-                        <div className="text" style={{ width: "10%" }}><b>Dias:</b> {dias}</div>
+                        <div style={{ width: "10%" }}><b>Dias:</b> {dias}</div>
                     </div>
                 <button
                     className="dropdown"
