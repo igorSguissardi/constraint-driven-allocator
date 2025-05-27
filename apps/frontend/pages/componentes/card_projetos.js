@@ -1,52 +1,49 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "../../styles/componentes/card_projeto.css";
 
-export default function CardProjetos({ children }) {
-  const projeto = {
-    dataFim: "2023-12-31",
-    pais: "Brasil",
-    id: 1,
-    projeto: "XX",
-    familia: "VW222/2",
-    numeroTestes: 144,
-    status: "Em andamento",
-    tempoResate: "20 dias",
-    descrição:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-  };
-  const [year, setYear] = useState("");
+export default function CardProjetos({ projetoData }) {
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const numeroTestes = projetoData?.testesRequisitados ?? 0; // Se não existir, mostra 0
+  const statusTexto = projetoData?.status ? "Em andamento" : "Concluído";
+
+  const startDate = new Date(projetoData?.startInvestigationTime).toLocaleDateString();
+  const endDate = new Date(projetoData?.endInvestigationTime).toLocaleDateString();
+
+  // Exemplo: parse phasesTime
+  const phases = projetoData?.phasesTime ? JSON.parse(projetoData.phasesTime) : [];
 
   return (
     <div className="card">
       <div className="card-content">
-        <p>{projeto.dataFim}</p>
+        <p>Início: {startDate}</p>
         <p className="vertical-bar">|</p>
+
         <div className="card-header">
-          <span className="flag" title="Brasil">
+          <span className="flag" title={projetoData?.local}>
             🇧🇷
           </span>
         </div>
+
         <p className="vertical-bar">|</p>
-        <p>Projeto: {projeto.projeto}</p>
+        <p>Projeto: {projetoData?.name}</p>
         <p className="vertical-bar">|</p>
-        <p>Família: {projeto.familia}</p>
+        <p>Família: {projetoData?.model}</p>
         <p className="vertical-bar">|</p>
-        <p>Testes já requisitados: {projeto.numeroTestes}</p>
+        <p>Testes já requisitados: {numeroTestes}</p>
         <p className="vertical-bar">|</p>
+
         <div className="card-header">
-          {projeto.status === "Em andamento" && (
+          {projetoData?.status && (
             <span className="status-dot" title="Em andamento"></span>
           )}
         </div>
+
         <p className="vertical-bar">|</p>
-        <p>Status: {projeto.status}</p>
+        <p>Status: {statusTexto}</p>
         <p className="vertical-bar">|</p>
-        <p>Tempo restante: {projeto.tempoResate}</p>
+        <p>Término: {endDate}</p>
+
         <button
           className="dropdown-btn"
           onClick={() => setOpen((prev) => !prev)}
@@ -63,7 +60,17 @@ export default function CardProjetos({ children }) {
 
       {open && (
         <div className="descricao-dropdown">
-          {projeto.descrição}
+          <p>Usuário responsável: {projetoData?.user?.name}</p>
+          <p>Fases: {phases.join(", ")}</p>
+
+          {projetoData?.projectsEngines.length > 0 && (
+            <p>
+              Motores: {projetoData.projectsEngines.map(pe => pe.engine.name).join(", ")}
+            </p>
+          )}
+
+
+          {/* Adicione mais campos conforme o necessário */}
         </div>
       )}
     </div>
