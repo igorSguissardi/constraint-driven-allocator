@@ -1,0 +1,193 @@
+import Head from 'next/head';
+import { useState, useEffect } from 'react';
+import { parseZonedDateTime } from "@internationalized/date";
+import '../styles/criarProjeto.css';
+
+export default function Home() {
+  const [year, setYear] = useState('');
+  const [engines, setEngines] = useState([]);
+  const [displacements, setDisplacements] = useState([]);
+  const [powers, setPowers] = useState([]);
+  const [exchanges, setExchanges] = useState([]);
+  const [emissions, setEmissions] = useState([]);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+
+    if (typeof window !== 'undefined') {
+      Promise.all([
+        import('jquery'),
+        import('select2/dist/css/select2.min.css'),
+        import('select2/dist/js/select2.min.js')
+      ]).then(([{ default: $ }]) => {
+        window.$ = window.jQuery = $;
+
+        const tryInitSelect2 = () => {
+          if (typeof $('.js-example-basic-multiple').select2 === 'function') {
+            $('.js-example-basic-multiple').select2({
+              placeholder: 'Selecione uma opção',
+              allowClear: true,
+              width: 'resolve',
+              minimumResultsForSearch: 0
+            });
+          } else {
+            setTimeout(tryInitSelect2, 50);
+          }
+        };
+
+        tryInitSelect2();
+      });
+    }
+
+    // Requisições para as APIs
+    const fetchOptions = async () => {
+      try {
+        const [eng, displ, pow, exch, emis] = await Promise.all([
+          fetch('http://localhost:3000/api/engines').then(res => res.json()),
+          fetch('http://localhost:3000/api/displacements').then(res => res.json()),
+          fetch('http://localhost:3000/api/powers').then(res => res.json()),
+          fetch('http://localhost:3000/api/exchanges').then(res => res.json()),
+          fetch('http://localhost:3000/api/emissions').then(res => res.json())
+        ]);
+        setEngines(eng);
+        setDisplacements(displ);
+        setPowers(pow);
+        setExchanges(exch);
+        setEmissions(emis);
+      } catch (error) {
+        console.error('Erro ao buscar dados:', error);
+      }
+    };
+
+    fetchOptions();
+  }, []);
+
+  return (
+    <div className="container">
+      <Head>
+        <title className='titulo'>Criar Requisição</title>
+      </Head>
+      <div className="main-container">
+        <h1 className="titulo">Criar Requisição</h1>
+        <div className="form-container">
+          <form className='formulario-criar-projeto'>
+            <div className="form-fields">
+              <div className='primeira-fileira'>
+                <div>
+                  <label htmlFor="nomeProjeto">Descrição</label>
+                  <input
+                    id="nomeProjeto"
+                    type="text"
+                    placeholder="Ex: Projeto Teste1"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="diasUteis">Dias Úteis</label>
+                  <input
+                    id="diasUteis"
+                    type="number"
+                    placeholder="Ex: 10"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className='terceira-fileira'>
+                <div>
+                  <label>Fase do projeto</label>
+                  <select className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    <option value="fase1">Fase 1</option>
+                    <option value="fase2">Fase 2</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Classificação</label>
+                  <select className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    <option value="class1">Classificação 1</option>
+                    <option value="class2">Classificação 2</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className='quarta-fileira'>
+                <div>
+                  <label>Tipo do Teste</label>
+                  <select className="js-example-basic-multiple" style={{ width: '100%' }}>
+                    <option value="car">Car</option>
+                    <option value="body">Body</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Local</label>
+                  <select className="js-example-basic-multiple" style={{ width: '100%' }}>
+                    <option value="brasil">Brasil</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className='quarta-fileira'>
+                <div>
+                  <label>Cilindradas associadas</label>
+                  <select id="displacements" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    {displacements.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label>Potências associadas</label>
+                  <select id="powers" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    {powers.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className='quinta-fileira'>
+                <div>
+                  <label>Câmbios associados</label>
+                  <select id="exchanges" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    {exchanges.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label>Emissões associadas</label>
+                  <select id="emissions" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    {emissions.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className='terceira-fileira'>
+                <div>
+                  <label>Motores associados</label>
+                  <select id="engines" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
+                    {engines.map((item, index) => (
+                      <option key={index} value={item.id}>{item.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="button-row">
+              <button className="button-criar-projeto" type="submit">
+                Criar Requisição
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
