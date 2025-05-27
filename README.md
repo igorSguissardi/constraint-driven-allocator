@@ -1,2 +1,131 @@
-# 2025-1B-T11-CC06-G05
-Repositório do grupo 2025-1B-T11-CC06-G05
+# Inteli X Comgas
+
+<div style="display: flex; justify-content: center; align-items: center;">
+    <a href="https://www.inteli.edu.br/" style="width: 50%;">
+        <img src="assets/readme/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" style="width: 100%;">
+    </a>
+    <a href="https://www.inteli.edu.br/" style="width: 50%;">
+        <img src="assets/readme/Volkswagen-Logo.png" alt="Comgas - Companhia de Gás de São Paulo" style="width: 100%;">
+    </a>
+</div>
+
+# Solução de problemas de otimização e pesquisa operacional
+
+## Grupo 5
+
+### Integrantes
+
+<div align="center">
+  <table>
+     <tr>
+      <td align="center"><a href="https://www.linkedin.com/in/igor-passo"><img style="border-radius: 50%;" src="assets/readme/igor.jpeg" width="200px;" height="120px;" alt="Foto de Igor"/><br>Igor Sguissardi</a></td>
+      <td align="center"><a href="https://www.linkedin.com/in/yanom%C3%A3/"><img style="border-radius: 50%;" src="assets/readme/yanoma.jpeg" width="200px;" height="120px;" alt="Foto de Yanomã"/><br>Yanomã</a></td>
+      <td align="center"><a href="https://www.linkedin.com/in/mbepplerp/"><img style="border-radius: 50%;" src="assets/readme/matheus.jpeg" width="200px;" height="120px;" alt="Foto de Mateus Beppler"/><br>Mateus Beppler</a></td>
+      <td align="center"><a href="https://www.linkedin.com/in/gucolombini/"><img style="border-radius: 50%;" src="assets/readme/gustavo.jpeg" width="200px;" height="120px;" alt="Foto do Gustavo Colombini"/><br>Gustavo Colombini</a></td>
+      <td align="center"><a href="https://www.linkedin.com/in/pedro-pinheiro-rodrigues-b129b62b7/"><img style="border-radius: 50%;" src="assets/readme/pedro.jpeg" width="200px;" height="120px;" alt="Foto de Pedro Pinheiro Rodrigues"/><br>Pedro Pinheiro Rodrigues</a></td>
+      <td align="center"><a href="https://www.linkedin.com/in/felipe-elgenneni/"><img style="border-radius: 50%;" src="assets/readme/felipe.jpeg" width="200px;" height="120px;" alt="Foto de Felipe Elgenneni"/><br>Felipe Elgenneni</a></td>
+    </tr>
+  </table>
+</div>
+
+# Descrição
+
+&nbsp;&nbsp;&nbsp;&nbsp; Atualmente, a Volkswagen realiza todas as sinergias dos testes de forma manual, ou seja, tenta encaixar todos os testes de modo que todos sejam atendidos, e com base nessa demanda, configura os carros conforme as restrições de cada teste. No entanto, esse processo se mostra ineficiente, tanto em termos operacionais quanto econômicos, uma vez que essas sinergias são suscetíveis a erros humanos e, nem sempre, resultam em uma solução ótima para o problema. Assim, o projeto tem como objetivo criar uma plataforma que atenda às necessidades de exibição para o usuário e que, principalmente, execute um algoritmo capaz de encontrar uma solução otimizada, reduzindo o número de carros necessários e, consequentemente, aumentando o aproveitamento dos veículos, que englobarão o máximo de testes possível.
+
+# Execução do Projeto
+
+Para executar o projeto siga os seguintes passos:
+
+
+
+## Instalar o Visual Studio Code (VS Code)
+
+1. Acesse o site oficial do VS Code: [VS Code](https://code.visualstudio.com/)
+2. Baixe a versão correspondente ao seu sistema operacional (Windows, macOS ou Linux).
+3. Instale o VS Code seguindo as instruções do instalador.
+
+## Clonar o Repositório
+
+Faça o clone do projeto em sua máquina:
+
+```bash
+git clone git@github.com:Inteli-College/2025-1B-T11-CC06-G05.git
+cd 2025-1B-T11-CC06-G05
+```
+
+## Instalar o Python
+
+1. Acesse o site oficial do Python: [Python](https://www.python.org/downloads/)
+2. Baixe a versão mais recente do Python para seu sistema operacional.
+3. Instale o Python e adicione o caminho do Python ao PATH do sistema (caso necessário).
+4. Verifique a instalação abrindo o terminal (CMD ou bash) e digitando:
+
+   ```bash
+   python --version
+   ```
+
+   Você deve ver a versão do Python instalada.
+
+## Como Rodar o Front-end
+
+1. Certifique-se de que o Node.js esteja instalado:
+   * **Windows**: Instale o Node.js a partir do [site oficial](https://nodejs.org/).
+   * **Macbook**: Instale o Node.js via Homebrew:
+
+     ```bash
+     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+     ```
+   * **Linux**: Instale o Node.js via gerenciador de pacotes ou nvm
+
+     ```bash
+     sudo apt update
+     sudo apt install nodejs npm
+     ```
+
+2. Abra o terminal e navegue até a pasta do front-end:
+
+   ```bash
+   cd apps/frontend
+   ```
+
+3. Instale as dependências do projeto:
+
+   ```bash
+   npm install
+   ```
+
+4. Inicie o servidor local do front-end:
+
+   ```bash
+   npm run dev
+   ```
+
+## Como Rodar o Back-end
+
+1. Abra o terminal e navegue até a pasta do back-end:
+
+   ```bash
+   cd apps/backend
+   ```
+
+2. Instale as dependências do projeto:
+
+   ```bash
+   npm install
+   ```
+
+   Ou, caso ainda não tenha o Nest.js instalado globalmente:
+
+   ```bash
+   npm install -g @nestjs/cli
+   ```
+
+3. Inicie o servidor local do back-end:
+
+   ```bash
+   npm run start:dev
+   ```
+
+## 📋 Licença/License
+
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-1A-T11-CC05-G04">Nome do Grupo</a> by <a href="https://www.inteli.edu.br/">Inteli</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
