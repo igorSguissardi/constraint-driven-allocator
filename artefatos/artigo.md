@@ -146,8 +146,8 @@ A solução do artigo envolve:
 
 ## Referências Bibliográficas
 
-1. GRADIŠAR, Dejan; GLAVAN, Miha. Material Requirements Planning Using Variable-Sized Bin-Packing Problem Formulation with Due Date and Grouping Constraints. Processes, Basel, v. 8, n. 10, p. 1246, 2020. Disponível em: https://www.mdpi.com/2227-9717/8/10/1246. Acesso em: 11 maio 2025.
+1. GRADIŠAR, Dejan; GLAVAN, Miha. Material Requirements Planning Using Variable-Sized Bin-Packing Problem Formulation with Due Date and Grouping Constraints. Processes, Basel, v. 8, n. 10, p. 1246, 2020. Disponível em: https://www.mdpi.com/2227-9717/8/10/1246. Acesso em: 25 maio 2025.
 
-2. SANTOS, Luiz F. O. M. et al. A Variable Neighborhood Search Algorithm for the Bin Packing Problem with Compatible Categories. Expert Systems with Applications, [S.l.], v. 124, p. 209–225, 2019. Disponível em: https://arxiv.org/pdf/1905.03427. Acesso em: 11 maio 2025.
+2. SANTOS, Luiz F. O. M. et al. A Variable Neighborhood Search Algorithm for the Bin Packing Problem with Compatible Categories. Expert Systems with Applications, [S.l.], v. 124, p. 209–225, 2019. Disponível em: https://arxiv.org/pdf/1905.03427. Acesso em: 28 maio 2025.
 
-3. BRANDÃO, Filipe; PEDROSO, João P. Bin Packing and Related Problems: General Arc-flow Formulation with Graph Compression. European Journal of Operational Research, [S.l.], v. 243, n. 3, p. 691–705, 2015. Disponível em: https://arxiv.org/pdf/1310.6887. Acesso em: 11 maio 2025.
+3. BRANDÃO, Filipe; PEDROSO, João P. Bin Packing and Related Problems: General Arc-flow Formulation with Graph Compression. European Journal of Operational Research, [S.l.], v. 243, n. 3, p. 691–705, 2015. Disponível em: https://arxiv.org/pdf/1310.6887. Acesso em: 28 maio 2025.
