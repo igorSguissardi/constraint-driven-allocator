@@ -15,7 +15,6 @@ const swagger_1 = require("@nestjs/swagger");
 class CreateEmissionDto {
     name;
     status;
-    userId;
 }
 exports.CreateEmissionDto = CreateEmissionDto;
 __decorate([
@@ -37,18 +36,9 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], CreateEmissionDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que cadastrou o padrão de emissão',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], CreateEmissionDto.prototype, "userId", void 0);
 class UpdateEmissionDto {
     name;
     status;
-    userId;
 }
 exports.UpdateEmissionDto = UpdateEmissionDto;
 __decorate([
@@ -69,12 +59,4 @@ __decorate([
     (0, class_validator_1.IsBoolean)({ message: 'O status deve ser um booleano' }),
     __metadata("design:type", Boolean)
 ], UpdateEmissionDto.prototype, "status", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        description: 'ID do usuário que atualizou o padrão de emissão',
-        example: 1,
-    }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", Number)
-], UpdateEmissionDto.prototype, "userId", void 0);
 //# sourceMappingURL=emission.dto.js.map

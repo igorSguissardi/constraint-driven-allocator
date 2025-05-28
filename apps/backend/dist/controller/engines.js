@@ -18,6 +18,10 @@ const engines_1 = require("../service/engines");
 const Engines_1 = require("../models/entities/Engines");
 const engine_dto_1 = require("../dto/engine.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
+const user_decorator_1 = require("../decorators/user.decorator");
 let EnginesController = class EnginesController {
     enginesService;
     constructor(enginesService) {
@@ -29,11 +33,11 @@ let EnginesController = class EnginesController {
     async findById(id) {
         return this.enginesService.findById(id);
     }
-    async create(engineDto) {
-        return this.enginesService.create(engineDto);
+    async create(engineDto, user) {
+        return this.enginesService.create(engineDto, user.userId);
     }
-    async update(id, engineDto) {
-        return this.enginesService.update(id, engineDto);
+    async update(id, engineDto, user) {
+        return this.enginesService.update(id, engineDto, user.userId);
     }
     async delete(id) {
         return this.enginesService.delete(id);
@@ -61,28 +65,36 @@ __decorate([
 ], EnginesController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Criar novo motor', description: 'Cria um novo motor com os dados fornecidos' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Motor criado com sucesso', type: Engines_1.Engines }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [engine_dto_1.CreateEngineDto]),
+    __metadata("design:paramtypes", [engine_dto_1.CreateEngineDto, Object]),
     __metadata("design:returntype", Promise)
 ], EnginesController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Atualizar motor', description: 'Atualiza os dados de um motor existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do motor', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Motor atualizado com sucesso', type: Engines_1.Engines }),
     (0, swagger_1.ApiResponse)({ status: 404, description: 'Motor não encontrado' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, engine_dto_1.UpdateEngineDto]),
+    __metadata("design:paramtypes", [Number, engine_dto_1.UpdateEngineDto, Object]),
     __metadata("design:returntype", Promise)
 ], EnginesController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover motor', description: 'Remove um motor do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do motor', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Motor removido com sucesso' }),

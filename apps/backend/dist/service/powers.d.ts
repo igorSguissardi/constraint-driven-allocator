@@ -6,7 +6,7 @@ export declare class PowersService {
     constructor(powersRepository: Repository<Powers>);
     findAll(): Promise<Powers[]>;
     findById(id: number): Promise<Powers>;
-    create(powerDto: CreatePowerDto): Promise<Powers>;
-    update(id: number, powerDto: UpdatePowerDto): Promise<Powers>;
+    create(powerDto: CreatePowerDto, userId: number): Promise<Powers>;
+    update(id: number, powerDto: UpdatePowerDto, userId: number): Promise<Powers>;
     delete(id: number): Promise<void>;
 }

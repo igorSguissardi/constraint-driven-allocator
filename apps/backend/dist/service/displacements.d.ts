@@ -6,7 +6,7 @@ export declare class DisplacementsService {
     constructor(displacementsRepository: Repository<Displacements>);
     findAll(): Promise<Displacements[]>;
     findById(id: number): Promise<Displacements>;
-    create(displacementDto: CreateDisplacementDto): Promise<Displacements>;
-    update(id: number, displacementDto: UpdateDisplacementDto): Promise<Displacements>;
+    create(displacementDto: CreateDisplacementDto, userId: number): Promise<Displacements>;
+    update(id: number, displacementDto: UpdateDisplacementDto, userId: number): Promise<Displacements>;
     delete(id: number): Promise<void>;
 }

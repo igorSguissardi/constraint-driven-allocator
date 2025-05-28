@@ -18,6 +18,10 @@ const emissions_1 = require("../service/emissions");
 const Emissions_1 = require("../models/entities/Emissions");
 const emission_dto_1 = require("../dto/emission.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
+const roles_guard_1 = require("../modules/roles.guard");
+const roles_decorator_1 = require("../decorators/roles.decorator");
+const user_decorator_1 = require("../decorators/user.decorator");
 let EmissionsController = class EmissionsController {
     emissionsService;
     constructor(emissionsService) {
@@ -29,11 +33,11 @@ let EmissionsController = class EmissionsController {
     async findById(id) {
         return this.emissionsService.findById(id);
     }
-    async create(emissionDto) {
-        return this.emissionsService.create(emissionDto);
+    async create(emissionDto, user) {
+        return this.emissionsService.create(emissionDto, user.userId);
     }
-    async update(id, emissionDto) {
-        return this.emissionsService.update(id, emissionDto);
+    async update(id, emissionDto, user) {
+        return this.emissionsService.update(id, emissionDto, user.userId);
     }
     async delete(id) {
         return this.emissionsService.delete(id);
@@ -61,28 +65,36 @@ __decorate([
 ], EmissionsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Criar nova emissão', description: 'Cria um novo padrão de emissão com os dados fornecidos' }),
-    (0, swagger_1.ApiResponse)({ status: 201, description: 'Padrão de emissão criado com sucesso', type: Emissions_1.Emissions }),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
+    (0, swagger_1.ApiOperation)({ summary: 'Criar nova emissão', description: 'Cria uma nova emissão com os dados fornecidos' }),
+    (0, swagger_1.ApiResponse)({ status: 201, description: 'Emissão criada com sucesso', type: Emissions_1.Emissions }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [emission_dto_1.CreateEmissionDto]),
+    __metadata("design:paramtypes", [emission_dto_1.CreateEmissionDto, Object]),
     __metadata("design:returntype", Promise)
 ], EmissionsController.prototype, "create", null);
 __decorate([
     (0, common_1.Put)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Atualizar emissão', description: 'Atualiza os dados de um padrão de emissão existente' }),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
+    (0, swagger_1.ApiOperation)({ summary: 'Atualizar emissão', description: 'Atualiza os dados de uma emissão existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da emissão', type: 'number' }),
-    (0, swagger_1.ApiResponse)({ status: 200, description: 'Padrão de emissão atualizado com sucesso', type: Emissions_1.Emissions }),
-    (0, swagger_1.ApiResponse)({ status: 404, description: 'Padrão de emissão não encontrado' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Emissão atualizada com sucesso', type: Emissions_1.Emissions }),
+    (0, swagger_1.ApiResponse)({ status: 404, description: 'Emissão não encontrada' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, user_decorator_1.User)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, emission_dto_1.UpdateEmissionDto]),
+    __metadata("design:paramtypes", [Number, emission_dto_1.UpdateEmissionDto, Object]),
     __metadata("design:returntype", Promise)
 ], EmissionsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(1, 2),
     (0, swagger_1.ApiOperation)({ summary: 'Remover emissão', description: 'Remove um padrão de emissão do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da emissão', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Padrão de emissão removido com sucesso' }),
