@@ -1,0 +1,79 @@
+/* CSS Module version of dropdown_requisicoes.css */
+
+.customDropdownWrapper {
+  display: flex; /* Para alinhar o label e o dropdown na mesma linha */
+  align-items: center;
+  margin-right: 20px; /* Adiciona um espaçamento à direita, como na imagem */
+  /* Você pode adicionar um margin-bottom se o dropdown for ficar em uma linha própria */
+}
+
+.customDropdownLabel {
+  font-family: Arial, sans-serif; /* Use a fonte do seu projeto */
+  font-size: 14px;
+  color: #333; /* Cor do texto do label, ajuste conforme a imagem */
+  margin-right: 8px; /* Espaço entre o label e o campo do dropdown */
+  white-space: nowrap; /* Evita quebra de linha do label */
+}
+
+.customDropdownContainer {
+  position: relative; /* Para posicionar o select e a seta */
+  width: 180px; /* Largura aproximada do campo, ajuste conforme necessário */
+  height: 34px; /* Altura do campo, ajuste conforme necessário */
+  border: 1px solid #ccc; /* Borda do campo */
+  border-radius: 4px; /* Borda arredondada */
+  background-color: #fff; /* Fundo branco */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0 10px; /* Padding interno do campo */
+  box-sizing: border-box; /* Garante que padding e borda sejam incluídos na largura/altura */
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #555; /* Cor do texto dentro do campo */
+}
+
+/* Estiliza o select nativo para que ele se sobreponha e seja clicável, mas invisível */
+.customDropdownSelect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* Torna o select invisível, mas interativo */
+  cursor: pointer;
+  z-index: 2; /* Garante que ele esteja acima do display para cliques */
+  appearance: none; /* Remove a seta padrão do navegador para o select */
+  -webkit-appearance: none; /* Para navegadores Webkit (Chrome, Safari) */
+  -moz-appearance: none; /* Para navegadores Mozilla (Firefox) */
+}
+
+.customDropdownDisplay {
+  flex-grow: 1; /* Ocupa o máximo de espaço disponível */
+  white-space: nowrap; /* Evita quebra de linha do texto */
+  overflow: hidden; /* Esconde o texto que excede a largura */
+  text-overflow: ellipsis; /* Adiciona "..." se o texto for muito longo */
+}
+
+.customDropdownArrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #666; /* Cor da seta, ajuste conforme a imagem */
+  margin-left: 8px; /* Espaço entre o texto e a seta */
+  pointer-events: none; /* Garante que o clique passe para o select */
+  transition: transform 0.2s ease-in-out; /* Transição suave para a seta */
+}
+
+/* Rotação da seta quando o dropdown está "aberto" (select focado) */
+.customDropdownContainer.focused .customDropdownArrow,
+.focused .customDropdownArrow {
+  transform: rotate(180deg);
+}
+
+/* Estilos para quando o campo está focado (opcional, mas recomendado) */
+.customDropdownContainer.focused,
+.focused {
+  border-color: #007bff; /* Exemplo de cor de foco */
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); /* Exemplo de sombra de foco */
+}

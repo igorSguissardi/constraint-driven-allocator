@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import styles from '../styles/veiculos.css';
+import styles from '../styles/veiculos.module.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from './components/listcontainer';
