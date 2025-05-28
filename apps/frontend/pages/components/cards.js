@@ -46,28 +46,47 @@ export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3}) {
     );
 }
 
-export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = "Projeto XX", familia = "VW222/2", testes = 42, status = "aberto", dias = 80}) {
+export function ProjectCard({ editable = false, data = "01/01/2026", 
+    motores = ["Indefinido"], emissoes = ["Indefinido"], responsavel = ["Indefinido"],
+    país = "Brasil", id = 3, nome = "Projeto XX", familia = "VW222/2", testes = 42, status = "aberto", 
+    dias = 80, descricao = "Nenhuma descrição fornecida."}) {
+
     const [open, setOpen] = useState(false);
+
+    let flag
+
+    switch (país) {
+        case "Brasil":
+            flag = "🇧🇷"
+            break;
+        
+        case "Alemanha":
+            flag = "🇩🇪"
+            break;
+    
+        default:
+            break;
+    }
 
     return (
         <div className="req">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
-                        <div style={{ width: "10%" }}>{data}</div>
+                        <div style={{ width: "15%" }}>{data}</div>
                         <div>|</div>
-                        <div style={{ width: "5%" }}>{país}</div>
+                        <div style={{ width: "10%", fontSize: "2rem"}} title={país}>{flag}</div>
                         <div>|</div>
-                        <div style={{ width: "5%" }}>ID: {id}</div>
+                        <div style={{ width: "11%" }}>ID: {id}</div>
                         <div>|</div>
-                        <div style={{ width: "10%" }}><b>{nome}</b></div>
+                        <div style={{ width: "23%" }}><b>{nome}</b></div>
                         <div>|</div>
-                        <div style={{ width: "10%" }}><b>{familia}</b></div>
+                        <div style={{ width: "11%" }}><b>{familia}</b></div>
                         <div>|</div>
-                        <div style={{ width: "10%" }}>Testes: {testes}</div>
+                        <div style={{ width: "11%" }}>Testes: {testes}</div>
                         <div>|</div>
-                        <div style={{ width: "10%" }}>{status}</div>
+                        <div style={{ width: "8%" }}>{status}</div>
                         <div>|</div>
-                        <div style={{ width: "10%" }}><b>Dias:</b> {dias}</div>
+                        <div style={{ width: "11%" }}><b>Dias:</b> {dias}</div>
                     </div>
                 <button 
                     className="dropdown"
@@ -86,10 +105,13 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
             <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
                 {open && (
                     <div>
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        Responsável: {responsavel}<br></br>
+                        <br></br>
+                        Motores: {motores.join(", ")} <br></br>
+                        <br></br>
+                        Emissões: {emissoes.join(", ")}<br></br>
+                        <br></br>
+                        {descricao} <br></br>
                     </div>
                 )}
             </div>
