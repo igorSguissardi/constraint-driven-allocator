@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import styles from '../styles/homeRequisitante.module.css';
 import { useState, useEffect } from 'react';
-import CardProjetos from './componentes/card_projetos';
+import CardProjetos from './components/card_projetos';
 import { useAuth } from '../context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { get } from '../lib/api';
