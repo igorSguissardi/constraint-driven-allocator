@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '../context/AuthContext';
-import { hasToken, isTokenExpired, getHomePageByRole } from '../lib/token';
+import { useAuth } from '../../context/AuthContext';
+import { hasToken, isTokenExpired, getHomePageByRole } from '../../lib/token';
 
 export default function RouteGuard({ children }) {
   const [authorized, setAuthorized] = useState(false);
