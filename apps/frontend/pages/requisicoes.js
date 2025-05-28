@@ -1,5 +1,5 @@
 import Head from "next/head";
-import styles from "../styles/PaginaRequisicoes.css";
+import styles from "../styles/PaginaRequisicoes.module.css";
 import { useState, useEffect } from "react";
 import Layout from "./layout";
 import CardRequisicao from "../pages/componentes/card_requisicao";
