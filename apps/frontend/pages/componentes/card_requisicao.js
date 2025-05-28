@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import "../../styles/componentes/card_requisicao.css";
-import "../../styles/componentes/dropdown_requisicoes.css"
+import styles from "../../styles/componentes/card_requisicao.module.css";
+import dropdownStyles from "../../styles/componentes/dropdown_requisicoes.module.css"
 import CustomDropdown from "../componentes/dropdown_requisicoes.js"
 
 export default function CardRequisicao({ children }) {

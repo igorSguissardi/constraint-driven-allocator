@@ -41,7 +41,7 @@ export class CarsController {
 
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(1, 2)
+  @Roles(1, 2, 3)
   @ApiOperation({ 
     summary: 'Criar novo carro', 
     description: 'Cria um novo carro com os dados fornecidos e associa aos testes especificados' 
@@ -54,7 +54,7 @@ export class CarsController {
 
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(1, 2)
+  @Roles(1, 2, 3)
   @ApiOperation({ 
     summary: 'Atualizar carro', 
     description: 'Atualiza os dados de um carro existente e seus relacionamentos com testes' 
@@ -69,7 +69,7 @@ export class CarsController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(1, 2)
+  @Roles(1, 2, 3)
   @ApiOperation({ summary: 'Remover carro', description: 'Remove um carro com base no ID fornecido' })
   @ApiParam({ name: 'id', description: 'ID do carro', type: 'number' })
   @ApiResponse({ status: 204, description: 'Carro removido com sucesso' })

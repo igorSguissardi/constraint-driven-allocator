@@ -1,7 +1,6 @@
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
-import { parseZonedDateTime } from "@internationalized/date";
-import '../styles/criarProjeto.css';
+import styles from '../styles/criarProjeto.module.css';
 
 export default function Home() {
   const [year, setYear] = useState('');
@@ -13,31 +12,6 @@ export default function Home() {
 
   useEffect(() => {
     setYear(new Date().getFullYear());
-
-    if (typeof window !== 'undefined') {
-      Promise.all([
-        import('jquery'),
-        import('select2/dist/css/select2.min.css'),
-        import('select2/dist/js/select2.min.js')
-      ]).then(([{ default: $ }]) => {
-        window.$ = window.jQuery = $;
-
-        const tryInitSelect2 = () => {
-          if (typeof $('.js-example-basic-multiple').select2 === 'function') {
-            $('.js-example-basic-multiple').select2({
-              placeholder: 'Selecione uma opção',
-              allowClear: true,
-              width: 'resolve',
-              minimumResultsForSearch: 0
-            });
-          } else {
-            setTimeout(tryInitSelect2, 50);
-          }
-        };
-
-        tryInitSelect2();
-      });
-    }
 
     const fetchOptions = async () => {
       try {
@@ -62,16 +36,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="container">
+    <div className={styles.container}>
       <Head>
-        <title className='titulo'>Criar Projeto</title>
+        <title>Criar Projeto</title>
       </Head>
-      <div className="main-container">
-        <h1 className="titulo">Criar Projeto</h1>
-        <div className="form-container">
-          <form className='formulario-criar-projeto'>
-            <div className="form-fields">
-              <div className='primeira-fileira'>
+      <div className={styles.mainContainer}>
+        <h1 className={styles.titulo}>Criar Projeto</h1>
+        <div className={styles.formContainer}>
+          <form className={styles.formularioCriarProjeto}>
+            <div className={styles.formFields}>
+              <div className={styles.primeiraFileira}>
                 <div>
                   <label htmlFor="nomeProjeto">Nome</label>
                   <input
@@ -82,26 +56,25 @@ export default function Home() {
                   />
                 </div>
                 <div>
-                  <label>Tempo das fases do projeto (em dias)</label>
+                  <label>Famílias</label>
                   <select
                     id="familias"
-                    className="js-example-basic-multiple"
                     name="familias"
-                    style={{ width: '100%' }}
+                    className={styles.selectField}
                   >
+                    <option value="">Selecione uma família</option>
                     <option value="familia_mock_1">Brasil</option>
                   </select>
                 </div>
               </div>
 
-              <div className='segunda-fileira'>
+              <div className={styles.segundaFileira}>
                 <div>
                   <label htmlFor="dataHoraAgendamento">Data e Horário do Agendamento</label>
                   <input
                     id="dataHoraAgendamento"
                     type="datetime-local"
                     name="dataHoraAgendamento"
-                    style={{ padding: '8px', borderRadius: '6px', border: '1px solid #bdbdbd' }}
                   />
                 </div>
 
@@ -111,25 +84,24 @@ export default function Home() {
                     id="dataHoraEncerramento"
                     type="datetime-local"
                     name="dataHoraEncerramento"
-                    style={{ padding: '8px', borderRadius: '6px', border: '1px solid #bdbdbd' }}
                   />
                 </div>
               </div>
 
-              <div className="w-full max-w-2xl flex flex-col" style={{ maxWidth: '100%' }}>
+              <div className={styles.wFull}>
                 <label>Tempo das fases do projeto (em dias)</label>
-                <div className="flex flex-row gap-3">
-                  <input type="number" min="0" name="fase_prototipo" placeholder="Protótipo" style={{ padding: '10px', borderRadius: '6px', border: '1px solid #bdbdbd', width: '160px' }} />
-                  <input type="number" min="0" name="fase_pre_serie_1" placeholder="Pré-série 1" style={{ padding: '10px', borderRadius: '6px', border: '1px solid #bdbdbd', width: '160px' }} />
-                  <input type="number" min="0" name="fase_pre_serie_2" placeholder="Pré-série 2" style={{ padding: '10px', borderRadius: '6px', border: '1px solid #bdbdbd', width: '160px' }} />
-                  <input type="number" min="0" name="fase_pre_serie_3" placeholder="Pré-série 3" style={{ padding: '10px', borderRadius: '6px', border: '1px solid #bdbdbd', width: '160px' }} />
+                <div className={styles.flexRow}>
+                  <input type="number" min="0" name="fase_prototipo" placeholder="Protótipo" />
+                  <input type="number" min="0" name="fase_pre_serie_1" placeholder="Pré-série 1" />
+                  <input type="number" min="0" name="fase_pre_serie_2" placeholder="Pré-série 2" />
+                  <input type="number" min="0" name="fase_pre_serie_3" placeholder="Pré-série 3" />
                 </div>
               </div>
 
-              <div className='terceira-fileira'>
+              <div className={styles.terceiraFileira}>
                 <div>
                   <label>Motores associados</label>
-                  <select id="engines" className="js-example-basic-multiple" name="engines" multiple style={{ width: '100%' }}>
+                  <select id="engines" name="engines" className={styles.selectField}>
                     {engines.map((item, index) => (
                       <option key={index} value={item.id}>{item.name}</option>
                     ))}
@@ -137,7 +109,7 @@ export default function Home() {
                 </div>
                 <div>
                   <label>Emissões associadas</label>
-                  <select id="emissions" className="js-example-basic-multiple" name="emissions" multiple style={{ width: '100%' }}>
+                  <select id="emissions" name="emissions" className={styles.selectField}>
                     {emissions.map((item, index) => (
                       <option key={index} value={item.id}>{item.name}</option>
                     ))}
@@ -145,10 +117,10 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='quarta-fileira'>
+              <div className={styles.quartaFileira}>
                 <div>
                   <label>Cilindradas associadas</label>
-                  <select id="displacements" className="js-example-basic-multiple" name="displacements" multiple style={{ width: '100%' }}>
+                  <select id="displacements" name="displacements" className={styles.selectField} size="6">
                     {displacements.map((item, index) => (
                       <option key={index} value={item.id}>{item.name}</option>
                     ))}
@@ -157,7 +129,7 @@ export default function Home() {
 
                 <div>
                   <label>Potências associadas</label>
-                  <select id="powers" className="js-example-basic-multiple" name="powers" multiple style={{ width: '100%' }}>
+                  <select id="powers" name="powers" className={styles.selectField} size="6">
                     {powers.map((item, index) => (
                       <option key={index} value={item.id}>{item.name}</option>
                     ))}
@@ -165,10 +137,10 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='quinta-fileira'>
+              <div className={styles.quintaFileira}>
                 <div>
                   <label>Câmbios associados</label>
-                  <select id="exchanges" className="js-example-basic-multiple" name="exchanges" multiple style={{ width: '100%' }}>
+                  <select id="exchanges" name="exchanges" className={styles.selectField} size="6">
                     {exchanges.map((item, index) => (
                       <option key={index} value={item.id}>{item.name}</option>
                     ))}
@@ -177,8 +149,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="button-row">
-              <button className="button-criar-projeto" type="submit">
+            <div className={styles.buttonRow}>
+              <button className={styles.buttonCriarProjeto} type="submit">
                 Criar Projeto
               </button>
             </div>

@@ -84,7 +84,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2),
+    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({
         summary: 'Criar novo carro',
         description: 'Cria um novo carro com os dados fornecidos e associa aos testes especificados'
@@ -99,7 +99,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2),
+    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({
         summary: 'Atualizar carro',
         description: 'Atualiza os dados de um carro existente e seus relacionamentos com testes'
@@ -117,7 +117,7 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2),
+    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({ summary: 'Remover carro', description: 'Remove um carro com base no ID fornecido' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do carro', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Carro removido com sucesso' }),
