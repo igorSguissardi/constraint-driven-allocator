@@ -1,5 +1,5 @@
-// components/cardReq.js
 import { useState } from "react";
+import CustomDropdown from "./dropdown_requisicoes";
 
 export default function VehicleCard({ name = "Veículo Dummy", id = 42, fase = "Pré-Serie 2", dias = 80}) {
     return (
@@ -69,13 +69,13 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
                         <div>|</div>
                         <div style={{ width: "10%" }}><b>Dias:</b> {dias}</div>
                     </div>
-                <button
+                <button 
                     className="dropdown"
                     style={{ width: "10%" }}
                     onClick={() => setOpen((prev) => !prev)}
                     aria-label="Mostrar descrição"
                 >
-                    <img
+                    <img draggable="false"
                         src="/dropicon.svg"
                         alt="Abrir descrição"
                         className={`dropicon ${open ? "expanded" : "collapsed"}`}
@@ -103,20 +103,45 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
     );
 }
 
+// Card de Requisição
 export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, auto, 1.4cc, 100kW, EU6", dias = 80}) {
     const [open, setOpen] = useState(false);
+
+      const testOptions = [
+    { value: 'fadiga', label: 'Teste de fadiga' },
+    { value: 'seguranca', label: 'Teste de Segurança' },
+    { value: 'motor', label: 'Teste de Motor' },
+    { value: 'acustica', label: 'Teste de Acústica' },
+  ];
+
+  const motorOptions = [
+    { value: 'tsi1.4', label: 'TSI, auto, 1.4cc, 100KW, EU6' },
+    { value: 'v62.0', label: 'V6, manual, 2.0cc, 150KW, EU5' },
+    { value: 'eletrico', label: 'Elétrico, 200KW' },
+  ];
+
+  const diasUteisOptions = [
+    { value: '80', label: '80' },
+    { value: '90', label: '90' },
+    { value: '100', label: '100' },
+    { value: '120', label: '120' },
+  ];
 
     return (
         <div className="req">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
                         <div style={{ width: "25%" }}>{data}</div>
-                        <div>|</div>
-                        <div style={{ width: "25%" }}>Teste de {teste}</div>
-                        <div>|</div>
-                        <div style={{ width: "35%" }}>ID: {motor}</div>
-                        <div>|</div>
-                        <div style={{ width: "15%" }}><b>Dias:</b> {dias}</div>
+                        {!open && (
+                            <div className="info">
+                                <div>|</div>
+                                <div style={{ width: "25%" }}>Teste de {teste}</div>
+                                <div>|</div>
+                                <div style={{ width: "35%" }}>Motor: {motor}</div>
+                                <div>|</div>
+                                <div style={{ width: "15%" }}><b>Dias:</b> {dias}</div>
+                            </div>
+                        )}
                     </div>
                 <button
                     className="dropdown"
@@ -124,21 +149,39 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                     onClick={() => setOpen((prev) => !prev)}
                     aria-label="Mostrar descrição"
                 >
-                    <img
+                    <img draggable="false"
                         src="/dropicon.svg"
                         alt="Abrir descrição"
                         className={`dropicon ${open ? "expanded" : "collapsed"}`}
                     />
                 </button>
             </div>
-
-            <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
+            <div className={`dropdowndiv ${open ? "expanded" : "collapsed"}`}>
                 {open && (
-                    <div>
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
+                    <div className="hbox">
+                        <CustomDropdown
+                            label="Teste"
+                            name="testesDropdown"
+                            options={testOptions}
+                            initialValue="fadiga" // Define o valor inicial
+                            onChange={console.log("oioioi")}>
+                        </CustomDropdown>
+                        <div>|</div>
+                        <CustomDropdown
+                            label="Motor"
+                            name="motorDropdown"
+                            options={motorOptions}
+                            initialValue="tsi1.4"
+                            onChange={console.log("oioioi")}>
+                        </CustomDropdown>
+                        <div>|</div>
+                        <CustomDropdown
+                            label="Dias úteis"
+                            name="diasUteisDropdown"
+                            options={diasUteisOptions}
+                            initialValue="80"
+                            onChange={console.log("oioioi")}>
+                        </CustomDropdown>
                     </div>
                 )}
             </div>
@@ -147,7 +190,7 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                     <button className="orange" style={{width: "30rem"}}>- Excluir Requisição</button>
                     <button style={{width: "30rem"}}>Salvar Mudanças</button>
                 </div>
-                )}
+            )}
         </div>
     );
 }
