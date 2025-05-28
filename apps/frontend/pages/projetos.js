@@ -3,9 +3,7 @@ import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from './components/listcontainer';
-import CardProjetos from './components/card_projetos';
-import CardReq, { ProjectCard } from './components/cards';
-import VehicleCard from './components/cards';
+import { ProjectCard } from './components/cards';
 
 
 export default function Home() {
@@ -20,7 +18,7 @@ export default function Home() {
   <body>
   <ListContainer title="Projetos (2)" buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Projeto Criado!')}>
           <div className="list">
-            {Array.from({ length: 3 }).map((_, i) => (
+            {Array.from({ length: 13 }).map((_, i) => (
               <ProjectCard></ProjectCard>
             ))}
           </div>
