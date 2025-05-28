@@ -53,7 +53,61 @@
 
 &emsp;Inicialmente, será realizada uma análise detalhada dos dados recebidos para identificar e remover possíveis inconsistências ou redundâncias, como testes simulados ou realizados em bancadas que não exigem veículos físicos. Pretende-se também realizar a extração de combinações possíveis para as características técnicas dos veículos.
 
-####
+#### Modelagem Matemática do Problema
+
+Com o intuito de representar formalmente o problema de alocação e reaproveitamento de veículos de teste, propõe-se uma modelagem matemática baseada em programação inteira binária. O objetivo consiste em minimizar o número total de veículos necessários, respeitando os requisitos técnicos e operacionais de cada teste, bem como restrições relacionadas à capacidade de utilização dos veículos.
+
+#### Definição das Variáveis
+
+Sejam:
+
+* $x_{ij} \in \{0,1\}$: variável binária que assume valor 1 caso o teste $j$ seja atribuído ao veículo $i$, e 0 caso contrário.
+* $y_i \in \mathbb{Z}_{\geq 0}$: variável inteira representando a quantidade de veículos do tipo $i$ utilizados.
+
+#### Função Objetivo
+
+A função objetivo visa minimizar a quantidade total de veículos empregados:
+
+$$
+\min \sum_{i} y_i
+$$
+
+#### Restrições
+
+A formulação contempla as seguintes restrições:
+
+1. **Compatibilidade entre veículos e testes**:
+
+$$
+x_{ij} \leq a_{ij}, \quad \forall i,j
+$$
+
+em que $a_{ij} = 1$ se o veículo $i$ é tecnicamente compatível com o teste $j$, e $a_{ij} = 0$ caso contrário.
+
+2. **Limite de utilização por veículo**:
+
+$$
+\sum_j d_j x_{ij} \leq T, \quad \forall i
+$$
+
+onde $d_j$ representa a duração do teste $j$ (em dias úteis) e $T$ é o limite máximo de dias úteis permitido por veículo, conforme o planejamento anual (por exemplo, 200 dias).
+
+3. **Alocação única por teste**:
+
+$$
+\sum_i x_{ij} = 1, \quad \forall j
+$$
+
+garantindo que cada teste seja alocado a exatamente um veículo.
+
+#### Considerações Adicionais
+
+A modelagem incorpora ainda restrições operacionais e regras de negócio observadas na prática da engenharia de testes, tais como:
+
+* Agrupamento de testes permitido apenas dentro de uma mesma fase de projeto, motorização, e conjunto de requisitos técnicos compatíveis (cilindrada, tipo de câmbio, categoria de emissões, entre outros).
+* Restrições específicas para testes classificados como “TE-Pool”, que admitem maior flexibilidade de agrupamento.
+* Eliminação de testes inelegíveis, como os classificados como "Exclusive", por não permitirem compartilhamento de veículos.
+* Restrições de sequência temporal ou exclusividade, conforme a dependência entre testes.
 
 #### Desenvolvimento do Algoritmo de Otimização
 
