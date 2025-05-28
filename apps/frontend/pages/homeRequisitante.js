@@ -28,6 +28,7 @@ export default function Home() {
         const response = await fetch("http://localhost:3000/api/projects");
         const data = await response.json();
         setProjetos(data);
+        console.log(data);
       } catch (error) {
         console.error("Erro ao buscar projetos:", error);
       }
