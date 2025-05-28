@@ -2,28 +2,41 @@ import Head from 'next/head';
 import styles from '../styles/veiculos.module.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
-import ListContainer, { DoubleListContainer } from '../components/listcontainer';
-import CardProjetos from './componentes/card_projetos';
-import CardReq, { ProjectCard } from '../components/cards';
-import VehicleCard from '../components/cards';
+import ListContainer, { DoubleListContainer } from './components/listcontainer';
+import CardProjetos from './components/card_projetos';
+import CardReq, { ProjectCard } from './components/cards';
+import VehicleCard from './components/cards';
 
 
 export default function Home() {
   const [year, setYear] = useState('');
+  const [projetos, setProjetos] = useState([]); // Adicione esta linha
 
   useEffect(() => {
     setYear(new Date().getFullYear());
+  }, []);
+
+  useEffect(() => {
+    const fetchProjetos = async () => {
+      try {
+        const response = await fetch("http://localhost:3000/api/projects");
+        const data = await response.json();
+        setProjetos(data);
+      } catch (error) {
+        console.error("Erro ao buscar projetos:", error);
+      }
+    };
+
+    fetchProjetos();
   }, []);
 
   return (
 <Layout>
   <body>
   <ListContainer title="Projetos (2)" buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Projeto Criado!')}>
-          <div className="list">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <ProjectCard></ProjectCard>
-            ))}
-          </div>
+          {projetos.map((projeto, index) => (
+            <ProjectCard key={index} projetoData={projeto} />
+          ))}
   </ListContainer>
 </body>
 

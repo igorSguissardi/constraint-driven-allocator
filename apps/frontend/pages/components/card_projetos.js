@@ -1,20 +1,26 @@
 import { useState } from "react";
+import { useRouter } from 'next/router';
 import "../../styles/componentes/card_projeto.css";
 
 export default function CardProjetos({ projetoData }) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
-  const numeroTestes = projetoData?.testesRequisitados ?? 0; // Se não existir, mostra 0
+  const handleCardClick = () => {
+    localStorage.setItem('projetoId', projetoData.id); // salva o id
+    router.push('/requisicoes'); // navega para a rota sem o id
+  };
+
+  const numeroTestes = projetoData?.testesRequisitados ?? 0;
   const statusTexto = projetoData?.status ? "Em andamento" : "Concluído";
 
   const startDate = new Date(projetoData?.startInvestigationTime).toLocaleDateString();
   const endDate = new Date(projetoData?.endInvestigationTime).toLocaleDateString();
 
-  // Exemplo: parse phasesTime
   const phases = projetoData?.phasesTime ? JSON.parse(projetoData.phasesTime) : [];
 
   return (
-    <div className="card">
+    <div className="card" onClick={handleCardClick}>
       <div className="card-content">
         <p>Início: {startDate}</p>
         <p className="vertical-bar">|</p>
@@ -46,7 +52,10 @@ export default function CardProjetos({ projetoData }) {
 
         <button
           className="dropdown-btn"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((prev) => !prev);
+          }}
           aria-label="Mostrar descrição"
         >
           <img
@@ -68,9 +77,6 @@ export default function CardProjetos({ projetoData }) {
               Motores: {projetoData.projectsEngines.map(pe => pe.engine.name).join(", ")}
             </p>
           )}
-
-
-          {/* Adicione mais campos conforme o necessário */}
         </div>
       )}
     </div>
