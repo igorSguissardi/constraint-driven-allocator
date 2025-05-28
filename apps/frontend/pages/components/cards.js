@@ -46,16 +46,16 @@ export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3}) {
     );
 }
 
-export function ProjectCard({ editable = false, data = "01/01/2026", 
+export function ProjectCard({ editavel = false, data = "01/01/2026", 
     motores = ["Indefinido"], emissoes = ["Indefinido"], responsavel = ["Indefinido"],
-    país = "Brasil", id = 3, nome = "Projeto XX", familia = "VW222/2", testes = 42, status = "aberto", 
-    dias = 80, descricao = "Nenhuma descrição fornecida."}) {
+    pais = "Brasil", id = -1, nome = "Projeto XX", familia = "VW222/2", testes = 0, status = "aberto", 
+    dias = 0, descricao = "Nenhuma descrição fornecida."}) {
 
     const [open, setOpen] = useState(false);
 
     let flag
 
-    switch (país) {
+    switch (pais) {
         case "Brasil":
             flag = "🇧🇷"
             break;
@@ -74,7 +74,7 @@ export function ProjectCard({ editable = false, data = "01/01/2026",
                     <div className="info" style={{ width: "90%" }}>
                         <div style={{ width: "15%" }}>{data}</div>
                         <div>|</div>
-                        <div style={{ width: "10%", fontSize: "2rem"}} title={país}>{flag}</div>
+                        <div style={{ width: "10%", fontSize: "2rem"}} title={pais}>{flag}</div>
                         <div>|</div>
                         <div style={{ width: "11%" }}>ID: {id}</div>
                         <div>|</div>
@@ -186,7 +186,7 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                             name="testesDropdown"
                             options={testOptions}
                             initialValue="fadiga" // Define o valor inicial
-                            onChange={console.log("oioioi")}>
+                            onChange={console.log("update Teste")}>
                         </CustomDropdown>
                         <div>|</div>
                         <CustomDropdown
@@ -194,7 +194,7 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                             name="motorDropdown"
                             options={motorOptions}
                             initialValue="tsi1.4"
-                            onChange={console.log("oioioi")}>
+                            onChange={console.log("update Motor")}>
                         </CustomDropdown>
                         <div>|</div>
                         <CustomDropdown
@@ -202,7 +202,7 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                             name="diasUteisDropdown"
                             options={diasUteisOptions}
                             initialValue="80"
-                            onChange={console.log("oioioi")}>
+                            onChange={console.log("update Dias")}>
                         </CustomDropdown>
                     </div>
                 )}

@@ -119,7 +119,7 @@ body {
     gap: 10px;
     align-self: stretch;
     border-radius: 5px;
-    background: #FFF;
+    background: linear-gradient(0deg, #FFF 0%, #FFF 100%);
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
@@ -221,6 +221,7 @@ button {
     cursor: pointer;
     text-decoration: none;
     transition: 0.2s;
+    
 }
 button:hover {
     filter: brightness(1.3);
@@ -234,8 +235,9 @@ button:hover {
 button:active {
     transition: 0.1s;
     filter: brightness(0.9);
-    box-shadow: 0 -2px rgba(0, 0, 0, 0.25);
+    /* box-shadow: 0 -2px rgba(0, 0, 0, 0.25); */
     transform: translateY(2px);
+    box-shadow: 0px 2px 6px 1px rgba(0, 0, 0, 0.1) inset;
 }
 
 .disabled {
