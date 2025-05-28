@@ -1,36 +1,43 @@
 import Head from 'next/head';
 import styles from '../styles/Home.module.css';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { hasToken, isTokenExpired, getHomePageByRole } from '../lib/token';
 
 export default function Home() {
   const [year, setYear] = useState('');
+  const router = useRouter();
+
+  // Redirecionar com base na autenticação e role
+  useEffect(() => {
+    // Verificar se o usuário está autenticado
+    const isAuthenticated = hasToken() && !isTokenExpired(hasToken());
+    
+    if (isAuthenticated) {
+      // Se estiver autenticado, redirecionar para a página inicial com base na role
+      const homePage = getHomePageByRole();
+      router.replace(homePage);
+    } else {
+      // Se não estiver autenticado, redirecionar para a página de login
+      router.replace('/login');
+    }
+  }, [router]);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
 
+  // Página de carregamento enquanto redireciona
   return (
     <div className={styles.container}>
       <Head>
-        <title>Home Page</title>
-        <meta name="description" content="Bem-vindo à Home Page" />
+        <title>Redirecionando...</title>
+        <meta name="description" content="Redirecionando para a página apropriada" />
       </Head>
-      <main className={styles.main}>
-        <h1 className={styles.title}>Bem-vindo à Home Page!</h1>
-        <p className={styles.description}>
-          Esta é a página inicial do seu projeto Next.js.
-        </p>
-        <Link href="/login">
-          Acessar Login
-        </Link>
-        <Link href="/inicialConsolidador">
-          Acessar cons
-        </Link>
+      <main className="loading-container">
+        <div className="loading-spinner"></div>
+        <h2 style={{ marginLeft: '20px' }}>Redirecionando para sua página inicial...</h2>
       </main>
-      <footer className={styles.footer}>
-        © {year} Seu Projeto
-      </footer>
     </div>
   );
 }

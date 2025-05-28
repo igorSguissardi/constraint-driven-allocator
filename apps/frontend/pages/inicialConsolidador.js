@@ -1,10 +1,11 @@
 import Head from 'next/head';
 import styles from '../styles/projetos.module.css';
 import { useState, useEffect } from 'react';
-import Layout from './layout'; 
 import CardProjetos from './components/card-projeto-consolidador.js';
+import { useAuth } from '../context/AuthContext';
+import { useRouter } from 'next/navigation';
 
-export default function Home() {
+export default function ConsolidadorHome() {
   const [year, setYear] = useState('');
   const [projetos, setProjetos] = useState([]);
   const [mostrarModal, setMostrarModal] = useState(false);
@@ -16,6 +17,8 @@ export default function Home() {
     dataInicio: '',
     dataFim: ''
   });
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -59,85 +62,83 @@ export default function Home() {
   };
 
   return (
-    <Layout>
-      <div className={styles.container}>
-        <div style={{ width: '100%' }}>
-          <h2>Projetos ({projetos.length})</h2>
-        </div>
+    <div className={styles.container}>
+      <div style={{ width: '100%' }}>
+        <h2>Projetos ({projetos.length})</h2>
+      </div>
 
-        <div className={styles.cardContainer}>
-          <button
-            onClick={() => setMostrarModal(true)}
-            className={styles.botaoAdicionar}
-          >
-            + Novo Projeto
-          </button>
+      <div className={styles.cardContainer}>
+        <button
+          onClick={() => setMostrarModal(true)}
+          className={styles.botaoAdicionar}
+        >
+          + Novo Projeto
+        </button>
 
-          {projetos.map(projeto => (
-            <CardProjetos
-              key={projeto.id}
-              projeto={projeto}
+        {projetos.map(projeto => (
+          <CardProjetos
+            key={projeto.id}
+            projeto={projeto}
+          />
+        ))}
+      </div>
+
+      {mostrarModal && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modal}>
+            <h3>Novo Projeto</h3>
+            <input
+              type="text"
+              name="titulo"
+              placeholder="Título"
+              value={formulario.titulo}
+              onChange={handleChangeFormulario}
             />
-          ))}
-        </div>
-
-        {mostrarModal && (
-          <div className={styles.modalOverlay}>
-            <div className={styles.modal}>
-              <h3>Novo Projeto</h3>
-              <input
-                type="text"
-                name="titulo"
-                placeholder="Título"
-                value={formulario.titulo}
-                onChange={handleChangeFormulario}
-              />
-              <input
-                type="text"
-                name="familia"
-                placeholder="Família"
-                value={formulario.familia}
-                onChange={handleChangeFormulario}
-              />
-              <select
-                name="local"
-                value={formulario.local}
-                onChange={handleChangeFormulario}
-                className="select-local"
-              >
-                <option value="">Selecione o local</option>
-                <option value="Brasil">Brasil</option>
-                <option value="Argentina">Argentina</option>
-                <option value="Alemanha">Alemanha</option>
-              </select>
-              <div className={styles.periodo}>
-                <label>
-                  Início:
-                  <input
-                    type="date"
-                    name="dataInicio"
-                    value={formulario.dataInicio}
-                    onChange={handleChangeFormulario}
-                  />
-                </label>
-                <label>
-                  Fim:
-                  <input
-                    type="date"
-                    name="dataFim"
-                    value={formulario.dataFim}
-                    onChange={handleChangeFormulario}
-                  />
-                </label>
-              </div>
-              <div className={styles.botoesModal}>
-                <button onClick={adicionarProjeto}>Salvar</button>
-                <button onClick={() => setMostrarModal(false)}>Cancelar</button>
-              </div>
+            <input
+              type="text"
+              name="familia"
+              placeholder="Família"
+              value={formulario.familia}
+              onChange={handleChangeFormulario}
+            />
+            <select
+              name="local"
+              value={formulario.local}
+              onChange={handleChangeFormulario}
+              className="select-local"
+            >
+              <option value="">Selecione o local</option>
+              <option value="Brasil">Brasil</option>
+              <option value="Argentina">Argentina</option>
+              <option value="Alemanha">Alemanha</option>
+            </select>
+            <div className={styles.periodo}>
+              <label>
+                Início:
+                <input
+                  type="date"
+                  name="dataInicio"
+                  value={formulario.dataInicio}
+                  onChange={handleChangeFormulario}
+                />
+              </label>
+              <label>
+                Fim:
+                <input
+                  type="date"
+                  name="dataFim"
+                  value={formulario.dataFim}
+                  onChange={handleChangeFormulario}
+                />
+              </label>
+            </div>
+            <div className={styles.botoesModal}>
+              <button onClick={adicionarProjeto}>Salvar</button>
+              <button onClick={() => setMostrarModal(false)}>Cancelar</button>
             </div>
           </div>
-        )}
-      </div>
-    </Layout>
+        </div>
+      )}
+    </div>
   );
 }
