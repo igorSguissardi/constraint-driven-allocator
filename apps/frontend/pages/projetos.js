@@ -49,7 +49,7 @@ export default function Home() {
                 data="01/01/2026" 
                 id={projeto.id}
                 nome={projeto.name}
-                país={projeto.local}
+                pais={projeto.local}
                 familia={projeto.model}
                 motores={projeto.projectsEngines.map(m => m.engine.name)}
                 emissoes={projeto.projectsEmissions.map(m => m.emission.name)}
