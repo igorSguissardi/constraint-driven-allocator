@@ -309,27 +309,57 @@ Investimento total aproximado:
 * R\$ 20.000,00 (manutenção anual)
 * Total: R\$ 80.000,00
 
+#### 4.1.2 Retorno
+
+O retorno do projeto é baseado na economia gerada pela redução do número de veículos necessários para testes, especialmente os de alto custo.
+
+ A alocação manual realizada pelo parceiro resultava, no melhor cenário, em 393 carros/características, enquanto o modelo desenvolvido pelo grupo conseguiu otimizar esse número para 375 carros/características, uma redução de 18 unidades. Em comparação com o pior cenário (sem otimização), a redução chega a 290 unidades.
+
+ Os custos de produção variam conforme o tipo de veículo utilizado nos testes. Protótipos exigem maior investimento por incluírem modificações específicas e instrumentação avançada, sendo considerados mais caros. Já os veículos de pré-fase, embora ainda sob desenvolvimento, são produzidos em maior volume e com menos customizações. Para fins de estimativa, consideramos o valor de **R\$ 80.000,00** por protótipo e **R\$ 50.000,00** por pré-fase.
+
+Para estimar o retorno, consideramos que:
+
+* 24% dos testes são em veículos protótipos, os quais custam em média **R\$ 80.000,00** por unidade
+* Os demais 76% são veículos de pré-fase, com custo estimado em **R\$ 50.000,00** por unidade
+
+Aplicando essa proporção sobre os 375 veículos otimizados, temos:
+
+* Protótipos: 24% de 375 ≈ 90 veículos
+* Pré-fase: 76% de 375 ≈ 285 veículos
+
+Agora, comparando com o cenário anterior (393 veículos):
+
+* Protótipos evitados: 24% de 18 ≈ 4 veículos
+* Pré-fase evitados: 76% de 18 ≈ 14 veículos
+
+**Economia estimada:**
+
+* Protótipos: 4 × R\$ 80.000,00 = **R\$ 320.000,00**
+* Pré-fase: 14 × R\$ 50.000,00 = **R\$ 700.000,00**
+
+**Retorno total estimado:**
+**R\$ 1.020.000,00**
 
 #### 4.2 Aplicação da fórmula
 
-Retorno estimado: R\$ 1.500.000,00
+Retorno estimado: R\$ 1.020.000,00
 Investimento total atualizado: R\$ 80.000,00
 
 $$
-\text{ROI (\%)} = \left( \frac{1.500.000 - 80.000}{80.000} \right) \times 100
+\text{ROI (\%)} = \left( \frac{1.020.000,00 - 80.000}{80.000} \right) \times 100
 $$
 
 $$
-\text{ROI (\%)} = \left( \frac{1.420.000}{80.000} \right) \times 100
+\text{ROI (\%)} = \left( \frac{940.000}{80.000} \right) \times 100
 $$
 
 $$
-\text{ROI (\%)} \approx 17,75 \times 100 = 1.775\%
+\text{ROI (\%)} \approx 11,75 \times 100 = 1.175\%
 $$
 
 #### Resultado final:
 
-O ROI estimado do projeto é de aproximadamente 1.775%, o que indica um retorno extremamente elevado sobre o valor investido.
+O ROI estimado do projeto é de aproximadamente 1.175%, o que indica um retorno extremamente elevado sobre o valor investido.
 #### 4.3 Análise dos Resultados
 
 O terceiro passo da análise de ROI consiste na interpretação crítica do valor obtido. O cálculo realizado indica um ROI estimado de 1.775%, um valor bastante elevado.
@@ -338,7 +368,7 @@ Esse número pode ser influenciado por dois fatores principais:
 
 - Subestimação do investimento: O valor de R$ 80.000,00 considera não apenas a carga horária da equipe (100 horas por pessoa a R$ 80,00/h), mas também custos mais realistas com infraestrutura, licenças, qualidade (QA) e uma taxa anual de manutenção. Mesmo assim, ainda pode haver subestimação caso surjam custos ocultos ou esforços adicionais, como integração com sistemas legados da empresa, envolvimento de especialistas externos ou expansões futuras do escopo. Esses fatores podem elevar o investimento real ao longo do ciclo de vida do projeto.
 
-- Superestimação do retorno:O retorno foi baseado em valores fictícios fornecidos pelo parceiro, considerando que um veículo protótipo custa R$ 200.000,00 e um de pré-fase R$ 50.000,00. Embora plausíveis, esses números não foram validados com dados contábeis reais. Além disso, a estimativa de economia se baseia em uma redução de apenas 18 veículos inicialmente — ou seja, o retorno imediato depende diretamente da acurácia dessas suposições.
+- Superestimação do retorno:O retorno foi baseado em valores fictícios fornecidos pelo parceiro, considerando que um veículo protótipo custa R$ 80.000,00 e um de pré-fase R$ 50.000,00. Embora plausíveis, esses números não foram validados com dados contábeis reais. Além disso, a estimativa de economia se baseia em uma redução de apenas 18 veículos inicialmente — ou seja, o retorno imediato depende diretamente da acurácia dessas suposições.
 
 No entanto, mesmo que esses valores estejam parcialmente superestimados, o potencial econômico do projeto permanece evidente. A natureza do problema — redução de redundância e melhor aproveitamento de recursos físicos extremamente caros — sugere que os ganhos podem se acumular com o tempo.
 
