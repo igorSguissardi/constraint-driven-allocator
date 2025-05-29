@@ -17,7 +17,6 @@ export default function Home() {
 
   return (
 <Layout>
-  <body>
   <ListContainer title="Projeto 1 - Requisições (3)" buttonLabel="+ Criar Requisição" onButtonClick={() => console.log('Projeto Criado!')}>
           <div className="list">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -25,8 +24,6 @@ export default function Home() {
             ))}
           </div>
   </ListContainer>
-</body>
-
 </Layout>
   );
 }

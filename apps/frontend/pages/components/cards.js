@@ -6,7 +6,7 @@ export default function VehicleCard({ veiculo }) {
     return (
         <div className="req">
             <div className="hbox">
-                <div className="vbox align-left" style={{ width: "90%" }}>
+                <div className="vbox align-left" style={{ width: "70%" }}>
                     <div className="info">
                         <div style={{ width: "40%" }}>{veiculo.project.name}</div>
                         <div>|</div>
@@ -21,7 +21,7 @@ export default function VehicleCard({ veiculo }) {
                 <div className="info" style={{ width: "30%" }}>
                     <div className="vbox align-center">
                         <div>Testes:</div>
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                        <div className="vbox align-center">
                             {(veiculo.testsCars || []).map((testCar, index) => (
                                 <TestCard
                                     key={index}
@@ -39,11 +39,11 @@ export default function VehicleCard({ veiculo }) {
 
 export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
     return (
-        <div className="req" style={{ width: "300px", gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+        <div className="test" style={{ gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div className="info" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <div style={{ width: "20%" }}><b>ID:</b> {id}</div>
+                <div style={{ width: "40%" }}><b>ID:</b> {id}</div>
                 <div>|</div>
-                <div style={{ width: "40%" }}>Teste de {type}</div>
+                <div style={{ width: "60%" }}>Teste de {type}</div>
             </div>
         </div>
     );
