@@ -106,7 +106,7 @@ html, body, #__next {
 .list {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     flex: 1 0 0;
     align-self: stretch;
@@ -131,12 +131,25 @@ html, body, #__next {
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
+botao-requisicao {
+
+    height: 40px;
+    width: 20%; 
+    gap: 10px;
+    border-radius: 5px;
+    background: var(--cor2, #3E69BF);
+    color: white;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
 button {
 
     height: 40px;
     width: 20%; 
-
-
     gap: 10px;
     border-radius: 5px;
     background: var(--cor2, #3E69BF);

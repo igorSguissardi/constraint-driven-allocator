@@ -63,6 +63,7 @@
   font-size: 1.3rem;
   align-self: flex-start;
   transition: transform 0.2s; 
+  width: 40px; /* Largura fixa */
 }
 
 .arrow-icon {
