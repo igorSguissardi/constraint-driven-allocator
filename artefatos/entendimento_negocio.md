@@ -2,11 +2,12 @@
 
 ## Sumário
 
-[1. Matriz de Avaliação de Valor Oceano Azul](#c1)  
-[2. Matriz de risco](#c2)  
-[3. Value Proposition Canvas](#c3)  
+[1. Matriz de Avaliação de Valor Oceano Azul](#1-matriz-de-avaliação-de-valor-oceano-azul)  
+[2. Matriz de risco](#2-matriz-de-risco)  
+[3. Value Proposition Canvas](#3-value-proposition-canvas)
+[4.Análise financeira do projeto](#4-análise-financeira-do-projeto)
 
-### <a name="c1"></a>1. Matriz de Avaliação de Valor Oceano Azul
+### 1. Matriz de Avaliação de Valor Oceano Azul
 
 &emsp;A Matriz de Avaliação de Valor Oceano Azul é uma ferramenta estratégica essencial para identificar oportunidades de diferenciação e inovação em relação à concorrência. Ela permite avaliar atributos que os clientes valorizam e, com base nisso, tomar decisões estratégicas para **Reduzir**, **Eliminar**, **Aumentar** ou **Criar** elementos que aumentem o valor percebido pelo cliente. Aplicada ao projeto de otimização da frota de veículos de teste da Volkswagen, essa matriz revela os diferenciais da solução proposta em relação às práticas tradicionais de gestão.
 
@@ -59,7 +60,7 @@
 - **Facilidade de Solicitação:** Interface intuitiva para requisitantes, com formulários guiados e validações automáticas, simplificando o pedido de veículos.  
 - **Centralização da Informação:** Um único repositório armazena todas as solicitações, regras e resultados de alocação, criando um “ponto único de verdade” para toda a operação.
 
-### <a name="c2"></a>2. Matriz de risco
+### 2. Matriz de risco
 
 &emsp;A Matriz de Riscos é uma ferramenta utilizada na gestão de projetos, permitindo a identificação, avaliação e priorização de eventos que possam impactar o alcance dos objetivos estabelecidos. Ao analisar as incertezas a partir das perspectivas de probabilidade e impacto, os gestores podem mensurar e ordenar os riscos, facilitando a tomada de decisões para mitigar ameaças e aproveitar oportunidades.
 
@@ -97,7 +98,7 @@
 
 &emsp;Tendo em vista as ameaças identificadas, as oportunidades mapeadas e o plano de mitigação definido, o projeto está bem encaminhado, pois é possível estabelecer prioridades para guiar o andamento.
 
-### <a name="c3"></a>3. Value Proposition Canvas
+### 3. Value Proposition Canvas
 
 &emsp;A proposta de valor define como o projeto soluciona, na prática, os desafios da Volkswagen no gerenciamento de sua frota de veículos de teste. Focamos em automatizar, centralizar e otimizar a criação e a alocação desses veículos, reduzindo esforço operacional, minimizando custos e apoiando decisões estratégicas fundamentadas em dados.
 
@@ -268,3 +269,107 @@
     Frontend desenvolvido para autenticação corporativa; permissões para Requisitante e Consolidador; dashboards embutidos (Chart.js) mostram KPIs e histórico de otimizações.  
     
     Diferencial competitivo: a interface foi desenhada com base em feedbacks diretos dos usuários finais, garantindo alinhamento funcional com os fluxos reais da engenharia da empresa.
+
+### 4. Análise financeira do projeto
+
+&emsp;A análise financeira do projeto tem como objetivo final agregar valor ao projeto produzido, ao calcular o Return on Investment (ROI). O ROI é calculado subtraindo-se o retorno gerado pelo projeto do investimento necessário, e dividindo-se esse resultado pelo investimento, chegando assim a uma porcentagem final. Esse processo pode ser dividido em três passos: definição de valores, aplicação da fórmula e análise dos resultados.
+
+#### 4.1 Definição de valores
+
+&emsp;Dentro da fórmula temos duas variáveis principais: Investimento e Retorno. Ambos requerem estimativas específicas para que o cálculo do ROI reflita a realidade do projeto.
+
+#### 4.1.1 Investimento
+
+Durante os encontros com o parceiro, não foi fornecido um valor específico de investimento. No entanto, é possível fazer uma aproximação, considerando:
+
+* Equipe de 6 pessoas
+* 2 horas por dia durante 50 dias = 100 horas por pessoa
+* Custo médio de R\$ 80,00/hora por desenvolvedor freelancer
+
+Investimento em pessoal:
+
+* 6 pessoas × 100 horas × R\$ 80,00/hora = R\$ 48.000,00
+
+Custos adicionais estimados:
+
+* Servidores e infraestrutura (cloud, rede, banco de dados): R\$ 4.000,00
+* Licenças de software e ferramentas (Ex: Office 365, ferramentas de BI, versionamento): R\$ 3.000,00
+* Testes e garantia da qualidade (QA): R\$ 5.000,00
+
+Taxa de manutenção anual detalhada (R\$ 20.000,00):
+
+* Suporte técnico contínuo: R\$ 6.000,00
+* Correções de bugs e ajustes menores: R\$ 5.000,00
+* Atualizações evolutivas e melhorias incrementais: R\$ 9.000,00
+
+Investimento total aproximado:
+
+* R\$ 48.000,00 (pessoal)
+* R\$ 12.000,00 (infraestrutura, licenças e QA)
+* R\$ 20.000,00 (manutenção anual)
+* Total: R\$ 80.000,00
+
+#### 4.1.2 Retorno
+
+O retorno do projeto é baseado na economia gerada pela redução do número de veículos necessários para testes, especialmente os de alto custo.
+
+ A alocação manual realizada pelo parceiro resultava, no melhor cenário, em 393 carros/características, enquanto o modelo desenvolvido pelo grupo conseguiu otimizar esse número para 375 carros/características, uma redução de 18 unidades. Em comparação com o pior cenário (sem otimização), a redução chega a 290 unidades.
+
+ Os custos de produção variam conforme o tipo de veículo utilizado nos testes. Protótipos exigem maior investimento por incluírem modificações específicas e instrumentação avançada, sendo considerados mais caros. Já os veículos de pré-fase, embora ainda sob desenvolvimento, são produzidos em maior volume e com menos customizações. Para fins de estimativa, consideramos o valor de **R\$ 80.000,00** por protótipo e **R\$ 50.000,00** por pré-fase.
+
+Para estimar o retorno, consideramos que:
+
+* 24% dos testes são em veículos protótipos, os quais custam em média **R\$ 80.000,00** por unidade
+* Os demais 76% são veículos de pré-fase, com custo estimado em **R\$ 50.000,00** por unidade
+
+Aplicando essa proporção sobre os 375 veículos otimizados, temos:
+
+* Protótipos: 24% de 375 ≈ 90 veículos
+* Pré-fase: 76% de 375 ≈ 285 veículos
+
+Agora, comparando com o cenário anterior (393 veículos):
+
+* Protótipos evitados: 24% de 18 ≈ 4 veículos
+* Pré-fase evitados: 76% de 18 ≈ 14 veículos
+
+**Economia estimada:**
+
+* Protótipos: 4 × R\$ 80.000,00 = **R\$ 320.000,00**
+* Pré-fase: 14 × R\$ 50.000,00 = **R\$ 700.000,00**
+
+**Retorno total estimado:**
+**R\$ 1.020.000,00**
+
+#### 4.2 Aplicação da fórmula
+
+Retorno estimado: R\$ 1.020.000,00
+Investimento total atualizado: R\$ 80.000,00
+
+$$
+\text{ROI (\%)} = \left( \frac{1.020.000,00 - 80.000}{80.000} \right) \times 100
+$$
+
+$$
+\text{ROI (\%)} = \left( \frac{940.000}{80.000} \right) \times 100
+$$
+
+$$
+\text{ROI (\%)} \approx 11,75 \times 100 = 1.175\%
+$$
+
+#### Resultado final:
+
+O ROI estimado do projeto é de aproximadamente 1.175%, o que indica um retorno extremamente elevado sobre o valor investido.
+#### 4.3 Análise dos Resultados
+
+O terceiro passo da análise de ROI consiste na interpretação crítica do valor obtido. O cálculo realizado indica um ROI estimado de 1.775%, um valor bastante elevado.
+
+Esse número pode ser influenciado por dois fatores principais:
+
+- Subestimação do investimento: O valor de R$ 80.000,00 considera não apenas a carga horária da equipe (100 horas por pessoa a R$ 80,00/h), mas também custos mais realistas com infraestrutura, licenças, qualidade (QA) e uma taxa anual de manutenção. Mesmo assim, ainda pode haver subestimação caso surjam custos ocultos ou esforços adicionais, como integração com sistemas legados da empresa, envolvimento de especialistas externos ou expansões futuras do escopo. Esses fatores podem elevar o investimento real ao longo do ciclo de vida do projeto.
+
+- Superestimação do retorno:O retorno foi baseado em valores fictícios fornecidos pelo parceiro, considerando que um veículo protótipo custa R$ 80.000,00 e um de pré-fase R$ 50.000,00. Embora plausíveis, esses números não foram validados com dados contábeis reais. Além disso, a estimativa de economia se baseia em uma redução de apenas 18 veículos inicialmente — ou seja, o retorno imediato depende diretamente da acurácia dessas suposições.
+
+No entanto, mesmo que esses valores estejam parcialmente superestimados, o potencial econômico do projeto permanece evidente. A natureza do problema — redução de redundância e melhor aproveitamento de recursos físicos extremamente caros — sugere que os ganhos podem se acumular com o tempo.
+
+Ou seja, mesmo que o ROI real seja inferior ao estimado, o impacto de evitar a produção desnecessária de veículos de teste se multiplicaria a cada ciclo de planejamento e alocação, gerando economias contínuas. Isso torna o projeto muito lucrativo no curto e médio prazo, com grande potencial de escalabilidade para outras áreas da empresa.
