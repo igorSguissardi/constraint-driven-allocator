@@ -638,7 +638,7 @@ export default function PaginaRequisicoes() {
             <div className="topnav">
               <input type="text" placeholder="Buscar..." />
             </div>
-            <button onClick={() => setShowCreatePopup(true)}>
+            <button className="botao-requisicao" onClick={() => setShowCreatePopup(true)}>
               Adicionar Requisição
             </button>
           </div>
