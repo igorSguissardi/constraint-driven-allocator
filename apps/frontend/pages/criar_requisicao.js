@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import { parseZonedDateTime } from "@internationalized/date";
-import '../styles/criarProjeto.css';
+import styles from '../styles/criarProjeto.module.css';
 
 export default function Home() {
   const [year, setYear] = useState('');
@@ -63,16 +63,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="container">
+    <div className={styles.container}>
       <Head>
-        <title className='titulo'>Criar Requisição</title>
+        <title className={styles.titulo}>Criar Requisição</title>
       </Head>
-      <div className="main-container">
-        <h1 className="titulo">Criar Requisição</h1>
-        <div className="form-container">
+      <div className={styles.mainContainer}>
+        <h1 className={styles.titulo}>Criar Requisição</h1>
+        <div className={styles.formContainer}>
           <form className='formulario-criar-projeto'>
-            <div className="form-fields">
-              <div className='primeira-fileira'>
+            <div className={styles.formFields}>
+              <div className={styles.primeiraFileira}>
                 <div>
                   <label htmlFor="nomeProjeto">Descrição</label>
                   <input
@@ -93,7 +93,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='terceira-fileira'>
+              <div className={styles.terceiraFileira}>
                 <div>
                   <label>Fase do projeto</label>
                   <select className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
@@ -111,7 +111,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='quarta-fileira'>
+              <div className={styles.quartaFileira}>
                 <div>
                   <label>Tipo do Teste</label>
                   <select className="js-example-basic-multiple" style={{ width: '100%' }}>
@@ -128,7 +128,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='quarta-fileira'>
+              <div className={styles.quartaFileira}>
                 <div>
                   <label>Cilindradas associadas</label>
                   <select id="displacements" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
@@ -148,7 +148,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='quinta-fileira'>
+              <div className={styles.quintaFileira}>
                 <div>
                   <label>Câmbios associados</label>
                   <select id="exchanges" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
@@ -168,7 +168,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className='terceira-fileira'>
+              <div className={styles.terceiraFileira}>
                 <div>
                   <label>Motores associados</label>
                   <select id="engines" className="js-example-basic-multiple" multiple style={{ width: '100%' }}>
@@ -180,8 +180,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="button-row">
-              <button className="button-criar-projeto" type="submit">
+            <div className={styles.buttonRow}>
+              <button className={styles.buttonCriarProjeto} type="submit">
                 Criar Requisição
               </button>
             </div>

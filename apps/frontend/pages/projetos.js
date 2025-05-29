@@ -41,7 +41,6 @@ export default function Home() {
 
   return (
 <Layout>
-  <body>
   <ListContainer title= {`Projetos (${projetos.length})`} buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Projeto Criado!')}>
           <div className="list">
             {projetos.map((projeto, index) => (
@@ -62,8 +61,6 @@ export default function Home() {
             )}
           </div>
   </ListContainer>
-</body>
-
 </Layout>
   );
 }

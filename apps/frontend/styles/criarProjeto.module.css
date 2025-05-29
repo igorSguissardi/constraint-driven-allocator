@@ -1,0 +1,358 @@
+/* CSS Module version of criarProjeto.css */
+
+.root :global(html), .root :global(body) {
+  height: 100%;
+  overflow: none; 
+}
+
+.root :global(body) {
+  background: #f4f6fa;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 90vh;
+  overflow-y: auto;
+}
+
+.container {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  background: #f4f6fa;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.mainContainer {
+  background: #001E50;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 30, 80, 0.15);
+  padding: 48px 40px;
+  width: 70%;
+  height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  scrollbar-width: thin;
+}
+
+.titulo {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.formContainer {
+  width: 100%;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+/* Layout das fileiras */
+.primeiraFileira,
+.segundaFileira,
+.terceiraFileira,
+.quartaFileira,
+.quintaFileira {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 8px;
+}
+
+.primeiraFileira > div,
+.segundaFileira > div,
+.terceiraFileira > div,
+.quartaFileira > div,
+.quintaFileira > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Seção especial para fases do projeto */
+.wFull {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  margin: 24px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 100%;
+}
+
+.wFull label {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.flexRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.flexRow input {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  color: #333333;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.flexRow input::placeholder {
+  color: #999999;
+}
+
+.flexRow input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Labels */
+.formFields label {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-weight: 600;
+  display: block;
+}
+
+/* Inputs e selects */
+.formFields input,
+.formFields select {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #ffffff;
+  color: #333333;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.formFields input::placeholder {
+  color: #999999;
+}
+
+.formFields input:focus,
+.formFields select:focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Select2 Styling */
+:global(.select2-container--default .select2-selection--multiple) {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-height: 50px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+:global(.select2-container--default .select2-selection--multiple:focus),
+:global(.select2-container--default .select2-selection--multiple.select2-selection--focus) {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+:global(.select2-container--default .select2-selection--multiple .select2-selection__choice) {
+  background: #001E50;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin: 4px 4px 0 0;
+  font-weight: 500;
+}
+
+:global(.select2-container--default .select2-selection--multiple .select2-selection__choice__remove) {
+  color: #ffffff;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+:global(.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover) {
+  color: #ff6b6b;
+}
+
+:global(.select2-container--default .select2-search--inline .select2-search__field) {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  color: #333333;
+}
+
+:global(.select2-container--default .select2-search--inline .select2-search__field::placeholder) {
+  color: #999999;
+}
+
+/* Botões */
+.buttonRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 20px;
+}
+
+.buttonCancelar,
+.buttonCriarProjeto {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.buttonCancelar {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.buttonCancelar:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.buttonCriarProjeto {
+  background: #ffffff;
+  color: #001E50;
+  font-weight: 700;
+}
+
+.buttonCriarProjeto:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+/* Estilos para campos select padrão */
+.selectField {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #333333;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.selectField:focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+.selectField[multiple] {
+  height: auto;
+  size: 6;
+}
+
+.selectField option {
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #333333;
+}
+
+.selectField option:checked {
+  background: #001E50;
+  color: #ffffff;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .mainContainer {
+    max-width: 95%;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .mainContainer {
+    padding: 32px 24px;
+  }
+  
+  .titulo {
+    font-size: 1.8rem;
+    margin-bottom: 32px;
+  }
+  
+  .primeiraFileira,
+  .segundaFileira,
+  .terceiraFileira,
+  .quartaFileira,
+  .quintaFileira {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .formFields {
+    gap: 24px;
+  }
+  
+  .wFull {
+    padding: 24px 20px;
+  }
+  
+  .flexRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContainer {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+  
+  .titulo {
+    font-size: 1.6rem;
+  }
+  
+  .flexRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .buttonRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .buttonCancelar,
+  .buttonCriarProjeto {
+    width: 100%;
+  }
+}
