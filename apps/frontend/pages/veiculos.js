@@ -41,7 +41,6 @@ export default function Home() {
 
   return (
     <Layout>
-      <body>
         <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
           <div className="list">
             {veiculos.map((veiculo) => (
@@ -55,8 +54,6 @@ export default function Home() {
             ))}
           </div>
         </DoubleListContainer>
-      </body>
-
     </Layout>
   );
 }
