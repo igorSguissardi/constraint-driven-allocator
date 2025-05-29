@@ -178,17 +178,19 @@ export default function CardRequisicao({ requisicao }) {
       <div className="card-content">
         {!editMode ? (
           <div className="info-container">
-            <p>{requisicao?.project?.endInvestigationTime?.slice(0, 10)}</p>
+            <div className="card-start-data">
+              <p>{requisicao?.project?.endInvestigationTime?.slice(0, 10)}</p>
+            </div>
             <p className="vertical-bar">|</p>
             <div className="info-item">
               <strong>Teste:</strong> {requisicao?.test?.name}
             </div>
             <p className="vertical-bar">|</p>
-            <div className="info-item">
+            <div className="info-item2">
               <strong>Dias úteis:</strong> {requisicao?.workingDays}
             </div>
             <p className="vertical-bar">|</p>
-            <div className="info-item">
+            <div className="info-item3">
               <strong>Motor:</strong> {requisicao?.engine?.name}
             </div>
             <button
@@ -210,21 +212,25 @@ export default function CardRequisicao({ requisicao }) {
               />
             </div>
             <p className="vertical-bar">|</p>
-            <CustomDropdown
-              label="Dias úteis"
-              name="diasUteisDropdown"
-              options={diasUteisOptions}
-              value={diasUteis}
-              onChange={handleDiasUteisChange}
-            />
+            <div className="card-header">
+              <CustomDropdown
+                label="Dias úteis"
+                name="diasUteisDropdown"
+                options={diasUteisOptions}
+                value={diasUteis}
+                onChange={handleDiasUteisChange}
+              />
+            </div>
             <p className="vertical-bar">|</p>
-            <CustomDropdown
-              label="Motor"
-              name="motorDropdown"
-              options={motorOptions}
-              value={selectedMotor}
-              onChange={handleMotorChange}
-            />
+            <div className="card-header">
+              <CustomDropdown
+                label="Motor"
+                name="motorDropdown"
+                options={motorOptions}
+                value={selectedMotor}
+                onChange={handleMotorChange}
+              />
+            </div>
             <button
               className="btn-salvar"
               style={{ marginRight: 8 }}
