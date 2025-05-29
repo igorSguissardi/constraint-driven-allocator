@@ -21,7 +21,7 @@ export default function VehicleCard({ veiculo }) {
                 <div className="info" style={{ width: "30%" }}>
                     <div className="vbox align-center">
                         <div>Testes:</div>
-                        <div className="vbox align-center">
+                        <div className="vbox align-center" style={{ gap: "4px"}}>
                             {(veiculo.testsCars || []).map((testCar, index) => (
                                 <TestCard
                                     key={index}
@@ -60,14 +60,20 @@ export function ProjectCard({ editavel = false, data = "01/01/2026",
 
     switch (pais) {
         case "Brasil":
+        case "Brazil":
             flag = "🇧🇷"
             break;
         
         case "Alemanha":
             flag = "🇩🇪"
             break;
+
+        case "Argentina":
+            flag = "🇦🇷"
+            break;
     
         default:
+            flag = "?"
             break;
     }
 
