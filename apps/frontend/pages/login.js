@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { hasToken, getHomePageByRole, isTokenExpired } from '../lib/token'
+import Image from 'next/image';
+import logo from "../public/logo.png"; // Ajuste o caminho conforme necessário
 
 export default function Home() {
   const router = useRouter();
@@ -107,10 +109,16 @@ export default function Home() {
       </Head>
 
       <main className={styles['login-main']}>
-        <p className={styles.texto} style={{textAlign: "start"}}>Faça seu login</p>
+        <p className={styles.texto} style={{textAlign: "end"}}>Faça seu login</p>
         <div className={styles['main-content-login']}>
             <div className={styles['logo-title-row']}>
-                <img src="/logo.png" alt="Logo" className={styles['logo-img']} />
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  className={styles['logo-img']}
+                  width={120} // ajuste o tamanho conforme necessário
+                  height={120}
+                />
                 <h2 className={styles['login-heading2']}>CENTRAL DE PROJETOS</h2>
             </div>
             <form onSubmit={handleLogin}>
@@ -127,21 +135,20 @@ export default function Home() {
                     />
                     <p className={styles['login-paragraph']}>Senha</p>
                     <div className={styles['input-password-wrapper']}>
-                        <input
-                          className={styles['input-full']}
-                          type="password"
-                          placeholder="******"
-                          required
-                          value={password}
-                          onChange={e => setPassword(e.target.value)}
-                        />
-                        <span className={styles['eye-icon']} tabIndex={0}>
-                          {/* SVG de olho (visível) */}
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <input
+                        className={styles['input-full']}
+                        type="password"
+                        placeholder="******"
+                        required
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                      />
+                      <span className={styles['eye-icon']} tabIndex={0}>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path d="M1 12C1 12 5 5 12 5C19 5 23 12 23 12C23 12 19 19 12 19C5 19 1 12 1 12Z" stroke="#888" strokeWidth="2" fill="none"/>
                             <circle cx="12" cy="12" r="3" stroke="#888" strokeWidth="2" fill="none"/>
                           </svg>
-                        </span>
+                      </span>
                     </div>
                     <p className={`${styles['esqueci-senha']} ${styles['login-paragraph']}`}>Esqueci minha senha</p>
                     {error && <p className={styles['login-paragraph']} style={{color: 'red'}}>{error}</p>}

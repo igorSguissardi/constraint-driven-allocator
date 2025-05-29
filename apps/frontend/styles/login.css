@@ -59,7 +59,7 @@ main {
     display: flex;
     align-items: center; /* centraliza verticalmente o texto em relação à logo */
     margin-top: 0; /* reduz ou remove o espaço acima */
-    gap: 70px;
+    gap: 10px;
 }
 
 .logo-img {
@@ -105,7 +105,7 @@ main {
 
 .input-password-wrapper {
     position: relative;
-    width: 94%; /* acompanha a largura do input */
+    width: 100%; /* acompanha a largura do input */
 }
 
 .input-password-wrapper .input-full {
