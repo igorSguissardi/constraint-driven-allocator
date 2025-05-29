@@ -35,6 +35,34 @@ export default function Home() {
     fetchOptions();
   }, []);
 
+  useEffect(() => {
+    fetch('http://localhost:3000/api/projects', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: 'name',
+        family: 'model',
+        scheduleDate: new Date().toISOString(),
+        endDate: new Date(new Date().getTime() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+        phases: {
+          prototype: 10,
+          preSeries1: 20,
+          preSeries2: 30,
+          preSeries3: 40,
+        },
+        staus: 'active',
+        engines: engines.map(e => e.id),
+        emissions: emissions.map(e => e.id),
+        displacements: displacements.map(d => d.id),
+        powers: powers.map(p => p.id),
+        exchanges: exchanges.map(ex => ex.id),
+      }),
+    });
+  }
+  , []);
+
   return (
     <div className={styles.container}>
       <Head>

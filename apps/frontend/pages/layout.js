@@ -30,8 +30,6 @@ export default function Layout({ children }) {
       return (
         <>
           <Link href="/home">Projetos</Link>
-          <Link href="/veiculos">Lista de Veículos</Link>
-          <Link href="/criar_requisicao">Nova Requisição</Link>
           <Link href="#" onClick={(e) => { e.preventDefault(); logout(); }}>Sair</Link>
         </>
       );
