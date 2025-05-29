@@ -150,19 +150,10 @@ export default function Home() {
                           </svg>
                       </span>
                     </div>
-                    <p className={`${styles['esqueci-senha']} ${styles['login-paragraph']}`}>Esqueci minha senha</p>
                     {error && <p className={styles['login-paragraph']} style={{color: 'red'}}>{error}</p>}
                 </div>
                 <div>
                     <div className={styles['button-row']}>
-                        <button
-                          className={styles['button-criar-conta']}
-                          type="button"
-                          onClick={() => router.replace('/criar')}
-                          disabled={isLoading}
-                        >
-                          Criar Conta
-                        </button>
                         <button 
                           className={styles['button-fazer-login']} 
                           type="submit"

@@ -238,7 +238,7 @@ export default function HomeRequisitante() {
         </div>
         
         {loadingProjetos ? (
-          <div className={styles.loading}>Carregando projetos...</div>
+          <div className={styles.loading}></div>
         ) : (
           projetos.map((projeto, index) => (
             <CardProjetos key={projeto.id || index} projetoData={projeto} />
@@ -247,7 +247,6 @@ export default function HomeRequisitante() {
       </div>
 
       {/* Modal de Criação de Projeto */}
-      // Componente do popup para criar projeto melhorado
       {mostrarModal && (
         <div style={{
           position: "fixed",
