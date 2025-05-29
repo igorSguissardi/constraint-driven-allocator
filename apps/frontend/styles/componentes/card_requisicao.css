@@ -33,11 +33,20 @@
   flex-shrink: 0; /* Impede que as barras diminuam */
 }
 
+.card-start-data{
+  display: flex;
+  align-items: center;
+  white-space: nowrap; /* Evita quebra de texto */
+  gap: 8px; /* Espaçamento entre ícones e texto */
+  width: 20%;
+  flex-shrink: 0; /* Impede que diminuam muito */
+  justify-content: center; /* Centraliza o conteúdo */
+}
+
 /* Container para informações em modo visualização */
 .info-container {
   display: flex;
   align-items: center;
-  gap: 60px; /* Aumentei o gap para melhor espaçamento */
   flex: 1; /* Ocupa o espaço disponível */
   min-height: 40px; /* Altura mínima consistente */
   justify-content: flex-start; /* Distribui melhor o conteúdo */
@@ -47,9 +56,40 @@
 .info-item {
   display: flex;
   align-items: center;
+  justify-content: center;
   white-space: nowrap; /* Evita quebra de texto */
   gap: 8px; /* Espaçamento entre ícones e texto */
-  min-width: 150px; /* Largura mínima para cada item */
+  width: 20%;
+  flex-shrink: 0; /* Impede que diminuam muito */
+}
+
+.info-item1 {
+  display: flex;
+  align-items: center;
+  white-space: nowrap; /* Evita quebra de texto */
+  gap: 8px; /* Espaçamento entre ícones e texto */
+  width: 20%;
+  flex-shrink: 0; /* Impede que diminuam muito */
+  justify-content: center; /* Centraliza o conteúdo */
+}
+
+.info-item2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap; /* Evita quebra de texto */
+  gap: 8px; /* Espaçamento entre ícones e texto */
+  width: 20%;
+  flex-shrink: 0; /* Impede que diminuam muito */
+}
+
+.info-item3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap; /* Evita quebra de texto */
+  gap: 8px; /* Espaçamento entre ícones e texto */
+  width: 20%;
   flex-shrink: 0; /* Impede que diminuam muito */
 }
 
@@ -57,7 +97,7 @@
 .edit-container {
   display: flex;
   align-items: center;
-  gap: 30px; /* Aumentei o gap para melhor espaçamento */
+  gap: 40px; /* Aumentei o gap para melhor espaçamento */
   flex: 1; /* Ocupa o espaço disponível */
   min-height: 40px; /* Altura mínima consistente */
   justify-content: flex-start; /* Distribui melhor o conteúdo */
@@ -66,8 +106,9 @@
 
 .card-header {
   display: flex;
+  width: 20%; 
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   margin: 0; /* Remove margin que causa inconsistência */
 }
 
@@ -134,6 +175,7 @@
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s;
+  margin-left: 3%;
 }
 
 .action-btn:hover {

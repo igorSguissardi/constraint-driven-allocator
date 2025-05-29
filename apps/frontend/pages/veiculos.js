@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import styles from '../styles/veiculos.module.css';
+import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from './components/listcontainer';
@@ -41,22 +41,19 @@ export default function Home() {
 
   return (
     <Layout>
-      <body>
-        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
-          <div className="list">
-            {veiculos.map((veiculo) => (
-              <div
-                key={veiculo.id}
-                onClick={() => handleCardClick(veiculo.id)}
-                style={{ width: "100%", cursor: "pointer" }}
-              >
-                <VehicleCard veiculo={veiculo} />
-              </div>
-            ))}
-          </div>
-        </DoubleListContainer>
-      </body>
-
+      <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
+        <div className="list">
+          {veiculos.map((veiculo) => (
+            <div
+              key={veiculo.id}
+              onClick={() => handleCardClick(veiculo.id)}
+              style={{ width: "100%", cursor: "pointer" }}
+            >
+              <VehicleCard veiculo={veiculo} />
+            </div>
+          ))}
+        </div>
+      </DoubleListContainer>
     </Layout>
   );
 }
