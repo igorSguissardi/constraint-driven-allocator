@@ -595,7 +595,7 @@ export default function PaginaRequisicoes() {
           <div className="title">Carregando...</div>
           <section className="workspace">
             <div style={{ padding: '2rem', textAlign: 'center' }}>
-              Carregando requisições...
+ 
             </div>
           </section>
         </main>
@@ -638,7 +638,7 @@ export default function PaginaRequisicoes() {
             <div className="topnav">
               <input type="text" placeholder="Buscar..." />
             </div>
-            <button onClick={() => setShowCreatePopup(true)}>
+            <button className="botao-requisicao" onClick={() => setShowCreatePopup(true)}>
               Adicionar Requisição
             </button>
           </div>
@@ -681,7 +681,6 @@ export default function PaginaRequisicoes() {
                 ))
               ) : (
                 <div style={{ padding: '2rem', textAlign: 'center', color: '#666' }}>
-                  Nenhuma requisição encontrada para este projeto.
                 </div>
               )}
             </div>
