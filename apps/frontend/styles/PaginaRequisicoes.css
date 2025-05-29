@@ -69,12 +69,12 @@ body {
     border-radius: 5px;
     background: #001E50;
     justify-content: center;
-    gap: 120px;
+    gap: 60px;
 }
 
 .topnav input[type=text] {
     align-items: center; 
-    width: 1250px;
+    width: 1070px;
     height: 40px; /* aumente aqui para o valor desejado */
     font-size: 17px;
     border-radius: 5px;
