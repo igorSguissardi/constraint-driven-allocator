@@ -595,7 +595,7 @@ export default function PaginaRequisicoes() {
           <div className="title">Carregando...</div>
           <section className="workspace">
             <div style={{ padding: '2rem', textAlign: 'center' }}>
-              Carregando requisições...
+ 
             </div>
           </section>
         </main>
@@ -681,7 +681,6 @@ export default function PaginaRequisicoes() {
                 ))
               ) : (
                 <div style={{ padding: '2rem', textAlign: 'center', color: '#666' }}>
-                  Nenhuma requisição encontrada para este projeto.
                 </div>
               )}
             </div>

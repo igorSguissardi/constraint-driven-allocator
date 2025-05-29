@@ -146,10 +146,10 @@
     gap: 12px;
     margin-left: 0;      /* remove centralização automática */
     margin-right: 0;
-    justify-content: flex-start; /* alinha à esquerda */
+    justify-content: center; /* alinha à esquerda */
     width: 94%; /* igual à largura do input-password-wrapper */
     padding-left: 0;     /* garante alinhamento à esquerda */
-    padding-top: 15px;
+    padding-top: 10%;
 }
 
 .button-criar-conta{

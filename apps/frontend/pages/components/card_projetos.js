@@ -22,33 +22,41 @@ export default function CardProjetos({ projetoData }) {
   return (
     <div className="card" onClick={handleCardClick}>
       <div className="card-content">
-        <p>Início: {startDate}</p>
+        <div className="card-start-data" >
+          <p>Início: {startDate}</p>
+        </div>
         <p className="vertical-bar">|</p>
-
         <div className="card-header">
           <span className="flag" title={projetoData?.local}>
             🇧🇷
           </span>
         </div>
-
         <p className="vertical-bar">|</p>
-        <p>Projeto: {projetoData?.name}</p>
+        <div className="card-name">
+          <p>Projeto: {projetoData?.name}</p>
+        </div>
         <p className="vertical-bar">|</p>
-        <p>Família: {projetoData?.model}</p>
+        <div className="card-data">
+          <p>Família: {projetoData?.model}</p>
+        </div>
         <p className="vertical-bar">|</p>
-        <p>Testes já requisitados: {numeroTestes}</p>
+        <div className="card-numero-testes ">
+          <p>Testes já requisitados: {numeroTestes}</p>
+        </div>
         <p className="vertical-bar">|</p>
-
         <div className="card-header">
           {projetoData?.status && (
             <span className="status-dot" title="Em andamento"></span>
           )}
         </div>
-
         <p className="vertical-bar">|</p>
-        <p>Status: {statusTexto}</p>
+        <div className="card-status">
+          <p>Status: {statusTexto}</p>
+        </div>
         <p className="vertical-bar">|</p>
-        <p>Término: {endDate}</p>
+        <div className="card-tempo-resate">
+          <p>Término: {endDate}</p>
+        </div>
 
         <button
           className="dropdown-btn"
