@@ -3,17 +3,30 @@ import "../../styles/componentes/card_requisicao.css";
 import "../../styles/componentes/dropdown_requisicoes.css"
 import CustomDropdown from "../componentes/dropdown_requisicoes.js"
 
-export default function CardRequisicao({ children }) {
-  const projeto = {
-    dataFim: "2023-12-31",
-    id: 1,
-    status: "Em andamento",
-    tempoResate: "20 dias",
-    descrição:
-      "Lorem ipsum dolor ",
-  };
+export default function CardRequisicao({ children,
+  dataFim,
+  id,
+  status,
+  tempoResgate,
+  descricao,
+  teste,
+  motor,
+  diasUteis,
+  opcoesDropdown
+  }) {
   const [year, setYear] = useState("");
   const [open, setOpen] = useState(false);
+
+  const motorOptions = opcoesDropdown?.motores || [
+    { value: 'tsi14', label: 'TSI 1.4' },
+    { value: 'tsi20', label: 'TSI 2.0' }
+  ];
+
+  const diasUteisOptions = opcoesDropdown?.diasUteis || [
+    { value: '80', label: '80' },
+    { value: '90', label: '90' },
+    { value: '100', label: '100' }
+  ];
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -40,30 +53,17 @@ export default function CardRequisicao({ children }) {
     { value: 'acustica', label: 'Teste de Acústica' },
   ];
 
-  const motorOptions = [
-    { value: 'tsi1.4', label: 'TSI, auto, 1.4cc, 100KW, EU6' },
-    { value: 'v62.0', label: 'V6, manual, 2.0cc, 150KW, EU5' },
-    { value: 'eletrico', label: 'Elétrico, 200KW' },
-  ];
-
-  const diasUteisOptions = [
-    { value: '80', label: '80' },
-    { value: '90', label: '90' },
-    { value: '100', label: '100' },
-    { value: '120', label: '120' },
-  ];
-
   return (
     <div className="card">
       <div className="card-content">
-        <p>{projeto.dataFim}</p>
+        <p>{dataFim}</p>  
         <p className="vertical-bar">|</p>
         <div className="card-header">
           <CustomDropdown
           label="Teste"
           name="testesDropdown"
           options={testOptions}
-          initialValue="fadiga" // Define o valor inicial
+          initialValue={teste} // Define o valor inicial
           onChange={handleTestChange}
         />
         </div>
