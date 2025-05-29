@@ -9,17 +9,6 @@ import { ProjectCard } from './components/cards';
 export default function Home() {
   const [projetos, setProjetos] = useState([]);
   const [year, setYear] = useState('');
-  const [projetos, setProjetos] = useState([]); // Adicione esta linha
-
-  // useEffect(() => {
-  //   if (typeof window !== 'undefined') {
-  //     const doRefresh = localStorage.getItem('doRefresh');
-  //     if (doRefresh === 'true') {
-  //       localStorage.removeItem('doRefresh');
-  //       window.location.reload();
-  //     }
-  //   }
-  // }, []);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -31,10 +20,7 @@ export default function Home() {
         const response = await fetch("http://localhost:3000/api/projects");
         const data = await response.json();
         setProjetos(data);
-<<<<<<< HEAD
         console.log(data);
-=======
->>>>>>> develop
       } catch (error) {
         console.error("Erro ao buscar projetos:", error);
       }
@@ -45,8 +31,6 @@ export default function Home() {
 
   return (
 <Layout>
-  <body>
-<<<<<<< HEAD
   <ListContainer title= {`Projetos (${projetos.length})`} buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Projeto Criado!')}>
           <div className="list">
             {projetos.map((projeto, index) => (
@@ -66,15 +50,7 @@ export default function Home() {
               <div className="hbox align-center" style={{color:"white", width:"100%"}}>Nenhum projeto ainda!</div>
             )}
           </div>
-=======
-  <ListContainer title="Projetos (2)" buttonLabel="+ Criar Projeto" onButtonClick={() => console.log('Projeto Criado!')}>
-          {projetos.map((projeto, index) => (
-            <ProjectCard key={index} projetoData={projeto} />
-          ))}
->>>>>>> develop
   </ListContainer>
-</body>
-
 </Layout>
   );
 }
