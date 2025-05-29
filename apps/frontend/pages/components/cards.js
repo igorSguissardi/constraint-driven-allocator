@@ -1,29 +1,34 @@
 import { useState } from "react";
 import CustomDropdown from "./dropdown_requisicoes";
 
-export default function VehicleCard({ name = "Veículo Dummy", id = 42, fase = "Pré-Serie 2", dias = 80}) {
+export default function VehicleCard({ veiculo }) {
+    // Exemplo de uso dos dados do veículo
     return (
         <div className="req">
             <div className="hbox">
-                <div className="vbox align-left" style={{width: "70%"}}>
+                <div className="vbox align-left" style={{ width: "90%" }}>
                     <div className="info">
-                        <div style={{width: "30%"}}>{name}</div>
+                        <div style={{ width: "40%" }}>{veiculo.project.name}</div>
                         <div>|</div>
-                        <div style={{width: "20%"}}>ID: {id}</div>
+                        <div style={{ width: "15%" }}>ID: {veiculo.id}</div>
                         <div>|</div>
-                        <div style={{width: "30%"}}>{fase}</div>
+                        <div style={{ width: "30%" }}>{veiculo.phase.name || "Pré-Serie 2"}</div>
                         <div>|</div>
-                        <div style={{width: "20%"}}><b>Dias:</b> {dias}</div>
+                        <div style={{ width: "20%" }}><b>Dias:</b> {veiculo.qtd || 80}</div>
                     </div>
-                    <img className='carro' src="/car.svg" alt="car" style={{paddingTop: "20px"}} draggable="false"/>
+                    <img className='carro' src="/car.svg" alt="car" style={{ paddingTop: "20px" }} draggable="false" />
                 </div>
-                <div className="info" style={{width: "30%"}}>
+                <div className="info" style={{ width: "30%" }}>
                     <div className="vbox align-center">
                         <div>Testes:</div>
-                        <div>
-                            teste teste teste teste teste teste teste teste teste <br></br>
-                            teste teste teste teste teste teste teste teste teste <br></br>
-                            teste teste teste teste teste teste teste teste teste <br></br>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                            {(veiculo.testsCars || []).map((testCar, index) => (
+                                <TestCard
+                                    key={index}
+                                    id={testCar.test?.id ?? `${veiculo.id}-${index}`}
+                                    type={testCar.test?.name || "Sem nome"}
+                                />
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -32,15 +37,13 @@ export default function VehicleCard({ name = "Veículo Dummy", id = 42, fase = "
     );
 }
 
-export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3}) {
+export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
     return (
-        <div className="req" style={{minHeight: "3rem"}}>
-            <div className="info">
-                <div style={{width: "20%"}}><b>ID:</b> {id}</div>
+        <div className="req" style={{ width: "300px", gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            <div className="info" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div style={{ width: "20%" }}><b>ID:</b> {id}</div>
                 <div>|</div>
-                <div style={{width: "40%"}}>Teste de {type}</div>
-                <div>|</div>
-                <div style={{width: "30%"}}><b>Dias:</b> {workdaysLeft}</div>
+                <div style={{ width: "40%" }}>Teste de {type}</div>
             </div>
         </div>
     );
@@ -118,9 +121,9 @@ export function ProjectCard({ editavel = false, data = "01/01/2026",
             {open && (
                 <div className="hbox">
                     <div></div>
-                    <button style={{width: "30rem"}}>Salvar Mudanças</button>
+                    <button style={{ width: "30rem" }}>Salvar Mudanças</button>
                 </div>
-                )}
+            )}
         </div>
     );
 }
@@ -209,8 +212,8 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
             </div>
             {open && (
                 <div className="hbox">
-                    <button className="orange" style={{width: "30rem"}}>- Excluir Requisição</button>
-                    <button style={{width: "30rem"}}>Salvar Mudanças</button>
+                    <button className="orange" style={{ width: "30rem" }}>- Excluir Requisição</button>
+                    <button style={{ width: "30rem" }}>Salvar Mudanças</button>
                 </div>
             )}
         </div>

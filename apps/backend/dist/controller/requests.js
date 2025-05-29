@@ -107,7 +107,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2),
+    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({ summary: 'Criar nova demanda de teste', description: 'Cria uma nova demanda de teste com os dados fornecidos' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Demanda de teste criada com sucesso', type: Requests_1.Requests }),
     (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos' }),
@@ -120,7 +120,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2),
+    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({ summary: 'Atualizar demanda de teste', description: 'Atualiza os dados de uma demanda de teste existente' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da demanda de teste', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Demanda de teste atualizada com sucesso', type: Requests_1.Requests }),
@@ -135,7 +135,7 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2),
+    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({ summary: 'Remover demanda de teste', description: 'Remove uma demanda de teste do sistema' }),
     (0, swagger_1.ApiParam)({ name: 'id', description: 'ID da demanda de teste', type: 'number' }),
     (0, swagger_1.ApiResponse)({ status: 204, description: 'Demanda de teste removida com sucesso' }),
