@@ -55,7 +55,7 @@ export class RequestsController {
 
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(1, 2)
+  @Roles(1, 2, 3)
   @ApiOperation({ summary: 'Criar nova demanda de teste', description: 'Cria uma nova demanda de teste com os dados fornecidos' })
   @ApiResponse({ status: 201, description: 'Demanda de teste criada com sucesso', type: Requests })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
@@ -66,7 +66,7 @@ export class RequestsController {
 
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(1, 2)
+  @Roles(1, 2, 3)
   @ApiOperation({ summary: 'Atualizar demanda de teste', description: 'Atualiza os dados de uma demanda de teste existente' })
   @ApiParam({ name: 'id', description: 'ID da demanda de teste', type: 'number' })
   @ApiResponse({ status: 200, description: 'Demanda de teste atualizada com sucesso', type: Requests })
@@ -81,7 +81,7 @@ export class RequestsController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(1, 2)
+  @Roles(1, 2, 3)
   @ApiOperation({ summary: 'Remover demanda de teste', description: 'Remove uma demanda de teste do sistema' })
   @ApiParam({ name: 'id', description: 'ID da demanda de teste', type: 'number' })
   @ApiResponse({ status: 204, description: 'Demanda de teste removida com sucesso' })
