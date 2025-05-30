@@ -1,4 +1,57 @@
-// components/cardReq.js
+/**
+ * @module Cards
+ * @description
+ * Módulo que contém componentes de cartões para diferentes tipos de entidades do sistema.
+ * Inclui cards para veículos (VehicleCard), testes (TestCard), projetos (ProjectCard) 
+ * e requisições (ReqCard), cada um com suas próprias características e funcionalidades.
+ */
+
+/**
+ * @component VehicleCard
+ * @description Componente que exibe informações detalhadas de um veículo e seus testes associados
+ * @param {Object} props
+ * @param {Object} props.veiculo - Dados do veículo
+ * @param {string} props.veiculo.project - Projeto ao qual o veículo pertence
+ * @param {string} props.veiculo.phase - Fase atual do veículo
+ * @param {Array} props.veiculo.testsCars - Lista de testes associados ao veículo
+ * @returns {JSX.Element} Card com informações do veículo
+ */
+
+/**
+ * @component TestCard
+ * @description Componente que exibe informações básicas de um teste
+ * @param {Object} props
+ * @param {number} [props.id] - ID do teste
+ * @param {string} [props.type] - Tipo do teste
+ * @param {number} [props.workdaysLeft] - Dias úteis restantes
+ * @returns {JSX.Element} Card com informações do teste
+ */
+
+/**
+ * @component ProjectCard
+ * @description Componente que exibe informações resumidas de um projeto
+ * @param {Object} props
+ * @param {string} [props.data] - Data do projeto
+ * @param {string} [props.país] - País do projeto
+ * @param {string} [props.nome] - Nome do projeto
+ * @param {string} [props.familia] - Família do veículo
+ * @param {number} [props.testes] - Quantidade de testes
+ * @param {string} [props.status] - Status do projeto
+ * @returns {JSX.Element} Card com informações do projeto
+ */
+
+/**
+ * @component ReqCard
+ * @description Componente que exibe informações de uma requisição
+ * @param {Object} props
+ * @param {string} [props.data] - Data da requisição
+ * @param {string} [props.teste] - Tipo do teste
+ * @param {string} [props.motor] - Especificações do motor
+ * @param {number} [props.dias] - Dias úteis necessários
+ * @returns {JSX.Element} Card com informações da requisição
+ */
+
+ // components/cardReq.js
 import { useState } from "react";
 import Veiculo from "../veiculo";
 

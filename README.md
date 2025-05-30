@@ -120,11 +120,59 @@ cd 2025-1B-T11-CC06-G05
    npm install -g @nestjs/cli
    ```
 
-3. Inicie o servidor local do back-end:
+3. Coloque o .env dentro de back-end, veja como o arquivo deve estar configurado a seguir:
+```bash
+port=5432
+host=dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com
+username_db=db_volks_project_user
+password=BFIGQf2MT5FT5hxxafLhm5b31XNqK0SJ
+database=db_volks_project
+```
+
+4. Inicie o servidor local do back-end:
 
    ```bash
    npm run start:dev
    ```
+
+
+## Como roda o algoritmo
+
+### Opção 1: Com Docker (Recomendado)
+1. **Pré-requisitos:**
+   - Docker e Docker Compose instalados
+   - Backend da aplicação rodando na porta 3000
+2. **Executar o serviço:**
+   ```bash
+   cd apps/algoritmo
+   docker-compose up --build
+   ```
+3. **O serviço estará disponível em:** `http://localhost:5002`
+
+### Opção 2: Sem Docker (Desenvolvimento)
+1. **Pré-requisitos:**
+   - Python 3.8+
+   - pip
+2. **Instalar dependências:**
+   ```bash
+   cd apps/algoritmo
+   pip install -r requirements.txt
+   ```
+3. **Configurar variáveis de ambiente:**
+   ```bash
+   export API_HOST=http://localhost:3000
+   export FLASK_ENV=development
+   export FLASK_DEBUG=1
+   ```
+4. **Executar a aplicação:**
+   ```bash
+   python -m app.main
+   ```
+5. **O serviço estará disponível em:** `http://localhost:5002`
+
+6. **Para rodar o algoritmo, basta acessar na URL declarada acima a seguinte rota:** `/run-greedy-algorithm/1?classifications=1`
+
+7. **Após isso, é necessário aguardar um tempo para que o algoritmo rode.**
 
 ## 📋 Licença/License
 

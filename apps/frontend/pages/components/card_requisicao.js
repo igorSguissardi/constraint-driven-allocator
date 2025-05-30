@@ -1,3 +1,31 @@
+/**
+ * @module CardRequisicao
+ * @description 
+ * Componente responsável por exibir e gerenciar requisições de testes em formato de card.
+ * Mostra informações detalhadas sobre a requisição, incluindo dados do teste,
+ * especificações do motor, datas e permite ações de edição e visualização expandida.
+ */
+
+/**
+ * @component
+ * @param {Object} props
+ * @param {Object} props.requisicao - Dados da requisição de teste
+ * @param {number} props.requisicao.id - ID único da requisição
+ * @param {string} props.requisicao.testType - Tipo do teste
+ * @param {string} props.requisicao.testClassification - Classificação do teste
+ * @param {string} props.requisicao.phase - Fase do teste
+ * @param {Object} props.requisicao.engine - Dados do motor
+ * @param {string} props.requisicao.engine.name - Nome/modelo do motor
+ * @param {string} props.requisicao.engine.displacement - Cilindrada do motor
+ * @param {string} props.requisicao.engine.power - Potência do motor
+ * @param {number} props.requisicao.workDays - Dias úteis necessários
+ * @param {string} props.requisicao.local - Local do teste
+ * @param {string} props.requisicao.bodyType - Tipo da carroceria
+ * @param {string} props.requisicao.transmission - Tipo de transmissão
+ * @param {string} props.requisicao.emission - Nível de emissão
+ * @returns {JSX.Element} Card da requisição com todas as informações e interatividade
+ */
+
 import { useState, useEffect, useMemo } from "react";
 import "../../styles/componentes/card_requisicao.css";
 import "../../styles/componentes/dropdown_requisicoes.css";

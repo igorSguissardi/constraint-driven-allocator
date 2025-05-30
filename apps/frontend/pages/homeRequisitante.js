@@ -1,3 +1,24 @@
+/**
+ * @module HomeRequisitante
+ * @description
+ * Página inicial para usuários com perfil de requisitante.
+ * Exibe a lista de projetos disponíveis com suas respectivas informações.
+ * Gerencia a autenticação, carregamento de dados e atualização da interface.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal da página inicial do requisitante.
+ * Funcionalidades:
+ * - Verificação de autenticação
+ * - Busca e exibição de projetos
+ * - Atualização automática após ações
+ * - Navegação para detalhes do projeto
+ * 
+ * @returns {JSX.Element} Página com lista de projetos disponíveis
+ */
+
 import Head from 'next/head';
 import styles from '../styles/homeRequisitante.module.css';
 import { useState, useEffect } from 'react';
