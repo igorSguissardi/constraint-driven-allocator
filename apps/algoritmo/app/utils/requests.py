@@ -1,3 +1,16 @@
+"""
+Módulo de Acesso a Dados de Requisições de Teste
+
+Este módulo é responsável por acessar a API externa para obter informações
+sobre as requisições de teste associadas a um projeto específico.
+
+Funcionalidades principais:
+- Obtenção de todas as demandas de teste de um projeto
+- Tratamento de erros de comunicação com a API
+- Configuração da conexão com a API via variáveis de ambiente
+- Formatação dos dados para uso pelo algoritmo guloso
+
+"""
 import os
 import requests
 from dotenv import load_dotenv

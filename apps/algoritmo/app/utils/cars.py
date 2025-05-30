@@ -1,3 +1,16 @@
+"""
+Módulo de Integração com a API de Carros
+
+Este módulo gerencia a comunicação com a API externa para criação de carros,
+facilitando a persistência dos resultados do algoritmo guloso no banco de dados.
+
+Funcionalidades principais:
+- Criação individual de carros na API (compatibilidade)
+- Criação em lote (batch) de múltiplos carros para melhor performance
+- Tratamento de erros de comunicação com a API
+- Formatação dos dados para o formato esperado pela API
+"""
+
 import os
 import requests
 from dotenv import load_dotenv

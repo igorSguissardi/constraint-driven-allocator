@@ -1,3 +1,16 @@
+"""
+API de Interface para o Algoritmo Guloso de Alocação de Testes
+
+Este módulo implementa uma API Flask que serve como interface para o algoritmo guloso,
+permitindo a execução do algoritmo via HTTP e retornando os resultados em formato JSON.
+
+Funcionalidades principais:
+- Endpoint de verificação de saúde da API
+- Endpoint para execução do algoritmo guloso com filtros de classificação
+- Tratamento de erros para diferentes cenários (validação, conexão, etc.)
+- Configuração da aplicação com variáveis de ambiente
+"""
+
 from flask import Flask, request, jsonify
 import os
 from dotenv import load_dotenv

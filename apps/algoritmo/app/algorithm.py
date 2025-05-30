@@ -2,6 +2,24 @@ import random
 import pandas as pd
 import math
 import logging
+"""
+Módulo Principal do Algoritmo Guloso para Alocação de Testes em Carros
+
+Este módulo implementa o algoritmo guloso para otimização da alocação de testes em veículos, 
+minimizando o número de carros necessários e respeitando as restrições de capacidade por fase.
+
+Funcionalidades principais:
+- Extração de dados do projeto e requisições da API
+- Conversão dos dados para o formato adequado ao algoritmo
+- Separação entre demandas com especificações definidas e indiferentes
+- Aplicação do algoritmo guloso para alocação ótima
+- Conversão dos resultados para o formato da API de carros
+"""
+
+import random
+import pandas as pd
+import math
+import logging
 from .utils.project import get_project_constraints, get_project_infos
 from .utils.requests import get_project_requests
 from .utils.cars import create_multiple_cars
@@ -295,8 +313,14 @@ def aplicar_guloso_dados_definidos(df, capacity_limits):
             working_days = row['workingDays']
             
             if destructive == 'N':
-                # Teste não destrutivo
-                if valortotal + working_days <= capacidade_grupo:
+                # Teste não destrutivo - verificar se carro atual já tem teste destrutivo
+                if 'carro' in df.columns:
+                    current_car_data = df[df['carro'] == controle]
+                    current_car_destructive = current_car_data['destructive'].eq('S').sum() if not current_car_data.empty else 0
+                else:
+                    current_car_destructive = 0
+                
+                if (valortotal + working_days <= capacidade_grupo and current_car_destructive == 0):
                     valortotal += working_days
                     df.loc[index, 'carro'] = controle
                     logger.debug(f"Teste {row['test_id']} alocado ao carro {controle} (não destrutivo)")
@@ -304,13 +328,17 @@ def aplicar_guloso_dados_definidos(df, capacity_limits):
                     controle += 1
                     valortotal = working_days
                     df.loc[index, 'carro'] = controle
-                    logger.debug(f"Novo carro {controle} criado para teste {row['test_id']} (capacidade excedida)")
+                    logger.debug(f"Novo carro {controle} criado para teste {row['test_id']} (capacidade excedida ou conflito destrutivo)")
             else:
-                # Teste destrutivo - verificar se já há teste destrutivo no carro atual
-                current_car_data = df[df['carro'] == controle]
-                current_car_destructive = current_car_data['destructive'].eq('S').sum() if not current_car_data.empty else 0
+                # Teste destrutivo - verificar se carro atual já tem QUALQUER teste (destrutivo ou não)
+                if 'carro' in df.columns:
+                    current_car_data = df[df['carro'] == controle]
+                    current_car_has_tests = len(current_car_data) > 0
+                else:
+                    current_car_has_tests = False
                 
-                if (valortotal + working_days <= capacidade_grupo and current_car_destructive == 0):
+                # Testes destrutivos devem estar sempre sozinhos em um carro
+                if (valortotal + working_days <= capacidade_grupo and not current_car_has_tests):
                     valortotal += working_days
                     df.loc[index, 'carro'] = controle
                     logger.debug(f"Teste destrutivo {row['test_id']} alocado ao carro {controle}")
@@ -503,9 +531,9 @@ def convert_api_data_to_dataframe(test_requests, constraints, project_location):
             logger.warning(f"Request {request.get('id')} não possui dados de teste válidos")
             continue
             
-        # Extrair campo destructive do teste e converter de boolean para S/N
-        test_destructive = test_data.get('destructive', False)
-        destructive_sn = convert_boolean_to_sn(test_destructive)
+        # Extrair campo destructive da request e converter de boolean para S/N
+        request_destructive = request.get('destructive', False)
+        destructive_sn = convert_boolean_to_sn(request_destructive)
         
         # Mapear especificações da API para formato do algoritmo
         displacement = map_api_specification_to_algorithm(
@@ -560,13 +588,14 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
     REMOVI A LÓGICA DE MÍNIMO 2 TESTES que não existe no algoritmo original.
     """
     logger.info("Iniciando conversão do resultado guloso para formato de carros")
-    logger.info(f"Resultado do algoritmo: {len(df_result)} registros, {df_result['carro'].nunique()} carros únicos")
     
     cars_to_create = []
     
     if df_result.empty:
         logger.warning("DataFrame de resultados vazio - nenhum carro será criado")
         return cars_to_create
+        
+    logger.info(f"Resultado do algoritmo: {len(df_result)} registros, {df_result['carro'].nunique()} carros únicos")
         
     # Extrair IDs dos componentes das constraints (usar defaults se não disponível)
     logger.info("Extraindo IDs de componentes das constraints")
