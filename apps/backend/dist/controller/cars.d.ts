@@ -1,0 +1,15 @@
+import { CarsService } from '../service/cars';
+import { CreateCarDto, UpdateCarDto } from '../dto/car.dto';
+export declare class CarsController {
+    private readonly carsService;
+    constructor(carsService: CarsService);
+    findAll(): Promise<import("../models/entities/Cars").Cars[]>;
+    findByProjectId(projectId: number): Promise<import("../models/entities/Cars").Cars[]>;
+    findById(id: number): Promise<import("../models/entities/Cars").Cars | null>;
+    create(dto: CreateCarDto): Promise<import("../models/entities/Cars").Cars | null>;
+    update(id: number, dto: UpdateCarDto): Promise<import("../models/entities/Cars").Cars | null>;
+    remove(id: number): Promise<{
+        message: string;
+    } | null>;
+    findTestsByCarId(id: number): Promise<import("../models/entities/Tests").Tests[]>;
+}

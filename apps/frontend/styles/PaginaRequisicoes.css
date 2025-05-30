@@ -1,0 +1,162 @@
+content/* Apply border-box to all elements */
+/*Peers*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body, #__next {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.workspace {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+}
+
+
+/* Content container */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 20px 10px 2px;
+  gap: 10px;
+  width: 100%;
+  max-height: 1000px; /* opcional: limita a largura máxima */
+  height: 100%; /* ou: 60vh */
+  overflow: auto; /* adiciona scroll se necessário */
+  margin: 0 auto;
+}
+
+/* Title */
+.title {
+    display: flex;
+    max-width: 1120px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    font-feature-settings: 'calt' off;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+}
+
+/* Workspace box */
+.workspace {
+    display: flex;  
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 9px;
+    background: #001E50;
+    gap: 10px;
+}
+
+/* List collection container */
+.listcollection {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+
+.top{
+    width: 100%;
+    display: flex;
+    height: 70px;
+    border-radius: 5px;
+    background: #001E50;
+    gap: 7%;
+    padding-left: 2.5%;
+    padding-top: 1%;
+}
+
+.topnav {
+    align-items: center; 
+    width: 70%;
+    height: 40px; /* aumente aqui para o valor desejado */
+    font-size: 17px;
+    border-radius: 5px;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+}
+
+.topnav input {
+    width: 100%;
+    height: 100%;
+    padding: 0 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FFF;
+    color: #001E50;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+}
+
+/* List itself */
+.list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+    overflow-y: auto;
+    scrollbar-color: #3E69BF #001E50;
+    scrollbar-width: thin;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+}
+
+/* Each request item */
+.req {
+    display: flex;
+    min-height: 70px; 
+    padding: 4px 10px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 5px;
+    background: #FFF;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+botao-requisicao {
+
+    height: 40px;
+    width: 20%; 
+    gap: 10px;
+    border-radius: 5px;
+    background: var(--cor2, #3E69BF);
+    color: white;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+
+    height: 40px;
+    width: 20%; 
+    gap: 10px;
+    border-radius: 5px;
+    background: var(--cor2, #3E69BF);
+    color: white;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}

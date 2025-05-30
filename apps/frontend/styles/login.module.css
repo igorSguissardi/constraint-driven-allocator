@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+.root {
+    /* Wrapper class for login page to prevent CSS bleeding */
+    isolation: isolate;
+}
+
+.login-main, .main-content, .login-heading1, .login-heading2, .login-paragraph, .input-full, .button-criar-conta, .button-fazer-login {
+    font-family: 'Inter', sans-serif;
+}
+
+.main-content-login {
+  display: flex;
+  gap: 40px;
+  padding-top: 40px;
+  padding-left: 50px;
+  height: 590px;
+  width: 540px;
+  background-color: #001E50;
+  flex-direction: column;
+  border-radius: 8px; /* diminui o espaço superior */
+}
+
+.login-paragraph {
+    color: white;
+    padding: 0%;
+    font-family: 'Inter';
+}
+
+.login-heading1 {
+    color: white;
+    font-family: 'Inter';
+}
+
+.login-heading2 {
+    color: white;
+    font-family: 'Inter';
+    
+}
+
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* ocupa toda a altura da tela */
+    width: 100vw;      /* ocupa toda a largura da tela */
+    background-color: white;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+.texto {
+    color: #001E50;
+    font-size: 20px;
+    margin-top: 2px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-left: 38%;
+    font-weight: bold;
+    margin-left: 0;
+}
+.logo-title-row {
+    display: flex;
+    align-items: center; /* centraliza verticalmente o texto em relação à logo */
+    margin-top: 0; /* reduz ou remove o espaço acima */
+    gap: 50px;
+}
+
+.logo-img {
+    width: 121px;
+    height: 121px;
+    object-fit: contain;
+}
+
+.logo-title-row h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 16px;
+    margin-top: 0;
+    display: flex;
+    align-items: center; /* garante alinhamento vertical */
+    height: 121px;       /* igual à altura da logo */
+}
+
+.form-fields {
+    width: 92%;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.faz-login {
+    margin-bottom: 2px; /* diminui a distância abaixo do "Fazer login" */
+}
+
+.input-label {
+    margin-top: 0;
+    margin-bottom: 2px; /* diminui a distância entre o label e o input */
+}
+
+.input-full {
+    width: 100%;
+    padding: 12px;
+    padding-right: 40px; /* espaço para o ícone */
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 10px; /* aumenta a distância entre cada grupo de label/input */
+}
+
+.input-password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.input-password-wrapper .input-full {
+    padding-right: 40px;
+    margin-bottom: 0;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+}
+
+.esqueci-senha {
+    padding-top: 10px;
+    text-align: center;
+    width: 100%;
+    display: block;
+    margin: 8px 0;
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-left: 0;      /* remove centralização automática */
+    margin-right: 0;
+    justify-content: center; /* alinha à esquerda */
+    width: 94%; /* igual à largura do input-password-wrapper */
+    padding-left: 0;     /* garante alinhamento à esquerda */
+    padding-top: 10%;
+}
+
+.button-criar-conta{
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 45%;
+    width: 45%;
+    background-color: #3E69BF;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 10px; /* adiciona espaço à esquerda */
+    cursor: pointer;
+}
+.button-fazer-login {
+   
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 45%;
+    width: 45%;
+    background-color: #D7E6FF;
+    color: #001E50;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 10px;
+    cursor: pointer;
+}
