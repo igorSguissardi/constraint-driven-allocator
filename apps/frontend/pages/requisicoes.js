@@ -1,3 +1,25 @@
+/**
+ * @module Requisicoes
+ * @description
+ * Página que gerencia as requisições de testes de um projeto.
+ * Permite visualização, criação e edição de requisições,
+ * além de fornecer funcionalidades de filtragem e organização.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal da página de requisições.
+ * Funcionalidades:
+ * - Listagem de requisições do projeto
+ * - Criação de novas requisições
+ * - Edição de requisições existentes
+ * - Filtragem e busca de requisições
+ * - Integração com API para manipulação de dados
+ * 
+ * @returns {JSX.Element} Página com lista de requisições e funcionalidades de gerenciamento
+ */
+
 import Head from "next/head";
 import { useState, useEffect } from "react";
 import Layout from "./layout";

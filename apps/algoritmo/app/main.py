@@ -1,98 +1,63 @@
-from flask import Flask, request, jsonify, g
-import jwt as pyjwt
+"""
+API de Interface para o Algoritmo Guloso de Alocação de Testes
+
+Este módulo implementa uma API Flask que serve como interface para o algoritmo guloso,
+permitindo a execução do algoritmo via HTTP e retornando os resultados em formato JSON.
+
+Funcionalidades principais:
+- Endpoint de verificação de saúde da API
+- Endpoint para execução do algoritmo guloso com filtros de classificação
+- Tratamento de erros para diferentes cenários (validação, conexão, etc.)
+- Configuração da aplicação com variáveis de ambiente
+"""
+
+from flask import Flask, request, jsonify
 import os
-from functools import wraps
 from dotenv import load_dotenv
-from .algorithm import run_algorithm
+from .algorithm import run_greedy_algorithm
 
 # Carregar variáveis de ambiente
 load_dotenv()
 
 app = Flask(__name__)
 
-# Configuração JWT - deve ser consistente com o backend NestJS
-JWT_SECRET = os.getenv('JWT_SECRET', 'SUA_CHAVE_SECRETA_AQUI')
-JWT_ALGORITHM = 'HS256'
-
-def extract_token_from_header():
-    auth_header = request.headers.get('Authorization')
-    if not auth_header:
-        return None
-    parts = auth_header.split(' ')
-    if len(parts) != 2 or parts[0].lower() != 'bearer':
-        return None
-    return parts[1]
-
-def validate_token(token):
-    try:
-        decoded = pyjwt.decode(
-            token, 
-            JWT_SECRET, 
-            algorithms=[JWT_ALGORITHM],
-            options={"verify_sub": False}
-        )
-        
-        # Verifica se contém os campos obrigatórios (consistente com payload do backend)
-        required_fields = ['sub', 'email', 'iat', 'exp']
-        for field in required_fields:
-            if field not in decoded:
-                return False, f"Campo obrigatório '{field}' não encontrado no token"
-        
-        user_data = {
-            'userId': decoded['sub'],
-            'email': decoded['email'],
-            'role': decoded.get('role', None)
+@app.route('/health', methods=['GET'])
+def health_check():
+    """Endpoint de verificação de saúde da API"""
+    return jsonify({
+        "status": "healthy",
+        "environment": {
+            "api_host": os.getenv('API_HOST', 'not_configured')
         }
-        
-        return True, user_data
-        
-    except pyjwt.ExpiredSignatureError:
-        return False, "Token expirado"
-    except pyjwt.InvalidTokenError as e:
-        return False, f"Token inválido: {str(e)}"
-    except Exception as e:
-        return False, f"Erro na validação do token: {str(e)}"
+    }), 200
 
-def jwt_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        token = extract_token_from_header()
-        
-        if not token:
-            return jsonify({
-                "error": "Token não fornecido",
-                "message": "É necessário fornecer um token Bearer no header Authorization"
-            }), 401
-        
-        is_valid, token_data = validate_token(token)
-        
-        if not is_valid:
-            return jsonify({
-                "error": "Token inválido", 
-                "message": token_data
-            }), 401
-        
-        g.user = token_data
-        g.token = token
-        
-        return f(*args, **kwargs)
-    
-    return decorated_function
+@app.route('/', methods=['GET'])
+def root():
+    return jsonify({
+        "message": "API do Algoritmo",
+        "endpoints": {
+            "health": "/health",
+            "algorithm": "/run-greedy-algorithm/<project_id>?classifications=<ids>"
+        }
+    }), 200
 
-@app.route('/run-algorithm/<int:project_id>', methods=['GET'])
-@jwt_required
-def run_algorithm_endpoint(project_id):
+@app.route('/run-greedy-algorithm/<int:project_id>', methods=['GET'])
+def run_greedy_algorithm_endpoint(project_id):
     try:
-        user = g.user
+        # Extrair parâmetros de classificação da query string
+        classifications = request.args.get('classifications', '1')  # Default: TE-Pool
+        classification_list = [int(c.strip()) for c in classifications.split(',') if c.strip().isdigit()]
         
-        result = run_algorithm(project_id, user, g.token)
+        if not classification_list:
+            classification_list = [1]
+        
+        result = run_greedy_algorithm(project_id, classification_list)
         
         return jsonify({
             "success": True,
             "project_id": project_id,
-            "user": user,
             "data": result,
-            "message": "Algoritmo executado com sucesso"
+            "message": "Algoritmo guloso executado com sucesso"
         }), 200
         
     except ValueError as ve:

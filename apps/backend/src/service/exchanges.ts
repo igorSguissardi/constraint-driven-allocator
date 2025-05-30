@@ -1,3 +1,27 @@
+/**
+ * @module ExchangesService
+ * @description
+ * Serviço responsável pelo gerenciamento de câmbios no sistema.
+ * Implementa a lógica de negócio para CRUD de câmbios e suas
+ * associações com veículos, projetos e requisições de teste.
+ * Inclui validações específicas para tipos de transmissão.
+ */
+
+/**
+ * @class ExchangesService
+ * @description
+ * Implementa os serviços relacionados a câmbios.
+ * Funcionalidades:
+ * - Criação de novos tipos de câmbio
+ * - Atualização de especificações
+ * - Busca por diferentes critérios
+ * - Remoção de câmbios
+ * - Validação de compatibilidade
+ * - Rastreamento de alterações
+ * 
+ * @property {Repository<Exchanges>} exchangesRepository - Repositório de câmbios
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

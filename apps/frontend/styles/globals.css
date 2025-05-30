@@ -5,6 +5,15 @@
   padding: 0;
 }
 
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/VWText_Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 html,
 body {
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
@@ -60,23 +69,345 @@ a {
   background-color: rgba(231, 76, 60, 0.1);
 }
 
-/* Estilos para botões */
+
+:root {
+    --color-white: #fff;
+    --color-blue: rgb(0, 30, 80);
+    --color-light-blue: rgb(0, 130, 214);
+    --color-less-light-blue: rgb(0, 67, 122);
+    --color-lighter-blue: rgb(79, 199, 244);
+    --color-orange: rgb(248, 172, 0);
+    --color-dark-orange: rgb(238, 114, 3);
+    --color-gray: rgb(194, 202, 207);
+    --color-dark-gray: rgb(106, 118, 125);
+    --color-dropdown-bg: #e3f0ff;
+    --color-text-dark: #222;
+}
+
+
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background-color: #f0f2f5;
+    color: var(--color-blue);
+}
+/* Content container */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 30px 10px 30px;
+    gap: 10px;
+    max-width: 80vw;
+    min-width: 300px;
+    margin: 0 auto;
+}
+/* Title */
+.title {
+    display: flex;
+    max-width: 1120px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    font-feature-settings: 'calt' off;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+}
+/* Workspace box */
+.workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 9px;
+    background: var(--color-blue);
+    /* Removed max-width constraint here */
+}
+.double-workspace {
+    display: flex;
+    justify-content: space-between; /* Changed from center to space-between */
+    align-items: stretch; /* Changed from center to stretch */
+    gap: 10px;
+    align-self: stretch;
+    width: 100%; /* Ensure it takes full width */
+}
+.double-workspace > .workspace {
+    flex: 1; /* Default flex value */
+}
+.double-workspace > .workspace:first-child {
+    flex: 2; /* First workspace takes 2/3 of the space */
+}
+/* List collection container */
+.listcollection {
+    display: flex;
+    padding: 0px 10px 10px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+.top {
+    display: flex;
+    height: 73px;
+    padding: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+/* List itself */
+.list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-color: var(--color-light-blue) var(--color-blue);
+    scrollbar-width: thin;
+    scrollbar-gutter: stable both-edges;
+}
+/* Each request item */
+.req {
+    display: flex;
+    text-wrap: nowrap;
+    /* min-height: 5rem; */
+    padding: 10px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 5px;
+    background: white;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.req.alt {
+    background: var(--color-dropdown-bg);
+}
+
+.test {
+    display: flex;
+    text-wrap: nowrap;
+    /* min-height: 5rem; */
+    padding: 10px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 10px;
+    background: var(--color-dropdown-bg);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+
+.text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%; /* or a fixed width */
+}
+
+.info {
+    display: flex;
+    padding-right: 10px;
+    align-items: center;
+    align-self: stretch;
+    text-align: center;
+    flex: 1 0 0;
+    justify-content: space-between;
+}
+
+.hbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1 0 0;
+    width: 100%;
+}
+
+.vbox {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+    height: 100%;
+    width: 100%;
+}
+
+/* Alignment modifiers */
+.vbox.align-left {
+    align-items: flex-start;
+}
+
+.vbox.align-center {
+    align-items: center;
+}
+
+.vbox.align-right {
+    align-items: flex-end;
+}
+
+.addinfo {
+    transition: all 0.3s ease;
+    text-wrap: wrap;
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: var(--color-dropdown-bg);
+}
+
+.addinfo.expanded {
+    overflow: visible;
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    opacity: 1;
+}
+
+.addinfo.collapsed {
+    overflow: visible;
+    height: 0px;
+    padding: 0px 10px;
+    border: 0px;
+    opacity: 0;
+}
+
 button {
-  cursor: pointer;
-  font-size: 1rem;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  border: none;
-  background-color: #3498db;
-  color: white;
-  transition: background-color 0.2s;
+    --btn-color: var(--color-light-blue);
+    background: var(--btn-color);
+    display: flex;
+    max-width: 581px;
+    height: 30px;
+    padding: 4px 27px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    color: white;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
 button:hover {
-  background-color: #2980b9;
+    filter: brightness(1.3);
+    transition: 0.2s;
+    outline: 1.5px solid var(--btn-color);
+    -webkit-box-shadow:0px 0px 8px 0px var(--btn-color);
+    -moz-box-shadow: 0px 0px 8px 0px var(--btn-color);
+    box-shadow: 0px 0px 8px 0px var(--btn-color);
 }
 
-button:disabled {
-  background-color: #95a5a6;
+button:active {
+    transition: 0.1s;
+    filter: brightness(0.9);
+    /* box-shadow: 0 -2px rgba(0, 0, 0, 0.25); */
+    transform: translateY(2px);
+    box-shadow: 0px 2px 6px 1px rgba(0, 0, 0, 0.1) inset;
+}
+
+.disabled {
+  opacity: 0.6;
   cursor: not-allowed;
+}
+
+button.orange {
+    --btn-color: var(--color-dark-orange);
+    background: var(--btn-color);
+}
+
+button.dropdown {
+    background: none;
+    border: 1px solid var(--color-gray);
+    cursor: pointer;
+    margin-left: 12px;
+    font-size: 1.3rem;
+    align-self: flex-start;
+}
+
+/* button.dropdown:hover {
+    outline: 0;
+    -webkit-box-shadow:0px 0px 0px 0px var(--btn-color);
+    -moz-box-shadow: 0px 0px 0px 0px var(--btn-color);
+    box-shadow: 0px 0px 0px 0px var(--btn-color);
+} */
+
+.dropicon {
+    
+    transition: all 0.3s ease;
+    width: 20; 
+    height: 20;
+}
+
+.dropicon.expanded {
+    transform: rotate(0deg);
+}
+
+.dropicon.collapsed {
+    transform: rotate(180deg);
+}
+
+/* input[type=text] {
+    display: flex;
+    height: 30px;
+    width: 100%;
+    padding: 4px 10px;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+    border-radius: 5px;
+    background-image: '/lupa.png';
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: #FFF;
+} */
+
+.dropdowndiv {
+    transition: all 0.3s ease;
+    text-wrap: wrap;
+    display: flex;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+
+.dropdowndiv.expanded {
+    overflow: visible;
+    padding: 10px 10px;
+    opacity: 1;
+}
+
+.dropdowndiv.collapsed {
+    overflow: visible;
+    height: 0px;
+    padding: 0px 10px;
+    opacity: 0;
+}
+
+.invisible {
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.visible {
+    transition: all 0.3s ease;
+    opacity: 1;
 }

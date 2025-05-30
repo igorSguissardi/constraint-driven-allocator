@@ -17,6 +17,7 @@ const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const cars_1 = require("../service/cars");
 const car_dto_1 = require("../dto/car.dto");
+const multiple_cars_dto_1 = require("../dto/multiple-cars.dto");
 const jwt_auth_guard_1 = require("../modules/jwt-auth.guard");
 const roles_guard_1 = require("../modules/roles.guard");
 const roles_decorator_1 = require("../decorators/roles.decorator");
@@ -36,6 +37,9 @@ let CarsController = class CarsController {
     }
     create(dto) {
         return this.carsService.create(dto);
+    }
+    createMultiple(dto) {
+        return this.carsService.createMultiple(dto);
     }
     update(id, dto) {
         return this.carsService.update(id, dto);
@@ -83,8 +87,6 @@ __decorate([
 ], CarsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({
         summary: 'Criar novo carro',
         description: 'Cria um novo carro com os dados fornecidos e associa aos testes especificados'
@@ -97,9 +99,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], CarsController.prototype, "create", null);
 __decorate([
+    (0, common_1.Post)('batch'),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Criar múltiplos carros',
+        description: 'Cria vários carros em uma única operação para melhor performance'
+    }),
+    (0, swagger_1.ApiResponse)({ status: 201, description: 'Carros criados com sucesso e relacionamentos com testes estabelecidos' }),
+    (0, swagger_1.ApiResponse)({ status: 400, description: 'Dados inválidos ou relacionamentos não encontrados' }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [multiple_cars_dto_1.CreateMultipleCarsDto]),
+    __metadata("design:returntype", void 0)
+], CarsController.prototype, "createMultiple", null);
+__decorate([
     (0, common_1.Put)(':id'),
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)(1, 2, 3),
     (0, swagger_1.ApiOperation)({
         summary: 'Atualizar carro',
         description: 'Atualiza os dados de um carro existente e seus relacionamentos com testes'

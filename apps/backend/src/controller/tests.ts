@@ -1,3 +1,27 @@
+/**
+ * @module TestsController
+ * @description
+ * Controlador responsável pelo gerenciamento dos testes do sistema.
+ * Fornece endpoints para CRUD de testes e suas associações com
+ * requisições, veículos e projetos. Gerencia a configuração
+ * e parametrização dos diferentes tipos de testes disponíveis.
+ */
+
+/**
+ * @class TestsController
+ * @description
+ * Implementa as rotas e lógica de controle para testes.
+ * Funcionalidades:
+ * - Criação de novos tipos de teste
+ * - Listagem de testes disponíveis
+ * - Atualização de configurações
+ * - Remoção de testes
+ * - Associação com requisições
+ * - Validação de parâmetros
+ * 
+ * @property {TestsService} testsService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { TestsService } from '../service/tests';
 import { Tests } from '../models/entities/Tests';

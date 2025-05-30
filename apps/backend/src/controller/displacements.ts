@@ -1,3 +1,26 @@
+/**
+ * @module DisplacementsController
+ * @description
+ * Controlador responsável pelo gerenciamento das cilindradas dos motores.
+ * Fornece endpoints para CRUD de cilindradas e suas associações
+ * com projetos e requisições de teste.
+ */
+
+/**
+ * @class DisplacementsController
+ * @description
+ * Implementa as rotas e lógica de controle para cilindradas.
+ * Funcionalidades:
+ * - Criação de novas cilindradas
+ * - Listagem de cilindradas disponíveis
+ * - Atualização de dados de cilindrada
+ * - Remoção de cilindradas
+ * - Associação com projetos
+ * - Validação de compatibilidade
+ * 
+ * @property {DisplacementsService} displacementsService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { DisplacementsService } from '../service/displacements';
 import { Displacements } from '../models/entities/Displacements';

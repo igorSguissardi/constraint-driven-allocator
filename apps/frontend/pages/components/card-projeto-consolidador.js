@@ -1,3 +1,26 @@
+/**
+ * @module CardProjetoConsolidador
+ * @description 
+ * Componente responsável por exibir as informações de um projeto na visão do consolidador.
+ * Apresenta dados como nome do projeto, status, datas de início e fim, fases disponíveis,
+ * e botões de ação para gerenciamento do projeto.
+ */
+
+/**
+ * @component
+ * @param {Object} props
+ * @param {Object} props.projetoData - Dados do projeto a ser exibido
+ * @param {string} props.projetoData.name - Nome do projeto
+ * @param {string} props.projetoData.local - Local do projeto
+ * @param {string} props.projetoData.model - Modelo/família do veículo
+ * @param {boolean} props.projetoData.status - Status atual do projeto
+ * @param {string} props.projetoData.startDate - Data de início do projeto
+ * @param {string} props.projetoData.endDate - Data de término do projeto
+ * @param {Function} props.onEditClick - Função chamada ao clicar no botão de editar
+ * @param {Function} props.onDeleteClick - Função chamada ao clicar no botão de deletar
+ * @returns {JSX.Element} Card do projeto com todas as informações e ações disponíveis
+ */
+
 import { useState } from 'react';
 
 export default function CardProjetos({ projeto }) {

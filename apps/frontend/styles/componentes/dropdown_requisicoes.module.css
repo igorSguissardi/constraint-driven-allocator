@@ -8,9 +8,6 @@
 }
 
 .customDropdownLabel {
-  font-family: Arial, sans-serif; /* Use a fonte do seu projeto */
-  font-size: 14px;
-  color: #333; /* Cor do texto do label, ajuste conforme a imagem */
   margin-right: 8px; /* Espaço entre o label e o campo do dropdown */
   white-space: nowrap; /* Evita quebra de linha do label */
 }
@@ -27,8 +24,6 @@
   align-items: center;
   padding: 0 10px; /* Padding interno do campo */
   box-sizing: border-box; /* Garante que padding e borda sejam incluídos na largura/altura */
-  font-family: Arial, sans-serif;
-  font-size: 14px;
   color: #555; /* Cor do texto dentro do campo */
 }
 

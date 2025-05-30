@@ -1,3 +1,29 @@
+/**
+ * @module RequestsService
+ * @description
+ * Serviço responsável pelo gerenciamento de requisições de teste.
+ * Implementa a lógica de negócio para CRUD de requisições e suas
+ * associações com projetos, veículos, motores e outros componentes.
+ * Gerencia o ciclo de vida completo das requisições no sistema.
+ */
+
+/**
+ * @class RequestsService
+ * @description
+ * Implementa os serviços relacionados a requisições.
+ * Funcionalidades:
+ * - Criação de novas requisições
+ * - Atualização de dados e relacionamentos
+ * - Busca por diferentes critérios
+ * - Remoção de requisições
+ * - Validação de componentes
+ * - Gerenciamento de usuários
+ * 
+ * @property {Repository<Requests>} requestsRepository - Repositório de requisições
+ * @property {Repository<Tests>} testsRepository - Repositório de testes
+ * @property {Repository<Projects>} projectsRepository - Repositório de projetos
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

@@ -1,3 +1,28 @@
+/**
+ * @module ProjectsController
+ * @description
+ * Controlador responsável pelo gerenciamento de projetos no sistema.
+ * Fornece endpoints para CRUD de projetos e suas associações com
+ * motores, cilindradas, potências, câmbios, emissões e testes.
+ * Implementa validações de restrições e regras de negócio.
+ */
+
+/**
+ * @class ProjectsController
+ * @description
+ * Implementa as rotas e lógica de controle para projetos.
+ * Funcionalidades:
+ * - Criação de novos projetos
+ * - Listagem de projetos ativos
+ * - Atualização de dados do projeto
+ * - Remoção de projetos
+ * - Gerenciamento de restrições
+ * - Associação com componentes
+ * - Controle de acesso baseado em roles
+ * 
+ * @property {ProjectsService} projectsService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { ProjectsService, ProjectConstraints } from '../service/projects';
 import { Projects } from '../models/entities/Projects';

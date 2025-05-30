@@ -1,3 +1,26 @@
+/**
+ * @module EnginesController
+ * @description
+ * Controlador responsável pelo gerenciamento dos motores.
+ * Fornece endpoints para CRUD de motores e suas associações
+ * com projetos, cilindradas, potências e requisições de teste.
+ */
+
+/**
+ * @class EnginesController
+ * @description
+ * Implementa as rotas e lógica de controle para motores.
+ * Funcionalidades:
+ * - Criação de novos motores
+ * - Listagem de motores disponíveis
+ * - Atualização de dados do motor
+ * - Remoção de motores
+ * - Associação com projetos e testes
+ * - Gerenciamento de especificações técnicas
+ * 
+ * @property {EnginesService} enginesService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { EnginesService } from '../service/engines';
 import { Engines } from '../models/entities/Engines';
