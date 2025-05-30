@@ -9,7 +9,7 @@
     - [Home requisitante](#home-requisitante)
     - [Requisições do pojeto selecionado](#requisições-do-pojeto-selecionado)
     - [Criar requisição](#criar-requisição)
-    - [Comclusão requisitante](#comclusão-requisitante)
+    - [Conclusão requisitante](#conclusão-requisitante)
   - [Mudança páginas do Consolidador](#mudança-páginas-do-consolidador)
     - [Criar Projetos](#criar-projetos)
 - [Fluxos de Utilização da Aplicação e User Storys](#fluxos-de-utilização-da-aplicação-e-user-storys)
@@ -96,7 +96,7 @@
 
 </div>
 
-### Comclusão requisitante
+### Conclusão requisitante
 
 &emsp; Por ultimo vale destacar a parte dos níveis de acesso, que faz com que o loyount do requisitante tenha somente a funcionalidade de ver projetos, e requisições criadas por ele em cada projeto. Para além disso vale destacar o botão sair que redireciona para a página de login, com isso acreditamos que todas essas implementações sejam fundamentais para o projeto, levando em consideração a parte de segurança do login e principalmente o formulario para criação de requisições de testes.
 
