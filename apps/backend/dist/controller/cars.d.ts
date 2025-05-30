@@ -1,5 +1,6 @@
 import { CarsService } from '../service/cars';
 import { CreateCarDto, UpdateCarDto } from '../dto/car.dto';
+import { CreateMultipleCarsDto } from '../dto/multiple-cars.dto';
 export declare class CarsController {
     private readonly carsService;
     constructor(carsService: CarsService);
@@ -7,6 +8,7 @@ export declare class CarsController {
     findByProjectId(projectId: number): Promise<import("../models/entities/Cars").Cars[]>;
     findById(id: number): Promise<import("../models/entities/Cars").Cars | null>;
     create(dto: CreateCarDto): Promise<import("../models/entities/Cars").Cars | null>;
+    createMultiple(dto: CreateMultipleCarsDto): Promise<import("../models/entities/Cars").Cars[]>;
     update(id: number, dto: UpdateCarDto): Promise<import("../models/entities/Cars").Cars | null>;
     remove(id: number): Promise<{
         message: string;
