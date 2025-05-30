@@ -1,3 +1,39 @@
+/**
+ * @module CriarRequisicao
+ * @description
+ * Página responsável pela criação de novas requisições de teste.
+ * Fornece um formulário completo para inserção de todas as informações
+ * necessárias para uma requisição de teste, incluindo tipo de teste,
+ * motor, dias úteis, fase do projeto, classificação, local,
+ * tipo de carroceria, cilindrada, potência, câmbio e emissão.
+ * 
+ * @property {Array} engines - Lista de motores disponíveis
+ * @property {Array} displacements - Lista de cilindradas disponíveis
+ * @property {Array} powers - Lista de potências disponíveis
+ * @property {Array} exchanges - Lista de câmbios disponíveis
+ * @property {Array} emissions - Lista de emissões disponíveis
+ */
+
+/**
+ * @component CriarRequisicao
+ * @description 
+ * Componente de formulário para criação de requisições.
+ * Gerencia estados múltiplos e integrações com APIs para:
+ * - Carregamento dinâmico de opções
+ * - Validação de campos
+ * - Submissão de dados
+ * - Integração com select2 para melhor UX
+ * 
+ * @returns {JSX.Element} Formulário interativo para criação de requisições de teste
+ * 
+ * @example
+ * // A requisição criada inclui:
+ * // - Informações básicas do teste
+ * // - Especificações do motor
+ * // - Configurações do veículo
+ * // - Parâmetros de emissão
+ */
+
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import { parseZonedDateTime } from "@internationalized/date";

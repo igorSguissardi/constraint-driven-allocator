@@ -1,3 +1,24 @@
+/**
+ * @module RouteGuard
+ * @description
+ * Componente de proteção de rotas que gerencia a autorização de acesso às páginas.
+ * Verifica autenticação, validade do token e permissões do usuário,
+ * redirecionando para páginas apropriadas com base no perfil e estado de autenticação.
+ */
+
+/**
+ * @component
+ * @description Componente que protege rotas baseado em autenticação e autorização
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - Componentes filhos a serem renderizados se autorizado
+ * @returns {JSX.Element} Componente com lógica de proteção de rota
+ * 
+ * @example
+ * <RouteGuard>
+ *   <ProtectedComponent />
+ * </RouteGuard>
+ */
+
 "use client";
 
 import { useEffect, useState } from 'react';
