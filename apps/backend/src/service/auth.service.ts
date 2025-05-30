@@ -1,4 +1,26 @@
-// backend/src/modules/auth/auth.service.ts
+/**
+ * @module AuthService
+ * @description
+ * Serviço responsável pela autenticação e autorização de usuários.
+ * Implementa a lógica de negócio para login, validação de credenciais,
+ * geração de tokens JWT e controle de sessão.
+ */
+
+/**
+ * @class AuthService
+ * @description
+ * Implementa os serviços de autenticação do sistema.
+ * Funcionalidades:
+ * - Validação de credenciais
+ * - Geração de tokens JWT
+ * - Verificação de roles
+ * - Gerenciamento de sessão
+ * - Refresh de tokens
+ * - Controle de acesso
+ * 
+ * @property {JwtService} jwtService - Serviço para manipulação de tokens JWT
+ * @property {UsersService} usersService - Serviço para acesso aos dados de usuários
+ */
 
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { UsersService } from "./users";

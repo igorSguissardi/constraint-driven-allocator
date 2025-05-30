@@ -1,3 +1,26 @@
+/**
+ * @module ExchangesController
+ * @description
+ * Controlador responsável pelo gerenciamento dos câmbios dos veículos.
+ * Fornece endpoints para CRUD de tipos de câmbio e suas associações
+ * com projetos, motores e requisições de teste.
+ */
+
+/**
+ * @class ExchangesController
+ * @description
+ * Implementa as rotas e lógica de controle para câmbios.
+ * Funcionalidades:
+ * - Criação de novos tipos de câmbio
+ * - Listagem de câmbios disponíveis
+ * - Atualização de dados do câmbio
+ * - Remoção de câmbios
+ * - Associação com projetos e veículos
+ * - Validação de compatibilidade com motores
+ * 
+ * @property {ExchangesService} exchangesService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { ExchangesService } from '../service/exchanges';
 import { Exchanges } from '../models/entities/Exchanges';
