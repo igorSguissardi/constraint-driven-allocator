@@ -1,3 +1,30 @@
+/**
+ * @module ProjectsService
+ * @description
+ * Serviço responsável pelo gerenciamento de projetos no sistema.
+ * Implementa a lógica de negócio para CRUD de projetos e suas
+ * associações com motores, cilindradas, potências, câmbios,
+ * emissões e veículos. Gerencia transações complexas e
+ * relacionamentos múltiplos entre entidades.
+ */
+
+/**
+ * @class ProjectsService
+ * @description
+ * Implementa os serviços relacionados a projetos.
+ * Funcionalidades:
+ * - Criação de novos projetos
+ * - Atualização de dados e relacionamentos
+ * - Busca com critérios complexos
+ * - Remoção de projetos
+ * - Gerenciamento de restrições
+ * - Controle transacional
+ * - Validação de integridade
+ * 
+ * @property {Repository<Projects>} projectsRepository - Repositório principal
+ * @property {DataSource} dataSource - Fonte de dados para transações
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';

@@ -1,6 +1,32 @@
+/**
+ * @module CarsService
+ * @description
+ * Serviço responsável pelo gerenciamento de veículos no sistema.
+ * Implementa a lógica de negócio para CRUD de carros e suas associações
+ * com projetos, motores, testes e outros componentes. Inclui operações
+ * em lote e gerenciamento de transações para otimização de performance.
+ */
+
+/**
+ * @class CarsService
+ * @description
+ * Implementa os serviços relacionados a veículos.
+ * Funcionalidades:
+ * - Criação individual e em lote de veículos
+ * - Atualização de dados e relacionamentos
+ * - Busca por diferentes critérios
+ * - Remoção de veículos
+ * - Gerenciamento de testes associados
+ * - Validações de integridade
+ * 
+ * @property {Repository<Cars>} carsRepository - Repositório de carros
+ * @property {Repository<TestsCar>} testsCarRepository - Repositório de relação carro-teste
+ * @property {DataSource} dataSource - Fonte de dados para transações
+ */
+
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, DataSource, In } from 'typeorm';
 import { Cars } from '../models/entities/Cars';
 import { Displacements } from '../models/entities/Displacements';
 import { Emissions } from '../models/entities/Emissions';
@@ -11,6 +37,7 @@ import { Projects } from '../models/entities/Projects';
 import { Tests } from '../models/entities/Tests';
 import { TestsCar } from '../models/entities/TestsCar';
 import { CreateCarDto, UpdateCarDto } from '../dto/car.dto';
+import { CreateMultipleCarsDto } from '../dto/multiple-cars.dto';
 
 @Injectable()
 export class CarsService {
@@ -33,6 +60,7 @@ export class CarsService {
     private readonly powersRepository: Repository<Powers>,
     @InjectRepository(Projects)
     private readonly projectsRepository: Repository<Projects>,
+    private dataSource: DataSource,
   ) {}
 
   findAll() {
@@ -203,5 +231,155 @@ export class CarsService {
   async findTestsByCarId(carId: number) {
     const testsCar = await this.testsCarRepository.find({ where: { car: { id: carId } }, relations: ['test'] });
     return testsCar.map(tc => tc.test);
+  }
+
+  /**
+   * Cria múltiplos carros em uma única transação para melhor performance
+   * @param dto DTO contendo array de carros a serem criados
+   * @returns Array de carros criados com seus relacionamentos
+   */
+  async createMultiple(dto: CreateMultipleCarsDto) {
+    // Inicia uma transação para garantir atomicidade
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+
+    try {
+      // Coleta todos os IDs de relacionamentos para validação em lote
+      const allDisplacementIds = new Set<number>();
+      const allEmissionIds = new Set<number>();
+      const allEngineIds = new Set<number>();
+      const allExchangeIds = new Set<number>();
+      const allPowerIds = new Set<number>();
+      const allProjectIds = new Set<number>();
+      const allTestIds = new Set<number>();
+
+      // Coleta todos os IDs únicos para validação em lote
+      for (const car of dto.cars) {
+        allDisplacementIds.add(car.displacementId);
+        allEmissionIds.add(car.emissionId);
+        allEngineIds.add(car.engineId);
+        allExchangeIds.add(car.exchangeId);
+        allPowerIds.add(car.powerId);
+        allProjectIds.add(car.projectId);
+        
+        if (car.testIds && car.testIds.length > 0) {
+          car.testIds.forEach(testId => allTestIds.add(testId));
+        }
+      }
+
+      // Validações em lote para reduzir consultas ao banco
+      const displacements = await this.displacementsRepository.find({ 
+        where: { id: In(Array.from(allDisplacementIds)) } 
+      });
+      if (displacements.length !== allDisplacementIds.size) {
+        throw new BadRequestException('Uma ou mais cilindradas não foram encontradas');
+      }
+
+      const emissions = await this.emissionsRepository.find({ 
+        where: { id: In(Array.from(allEmissionIds)) } 
+      });
+      if (emissions.length !== allEmissionIds.size) {
+        throw new BadRequestException('Uma ou mais emissões não foram encontradas');
+      }
+
+      const engines = await this.enginesRepository.find({ 
+        where: { id: In(Array.from(allEngineIds)) } 
+      });
+      if (engines.length !== allEngineIds.size) {
+        throw new BadRequestException('Um ou mais motores não foram encontrados');
+      }
+
+      const exchanges = await this.exchangesRepository.find({ 
+        where: { id: In(Array.from(allExchangeIds)) } 
+      });
+      if (exchanges.length !== allExchangeIds.size) {
+        throw new BadRequestException('Um ou mais câmbios não foram encontrados');
+      }
+
+      const powers = await this.powersRepository.find({ 
+        where: { id: In(Array.from(allPowerIds)) } 
+      });
+      if (powers.length !== allPowerIds.size) {
+        throw new BadRequestException('Uma ou mais potências não foram encontradas');
+      }
+
+      const projects = await this.projectsRepository.find({ 
+        where: { id: In(Array.from(allProjectIds)) } 
+      });
+      if (projects.length !== allProjectIds.size) {
+        throw new BadRequestException('Um ou mais projetos não foram encontrados');
+      }
+
+      if (allTestIds.size > 0) {
+        const tests = await this.testsRepository.find({ 
+          where: { id: In(Array.from(allTestIds)) } 
+        });
+        if (tests.length !== allTestIds.size) {
+          throw new BadRequestException('Um ou mais testes não foram encontrados');
+        }
+      }
+
+      // Criar todos os carros e suas relações
+      const createdCars: Cars[] = [];
+      const carsTestsRelations: { car: Cars; testIds: number[] }[] = [];
+
+      // Preparar objetos de carros para inserção em lote
+      for (const carDto of dto.cars) {
+        const car = new Cars();
+        car.phase = carDto.phase ?? null;
+        car.classification = carDto.classification ?? null;
+        car.qtd = carDto.qtd ?? null;
+        car.createdAt = new Date();
+        car.displacement = { id: carDto.displacementId } as Displacements;
+        car.emission = { id: carDto.emissionId } as Emissions;
+        car.engine = { id: carDto.engineId } as Engines;
+        car.exchange = { id: carDto.exchangeId } as Exchanges;
+        car.power = { id: carDto.powerId } as Powers;
+        car.project = { id: carDto.projectId } as Projects;
+
+        const savedCar = await queryRunner.manager.save(Cars, car);
+        createdCars.push(savedCar);
+
+        // Armazenar relações de testes para processamento em lote depois
+        if (carDto.testIds && carDto.testIds.length > 0) {
+          carsTestsRelations.push({
+            car: savedCar,
+            testIds: carDto.testIds
+          });
+        }
+      }
+
+      // Criar relações de testes em lote para melhor performance
+      const testCarEntities: TestsCar[] = [];
+      for (const relation of carsTestsRelations) {
+        for (const testId of relation.testIds) {
+          const testCar = new TestsCar();
+          testCar.car = relation.car;
+          testCar.test = { id: testId } as Tests;
+          testCarEntities.push(testCar);
+        }
+      }
+
+      if (testCarEntities.length > 0) {
+        await queryRunner.manager.save(TestsCar, testCarEntities);
+      }
+
+      // Commit da transação
+      await queryRunner.commitTransaction();
+
+      // Retornar os carros criados com seus relacionamentos
+      return this.carsRepository.find({
+        where: { id: In(createdCars.map(car => car.id)) },
+        relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test']
+      });
+    } catch (error) {
+      // Rollback em caso de erro
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      // Liberar o queryRunner
+      await queryRunner.release();
+    }
   }
 }

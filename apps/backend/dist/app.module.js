@@ -56,7 +56,7 @@ exports.AppModule = AppModule = __decorate([
                 type: 'postgres',
                 host: process.env.host,
                 port: Number(process.env.port),
-                username: process.env.nomedouser,
+                username: process.env.username_db,
                 password: process.env.password,
                 database: process.env.database,
                 entities: [

@@ -1,3 +1,25 @@
+/**
+ * @module Layout
+ * @description
+ * Componente de layout principal que define a estrutura básica da aplicação.
+ * Gerencia a navegação e exibição de elementos comuns como header e sidebar,
+ * adaptando-se ao perfil do usuário (consolidador ou requisitante).
+ */
+
+/**
+ * @component
+ * @description
+ * Gerencia a estrutura de layout da aplicação, incluindo:
+ * - Header com logo e ícone do usuário
+ * - Menu de navegação lateral (sidebar)
+ * - Área principal de conteúdo
+ * - Links de navegação baseados no perfil do usuário
+ * 
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - Conteúdo principal a ser renderizado
+ * @returns {JSX.Element} Estrutura de layout completa da aplicação
+ */
+
 import styles from '../styles/layout.module.css';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -47,7 +69,7 @@ export default function Layout({ children }) {
   return (
     <div className={styles['layout-container']}>
       <div className={styles.header}>
-        <img className={styles.logo_vowks} src="/logo_header.png" alt="Logo" />
+        <img className={styles.logo_vowks} src="/logo.svg" alt="Logo" />
         <img className={styles.icon_user} src="/icon.png" alt="user" />
       </div>
 

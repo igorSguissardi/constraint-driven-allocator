@@ -1,3 +1,27 @@
+/**
+ * @module UsersService
+ * @description
+ * Serviço responsável pelo gerenciamento de usuários no sistema.
+ * Implementa a lógica de negócio para CRUD de usuários, controle
+ * de acesso, autenticação e associações com áreas de requisição.
+ * Gerencia perfis e permissões dos usuários.
+ */
+
+/**
+ * @class UsersService
+ * @description
+ * Implementa os serviços relacionados a usuários.
+ * Funcionalidades:
+ * - Criação de novos usuários
+ * - Atualização de perfis
+ * - Gerenciamento de roles
+ * - Validação de credenciais
+ * - Associação com áreas
+ * - Controle de acesso
+ * 
+ * @property {Repository<Users>} usersRepository - Repositório de usuários
+ */
+
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

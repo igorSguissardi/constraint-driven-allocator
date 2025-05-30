@@ -1,3 +1,26 @@
+/**
+ * @module DisplacementsService
+ * @description
+ * Serviço responsável pelo gerenciamento de cilindradas no sistema.
+ * Implementa a lógica de negócio para CRUD de cilindradas e suas
+ * associações com veículos, projetos e requisições de teste.
+ */
+
+/**
+ * @class DisplacementsService
+ * @description
+ * Implementa os serviços relacionados a cilindradas.
+ * Funcionalidades:
+ * - Criação de novas cilindradas
+ * - Atualização de dados
+ * - Busca por diferentes critérios
+ * - Remoção de cilindradas
+ * - Validação de dados
+ * - Rastreamento de mudanças
+ * 
+ * @property {Repository<Displacements>} displacementsRepository - Repositório de cilindradas
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

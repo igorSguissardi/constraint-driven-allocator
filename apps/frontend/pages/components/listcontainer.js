@@ -1,3 +1,21 @@
+/**
+ * @module ListContainer
+ * @description Módulo que fornece componentes para criar containers de lista
+ * com títulos e botões de ação. Suporta layouts simples e duplos para
+ * exibição de conteúdo em formato de lista.
+ */
+
+/**
+ * @function ListContainer
+ * @param {Object} props
+ * @param {string} props.title - Título do container
+ * @param {React.ReactNode} props.children - Conteúdo da lista
+ * @param {Function} props.onButtonClick - Handler para clique no botão
+ * @param {string} [props.buttonLabel="Botão"] - Texto do botão
+ * @param {boolean} [props.searchbar=false] - Flag para mostrar barra de busca
+ * @returns {JSX.Element} Container com título e conteúdo
+ */
+
 import { TestCard, TestDrag } from "./cards";
 
 // components/ListContainer.js
@@ -39,11 +57,8 @@ export function DoubleListContainer({ title, children, onButtonClick, buttonLabe
           </div>
           <div className="listcollection">
             <div className="list">
-              <TestCard id={42222} type="hola"></TestCard>
-              <TestCard id={42222} type="hola"></TestCard>
-              <TestCard id={42222} type="hola"></TestCard>
-              <TestCard id={42222} type="hola"></TestCard>
-              <TestCard></TestCard>
+              <TestCard id={5} type="Rota B"></TestCard>
+              <TestCard id={8} type="Segurança"></TestCard>
             </div>
           </div>
         </section>
