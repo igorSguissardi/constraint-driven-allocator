@@ -1,3 +1,27 @@
+/**
+ * @module CarsController
+ * @description
+ * Controlador responsável pelo gerenciamento de veículos no sistema.
+ * Fornece endpoints para CRUD de carros e operações relacionadas
+ * como alocação e desalocação de testes, atualização de status
+ * e consulta de disponibilidade.
+ */
+
+/**
+ * @class CarsController
+ * @description
+ * Implementa as rotas e lógica de controle para veículos.
+ * Funcionalidades:
+ * - Criação de veículos
+ * - Listagem de veículos por projeto
+ * - Atualização de dados do veículo
+ * - Remoção de veículos
+ * - Gerenciamento de testes associados
+ * - Consulta de disponibilidade
+ * 
+ * @property {CarsService} carsService - Serviço que implementa a lógica de negócio
+ */
+
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Delete, UseGuards } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CarsService } from '../service/cars';

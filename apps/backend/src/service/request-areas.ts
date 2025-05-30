@@ -1,3 +1,27 @@
+/**
+ * @module RequestAreasService
+ * @description
+ * Serviço responsável pelo gerenciamento das áreas de requisição.
+ * Implementa a lógica de negócio para CRUD de áreas e suas
+ * associações com usuários e requisições. Permite organização
+ * e controle das áreas onde os testes são realizados.
+ */
+
+/**
+ * @class RequestAreasService
+ * @description
+ * Implementa os serviços relacionados às áreas de requisição.
+ * Funcionalidades:
+ * - Criação de novas áreas
+ * - Atualização de dados
+ * - Busca por diferentes critérios
+ * - Remoção de áreas
+ * - Gerenciamento de usuários associados
+ * - Validação de capacidade
+ * 
+ * @property {Repository<RequestAreas>} requestAreasRepository - Repositório de áreas
+ */
+
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

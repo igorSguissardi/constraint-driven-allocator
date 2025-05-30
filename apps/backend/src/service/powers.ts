@@ -1,3 +1,27 @@
+/**
+ * @module PowersService
+ * @description
+ * Serviço responsável pelo gerenciamento de potências no sistema.
+ * Implementa a lógica de negócio para CRUD de potências e suas
+ * associações com veículos, motores e requisições de teste.
+ * Inclui validações específicas para níveis de potência.
+ */
+
+/**
+ * @class PowersService
+ * @description
+ * Implementa os serviços relacionados a potências.
+ * Funcionalidades:
+ * - Criação de novas potências
+ * - Atualização de especificações
+ * - Busca por diferentes critérios
+ * - Remoção de potências
+ * - Validação de compatibilidade
+ * - Rastreamento de modificações
+ * 
+ * @property {Repository<Powers>} powersRepository - Repositório de potências
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
