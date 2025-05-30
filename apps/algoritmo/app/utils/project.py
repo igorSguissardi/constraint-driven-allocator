@@ -7,15 +7,14 @@ load_dotenv()
 
 API_HOST = os.getenv('API_HOST', 'http://localhost:3000')
 
-def get_project_constraints(project_id, access_token):
+def get_project_constraints(project_id):
     try:
         url = f"{API_HOST}/api/projects/{project_id}/constraints"
         headers = {
-            'Authorization': f'Bearer {access_token}',
             'Content-Type': 'application/json'
         }
         
-        response = requests.get(url, headers=headers, timeout=30)
+        response = requests.get(url, headers=headers, timeout=60)
         response.raise_for_status()
         
         return response.json()
@@ -27,3 +26,21 @@ def get_project_constraints(project_id, access_token):
         print(f"Erro inesperado ao buscar restrições: {e}")
         return None
 
+def get_project_infos(project_id):
+    try:
+        url = f"{API_HOST}/api/projects/{project_id}"
+        headers = {
+            'Content-Type': 'application/json'
+        }
+        
+        response = requests.get(url, headers=headers, timeout=60)
+        response.raise_for_status()
+        
+        return response.json()
+        
+    except requests.exceptions.RequestException as e:
+        print(f"Erro ao buscar restrições do projeto {project_id}: {e}")
+        return None
+    except Exception as e:
+        print(f"Erro inesperado ao buscar restrições: {e}")
+        return None

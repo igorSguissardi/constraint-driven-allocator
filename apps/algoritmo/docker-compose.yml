@@ -14,6 +14,8 @@ services:
       - .:/app
     networks:
       - algoritmo-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 networks:
   algoritmo-network:
