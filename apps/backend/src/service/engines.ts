@@ -1,3 +1,27 @@
+/**
+ * @module EnginesService
+ * @description
+ * Serviço responsável pelo gerenciamento de motores no sistema.
+ * Implementa a lógica de negócio para CRUD de motores e suas
+ * associações com veículos, projetos e requisições de teste.
+ * Inclui validações específicas para configurações de motor.
+ */
+
+/**
+ * @class EnginesService
+ * @description
+ * Implementa os serviços relacionados a motores.
+ * Funcionalidades:
+ * - Criação de novos motores
+ * - Atualização de especificações
+ * - Busca por diferentes critérios
+ * - Remoção de motores
+ * - Validação de compatibilidade
+ * - Rastreamento de modificações
+ * 
+ * @property {Repository<Engines>} enginesRepository - Repositório de motores
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

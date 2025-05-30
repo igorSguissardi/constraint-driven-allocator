@@ -1,3 +1,28 @@
+/**
+ * @module RequestsController
+ * @description
+ * Controlador responsável pelo gerenciamento de requisições de testes.
+ * Fornece endpoints para CRUD de requisições, incluindo suas associações
+ * com projetos, veículos, motores e demais componentes. Gerencia o
+ * ciclo de vida completo das requisições de teste no sistema.
+ */
+
+/**
+ * @class RequestsController
+ * @description
+ * Implementa as rotas e lógica de controle para requisições.
+ * Funcionalidades:
+ * - Criação de novas requisições
+ * - Listagem por projeto/veículo
+ * - Atualização de status
+ * - Remoção de requisições
+ * - Verificação de restrições
+ * - Gerenciamento de prioridades
+ * - Alocação de recursos
+ * 
+ * @property {RequestsService} requestsService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Body, Param, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { RequestsService } from '../service/requests';
 import { Requests } from '../models/entities/Requests';

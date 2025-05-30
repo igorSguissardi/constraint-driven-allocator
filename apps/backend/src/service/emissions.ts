@@ -1,3 +1,27 @@
+/**
+ * @module EmissionsService
+ * @description
+ * Serviço responsável pelo gerenciamento de emissões no sistema.
+ * Implementa a lógica de negócio para CRUD de emissões e suas
+ * associações com veículos, projetos e requisições de teste.
+ * Inclui validações e controles específicos de níveis de emissão.
+ */
+
+/**
+ * @class EmissionsService
+ * @description
+ * Implementa os serviços relacionados a emissões.
+ * Funcionalidades:
+ * - Criação de novos níveis de emissão
+ * - Atualização de padrões
+ * - Busca por diferentes critérios
+ * - Remoção de emissões
+ * - Validação de conformidade
+ * - Rastreamento de alterações
+ * 
+ * @property {Repository<Emissions>} emissionsRepository - Repositório de emissões
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

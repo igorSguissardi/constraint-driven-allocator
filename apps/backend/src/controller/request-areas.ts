@@ -1,3 +1,26 @@
+/**
+ * @module RequestAreasController
+ * @description
+ * Controlador responsável pelo gerenciamento das áreas de requisição.
+ * Fornece endpoints para CRUD de áreas onde os testes podem ser 
+ * realizados, incluindo suas características e restrições específicas.
+ */
+
+/**
+ * @class RequestAreasController
+ * @description
+ * Implementa as rotas e lógica de controle para áreas de requisição.
+ * Funcionalidades:
+ * - Criação de novas áreas de teste
+ * - Listagem de áreas disponíveis
+ * - Atualização de dados da área
+ * - Remoção de áreas
+ * - Verificação de disponibilidade
+ * - Gerenciamento de capacidade
+ * 
+ * @property {RequestAreasService} requestAreasService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { RequestAreasService } from '../service/request-areas';
 import { RequestAreas } from '../models/entities/RequestAreas';
