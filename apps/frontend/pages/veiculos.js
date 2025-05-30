@@ -1,3 +1,26 @@
+/**
+ * @module Veiculos
+ * @description
+ * Página que lista e gerencia todos os veículos do sistema.
+ * Permite visualização dos veículos gerados pelo algoritmo de 
+ * otimização e seus testes associados. Fornece funcionalidades
+ * para gerenciamento de alocação e desalocação de testes.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal da página de veículos.
+ * Funcionalidades:
+ * - Listagem de todos os veículos
+ * - Visualização de testes alocados
+ * - Gerenciamento de alocações
+ * - Filtragem e busca de veículos
+ * - Navegação para detalhes do veículo
+ * 
+ * @returns {JSX.Element} Página com lista de veículos e suas funcionalidades
+ */
+
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import Layout from './layout';

@@ -1,3 +1,26 @@
+/**
+ * @module Login
+ * @description
+ * Página de autenticação da aplicação.
+ * Responsável por gerenciar o processo de login dos usuários,
+ * validação de credenciais e redirecionamento baseado no perfil.
+ * Inclui verificação de token e tratamento de estados de carregamento.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente de login que gerencia:
+ * - Formulário de autenticação
+ * - Validação de credenciais
+ * - Gerenciamento de estado de loading
+ * - Tratamento de erros
+ * - Redirecionamento pós-login
+ * - Verificação de token existente
+ * 
+ * @returns {JSX.Element} Página de login com formulário de autenticação
+ */
+
 "use client";
 import Head from 'next/head'
 import styles from '../styles/login.module.css'

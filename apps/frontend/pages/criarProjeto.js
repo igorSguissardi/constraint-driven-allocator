@@ -1,3 +1,26 @@
+/**
+ * @module CriarProjeto
+ * @description
+ * Página responsável pela criação de novos projetos.
+ * Fornece um formulário completo para configuração de projetos, incluindo:
+ * - Informações básicas (nome, família)
+ * - Datas de agendamento e encerramento
+ * - Configuração das fases do projeto
+ * - Associação de motores, emissões, cilindradas, potências e câmbios
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal para criação de projetos.
+ * Gerencia estados múltiplos e integrações com APIs para:
+ * - Carregamento de opções de configuração
+ * - Validação de campos
+ * - Submissão de dados do projeto
+ * 
+ * @returns {JSX.Element} Formulário interativo para criação de projetos
+ */
+
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import styles from '../styles/criarProjeto.module.css';

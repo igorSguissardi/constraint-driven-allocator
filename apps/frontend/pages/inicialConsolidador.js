@@ -1,3 +1,24 @@
+/**
+ * @module InicialConsolidador
+ * @description
+ * Página inicial específica para usuários com perfil de consolidador.
+ * Apresenta uma visão geral dos projetos e permite acesso às funcionalidades
+ * exclusivas do consolidador, como criação de projetos e gestão de requisições.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal da página inicial do consolidador.
+ * Funcionalidades:
+ * - Lista de projetos ativos
+ * - Criação de novos projetos
+ * - Acesso à gestão de veículos
+ * - Gerenciamento de requisições
+ * 
+ * @returns {JSX.Element} Dashboard do consolidador com todas as funcionalidades disponíveis
+ */
+
 import Head from 'next/head';
 import styles from '../styles/projetos.module.css';
 import { useState, useEffect } from 'react';

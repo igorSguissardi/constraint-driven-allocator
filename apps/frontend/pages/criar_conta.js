@@ -1,3 +1,17 @@
+/**
+ * @module CriarConta
+ * @description
+ * Página de criação de conta de usuário. Fornece interface para novos usuários
+ * se registrarem no sistema, coletando informações como nome, email e senha.
+ * Também oferece opção de navegação para login caso já possua conta.
+ */
+
+/**
+ * @component
+ * @description Componente da página de criação de conta
+ * @returns {JSX.Element} Formulário de criação de conta com campos para nome, email e senha
+ */
+
 import Head from 'next/head'
 import '../styles/criar_conta.css'
 
