@@ -1,3 +1,27 @@
+/**
+ * @module PowersController
+ * @description
+ * Controlador responsável pelo gerenciamento das potências dos motores.
+ * Fornece endpoints para CRUD de potências e suas associações
+ * com projetos, motores e requisições de teste, incluindo
+ * validações de compatibilidade com cilindradas.
+ */
+
+/**
+ * @class PowersController
+ * @description
+ * Implementa as rotas e lógica de controle para potências.
+ * Funcionalidades:
+ * - Criação de novas potências
+ * - Listagem de potências disponíveis
+ * - Atualização de dados de potência
+ * - Remoção de potências
+ * - Associação com motores e projetos
+ * - Validação de compatibilidade técnica
+ * 
+ * @property {PowersService} powersService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { PowersService } from '../service/powers';
 import { Powers } from '../models/entities/Powers';

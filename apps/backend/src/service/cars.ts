@@ -1,3 +1,29 @@
+/**
+ * @module CarsService
+ * @description
+ * Serviço responsável pelo gerenciamento de veículos no sistema.
+ * Implementa a lógica de negócio para CRUD de carros e suas associações
+ * com projetos, motores, testes e outros componentes. Inclui operações
+ * em lote e gerenciamento de transações para otimização de performance.
+ */
+
+/**
+ * @class CarsService
+ * @description
+ * Implementa os serviços relacionados a veículos.
+ * Funcionalidades:
+ * - Criação individual e em lote de veículos
+ * - Atualização de dados e relacionamentos
+ * - Busca por diferentes critérios
+ * - Remoção de veículos
+ * - Gerenciamento de testes associados
+ * - Validações de integridade
+ * 
+ * @property {Repository<Cars>} carsRepository - Repositório de carros
+ * @property {Repository<TestsCar>} testsCarRepository - Repositório de relação carro-teste
+ * @property {DataSource} dataSource - Fonte de dados para transações
+ */
+
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource, In } from 'typeorm';

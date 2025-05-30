@@ -1,3 +1,26 @@
+/**
+ * @module EmissionsController 
+ * @description
+ * Controlador responsável pelo gerenciamento das emissões dos veículos.
+ * Fornece endpoints para CRUD de níveis de emissão e suas associações
+ * com projetos, motores e requisições de teste.
+ */
+
+/**
+ * @class EmissionsController
+ * @description
+ * Implementa as rotas e lógica de controle para emissões.
+ * Funcionalidades:
+ * - Criação de novos níveis de emissão
+ * - Listagem de emissões disponíveis
+ * - Atualização de dados de emissão
+ * - Remoção de emissões
+ * - Associação com projetos e motores
+ * - Validação de conformidade
+ * 
+ * @property {EmissionsService} emissionsService - Serviço que implementa a lógica de negócio
+ */
+
 import { Controller, Get, Post, Put, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { EmissionsService } from '../service/emissions';
 import { Emissions } from '../models/entities/Emissions';

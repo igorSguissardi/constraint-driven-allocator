@@ -1,3 +1,27 @@
+/**
+ * @module TestsService
+ * @description
+ * Serviço responsável pelo gerenciamento dos testes no sistema.
+ * Implementa a lógica de negócio para CRUD de testes e suas
+ * associações com requisições, veículos e projetos. Inclui
+ * configurações específicas para cada tipo de teste.
+ */
+
+/**
+ * @class TestsService
+ * @description
+ * Implementa os serviços relacionados a testes.
+ * Funcionalidades:
+ * - Criação de novos tipos de teste
+ * - Atualização de parâmetros
+ * - Busca por diferentes critérios
+ * - Remoção de testes
+ * - Validação de configurações
+ * - Gerenciamento de alocações
+ * 
+ * @property {Repository<Tests>} testsRepository - Repositório de testes
+ */
+
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
