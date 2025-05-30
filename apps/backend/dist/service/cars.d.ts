@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 import { Cars } from '../models/entities/Cars';
 import { Displacements } from '../models/entities/Displacements';
 import { Emissions } from '../models/entities/Emissions';
@@ -9,6 +9,7 @@ import { Projects } from '../models/entities/Projects';
 import { Tests } from '../models/entities/Tests';
 import { TestsCar } from '../models/entities/TestsCar';
 import { CreateCarDto, UpdateCarDto } from '../dto/car.dto';
+import { CreateMultipleCarsDto } from '../dto/multiple-cars.dto';
 export declare class CarsService {
     private readonly carsRepository;
     private readonly testsCarRepository;
@@ -19,7 +20,8 @@ export declare class CarsService {
     private readonly exchangesRepository;
     private readonly powersRepository;
     private readonly projectsRepository;
-    constructor(carsRepository: Repository<Cars>, testsCarRepository: Repository<TestsCar>, testsRepository: Repository<Tests>, displacementsRepository: Repository<Displacements>, emissionsRepository: Repository<Emissions>, enginesRepository: Repository<Engines>, exchangesRepository: Repository<Exchanges>, powersRepository: Repository<Powers>, projectsRepository: Repository<Projects>);
+    private dataSource;
+    constructor(carsRepository: Repository<Cars>, testsCarRepository: Repository<TestsCar>, testsRepository: Repository<Tests>, displacementsRepository: Repository<Displacements>, emissionsRepository: Repository<Emissions>, enginesRepository: Repository<Engines>, exchangesRepository: Repository<Exchanges>, powersRepository: Repository<Powers>, projectsRepository: Repository<Projects>, dataSource: DataSource);
     findAll(): Promise<Cars[]>;
     findById(id: number): Promise<Cars | null>;
     findByProjectId(projectId: number): Promise<Cars[]>;
@@ -29,4 +31,5 @@ export declare class CarsService {
         message: string;
     } | null>;
     findTestsByCarId(carId: number): Promise<Tests[]>;
+    createMultiple(dto: CreateMultipleCarsDto): Promise<Cars[]>;
 }

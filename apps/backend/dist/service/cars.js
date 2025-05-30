@@ -35,7 +35,8 @@ let CarsService = class CarsService {
     exchangesRepository;
     powersRepository;
     projectsRepository;
-    constructor(carsRepository, testsCarRepository, testsRepository, displacementsRepository, emissionsRepository, enginesRepository, exchangesRepository, powersRepository, projectsRepository) {
+    dataSource;
+    constructor(carsRepository, testsCarRepository, testsRepository, displacementsRepository, emissionsRepository, enginesRepository, exchangesRepository, powersRepository, projectsRepository, dataSource) {
         this.carsRepository = carsRepository;
         this.testsCarRepository = testsCarRepository;
         this.testsRepository = testsRepository;
@@ -45,6 +46,7 @@ let CarsService = class CarsService {
         this.exchangesRepository = exchangesRepository;
         this.powersRepository = powersRepository;
         this.projectsRepository = projectsRepository;
+        this.dataSource = dataSource;
     }
     findAll() {
         return this.carsRepository.find({
@@ -183,6 +185,122 @@ let CarsService = class CarsService {
         const testsCar = await this.testsCarRepository.find({ where: { car: { id: carId } }, relations: ['test'] });
         return testsCar.map(tc => tc.test);
     }
+    async createMultiple(dto) {
+        const queryRunner = this.dataSource.createQueryRunner();
+        await queryRunner.connect();
+        await queryRunner.startTransaction();
+        try {
+            const allDisplacementIds = new Set();
+            const allEmissionIds = new Set();
+            const allEngineIds = new Set();
+            const allExchangeIds = new Set();
+            const allPowerIds = new Set();
+            const allProjectIds = new Set();
+            const allTestIds = new Set();
+            for (const car of dto.cars) {
+                allDisplacementIds.add(car.displacementId);
+                allEmissionIds.add(car.emissionId);
+                allEngineIds.add(car.engineId);
+                allExchangeIds.add(car.exchangeId);
+                allPowerIds.add(car.powerId);
+                allProjectIds.add(car.projectId);
+                if (car.testIds && car.testIds.length > 0) {
+                    car.testIds.forEach(testId => allTestIds.add(testId));
+                }
+            }
+            const displacements = await this.displacementsRepository.find({
+                where: { id: (0, typeorm_2.In)(Array.from(allDisplacementIds)) }
+            });
+            if (displacements.length !== allDisplacementIds.size) {
+                throw new common_1.BadRequestException('Uma ou mais cilindradas não foram encontradas');
+            }
+            const emissions = await this.emissionsRepository.find({
+                where: { id: (0, typeorm_2.In)(Array.from(allEmissionIds)) }
+            });
+            if (emissions.length !== allEmissionIds.size) {
+                throw new common_1.BadRequestException('Uma ou mais emissões não foram encontradas');
+            }
+            const engines = await this.enginesRepository.find({
+                where: { id: (0, typeorm_2.In)(Array.from(allEngineIds)) }
+            });
+            if (engines.length !== allEngineIds.size) {
+                throw new common_1.BadRequestException('Um ou mais motores não foram encontrados');
+            }
+            const exchanges = await this.exchangesRepository.find({
+                where: { id: (0, typeorm_2.In)(Array.from(allExchangeIds)) }
+            });
+            if (exchanges.length !== allExchangeIds.size) {
+                throw new common_1.BadRequestException('Um ou mais câmbios não foram encontrados');
+            }
+            const powers = await this.powersRepository.find({
+                where: { id: (0, typeorm_2.In)(Array.from(allPowerIds)) }
+            });
+            if (powers.length !== allPowerIds.size) {
+                throw new common_1.BadRequestException('Uma ou mais potências não foram encontradas');
+            }
+            const projects = await this.projectsRepository.find({
+                where: { id: (0, typeorm_2.In)(Array.from(allProjectIds)) }
+            });
+            if (projects.length !== allProjectIds.size) {
+                throw new common_1.BadRequestException('Um ou mais projetos não foram encontrados');
+            }
+            if (allTestIds.size > 0) {
+                const tests = await this.testsRepository.find({
+                    where: { id: (0, typeorm_2.In)(Array.from(allTestIds)) }
+                });
+                if (tests.length !== allTestIds.size) {
+                    throw new common_1.BadRequestException('Um ou mais testes não foram encontrados');
+                }
+            }
+            const createdCars = [];
+            const carsTestsRelations = [];
+            for (const carDto of dto.cars) {
+                const car = new Cars_1.Cars();
+                car.phase = carDto.phase ?? null;
+                car.classification = carDto.classification ?? null;
+                car.qtd = carDto.qtd ?? null;
+                car.createdAt = new Date();
+                car.displacement = { id: carDto.displacementId };
+                car.emission = { id: carDto.emissionId };
+                car.engine = { id: carDto.engineId };
+                car.exchange = { id: carDto.exchangeId };
+                car.power = { id: carDto.powerId };
+                car.project = { id: carDto.projectId };
+                const savedCar = await queryRunner.manager.save(Cars_1.Cars, car);
+                createdCars.push(savedCar);
+                if (carDto.testIds && carDto.testIds.length > 0) {
+                    carsTestsRelations.push({
+                        car: savedCar,
+                        testIds: carDto.testIds
+                    });
+                }
+            }
+            const testCarEntities = [];
+            for (const relation of carsTestsRelations) {
+                for (const testId of relation.testIds) {
+                    const testCar = new TestsCar_1.TestsCar();
+                    testCar.car = relation.car;
+                    testCar.test = { id: testId };
+                    testCarEntities.push(testCar);
+                }
+            }
+            if (testCarEntities.length > 0) {
+                await queryRunner.manager.save(TestsCar_1.TestsCar, testCarEntities);
+            }
+            await queryRunner.commitTransaction();
+            return this.carsRepository.find({
+                where: { id: (0, typeorm_2.In)(createdCars.map(car => car.id)) },
+                relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test']
+            });
+        }
+        catch (error) {
+            await queryRunner.rollbackTransaction();
+            throw error;
+        }
+        finally {
+            await queryRunner.release();
+        }
+    }
 };
 exports.CarsService = CarsService;
 exports.CarsService = CarsService = __decorate([
@@ -204,6 +322,7 @@ exports.CarsService = CarsService = __decorate([
         typeorm_2.Repository,
         typeorm_2.Repository,
         typeorm_2.Repository,
-        typeorm_2.Repository])
+        typeorm_2.Repository,
+        typeorm_2.DataSource])
 ], CarsService);
 //# sourceMappingURL=cars.js.map
