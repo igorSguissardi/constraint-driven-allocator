@@ -1,3 +1,15 @@
+"""
+Módulo de Acesso a Dados de Projetos
+
+Este módulo é responsável por acessar a API externa para obter informações
+sobre projetos e suas restrições, fornecendo dados essenciais para o algoritmo.
+
+Funcionalidades principais:
+- Obtenção das restrições de um projeto específico
+- Obtenção das informações gerais de um projeto
+- Tratamento de erros de comunicação com a API
+- Configuração da conexão com a API via variáveis de ambiente
+"""
 import os
 import requests
 from dotenv import load_dotenv
