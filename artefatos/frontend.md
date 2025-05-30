@@ -34,7 +34,7 @@
 &emsp; Vamos começar pelas alterações das quais tivemos na página de requisitante, que foi mudar de quantos dias faltam, para data da qual irá encerrar a fase de submissão daquele projeto. Além disso adicionamos uma nova coluna de status para ficar mais claro se o projeto ainda está em andamento ou não. 
 <div align="center">
 
-<sub>Figura 1 - Tela de Projetos - Visão requisitante</sub>
+<sub>Figura 2 - Tela de Projetos - Visão requisitante</sub>
 
 ![Screenshot wireframe tela criação de conta](assets/UX/requisitante-projetos.png)
 
@@ -48,7 +48,7 @@
 
 <div align="center">
 
-<sub>Figura 2 - Tela de Requisições - Visão requisitante</sub>
+<sub>Figura 3 - Tela de Requisições - Visão requisitante</sub>
 
 ![Screenshot wireframe tela criação de conta](assets/UX/requisição_projeto.png)
 
@@ -64,7 +64,7 @@
 
 <div align="center">
 
-<sub>Figura 3 - Tela de  criar Requisições - Visão requisitante</sub>
+<sub>Figura 4 - Tela de  criar Requisições - Visão requisitante</sub>
 
 ![Screenshot wireframe tela criação de conta](assets/UX/popup_criar_requisicao.png)
 
@@ -80,23 +80,55 @@
 
 &emsp; O consolidador tem algumas funcionalidades a mais, quando levamos em consideração o requisitante, são elas de criar novos projetos, criar novos carros, vizualizar todos carros gerados a partir do algoritmo, remover testes de cada um dos carros e ver todas as requisições criadas, ou seja, com essas alterações citadas anteriormente, ele consegue aplicar seu papel como consolidador que é de criar, e gerenciar projetos, conseguindo mexer no output gerado do pelo algoritmo e realocar testes de maneira manual. 
 
-### Criar Projetos
+### Tela de Projetos Consolidador
 
-&emsp;
+&emsp; Nessa tela é possível vizualisar somente um botão a mais com relação ao do requisitante que é a de criar um novo projeto, botão esse que não mudou, caso seja levado em consideração o protótipo de alta fidelidade.
 
 <div align="center">
 
-<sub>Figura 3 - Tela de  criar Requisições - Visão requisitante</sub>
+<sub>Figura 5 - Tela de  criar Requisições - Visão requisitante</sub>
 
-![Screenshot wireframe tela criação de conta](assets/UX/popup_criar_requisicao.png)
+![Screenshot wireframe tela criação de conta](assets/UX/tela-criar_projeto.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
 
-&emsp;
+### Popup Projetos
 
+&emsp;Nessa figura como pode ser observada houve uma mudança com relação a original, nela é possível visualizar que apresenta campos como de nome de projeto, data de inicio e data de fim, fases do projeto, motores dos quais podem ser selcionados, cilindrada, etc. Com isso há uma cobertura completa de tudo que pode haver ou não em um porjeto, ou seja, quais os motores o requisitante pode selecionar para seu teste por exemplo, com isso é possível limitar o escopo do projeto para as características das quais o consolidador deseja que exista no projeto. Sendo esse o principal motivo para a mudança do popup de criar projeto presente no protótipo.
 
+<div align="center">
+
+<sub>Figura 6 - Popup de criação de projeto - Visão consolidador</sub>
+
+![Screenshot wireframe tela criação de conta](assets/UX/criar_projeto.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+### Tela de Visualização de Automóveis
+
+&emsp; Nessa tela é possível visualizar todos os automóveis criados. Identificamos que poderíamos criar uma tela antes dessa para visualizar os carros por projeto e não todos ao mesmo tempo, com isso devemos implementar essa nova tela para próxima sprint. Com isso, ao invés de colocar o nome do carro, estamos colocando o projeto ao qual ele pertence, para facilitar nessa visualização. Para além disso, na parte dos testes que mostram quais estão relacionados ao carro, mudamos a exibição do card com relação ao protótipo, colocando o ID do teste e, além disso, o nome dele, o que ajuda o consolidador identificar quais tipos de testes serão feitos no carro, e possibilitando uma mudança caso haja alguma inconformidade, levando em consideração a sinergia. Já nos testes sem veículo, tiramos os dias úteis, por ser uma informação que não consideramos fundamental para esses testes sem veículo.
+
+<div align="center">
+
+<sub>Figura 7 - Tela de Visualização de Automóveis - Visão consolidador</sub>
+
+![Screenshot wireframe tela criação de conta](assets/UX/tela_visualizar_carros.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+### Tela de Veículo
+
+&emsp; Nessa última tela, não houve mudanças quando relacionada à do protótipo, sendo possível ao consolidador desacoplar os testes do carro, sendo essa a função principal, além disso visualizar as informações do carro que foi selecionado.
+
+### Conclusão Consolidador
+
+Com isso finalizamos todas as telas do consolidador, que apresenta 3 fluxos disponíveis em seu layout, sendo eles Projeto, Lista de veículos e Requisições. Não foi mostrado a parte de requisições e login para não ficar repetitivo, pois apresenta as mesmas características se levarmos em consideração as telas do requisitante. Para além disso, foram apresentadas todas as informações. Vale ressaltar que o front só deve rodar localmente nesse primeiro momento por conta da limitação do CodeSpace, assunto esse que já foi conversado com a professora Bruna. Para rodar localmente, deve seguir as instruções do README e executar o backend antes do front.
 
 
 
@@ -123,4 +155,4 @@
 
 
 
-# Conclusão 
+# Conclusão
