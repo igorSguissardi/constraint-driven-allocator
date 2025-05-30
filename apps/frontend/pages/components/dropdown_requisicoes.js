@@ -1,18 +1,25 @@
-/* import"../../styles/componentes/dropdown_requisicoes.css"
+/**
+ * @module DropdownRequisicoes
+ * @description
+ * Componente de dropdown customizado para seleção de opções em requisições.
+ * Fornece uma interface uniforme para seleção de testes, motores e dias úteis,
+ * com suporte a labels personalizados e gerenciamento de estado.
+ */
 
-export default function DropdownReq() {
-    return(
-        <div name="dropdown">
-            <label for="testes">Testes:</label>
-            <select name="" id="testes">
-                <option value="segurança">Teste de Segurança</option>
-                <option value="fadiga">Teste de Fadiga</option>
-                <option value="motor">Teste de Motor</option>
-                <option value="acustica">Teste de Acústica</option>
-            </select>
-        </div>
-    )
-} */
+/**
+ * @component CustomDropdown
+ * @param {Object} props
+ * @param {string} props.label - Rótulo do dropdown
+ * @param {string} props.name - Nome único do campo
+ * @param {Array<Object>} props.options - Lista de opções disponíveis
+ * @param {string} props.options[].value - Valor da opção
+ * @param {string} props.options[].label - Texto de exibição da opção
+ * @param {string} [props.value] - Valor atualmente selecionado
+ * @param {Function} props.onChange - Função chamada quando uma opção é selecionada
+ * @param {string} [props.initialValue] - Valor inicial do dropdown
+ * @returns {JSX.Element} Componente dropdown customizado
+ */
+
 // apps/frontend/components/CustomDropdown.js
 import React, { useState, useEffect, useRef } from 'react';
 import styles from '../../styles/componentes/dropdown_requisicoes.module.css'; // Importa o CSS

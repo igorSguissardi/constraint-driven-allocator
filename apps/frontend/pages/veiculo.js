@@ -1,3 +1,24 @@
+/**
+ * @module Veiculo
+ * @description
+ * Página de detalhes de um veículo específico.
+ * Exibe informações detalhadas sobre o veículo selecionado,
+ * incluindo testes associados e permite gerenciamento dos mesmos.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente que mostra os detalhes de um veículo específico.
+ * Funcionalidades:
+ * - Exibição de informações do veículo
+ * - Lista de testes associados
+ * - Gerenciamento de testes (desacoplamento)
+ * - Histórico de alterações
+ * 
+ * @returns {JSX.Element} Página com detalhes do veículo e suas funcionalidades
+ */
+
 import Image from 'next/image';
 import styles from '../styles/Veiculo.module.css';
 import Layout from './layout';

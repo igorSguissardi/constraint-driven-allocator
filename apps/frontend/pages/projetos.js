@@ -1,3 +1,24 @@
+/**
+ * @module Projetos
+ * @description
+ * Página que exibe a lista de projetos disponíveis.
+ * Permite visualização e gerenciamento dos projetos,
+ * incluindo criação de novos projetos e acesso aos detalhes.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal da página de projetos.
+ * Funcionalidades:
+ * - Listagem de projetos
+ * - Criação de novos projetos
+ * - Integração com API para busca de dados
+ * - Exibição através de cards personalizados
+ * 
+ * @returns {JSX.Element} Página com lista de projetos em formato de cards
+ */
+
 import Head from 'next/head';
 import styles from '../styles/veiculos.module.css';
 import { useState, useEffect } from 'react';
