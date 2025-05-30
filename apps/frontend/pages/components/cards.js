@@ -7,7 +7,7 @@ export default function VehicleCard({ veiculo }) {
         <div className="req">
             <div className="hbox">
                 <div className="vbox align-left" style={{ width: "70%" }}>
-                    <div className="info">
+                    <div className="hbox" >
                         <div style={{ width: "40%" }}>{veiculo.project.name}</div>
                         <div>|</div>
                         <div style={{ width: "15%" }}>ID: {veiculo.id}</div>
@@ -18,7 +18,7 @@ export default function VehicleCard({ veiculo }) {
                     </div>
                     <img className='carro' src="/car.svg" alt="car" style={{ paddingTop: "20px" }} draggable="false" />
                 </div>
-                <div className="info" style={{ width: "30%" }}>
+                <div className="hbox" style={{ width: "30%" }}>
                     <div className="vbox align-center">
                         <div>Testes:</div>
                         <div className="vbox align-center" style={{ gap: "4px"}}>
@@ -81,19 +81,19 @@ export function ProjectCard({ editavel = false, data = "01/01/2026",
         <div className="req">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
-                        <div style={{ width: "15%" }}>{data}</div>
+                        <div style={{ width: "12%" }}>{data}</div>
                         <div>|</div>
                         <div style={{ width: "10%", fontSize: "2rem"}} title={pais}>{flag}</div>
                         <div>|</div>
                         <div style={{ width: "11%" }}>ID: {id}</div>
                         <div>|</div>
-                        <div style={{ width: "23%" }}><b>{nome}</b></div>
+                        <div style={{ width: "28%" }}><b>{nome}</b></div>
                         <div>|</div>
                         <div style={{ width: "11%" }}><b>{familia}</b></div>
                         <div>|</div>
                         <div style={{ width: "11%" }}>Testes: {testes}</div>
                         <div>|</div>
-                        <div style={{ width: "8%" }}>{status}</div>
+                        <div style={{ width: "6%" }}>{status}</div>
                         <div>|</div>
                         <div style={{ width: "11%" }}><b>Dias:</b> {dias}</div>
                     </div>
