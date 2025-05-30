@@ -169,7 +169,7 @@
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
-&emsp;*Features referentes à user story 4: "Como consolidador, eu quero visualizar rapidamente todos os equipamentos �necessários para cada teste, para garantir que as aprovações sejam feitas de forma precisa e eficiente."*
+&emsp;*Features referentes à user story 4: "Como consolidador, eu quero visualizar rapidamente todos os equipamentos necessários para cada teste, para garantir que as aprovações sejam feitas de forma precisa e eficiente."*
 
 &emsp;A primeira página que é visualizada é a de Login, por meio da inserção de suas credenciais, como e-mail e senha, o usuário consegue realizar o login e é direcionado diretamente à página home ou página de Projetos.
 
