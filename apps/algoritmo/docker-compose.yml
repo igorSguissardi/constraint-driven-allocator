@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  algoritmo:
+    build: .
+    ports:
+      - "5002:5002"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - API_HOST=http://host.docker.internal:3000
+    restart: always
+    volumes:
+      - .:/app
+    networks:
+      - algoritmo-network
+
+networks:
+  algoritmo-network:
+    driver: bridge
