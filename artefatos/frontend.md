@@ -83,7 +83,7 @@
 
 ### Criar requisição
 
-&emsp; Com o intuito de já implementar a funcionalidade de criar requisições de teste por parte do requisitante, criamos um formulário que contempla todas as características que devem ser preenchidas para criar uma requisição real, com base nos dados que o cliente nos disponibilizou. Essa tela é igual à que o consolidador pode visualizar também. Com isso, a fim de não repetir, não vou citá-la novamente no futuro.
+&emsp; Com o intuito de já implementar a funcionalidade de criar requisições de teste por parte do requisitante, criamos um formulário que contempla todas as características que devem ser preenchidas para criar uma requisição real, com base nos dados que o cliente nos disponibilizou. Essa tela é igual à que o consolidador pode visualizar também. Com isso, a fim de não repetir, não iremos citá-la novamente no futuro.
 
 &emsp; Nela pode ser visto que campos como fase, classificação do teste, local, tipo da carroceria, motor, cilindrada, potência, câmbio e emissão são obrigatórios. Informações essas que são fundamentais para a aplicação das restrições dentro do nosso algoritmo. Por isso, mudamos o formulário, levando em consideração o formulário passado.
 
