@@ -44,7 +44,7 @@ import { CarsModule } from './modules/cars.module';
       type: 'postgres',
       host: process.env.host,
       port: Number(process.env.port),
-      username: process.env.username_db,
+      username: process.env.nomedouser,
       password: process.env.password,
       database: process.env.database,
       entities: [
