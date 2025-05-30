@@ -37,7 +37,7 @@ def matriz_sinergias(df, df_indf):
     num_items = df.shape[0] + df_indf.shape[0]
     df_unido = pd.concat([df, df_indf], ignore_index=False)
     matriz = [[0 for _ in range(num_items)] for _ in range(num_synergies)]
-    collumnsvar = ["Cilindrada", "Modelo Motor", "Potência[kW]", "Câmbio", "Emissões"]
+    collumnsvar = ["Cilindrada", "Modelo Motor", "Potência[kW]", "Câmbio", "Emissões", "Local"]
 
     for j in range(df.shape[0]):
         synergy = df["Sinergia"].iloc[j]
@@ -166,7 +166,6 @@ def _aplicar_fixacoes(c, A, b, fix0, fix1):
     for var in fix1:
         linha = [0.0]*n; linha[var] = 1.0
         A2.append(linha); b2.append(1.0)
-    return
     for var in fix1:
         linha = [0.0]*n; linha[var] = 1.0
         A2.append(linha); b2.append(1.0)
@@ -207,24 +206,24 @@ def branch_and_bound(conjuntos, df_unido, time_limit_sec=60, tol=1e-8):
             'var_map': var_map}
 
 def exportar_testes_com_conjunto(conjuntos_fase, resultados_bnb,
-                                 df_unidos_fase,  caminho_csv):
-    reg = []
+                                 df_unidos_fase, caminho_csv):
+    """
+    Gera CSV apenas para fases com solução ótima.
+    """
+    registros = []
     id_global = 1
 
-    for fase in resultados_bnb:
-        bnb = resultados_bnb[fase]
-        if bnb['x'] is None:
+    for fase, bnb in resultados_bnb.items():
+        if bnb.get('status') != 'ótima':       
             continue
 
         conj_phase = conjuntos_fase[fase]
         df_u       = df_unidos_fase[fase]
+        ativos     = [idx for idx, v in enumerate(bnb['x']) if v > 0.5]
 
-        escolhidas = [idx for idx,val in enumerate(bnb['x']) if val > 0.5]
-
-        for idx in escolhidas:
-            sin, k      = bnb['var_map'][idx]
-            testes_bin  = conj_phase[sin][k]
-            for j in testes_bin:
+        for idx in ativos:
+            sin, k     = bnb['var_map'][idx]
+            for j in conj_phase[sin][k]:
                 linha = df_u.iloc[j].to_dict()
                 linha.update({
                     'Fase':        fase,
@@ -232,13 +231,14 @@ def exportar_testes_com_conjunto(conjuntos_fase, resultados_bnb,
                     'Conjunto':    k,
                     'Conjunto_ID': id_global
                 })
-                reg.append(linha)
+                registros.append(linha)
             id_global += 1
 
-    pd.DataFrame(reg).to_csv(caminho_csv, index=False)
+    pd.DataFrame(registros).to_csv(caminho_csv, index=False)
     print(f"\nArquivo salvo em: {caminho_csv}")
 
 def main():
+    # ------------------------------------------------ parâmetros fixos
     valor_max_serie = {
         "Brazil":  {"Protótipo": 200, "Pré-serie 1": 180,
                     "Pré-serie 2": 140, "Pré-serie 3":  70},
@@ -247,6 +247,7 @@ def main():
     }
     fases = ["Pré-serie 1", "Pré-serie 2", "Pré-serie 3", "Protótipo"]
 
+    # ------------------------------------------------ leitura + limpeza
     df = pd.read_csv("apps/algoritmo_v1/dados/base_dadosV2.csv")
     df = limpeza(df)
     df_sep, df_indf = separaDFindf(df)
@@ -255,17 +256,21 @@ def main():
     ).ngroup()
     df_sep = cria_capacidades(df_sep, valor_max_serie)
 
+    # dicionários para usar depois na exportação
     resultados            = {}
     conjuntos_all         = {}
     dfunidos_all          = {}
+
     soma_total_conjuntos  = 0
 
+    # ------------------------------------------------ loop por fase
     for fase in fases:
         df_phase      = div_por_fase(df_sep,   fase)
         df_indf_phase = div_por_fase(df_indf,  fase)
 
         matriz, df_unido = matriz_sinergias(df_phase, df_indf_phase)
 
+        # lista de capacidades alinhada às sinergias (linhas da matriz)
         num_sin  = len(matriz)
         cap_list = [0.0] * num_sin
         for sin_id, cap in (df_phase
@@ -276,28 +281,40 @@ def main():
 
         conjuntos = criacao_conjuntos(matriz, df_unido, cap_list)
 
+        # guarda para exportação
         conjuntos_all[fase] = conjuntos
         dfunidos_all[fase]  = df_unido
 
-        bnb = branch_and_bound(conjuntos, df_unido, time_limit_sec=120)
+        # Branch-and-Bound
+        bnb = branch_and_bound(conjuntos, df_unido, time_limit_sec=6000)
         resultados[fase] = bnb
 
+        # ------------------------- impressão de resultados
         print(f"\n=== {fase} ===")
         print("Status:", bnb['status'])
-        print("Ótimo (nº conjuntos):", bnb['obj_val'])
 
-        conjuntos_fase = sum(1 for v in bnb['x'] if v > 0.5) if bnb['x'] is not None else 0
+        conjuntos_fase = 0
+        if bnb['status'] == 'ótima':
+            print("Ótimo (nº conjuntos):", bnb['obj_val'])
+            # contar e listar os conjuntos escolhidos
+            for idx, val in enumerate(bnb['x']):
+                if val > 0.5:
+                    sin,k = bnb['var_map'][idx]
+                    print(f"  • Sinergia {sin}, Conjunto {k}")
+                    conjuntos_fase += 1
+        else:
+            print("Problema inviável ou não resolvido no tempo-limite.")
+
         soma_total_conjuntos += conjuntos_fase
         print(f"Total de conjuntos na fase {fase}: {conjuntos_fase}")
 
     print(f"\nSoma total de conjuntos em todas as fases: {soma_total_conjuntos}")
 
+    # ------------------------------------------------ exporta CSV final
     exportar_testes_com_conjunto(conjuntos_all,
                                  resultados,
                                  dfunidos_all,
                                  "apps/algoritmo_v1/dados/teste_por_conjunto.csv")
 
-    return resultados
-
 if __name__ == "__main__":
-    resultados_finais = main()
+    main()
