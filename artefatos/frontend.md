@@ -105,21 +105,97 @@
 
 ## Visão do Consolidador
 	
-&emsp; 
-### Especificações de um projeto 
- ...
+### Especificações necessárias para os testes
+<div align="center">
 
-### Entrada em um projeto
+<sub>Figura XX - Fluxo user story 4 e outras features</sub>
+
+![ Fluxo user story 4 e outras features](assets/UX/fluxoUserStory04.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+&emsp;*Features referentes à user story 4: "Como consolidador, eu quero visualizar rapidamente todos os equipamentos �necessários para cada teste, para garantir que as aprovações sejam feitas de forma precisa e eficiente."*
+
+&emsp;A primeira página que é visualizada é a de Login, por meio da inserção de suas credenciais, como e-mail e senha, o usuário consegue realizar o login e é direcionado diretamente à página home ou página de Projetos.
+
+&emsp;A qual ele consegue ver todos os projetos que ja foram criados, algumas informações desses projetos como dados sobre quantidade de testes requisitados, data de início, data de encerramento, nacionalidade, nome do projeto,família a qual o protótipo irá pertencer e status do projeto.
+
+&emsp;Ao clicar em um desses projetos, o usuário é direcionado à página de requisições, onde ele conseguirá ver mais detalhadamente quais tipos de testes ja foram requisitados para aquele projeto, a data de requisição e os dias úteis necessário. É importante também informar que o usuário poderá ir novamente para a página de Requisições clicando no índice "requisições" na barra lateral, esse índice sempre leva o usuário pra dentro da página de requisições do último projeto que ele acessou.
 
 
+### Outras Funcionalidades da página de Projeto
+<div align="center">
 
-### Fluxo de desconexão
+<sub>Figura XX - Outras Funcionalidades da página de Projeto</sub>
+
+![ Outras Funcionalidades da página de Projeto](assets/UX/paginaProjetoOutrasFuncionalidades.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+&emsp; Na página de Projeto o Consolidador também possui o poder de criar novo projetos, quando ele clica no botão azul superior "Criar Página" o formulário de criação de um novo projeto aparece. Assim que todo o espaços forem preenchidos com os dados do projeto, o botão de criar projeto no fim do formulário pode ser apertado e o projeto estará criado.
+
+&emsp;Outra funcionalidade, o consolidador consegue escrever uma descrição adicional a cada projeto, e essa descrição aparece no card do projeto, basta o ícone cinza de flecha ser clicado e um dropdown contendo a descrição aparece.
+
+### Visualização dos carros criado pelo algoritmo
+<div align="center">
+
+<sub>Figura XX - Fluxo de visualização dos carros criado pelo algoritmo</sub>
+
+![ Fluxo de visualização dos carros criado pelo algoritmo](assets/UX/paginaUserStory7.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+&emsp;*Features referentes à user story 7: "Como consolidador, eu quero visualizar facilmente quais carros definidos�no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo"*
+
+&emsp;Ao clicar no índice referente à Lista de Veículos na aba lateral, o consolidador será direcionado para essa página, onde podem ser visualizados todos os carros que foram gerados a partir da rodagem do algoritmo. Tal página contém informações sobre todos os testes que estão contidos em cada carro e algumas informações técnicas sobre o carro em si. Mais na parte direira da tela é possível visualizar os testes que foram movidos manualmente para fora de outros protótipos decarros. Essa página de veículos ainda não tem muita interações funcionais, mas as features visuais estão implementadas.
+
+&emsp;Além disso, ao clicar no índice de "Sair", também na aba lateral, o usuário será deslogado da aplicação. Clicar nesse índice é a única forma do usuário ser desconectado, e sem ele se desconetar, ele não consegue voltar pra página de login.
 
 
 ## Visão Requisitante
 
-### Entrada Por Meio do Login
+### Visualizar requisições ja realizadas e criar novas
+<div align="center">
 
+<sub>Figura XX - Visualizar requisições ja realizadas e criar novas</sub>
+
+![ Visualizar requisições ja realizadas e criar novas](assets/UX/paginaUserStory06e02.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+&emsp;*Features referentes às User Storys:02: Como requisitante, eu quero fazer uma requisição para um teste, especificando os �recursos necessários, para assim receber tudo que preciso para realizá-lo.*
+&emsp;*E User Story 06: Como requisitante, eu quero rapidamente visualizar quais requisições já foram realizadas�, e as informações de cada uma, para poder me organizar melhor e fazer as requisições de forma mais eficiente, evitando erros.*
+
+&emsp;Após se logar na aplicação, o usuário também se depara com a página de projeto, mas na visualização dele ele não consegue criar projetos novos. Também, pra ele aparecem apenas os índices "Projetos" e "Sair" em sua barra lateral.
+
+&emsp;Para criar uma nova requisição de teste, o requisitante pode clicar no botão de "Adicionar requisição", no canto direito superior da tela. Quando essa ação é efetuada, um formulário de criação de requisição aparece na tela para que seja preenchido com várias informações necesárias para a criação do teste, assim que todos os campos forem preenchidos, o usuário pode confirmar a nova requisição ao fim do formulário.
+
+
+
+
+### Editar requisições
+<div align="center">
+
+<sub>Figura XX - Visualizar requisições ja realizadas e criar novas</sub>
+
+![ Visualizar requisições ja realizadas e criar novas](assets/UX/paginaUserStory09.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+*Features referentes à user story 9: "Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir  um erro ou adicionar uma nova informação."*
+
+Ja dentro da página de Lista de Requisições, o usuário consegue ver a lista de todas as requisições que ja forma realizadas por ele anteriormente. Assim como, ele pode clicar no botão "Editar" do card e a opção de editar as informações do card estará disponível, assim ele pode editar as variáveis do teste que ele havia escolhido. Para salvar as alterações, basta o usuário clicar no botão azul "Salvar". 
+
+Outra opção adicionada é o botão de "Excluir Requisição", no qual ele pode pressionar caso queira excluir a requisição que havia feito
+
+## Link do Figma com os fluxos ideializados e com alta qualidade de imagem:
+
+[Link do Figma](https://www.figma.com/design/0yYKtn3YuFmIDZVy2IsJJZ/Golbolinha---Desenvolvimento-Front?node-id=562-287&t=yRNP1PBoWSLOKDX2-1)
 
 
 
