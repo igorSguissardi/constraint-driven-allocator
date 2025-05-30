@@ -1,3 +1,23 @@
+/**
+ * @module Index
+ * @description
+ * Página inicial da aplicação que serve como ponto de entrada.
+ * Responsável por redirecionar o usuário para a página apropriada
+ * com base em seu estado de autenticação e perfil de acesso.
+ */
+
+/**
+ * @component
+ * @description
+ * Componente da página inicial que gerencia redirecionamentos.
+ * Funcionalidades:
+ * - Verificação do estado de autenticação
+ * - Redirecionamento baseado no perfil do usuário
+ * - Handling de rotas protegidas
+ * 
+ * @returns {JSX.Element} Página inicial com redirecionamento automático
+ */
+
 import Head from 'next/head';
 import styles from '../styles/Home.module.css';
 import { useState, useEffect } from 'react';
