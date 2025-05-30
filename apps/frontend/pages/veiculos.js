@@ -22,12 +22,9 @@
  */
 
 import Head from 'next/head';
-import styles from '../styles/veiculos.css';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
 import ListContainer, { DoubleListContainer } from './components/listcontainer';
-import CardProjetos from './components/card_projetos';
-import CardReq from './components/cards';
 import VehicleCard from './components/cards';
 import { useRouter } from 'next/router';
 
@@ -64,19 +61,19 @@ export default function Home() {
 
   return (
     <Layout>
-      <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
-        <div className="list">
-          {veiculos.map((veiculo) => (
-            <div
-              key={veiculo.id}
-              onClick={() => handleCardClick(veiculo.id)}
-              style={{ width: "100%", cursor: "pointer" }}
-            >
-              <VehicleCard veiculo={veiculo} />
-            </div>
-          ))}
-        </div>
-      </DoubleListContainer>
+        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
+          <div className="list">
+            {veiculos.map((veiculo) => (
+              <div
+                key={veiculo.id}
+                onClick={() => handleCardClick(veiculo.id)}
+                style={{ width: "100%", cursor: "pointer" }}
+              >
+                <VehicleCard veiculo={veiculo} />
+              </div>
+            ))}
+          </div>
+        </DoubleListContainer>
     </Layout>
   );
 }

@@ -53,15 +53,15 @@
 
  // components/cardReq.js
 import { useState } from "react";
-import Veiculo from "../veiculo";
+import CustomDropdown from "./dropdown_requisicoes";
 
 export default function VehicleCard({ veiculo }) {
     // Exemplo de uso dos dados do veículo
     return (
         <div className="req">
             <div className="hbox">
-                <div className="vbox align-left" style={{ width: "90%" }}>
-                    <div className="info">
+                <div className="vbox align-left" style={{ width: "70%" }}>
+                    <div className="hbox" >
                         <div style={{ width: "40%" }}>{veiculo.project.name}</div>
                         <div>|</div>
                         <div style={{ width: "15%" }}>ID: {veiculo.id}</div>
@@ -72,10 +72,10 @@ export default function VehicleCard({ veiculo }) {
                     </div>
                     <img className='carro' src="/car.svg" alt="car" style={{ paddingTop: "20px" }} draggable="false" />
                 </div>
-                <div className="info" style={{ width: "30%" }}>
+                <div className="hbox" style={{ width: "30%" }}>
                     <div className="vbox align-center">
                         <div>Testes:</div>
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                        <div className="vbox align-center" style={{ gap: "4px"}}>
                             {(veiculo.testsCars || []).map((testCar, index) => (
                                 <TestCard
                                     key={index}
@@ -93,46 +93,71 @@ export default function VehicleCard({ veiculo }) {
 
 export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
     return (
-        <div className="req" style={{ width: "300px", gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+        <div className="test" style={{ gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div className="info" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <div style={{ width: "20%" }}><b>ID:</b> {id}</div>
+                <div style={{ width: "40%" }}><b>ID:</b> {id}</div>
                 <div>|</div>
-                <div style={{ width: "40%" }}>Teste de {type}</div>
+                <div style={{ width: "60%" }}>Teste de {type}</div>
             </div>
         </div>
     );
 }
 
-export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = "Projeto XX", familia = "VW222/2", testes = 42, status = "aberto", dias = 80 }) {
+export function ProjectCard({ editavel = false, data = "01/01/2026", 
+    motores = ["Indefinido"], emissoes = ["Indefinido"], responsavel = ["Indefinido"],
+    pais = "Brasil", id = -1, nome = "Projeto XX", familia = "VW222/2", testes = 0, status = "aberto", 
+    dias = 0, descricao = "Nenhuma descrição fornecida."}) {
+
     const [open, setOpen] = useState(false);
+
+    let flag
+
+    switch (pais) {
+        case "Brasil":
+        case "Brazil":
+            flag = "🇧🇷"
+            break;
+        
+        case "Alemanha":
+            flag = "🇩🇪"
+            break;
+
+        case "Argentina":
+            flag = "🇦🇷"
+            break;
+    
+        default:
+            flag = "?"
+            break;
+    }
 
     return (
         <div className="req">
             <div className="hbox">
-                <div className="info" style={{ width: "90%" }}>
-                    <div style={{ width: "10%" }}>{data}</div>
-                    <div>|</div>
-                    <div style={{ width: "5%" }}>{país}</div>
-                    <div>|</div>
-                    <div style={{ width: "5%" }}>ID: {id}</div>
-                    <div>|</div>
-                    <div style={{ width: "10%" }}><b>{nome}</b></div>
-                    <div>|</div>
-                    <div style={{ width: "10%" }}><b>{familia}</b></div>
-                    <div>|</div>
-                    <div style={{ width: "10%" }}>Testes: {testes}</div>
-                    <div>|</div>
-                    <div style={{ width: "10%" }}>{status}</div>
-                    <div>|</div>
-                    <div style={{ width: "10%" }}><b>Dias:</b> {dias}</div>
-                </div>
-                <button
+                    <div className="info" style={{ width: "90%" }}>
+                        <div style={{ width: "12%" }}>{data}</div>
+                        <div>|</div>
+                        <div style={{ width: "10%", fontSize: "2rem"}} title={pais}>{flag}</div>
+                        <div>|</div>
+                        <div style={{ width: "11%" }}>ID: {id}</div>
+                        <div>|</div>
+                        <div style={{ width: "28%" }}><b>{nome}</b></div>
+                        <div>|</div>
+                        <div style={{ width: "11%" }}><b>{familia}</b></div>
+                        <div>|</div>
+                        <div style={{ width: "11%" }}>Testes: {testes}</div>
+                        <div>|</div>
+                        <div style={{ width: "6%" }}>{status}</div>
+                        <div>|</div>
+                        <div style={{ width: "11%" }}><b>Dias:</b> {dias}</div>
+                    </div>
+                <button 
                     className="dropdown"
                     style={{ width: "10%" }}
                     onClick={() => setOpen((prev) => !prev)}
                     aria-label="Mostrar descrição"
                 >
-                    <img
+                    <img draggable="false"
                         src="/dropicon.svg"
                         alt="Abrir descrição"
                         className={`dropicon ${open ? "expanded" : "collapsed"}`}
@@ -143,10 +168,13 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
             <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
                 {open && (
                     <div>
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
+                        Responsável: {responsavel}<br></br>
+                        <br></br>
+                        Motores: {motores.join(", ")} <br></br>
+                        <br></br>
+                        Emissões: {emissoes.join(", ")}<br></br>
+                        <br></br>
+                        {descricao} <br></br>
                     </div>
                 )}
             </div>
@@ -160,42 +188,85 @@ export function ProjectCard({ data = "01/01/2026", país = "BR", id = 3, nome = 
     );
 }
 
-export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, auto, 1.4cc, 100kW, EU6", dias = 80 }) {
+// Card de Requisição
+export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, auto, 1.4cc, 100kW, EU6", dias = 80}) {
     const [open, setOpen] = useState(false);
+
+      const testOptions = [
+    { value: 'fadiga', label: 'Teste de fadiga' },
+    { value: 'seguranca', label: 'Teste de Segurança' },
+    { value: 'motor', label: 'Teste de Motor' },
+    { value: 'acustica', label: 'Teste de Acústica' },
+  ];
+
+  const motorOptions = [
+    { value: 'tsi1.4', label: 'TSI, auto, 1.4cc, 100KW, EU6' },
+    { value: 'v62.0', label: 'V6, manual, 2.0cc, 150KW, EU5' },
+    { value: 'eletrico', label: 'Elétrico, 200KW' },
+  ];
+
+  const diasUteisOptions = [
+    { value: '80', label: '80' },
+    { value: '90', label: '90' },
+    { value: '100', label: '100' },
+    { value: '120', label: '120' },
+  ];
 
     return (
         <div className="req">
             <div className="hbox">
-                <div className="info" style={{ width: "90%" }}>
-                    <div style={{ width: "25%" }}>{data}</div>
-                    <div>|</div>
-                    <div style={{ width: "25%" }}>Teste de {teste}</div>
-                    <div>|</div>
-                    <div style={{ width: "35%" }}>ID: {motor}</div>
-                    <div>|</div>
-                    <div style={{ width: "15%" }}><b>Dias:</b> {dias}</div>
-                </div>
+                    <div className="info" style={{ width: "90%" }}>
+                        <div style={{ width: "25%" }}>{data}</div>
+                        {!open && (
+                            <div className="info">
+                                <div>|</div>
+                                <div style={{ width: "25%" }}>Teste de {teste}</div>
+                                <div>|</div>
+                                <div style={{ width: "35%" }}>Motor: {motor}</div>
+                                <div>|</div>
+                                <div style={{ width: "15%" }}><b>Dias:</b> {dias}</div>
+                            </div>
+                        )}
+                    </div>
                 <button
                     className="dropdown"
                     style={{ width: "10%" }}
                     onClick={() => setOpen((prev) => !prev)}
                     aria-label="Mostrar descrição"
                 >
-                    <img
+                    <img draggable="false"
                         src="/dropicon.svg"
                         alt="Abrir descrição"
                         className={`dropicon ${open ? "expanded" : "collapsed"}`}
                     />
                 </button>
             </div>
-
-            <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
+            <div className={`dropdowndiv ${open ? "expanded" : "collapsed"}`}>
                 {open && (
-                    <div>
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
-                        blablabla muito texto muito texto muito texto muito texto muito texto
+                    <div className="hbox">
+                        <CustomDropdown
+                            label="Teste"
+                            name="testesDropdown"
+                            options={testOptions}
+                            initialValue="fadiga" // Define o valor inicial
+                            onChange={console.log("update Teste")}>
+                        </CustomDropdown>
+                        <div>|</div>
+                        <CustomDropdown
+                            label="Motor"
+                            name="motorDropdown"
+                            options={motorOptions}
+                            initialValue="tsi1.4"
+                            onChange={console.log("update Motor")}>
+                        </CustomDropdown>
+                        <div>|</div>
+                        <CustomDropdown
+                            label="Dias úteis"
+                            name="diasUteisDropdown"
+                            options={diasUteisOptions}
+                            initialValue="80"
+                            onChange={console.log("update Dias")}>
+                        </CustomDropdown>
                     </div>
                 )}
             </div>
