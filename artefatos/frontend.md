@@ -21,6 +21,12 @@
     - [Visualizar requisições ja realizadas e criar novas](#visualizar-requisições-ja-realizadas-e-criar-novas)
     - [Editar requisições](#editar-requisições)
   - [Link do Figma com os fluxos ideializados e com alta qualidade de imagem:](#link-do-figma-com-os-fluxos-ideializados-e-com-alta-qualidade-de-imagem)
+- [Guia de Execução](#guia-de-execução)
+  - [Pré-requisitos](#pré-requisitos)
+  - [Executando o Backend](#executando-o-backend)
+  - [Executando o Frontend](#executando-o-frontend)
+  - [Acessando a Aplicação](#acessando-a-aplicação)
+  - [Credenciais de Acesso](#credenciais-de-acesso)
 - [Conclusão](#conclusão)
 
 
@@ -248,4 +254,111 @@ Outra opção adicionada é o botão de "Excluir Requisição", no qual ele pode
 ## Link do Figma com os fluxos ideializados e com alta qualidade de imagem:
 
 [Link do Figma](https://www.figma.com/design/0yYKtn3YuFmIDZVy2IsJJZ/Golbolinha---Desenvolvimento-Front?node-id=562-287&t=yRNP1PBoWSLOKDX2-1)
+
+# Guia de Execução
+
+Este guia fornece instruções detalhadas para executar a aplicação em ambiente local, incluindo tanto o backend quanto o frontend, com ênfase na ordem correta de inicialização dos serviços.
+
+## Pré-requisitos
+
+Antes de iniciar a execução da aplicação, certifique-se de que os seguintes requisitos estejam atendidos:
+
+- Node.js (versão 16 ou superior)
+- NPM (gerenciador de pacotes do Node.js)
+- Conexão com a internet para instalar as dependências
+
+## Executando o Backend
+
+**IMPORTANTE:** O backend deve ser inicializado **ANTES** do frontend, pois a aplicação frontend depende diretamente dos serviços disponibilizados pela API do backend.
+
+1. Abra um terminal e navegue até a pasta do backend:
+   ```bash
+   cd apps/backend
+   ```
+
+2. Instale as dependências do projeto:
+   ```bash
+   npm install
+   ```
+
+3. Verifique se o arquivo `.env` está configurado corretamente na pasta raiz do backend.
+
+  ```markdown
+  port=5432
+  host=dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com
+  username_db=db_volks_project_user
+  password=BFIGQf2MT5FT5hxxafLhm5b31XNqK0SJ
+  database=db_volks_project
+  ```
+
+4. Inicie o servidor do backend:
+   ```bash
+   npm run start:dev
+   ```
+
+5. O backend estará disponível na porta 3000: http://localhost:3000
+   
+6. Você pode verificar se o backend está funcionando corretamente acessando a documentação Swagger em: http://localhost:3000/
+
+## Executando o Frontend
+
+Depois que o backend estiver em execução, você pode iniciar o frontend:
+
+1. Abra um novo terminal (mantendo o terminal do backend em execução) e navegue até a pasta do frontend:
+   ```bash
+   cd apps/frontend
+   ```
+
+2. Instale as dependências do projeto:
+   ```bash
+   npm install
+   ```
+
+3. Inicie o servidor de desenvolvimento do frontend:
+   ```bash
+   npm run dev
+   ```
+
+4. O frontend estará disponível na porta 3001: http://localhost:3001
+
+## Acessando a Aplicação
+
+Após iniciar tanto o backend quanto o frontend, você pode acessar a aplicação através do navegador:
+
+1. Abra seu navegador favorito (Chrome, Firefox, Safari, etc.)
+2. Acesse o endereço: http://localhost:3001
+3. Você será direcionado para a página de login da aplicação
+
+## Credenciais de Acesso
+
+A aplicação possui dois tipos de usuários com diferentes níveis de acesso e funcionalidades:
+
+### Usuário Consolidador
+
+O consolidador tem acesso a todas as funcionalidades da aplicação, incluindo criar projetos, gerenciar carros de teste, visualizar todas as requisições e administrar o sistema.
+
+- **Email:** consolidador@example.com
+- **Senha:** senha123
+
+### Usuário Requisitante
+
+O requisitante tem acesso limitado, podendo apenas visualizar projetos, criar e gerenciar suas próprias requisições de teste.
+
+- **Email:** requisitante@example.com
+- **Senha:** senha123
+
+### Fluxos de Usuário
+
+Os dois tipos de usuário têm acesso a diferentes funcionalidades dentro da aplicação:
+
+1. **Consolidador**:
+   - Visualizar todos os projetos
+   - Criar novos projetos
+   - Visualizar todas as requisições de teste
+   - Visualizar carros de teste
+
+2. **Requisitante**:
+   - Visualizar projetos disponíveis
+   - Criar requisições de teste para projetos abertos
+   - Visualizar e editar suas próprias requisições
 
