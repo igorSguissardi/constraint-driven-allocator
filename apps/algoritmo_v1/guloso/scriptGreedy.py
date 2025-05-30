@@ -1,7 +1,8 @@
 import pandas as pd
 import math
+import random
 
-df = pd.read_csv('./dados/base_dadosV2.csv')
+df = pd.read_csv('apps/algoritmo_v1/dados/base_dadosV2.csv')
 
 valor_max_serie = {}
 valor_max_serie["Brazil"] = {"Protótipo": 200, "Pré-serie 1": 180, "Pré-serie 2": 140, "Pré-serie 3": 70}
@@ -9,8 +10,8 @@ valor_max_serie["Germany"] = {"Protótipo": 200, "Pré-serie 1": 150, "Pré-seri
 
 def limpeza(df):
     df = df[(df["Simulação virtual? [S/N]"] == "N") & (df["Simulação física? [S/N]"] == "N") & (df["Teste de bancada? [S/N]"] == "N")]
-    # df = df[(df["Classificação"] == "TE-Pool") | (df["Classificação"] == "Exclusive")]
-    df = df[(df["Classificação"] == "TE-Pool")]
+    df = df[(df["Classificação"] == "TE-Pool") | (df["Classificação"] == "Exclusive")]
+    # df = df[(df["Classificação"] == "TE-Pool")]
     df = df[df["Car/Body"] == "Car"]
     df = df.drop(columns=["Simulação virtual? [S/N]", "Simulação física? [S/N]", "Teste de bancada? [S/N]", "Car/Body", "Classificação", "Área Solicitante", "Modelo"])
     df = df.drop(df[df["Fase"] == "z"].index)
@@ -125,14 +126,68 @@ def adicionaColunaMinCarros(df):
             capacidade_grupo = valor_max_serie[grupo_df.iloc[0]["Local"]][grupo_df.iloc[0]["Fase"]]
             df.loc[df["grupo"] == grupo, "minCarros"] = math.ceil(grupo_df["Dias[úteis]"].sum() / capacidade_grupo)
 
+    for grupo in df["grupo"].unique():
+        grupo_df = df[df["grupo"] == grupo]
+        if not grupo_df.empty and grupo_df.iloc[0]["minCarros"] != len(grupo_df["carro"].unique()):
+          print(f"Grupo {grupo} tem {df[df['grupo'] == grupo]['carro'].nunique()} carros, mas poderia ter {df[df['grupo'] == grupo].iloc[0]['minCarros']} carros.")
+
+    print(len(df["carro"].unique()), "carros foram alocados após o algoritmo guloso.")
+
     return df
 
-def greedy(df, valor_max_serie):
+def randomLocalSearch(df, maxIterations=1000):
+    """
+    Aplica busca local aleatória para otimizar a distribuição das tarefas entre carros em cada grupo.
+    Para cada grupo, tenta realocar uma tarefa de um carro para outro, respeitando a capacidade máxima.
+    """
+    print("Iniciando busca local aleatória...")
+    for grupo in df["grupo"].unique():
+        grupo_df = df[df["grupo"] == grupo]
+        iteration_count = 0
+
+        while iteration_count < maxIterations:
+
+            if grupo_df.empty or len(grupo_df) <= 1:
+                break
+
+            if grupo_df.iloc[0]["minCarros"] == grupo_df["carro"].nunique():
+                break
+
+            unique_carros = list(grupo_df["carro"].unique())
+            carro1, carro2 = random.sample(unique_carros, 2)
+
+            dias_c2 = grupo_df[grupo_df["carro"] == carro2]["Dias[úteis]"].sum()
+
+            indices_carro1 = grupo_df[grupo_df["carro"] == carro1].index
+            random_idx = random.choice(list(indices_carro1))
+            dias_carro1 = float(grupo_df.loc[random_idx, "Dias[úteis]"])
+
+            capacidade = valor_max_serie[grupo_df.iloc[0]["Local"]][grupo_df.iloc[0]["Fase"]]
+
+            if dias_carro1 + dias_c2 <= capacidade:
+                df.loc[random_idx, "carro"] = carro2
+
+            iteration_count += 1
+            grupo_df = df[df["grupo"] == grupo]
+    
+    for grupo in df["grupo"].unique():
+            grupo_df = df[df["grupo"] == grupo]
+            if not grupo_df.empty and grupo_df.iloc[0]["minCarros"] != len(grupo_df["carro"].unique()):
+                print(f"Grupo {grupo} tem {df[df['grupo'] == grupo]['carro'].nunique()} carros, mas poderia ter {df[df['grupo'] == grupo].iloc[0]['minCarros']} carros.")
+
+    print("Busca local aleatória concluída.")
+    print(len(df["carro"].unique()), "carros foram alocados após a busca local aleatória.")
+
+    return df
+
+def greedy(df):
+    df = limpeza(df)
     df, second_df = separaDFindf(df)
     df = greedyCar(df)
     df = concatenaDFs(df, second_df)
     df = adicionaColunaMinCarros(df)
+    df = randomLocalSearch(df)
 
     return df
 
-df = greedy(df, valor_max_serie)
+df = greedy(df)
