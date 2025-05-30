@@ -74,14 +74,14 @@
 .double-workspace > .workspace:first-child {
     flex: 2; /* First workspace takes 2/3 of the space */
 }
-/* List collection container */
 .listcollection {
     display: flex;
     padding: 0px 10px 10px 10px;
-    align-items: flex-start;
     gap: 10px;
     flex: 1 0 0;
     align-self: stretch;
+    align-items: center;
+    height: 100%;
 }
 .top {
     display: flex;
@@ -93,17 +93,20 @@
     align-self: stretch;
 }
 /* List itself */
+
+
 .list {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
-    flex: 1 0 0;
     align-self: stretch;
     max-height: 500px; /* Added 'px' unit that was missing */
     overflow-y: auto;
     scrollbar-color: var(--color-light-blue) var(--color-blue);
     scrollbar-width: thin;
+    width: 100%; /* Ensure it takes full width */
 }
 /* Each request item */
 .req {
@@ -130,12 +133,8 @@
 .info {
     display: flex;
     padding-right: 10px;
-    align-items: center;
-    align-self: stretch;
-    text-align: center;
     flex: 1 0 0;
     justify-content: space-between;
-    align-items: center;
 }
 
 .hbox {
