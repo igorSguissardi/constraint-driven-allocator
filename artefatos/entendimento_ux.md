@@ -3,13 +3,14 @@
 &emsp;Esse documento contém o entendimento de UX desenvolvido inicialmente na Sprint 01. Ele possui as Personas, User Stories e Jornadas de usuário do projeto.
 
 ## Sumário
+
 1. [Introdução ao Problema e Personas](#sec-introproblema)<br>
 2. [Personas](#sec-persona)<br>
    2.1. [Introdução](#sec-introducao)<br>
    2.2. [Persona 01: Consolidador](#sec-persona-01)<br>
    2.3. [Persona 02: Requisitante](#sec-persona-02)<br>
 3. [User Stories](#sec-user-stories)<br>
-[Referências](#sec-referencias)<br>
+   [Referências](#sec-referencias)<br>
 
 ## <a id="sec-introproblema"></a> 1. Introdução ao Problema e Personas
 
@@ -25,7 +26,6 @@
 
 #### <a id="sec-persona-01"></a> 2.2 Persona do Consolidador
 
-
 <div align="center">
   <p>Figura 1: Persona do Consolidador</p>
   <img src="assets/ux/PersonaConsolidador.png" width="100%"/>
@@ -39,7 +39,6 @@
 ---
 
 #### <a id="sec-persona-02"></a> 2.3 Persona do Requisitor
-
 
 <div align="center">
   <p>Figura 2: Figura do Requisitante</p>
@@ -67,7 +66,7 @@
 
 **US07**: Como consolidador, eu quero visualizar facilmente quais carros definidos no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo.
 
-**US08**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
+1**US08**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
 
 **US09**: Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir um erro ou adicionar uma nova informação.
 
