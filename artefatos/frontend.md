@@ -1,5 +1,29 @@
 # Sumário
 
+- [Sumário](#sumário)
+- [Front-End Aplicado](#front-end-aplicado)
+  - [Introdução](#introdução)
+- [Alterações realizadas nas páginas](#alterações-realizadas-nas-páginas)
+  - [Mudança páginas do requisitante](#mudança-páginas-do-requisitante)
+    - [Login](#login)
+    - [Home requisitante](#home-requisitante)
+    - [Requisições do pojeto selecionado](#requisições-do-pojeto-selecionado)
+    - [Criar requisição](#criar-requisição)
+    - [Comclusão requisitante](#comclusão-requisitante)
+  - [Mudança páginas do Consolidador](#mudança-páginas-do-consolidador)
+    - [Criar Projetos](#criar-projetos)
+- [Fluxos de Utilização da Aplicação e User Storys](#fluxos-de-utilização-da-aplicação-e-user-storys)
+  - [Visão do Consolidador](#visão-do-consolidador)
+    - [Especificações necessárias para os testes](#especificações-necessárias-para-os-testes)
+    - [Outras Funcionalidades da página de Projeto](#outras-funcionalidades-da-página-de-projeto)
+    - [Visualização dos carros criado pelo algoritmo](#visualização-dos-carros-criado-pelo-algoritmo)
+  - [Visão Requisitante](#visão-requisitante)
+    - [Visualizar requisições ja realizadas e criar novas](#visualizar-requisições-ja-realizadas-e-criar-novas)
+    - [Editar requisições](#editar-requisições)
+  - [Link do Figma com os fluxos ideializados e com alta qualidade de imagem:](#link-do-figma-com-os-fluxos-ideializados-e-com-alta-qualidade-de-imagem)
+- [Conclusão](#conclusão)
+
+
 # Front-End Aplicado
 ## Introdução
 &emsp; No contexto de desenvolvimento web, o front-end refere-se à parte da aplicação que interage diretamente com o usuário final. Isso inclui tudo o que é visualizado e experienciado no navegador, como interfaces, layouts, botões e formulários, sendo desenvolvido  com tecnologias como HTML, CSS e JavaScript, utilizando framework Next.js. Quando se diz que o 'front-end já está implementado', significa que as páginas e elementos visuais da aplicação foram desenvolvidos e estão funcionais, permitindo que os usuários naveguem, interajam e utilizem as funcionalidades previstas no design do projeto.
