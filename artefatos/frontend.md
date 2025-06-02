@@ -362,3 +362,6 @@ Os dois tipos de usuário têm acesso a diferentes funcionalidades dentro da apl
    - Criar requisições de teste para projetos abertos
    - Visualizar e editar suas próprias requisições
 
+
+Link vídeo: https://drive.google.com/file/d/1k0h07tTktoyEASeH0Q4sDcl5I0ZwIN-M/view?usp=sharing
+
