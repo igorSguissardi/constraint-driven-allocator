@@ -11,6 +11,14 @@
 
 ---
 
+## Resumo
+
+&emsp;Este trabalho desenvolve uma abordagem de pesquisa operacional aplicada à alocação de veículos de teste em projetos de engenharia automotiva. A gestão atual, realizada de forma manual e descentralizada, acarreta baixa eficiência e subutilização da frota. Propõe-se a modelagem matemática do problema por meio de programação inteira binária, com o objetivo de minimizar a quantidade de veículos utilizados, respeitando restrições técnicas e operacionais. O sistema desenvolvido centraliza os dados relevantes dos testes e veículos, e implementa um algoritmo de otimização combinatória que considera compatibilidades técnicas, prazos e agrupamentos viáveis. A proposta visa automatizar o processo de alocação, melhorar a eficiência da gestão de frota e fornecer uma plataforma interativa para os usuários internos. Os resultados esperados incluem a redução do número de veículos necessários e o aumento na taxa de utilização da frota. A proposta é validada por meio de estudos comparativos com modelos semelhantes descritos na literatura, como variações do problema de Bin Packing e heurísticas aplicadas a contextos industriais e logísticos.
+
+## Abstract
+
+&emsp;This work develops an operational research approach applied to the allocation of test vehicles in automotive engineering projects. Current management is manual and decentralized, resulting in low efficiency and underutilization of the fleet. We propose mathematical modeling of the problem using binary integer programming, with the aim of minimizing the number of vehicles used, while respecting technical and operational constraints. The system developed centralizes the relevant test and vehicle data and implements a combinatorial optimization algorithm that takes into account technical compatibility, deadlines and feasible groupings. The proposal aims to automate the allocation process, improve fleet management efficiency and provide an interactive platform for internal users. The expected results include a reduction in the number of vehicles required and an increase in the fleet utilization rate. The proposal is validated through comparative studies with similar models described in the literature, such as variations of the Bin Packing problem and heuristics applied to industrial and logistics contexts.
+
 ## Sumário
 
 * [Introdução](#introdução)
@@ -19,9 +27,13 @@
     * [Métodos](#métodos)
 * [Trabalhos Relacionados](#trabalhos-relacionados)
     *[Tabela comparativa]()
+*[Resultados]()
+*[Analise e Discução]()
 * [Referências Bibliográficas](#referências-bibliográficas)
 
 ---
+
+
 
 ## Introdução
 
