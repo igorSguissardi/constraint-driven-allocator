@@ -42,6 +42,7 @@ export default function Veiculo() {
                 }
                 const data = await response.json();
                 setVeiculo(data);
+                console.log(veiculo)
             } catch (error) {
                 console.error("Erro ao buscar veículo:", error);
             }
@@ -99,7 +100,7 @@ export default function Veiculo() {
                         <div style={{}}>
                             <div style={{ marginTop: '3.5rem', fontFamily: 'Inter', fontSize: '1.5rem' }}>
                                 <p style={{ marginTop: '0', marginBottom: '0', whiteSpace: 'pre-line' }}>
-                                    <strong>ID:</strong> {veiculo?.id}{'\n'}
+                                    <strong>#</strong> {veiculo?.id}{'\n'}
                                     <strong>Produzido:</strong> {veiculo?.createdAt ? veiculo.createdAt.slice(0, 10) : ""}{'\n'}
                                     <strong>Fase:</strong> {veiculo?.phase.name || "Pré-Serie 2"}{'\n'}
                                     <strong>Motor do carro:</strong> {veiculo?.engine.name}{'\n'}
@@ -116,7 +117,6 @@ export default function Veiculo() {
                                 {veiculo?.testsCars?.map((testCar, index) => (
                                     <CardVeiculo
                                         key={index}
-                                        id={testCar.test?.id ?? `${veiculo.id}-${index}`}
                                         type={testCar.test?.name || "Sem nome"}
                                         workdaysLeft={testCar.workdaysLeft || 0}
                                     />

@@ -175,17 +175,31 @@ body {
 }
 /* Each request item */
 .req {
+    --bg_color: white;
     display: flex;
     text-wrap: nowrap;
     /* min-height: 5rem; */
-    padding: 10px;
+    padding: 8px;
     flex-direction: column;
     align-items: center;
+    margin: 2px;
     gap: 10px;
     align-self: stretch;
     border-radius: 5px;
-    background: white;
+    background: var(--bg_color);
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    outline: 0px solid #fff;
+    filter: drop-shadow(0 0 0 0px white);
+    outline-width: 0px;
+    transition: 0.2s;
+}
+
+.req.clickable:hover {
+    cursor: pointer;
+    padding: 10px;
+    background: var(--color-dropdown-bg);
+    margin: 0px;
+    transition: 0.2s;
 }
 
 .req.alt {
@@ -307,9 +321,10 @@ button {
 }
 
 button:hover {
+    color: var(--color-blue);
     filter: brightness(1.3);
     transition: 0.2s;
-    outline: 1.5px solid var(--btn-color);
+    outline: 1.5px solid var(--color-blue);
     -webkit-box-shadow:0px 0px 8px 0px var(--btn-color);
     -moz-box-shadow: 0px 0px 8px 0px var(--btn-color);
     box-shadow: 0px 0px 8px 0px var(--btn-color);
@@ -331,6 +346,15 @@ button:active {
 button.orange {
     --btn-color: var(--color-dark-orange);
     background: var(--btn-color);
+}
+
+button.gray {
+    --btn-color: var(--color-gray);
+    background: var(--btn-color);
+}
+
+button.gray:hover {
+    filter: brightness(1.1);
 }
 
 button.dropdown {
@@ -410,4 +434,68 @@ button.dropdown {
 .visible {
     transition: all 0.3s ease;
     opacity: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* fundo escurecido */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* acima do conteúdo normal */
+}
+
+.modal {
+  background-color: #fff;
+  gap: 10px;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fill {
+    width: 100%;
+}
+
+input {
+    display: flex;
+    height: 30px;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: #FFF;
+}
+
+.dropdown {
+    display: flex;
+    height: 30px;
+    padding: 4px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: #FFF;
 }
