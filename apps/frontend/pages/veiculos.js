@@ -29,15 +29,24 @@ import VehicleCard from './components/cards';
 import { useRouter } from 'next/router';
 
 
+
 export default function Home() {
   const [year, setYear] = useState('');
   const [veiculos, setVeiculos] = useState([]);
   const router = useRouter();
+  const [project, setProject] = useState(null);
+
+  useEffect(() => {
+    // Recupera o projeto do localStorage ao montar o componente
+    const storedProject = localStorage.getItem('projetoId');
+    setProject(storedProject);
+  }, []);
 
   useEffect(() => {
     async function fetchVeiculos() {
+      if (!project) return;
       try {
-        const response = await fetch("http://localhost:3000/api/cars/project/1");
+        const response = await fetch(`http://localhost:3000/api/cars/project/${project}`);
         if (!response.ok) {
           throw new Error("Erro ao buscar veículos");
         }
@@ -48,7 +57,7 @@ export default function Home() {
       }
     }
     fetchVeiculos();
-  });
+  }, [project]);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
