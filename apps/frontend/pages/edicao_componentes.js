@@ -110,18 +110,23 @@ export default function Componentes() {
                     className="js-example-basic-multiple"
                     style={{ width: "100%" }}
                   >
-                    <option value="Chassi">Chassi</option>
-                    <option value="Motor">Motor</option>
-                    <option value="Segurança">Segurança</option>
+                    <option value="">Selecione um tipo de teste</option>
+                    {testTypes.map((type) => (
+                      <option key={type.id} value={type.id}>
+                        {type.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div>
                   <label>Local</label>
-                  <select
-                    className="js-example-basic-multiple"
-                    style={{ width: "100%" }}
-                  >
-                    <option value="brasil">Brasil</option>
+                  <select className="js-example-basic-multiple" style={{ width: "100%" }}>
+                    <option value="">Selecione um local</option>
+                    {locations.map((location) => (
+                      <option key={location.id} value={location.id}>
+                        {location.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -129,13 +134,13 @@ export default function Componentes() {
               <div className={styles.segundaFileira}>
                 <div>
                   <label>Testes Requisitáveis</label>
-                  <select
-                    className="js-example-basic-multiple"
-                    style={{ width: "100%" }}
-                  >
-                    <option value="Chassi">Chassi</option>
-                    <option value="Motor">Motor</option>
-                    <option value="Segurança">Segurança</option>
+                  <select className="js-example-basic-multiple" style={{ width: "100%" }}>
+                    <option value="">Selecione os testes</option>
+                    {requiredTests.map((test) => (
+                      <option key={test.id} value={test.id}>
+                        {test.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
