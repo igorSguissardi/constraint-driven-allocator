@@ -36,6 +36,11 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
   const [exchanges, setExchanges] = useState([]);
   const [emissions, setEmissions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [checkBoxes, setCheckboxes] = useState({
+    opcao1: '',
+    opcao2: '',
+    opcao2: ''
+  })
 
   // Estados do formulário
   const [formData, setFormData] = useState({
@@ -51,7 +56,10 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
     powerId: '',
     exchangeId: '',
     emissionId: '',
-    destructive: false
+    destructive: false,
+    testeAutomatizado: "",
+    requerAprovacao: "",
+    executarProducao: "",
   });
 
   useEffect(() => {
@@ -150,6 +158,48 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
     }
   };
 
+  //Função para lidar com as mudanças das checkboxes;
+  const hadleCheckboxChange = (name, value) => {
+    setCheckboxes(prev => ({
+      ...prev, 
+      [name]: value
+    }))
+  }
+
+  const checkBoxes ({label, name, value, onChange}) => {
+    return(
+      <div className="mb-4">
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          {label}
+        </label>
+        <div className="flex gap-4">
+          <label className="flex itemns-center cursor-pointer">
+            <input
+            type="radio"
+            name={name}
+            value="sim"
+            checked={value ==='sim'}
+            onChange={(e) => onChange(name, e.target.value)}
+            className="mr-2 text-blue-600 focusring-blue-500"
+            />
+            <span className="text-sm">Sim</span>
+          </label>
+          <label className="flex items-center cursor-pointer">
+            <input
+            type="radio"
+            name={name}
+            value="nao"
+            checked={value === 'nao'}
+            onChange={(e) => onChange(name, e.target.value)}
+            className="mr-2-text-blue-600 focus:ring-blue-500"
+            />
+            <span className="text-sm">Não</span>
+          </label>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div style={{
       width: '800px',
@@ -179,13 +229,37 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
             padding: '0.5rem'
           }}
         >
-          ×
         </button>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div style={{ display: 'grid', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gap: '1.5rem' }}> <
           {/* Primeira fileira */}
+          <div className="border-b-border-gray-200 pb-4 mb-4">
+            
+            <CheckboxSimNao
+            label="Simulação Virtual?"
+            name="opcao1"
+            value={checkboxes.opcao1}
+            onChange={handleCheckboxChange}
+          />
+          
+          <CheckboxSimNao
+            label="Requer aprovação?"
+            name="opcao2"
+            value={checkboxes.opcao2}
+            onChange={handleCheckboxChange}
+          />
+          
+          <CheckboxSimNao
+            label="Executar em produção?"
+            name="opcao3"
+            value={checkboxes.opcao3}
+            onChange={handleCheckboxChange}
+          />
+          </div>
+
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
               <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>
