@@ -1,125 +1,124 @@
-# Análise de Complexidade e Corretude do Algoritmo
+# Análise Detalhada do Algoritmo de Alocação
 
-## 1. Descrição Geral do Algoritmo
+## 1. Análise de Casos do Algoritmo
 
-O algoritmo tem como objetivo realizar a alocação eficiente de tarefas de teste de componentes automotivos em veículos de teste (chamados de “carros”) respeitando restrições de capacidade por país e fase de desenvolvimento, além de evitar sobreposição de testes destrutivos. Ele é composto por várias etapas:
+### 1.1 Pior Caso
 
-1. **Pré-processamento dos dados**: são aplicados filtros para remover entradas irrelevantes ou inconsistentes, mantendo apenas registros válidos para alocação.
+&emsp;O pior caso do algoritmo acontece quando não é possível reutilizar nenhum carro para mais de uma tarefa, fazendo com que cada tarefa precise ser alocada em um carro diferente. Essa situação pode ocorrer quando todas as tarefas são destrutivas (permitindo apenas uma por carro), quando têm tempos muito próximos do limite de capacidade do carro, ou quando pertencem a grupos diferentes com especificidades que impedem compatibilidade.
 
-2. **Separação dos dados**: elementos com características marcadas como “indiferente” são separados para serem alocados posteriormente, visando otimizar o agrupamento inicial.
+&emsp;Nessa situação, para n tarefas, o número de carros alocados será Ω(n), com cada tarefa exigindo verificação e controle de capacidade, mantendo custo constante por tarefa.
 
-3. **Algoritmo Guloso** (greedyCar) – para cada grupo de tarefas com atributos técnicos idênticos, as tarefas são alocadas sequencialmente ao menor número de carros possível, respeitando o limite de dias úteis disponíveis por carro e a restrição de apenas um teste destrutivo por carro.
+### 1.2 Melhor Caso
 
-4. **Concatenação dos dados separados**: os registros “indiferentes” são posteriormente alocados nos grupos existentes, utilizando uma heurística de melhor aproveitamento da capacidade.
+&emsp;O melhor caso acontece quando nenhuma tarefa é destrutiva, todas as tarefas cabem sequencialmente no mesmo carro até atingir a capacidade total, e todas pertencem ao mesmo grupo com configuração compatível.
 
-5. **Cálculo do número mínimo de carros**: é inserida uma coluna que estima o número mínimo de carros necessários para cada grupo com base na soma total de dias úteis e a capacidade.
+&emsp;Nesse cenário, o número de carros usados é minimizado (idealmente 1 por grupo) e as tarefas são alocadas sequencialmente, com tempo linear.
 
-6. **Busca Local Aleatória** (*randomLocalSearch*) – realiza uma otimização estocástica, tentando mover aleatoriamente tarefas entre carros dentro de um grupo, sempre respeitando as restrições, com o objetivo de reduzir ainda mais o número de carros utilizados.
+### 1.3 Caso Médio
 
-Essa abordagem híbrida gulosa + busca local visa garantir uma boa solução inicial seguida de melhorias pontuais para otimização final da alocação.
+&emsp;No caso médio, temos uma mistura de tarefas destrutivas e não destrutivas, nem todas cabem no mesmo carro, mas parte delas pode ser agrupada. A alocação ocorre com alguma reutilização de carros, mas exige divisão intercalada entre criar novo carro e reaproveitar um existente.
+
+&emsp;O custo é θ(n), mas a constante oculta depende da distribuição de tempos e tipo de teste.
 
 ## 2. Análise de Complexidade
 
-Nesta seção, analisamos a complexidade assintótica do algoritmo completo, considerando os casos **melhor**, **médio** e **pior**, com base no número de tarefas *n* no DataFrame original.
+### 2.1 Complexidade nos Diferentes Casos
 
----
+&emsp;Para n tarefas, o algoritmo apresenta as seguintes características:
 
-### 2.1. Melhor Caso
+- O laço externo percorre todos os grupos (G)
+- Para cada grupo, percorremos todas as tarefas (T) do grupo
+- Em cada iteração, fazemos operações de verificação e alocação constantes
 
-O melhor caso ocorre quando:
-- Não há tarefas com atributos marcados como “indiferente” (evitando o uso de *second_df*);
-- Todas as tarefas são alocadas diretamente em carros sem exceder a capacidade;
-- Não há testes destrutivos que bloqueiem reuso de carros;
-- A busca local aleatória termina logo nas primeiras iterações, sem modificações.
+&emsp;Dessa forma, temos:
 
-#### **Complexidade total**:  
-- *limpeza*: O(n)  
-- *separaDFindf*: O(n log n)  
-- *greedyCar*: O(n)  
-- *concatenaDFs*: O(1) (não executa ou é trivial)  
-- *adicionaColunaMinCarros*: O(n)  
-- *randomLocalSearch*: O(n) (detecta estabilidade cedo)
+- **Complexidade no pior caso**: O(n)
+- **Melhor caso**: Ω(n)
+- **Caso médio**: θ(n)
 
- **Total no melhor caso:** **Θ(n log n)**
+&emsp;Como n é o número total de tarefas e cada tarefa é alocada apenas uma vez, a complexidade é linear, embora o comportamento varie conforme a estrutura dos dados.
 
----
+## 3. Invariante do Laço e Justificativa
 
-### 2.2. Caso Médio
+### 3.1 Funcionamento do Laço Principal
 
-O caso médio considera:
-- Uma fração moderada das tarefas tem atributos “indiferente” e é alocada posteriormente;
-- Há razoável variedade de grupos e tarefas por grupo;
-- A maioria das tarefas é alocada na primeira etapa gulosa, com algumas realocações na busca local;
-- A distribuição de “Destrutivo[S/N]” permite certa reutilização de carros, mas impõe algumas restrições.
+&emsp;O algoritmo centralmente guloso itera sobre os grupos formados e, dentro de cada grupo, sobre as tarefas ordenadas por menor valor de "Dias úteis", buscando alocar cada tarefa sequencialmente em um carro respeitando as restrições de capacidade máxima de dias úteis por carro e apenas um teste destrutivo por carro.
 
-Supondo que *m* tarefas (~30–40% de *n*) estão em *second_df* e existem *G* grupos com *k* carros em média, temos:
+&emsp;O laço principal funciona da seguinte forma:
 
-- *concatenaDFs*: **O(m * G * k)** → como *G, k ∝ √n*, a complexidade tende a **O(n√n)**
-- *randomLocalSearch*: Executa parcialmente → **O(G * I/2) ≈ O(n)**
+```python
+for index, row in df[df["grupo"] == grupo].iterrows():
+    ...
+```
 
- **Total no caso médio:** **O(n√n)**
+### 3.2 Invariante do Laço
 
----
+&emsp;**Invariante**: Antes de cada iteração do laço, todas as tarefas previamente alocadas para o grupo atual respeitam a capacidade do carro e a regra de exclusividade de testes destrutivos por carro.
 
-### 2.3. Pior Caso
+### 3.3 Justificativa do Invariante
 
-O pior caso ocorre quando:
-- Muitas tarefas têm “indiferente” nos atributos técnicos, exigindo comparação com todos os grupos/carros existentes;
-- Há muitos testes destrutivos, forçando uso exclusivo de carros;
-- A alocação gulosa fragmenta mal os grupos;
-- A busca local faz muitas iterações sem convergir.
+&emsp;Esse invariante garante que a construção da solução parcial em cada passo já é válida, permite estender a solução incrementalmente sem violação e reflete as condições principais de viabilidade do problema.
 
-#### Análise por etapa:
-- *separaDFindf*: O(n log n)  
-- *greedyCar*: O(n)  
-- *concatenaDFs*: O(m * g * k) → **O(n²)**  
-- *randomLocalSearch*: O(G * I) → **O(n)**
+### 3.4 Demonstração da Corretude por Indução
 
- **Total no pior caso:** **O(n²)**
+#### Base da Indução
 
----
+&emsp;A solução parcial inicial está vazia e satisfaz o invariante trivialmente.
 
-### 2.4. Resumo
+#### Hipótese Indutiva
 
-| Etapa                         | Melhor Caso     | Caso Médio     | Pior Caso     |
-|------------------------------|------------------|------------------|----------------|
-| limpeza                      | O(n)             | O(n)             | O(n)           |
-| separaDFindf                 | O(n log n)       | O(n log n)       | O(n log n)     |
-| greedyCar                    | O(n)             | O(n)             | O(n)           |
-| concatenaDFs                 | O(1)             | O(n√n)           | O(n²)          |
-| adicionaColunaMinCarros      | O(n)             | O(n)             | O(n)           |
-| randomLocalSearch            | O(n)             | O(n)             | O(n)           |
-| **Total**                    | **Θ(n log n)**   | **O(n√n)**       | **O(n²)**      |
+&emsp;Assumimos que após i iterações, a alocação é válida e o invariante se mantém.
 
-## 3. Invariante de Laço
+#### Passo Indutivo
 
-### 3.1. Definição do Invariante
-<!-- Defina qual é o invariante do laço principal -->
-Apresente aqui a proposição que se mantém verdadeira em cada iteração do laço principal do algoritmo.
+&emsp;Na iteração i+1, o algoritmo verifica se a tarefa atual cabe no carro considerando tanto a capacidade quanto a regra de destrutivos. Se couber, ela é alocada; caso contrário, um novo carro é criado com a tarefa, iniciando uma nova alocação válida.
 
-### 3.2. Justificativa
-<!-- Explique por que esse invariante é válido -->
-Explique como esse invariante é preservado em cada passo da execução do laço.
+&emsp;Dessa forma, o invariante é mantido em todas as iterações.
 
----
+## 4. Demonstração Formal da Corretude
 
-## 4. Demonstração de Corretude
+### 4.1 Objetivo da Demonstração
 
-### 4.1. Base da Indução
-<!-- Mostre que o invariante é verdadeiro antes da primeira iteração -->
-Demonstre que o invariante é verdadeiro **antes** do início do laço.
+&emsp;O objetivo é mostrar que o algoritmo sempre retorna uma alocação válida que respeita:
 
-### 4.2. Passo Indutivo
-<!-- Suponha que o invariante é verdadeiro na iteração k e mostre que é verdadeiro na iteração k+1 -->
-Mostre que, assumindo que o invariante é verdadeiro na iteração *k*, ele continua verdadeiro em *k + 1*.
+- A capacidade máxima de cada carro
+- A regra de apenas um destrutivo por carro
+- A alocação de todas as tarefas
 
-### 4.3. Término e Correção
-<!-- Mostre que quando o laço termina, o invariante implica na corretude do resultado final -->
-Demonstre que, após o término do laço, o invariante garante que o algoritmo retornou a resposta correta.
+### 4.2 Prova por Indução Matemática
 
----
+#### Base da Indução
 
-## 5. Conclusão
-<!-- Resuma a análise -->
-O algoritmo é correto e eficiente dentro dos limites analisados. A análise de complexidade mostra os limites superiores e inferiores, e a demonstração formal com o invariante valida sua corretude.
+&emsp;A solução inicial vazia satisfaz todas as restrições por vacuidade.
 
+#### Hipótese Indutiva
+
+&emsp;Assumimos que até a iteração i, todas as tarefas estão corretamente alocadas respeitando as restrições.
+
+#### Passo Indutivo
+
+&emsp;Para a tarefa i+1, o algoritmo:
+
+- Verifica a capacidade do carro atual
+- Se a tarefa for destrutiva, verifica se há outro destrutivo no carro
+- Se houver violação de qualquer restrição, cria um novo carro com alocação segura
+
+&emsp;Portanto, a tarefa i+1 é corretamente alocada e o invariante persiste.
+
+### 4.3 Conclusão da Demonstração
+
+&emsp;Por indução matemática, ao final de todas as iterações:
+
+- Nenhum carro excede a capacidade máxima
+- Nenhum carro tem mais de um teste destrutivo
+- Toda tarefa foi alocada corretamente
+
+### 4.4 Corretude Total do Algoritmo
+
+&emsp;O algoritmo apresenta corretude total porque:
+
+- Sempre termina (a entrada é finita)
+- A alocação final respeita todas as restrições
+- A saída é sempre uma solução válida
+
+&emsp;Portanto, o algoritmo é formalmente correto e garante uma solução válida para o problema de alocação de tarefas em carros.
