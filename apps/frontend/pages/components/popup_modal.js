@@ -1,3 +1,4 @@
+import { useState } from 'react';
 export function EditUserModal({ user, onClose, onConfirm }) {
     return (
         <div className="modal-backdrop">
@@ -29,29 +30,63 @@ export function EditUserModal({ user, onClose, onConfirm }) {
 }
 
 export function CreateUserModal({ onClose, onConfirm }) {
+
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [role, setRole] = useState('consolidador');
+
+    const criarUsuario = () => {
+        fetch("http://localhost:3000/api/users", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                role
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Usuário criado:", data);
+                onConfirm();
+            })
+            .catch(error => {
+                console.error("Erro ao criar usuário:", error);
+            });
+    }
+     
+
     return (
         <div className="modal-backdrop">
             <div className="modal">
                 <h2>Criar Usuário</h2>
                 <div><br></br></div>
                 <p>Cargo:</p>
-                <select className="dropdown">
-                    <option value="consolidador">Consolidador</option>
-                    <option value="requisitante">Requisitante</option>
+                <select
+                    className="dropdown"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                >
+                    <option value="3">Consolidador</option>
+                    <option value="2">Requisitante</option>
                 </select>
                 <div><br></br></div>
                 <p>Nome:</p>
-                <input className="fill"></input>
+                <input className="fill" value={name} onChange={(e) => setName(e.target.value)}></input>
                 <div><br></br></div>
                 <p>Email:</p>
-                <input className="fill"></input>
+                <input className="fill" value={email} onChange={(e) => setEmail(e.target.value)}></input>
                 <div><br></br></div>
                 <p>Senha:</p>
-                <input className="fill"></input>
+                <input className="fill" value={password} onChange={(e) => setPassword(e.target.value)}></input>
                 <div><br></br></div>
                 <div className="hbox">
                     <button className="gray" onClick={onClose}>Cancelar</button>
-                    <button onClick={onConfirm}>Confirmar</button>
+                    <button onClick={criarUsuario}>Confirmar</button>
                 </div>
             </div>
         </div>
