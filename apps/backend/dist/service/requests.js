@@ -25,6 +25,7 @@ const Powers_1 = require("../models/entities/Powers");
 const Exchanges_1 = require("../models/entities/Exchanges");
 const Emissions_1 = require("../models/entities/Emissions");
 const Users_1 = require("../models/entities/Users");
+const Cars_1 = require("../models/entities/Cars");
 let RequestsService = class RequestsService {
     requestsRepository;
     testsRepository;
@@ -34,8 +35,9 @@ let RequestsService = class RequestsService {
     powersRepository;
     exchangesRepository;
     emissionsRepository;
+    carsRepository;
     usersRepository;
-    constructor(requestsRepository, testsRepository, projectsRepository, enginesRepository, displacementsRepository, powersRepository, exchangesRepository, emissionsRepository, usersRepository) {
+    constructor(requestsRepository, testsRepository, projectsRepository, enginesRepository, displacementsRepository, powersRepository, exchangesRepository, emissionsRepository, carsRepository, usersRepository) {
         this.requestsRepository = requestsRepository;
         this.testsRepository = testsRepository;
         this.projectsRepository = projectsRepository;
@@ -44,17 +46,18 @@ let RequestsService = class RequestsService {
         this.powersRepository = powersRepository;
         this.exchangesRepository = exchangesRepository;
         this.emissionsRepository = emissionsRepository;
+        this.carsRepository = carsRepository;
         this.usersRepository = usersRepository;
     }
     async findAll() {
         return this.requestsRepository.find({
-            relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+            relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
         });
     }
     async findById(id) {
         const request = await this.requestsRepository.findOne({
             where: { id },
-            relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+            relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
         });
         if (!request) {
             throw new common_1.NotFoundException(`Demanda de teste com ID ${id} não encontrada`);
@@ -88,6 +91,12 @@ let RequestsService = class RequestsService {
                 throw new common_1.BadRequestException(`Potência com ID ${dto.powerId} não encontrada`);
             }
         }
+        if (dto.carId) {
+            const carExists = await this.carsRepository.findOne({ where: { id: dto.carId } });
+            if (!carExists) {
+                throw new common_1.BadRequestException(`Carro com ID ${dto.carId} não encontrado`);
+            }
+        }
         if (dto.exchangeId) {
             const exchangeExists = await this.exchangesRepository.findOne({ where: { id: dto.exchangeId } });
             if (!exchangeExists) {
@@ -112,10 +121,16 @@ let RequestsService = class RequestsService {
         request.carbody = dto.carbody ?? null;
         request.local = dto.local ?? null;
         request.destructive = dto.destructive ?? null;
+        request.simulacaoVirtual = dto.simulacaoVirtual ?? false;
+        request.simulacaoFisica = dto.simulacaoFisica ?? false;
+        request.testeBancada = dto.testeBancada ?? false;
         request.createdAt = new Date();
         request.updatedAt = new Date();
         request.test = { id: dto.testId };
         request.project = { id: dto.projectId };
+        if (dto.carId) {
+            request.car = { id: dto.carId };
+        }
         if (dto.engineId) {
             request.engine = { id: dto.engineId };
         }
@@ -154,11 +169,20 @@ let RequestsService = class RequestsService {
             updateData.local = dto.local;
         if (dto.destructive !== undefined)
             updateData.destructive = dto.destructive;
+        if (dto.simulacaoVirtual !== undefined)
+            updateData.simulacaoVirtual = dto.simulacaoVirtual;
+        if (dto.simulacaoFisica !== undefined)
+            updateData.simulacaoFisica = dto.simulacaoFisica;
+        if (dto.testeBancada !== undefined)
+            updateData.testeBancada = dto.testeBancada;
         if (dto.testId !== undefined) {
             updateData.test = dto.testId ? { id: dto.testId } : null;
         }
         if (dto.projectId !== undefined) {
             updateData.project = dto.projectId ? { id: dto.projectId } : null;
+        }
+        if (dto.carId !== undefined) {
+            updateData.car = dto.carId ? { id: dto.carId } : null;
         }
         if (dto.engineId !== undefined) {
             updateData.engine = dto.engineId ? { id: dto.engineId } : null;
@@ -186,13 +210,13 @@ let RequestsService = class RequestsService {
     async findByUserId(userId) {
         return this.requestsRepository.find({
             where: { user: { id: userId } },
-            relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+            relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
         });
     }
     async findByProjectId(projectId) {
         return this.requestsRepository.find({
             where: { project: { id: projectId } },
-            relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+            relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
         });
     }
 };
@@ -207,8 +231,10 @@ exports.RequestsService = RequestsService = __decorate([
     __param(5, (0, typeorm_1.InjectRepository)(Powers_1.Powers)),
     __param(6, (0, typeorm_1.InjectRepository)(Exchanges_1.Exchanges)),
     __param(7, (0, typeorm_1.InjectRepository)(Emissions_1.Emissions)),
-    __param(8, (0, typeorm_1.InjectRepository)(Users_1.Users)),
+    __param(8, (0, typeorm_1.InjectRepository)(Cars_1.Cars)),
+    __param(9, (0, typeorm_1.InjectRepository)(Users_1.Users)),
     __metadata("design:paramtypes", [typeorm_2.Repository,
+        typeorm_2.Repository,
         typeorm_2.Repository,
         typeorm_2.Repository,
         typeorm_2.Repository,

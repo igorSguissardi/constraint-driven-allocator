@@ -38,6 +38,9 @@ export class Users {
   @Column("timestamp without time zone", { name: "created_at", nullable: true })
   createdAt: Date | null;
 
+  @Column({ type: "boolean", default: true })
+  active: boolean;
+
   @OneToMany(() => Displacements, (displacements) => displacements.user)
   displacements: Displacements[];
 

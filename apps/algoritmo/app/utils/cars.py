@@ -14,6 +14,12 @@ Funcionalidades principais:
 import os
 import requests
 from dotenv import load_dotenv
+import json
+import logging
+
+# Configuração do logger
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # Carregar variáveis de ambiente
 load_dotenv()
@@ -26,74 +32,43 @@ def create_car(car_data):
     """
     return create_multiple_cars([car_data])
 
-def create_multiple_cars(cars_list):
+def create_multiple_cars(cars_data):
     """
-    Cria múltiplos carros usando a nova API de batch
+    Cria múltiplos carros através da API de carros
     
     Args:
-        cars_list (list): Lista de dicionários com dados dos carros
+        cars_data (list): Lista de dicionários com dados dos carros
         
     Returns:
         list: Lista de carros criados com sucesso
     """
-    if not cars_list:
-        print("Lista de carros vazia")
-        return []
-    
     try:
-        url = f"{API_HOST}/api/cars/batch"
-        headers = {
-            'Content-Type': 'application/json'
-        }
+        api_host = os.getenv('API_HOST', 'http://localhost:3000')
+        endpoint = f"{api_host}/api/cars/batch"
         
-        # Preparar dados no formato esperado pela API de batch
-        batch_data = {
-            "cars": []
-        }
+        # Log detalhado para depuração
+        logger.info(f"Enviando requisição para: {endpoint}")
+        logger.info(f"Dados enviados: {json.dumps(cars_data, indent=2)}")
         
-        for car_data in cars_list:
-            # Filtrar apenas os campos necessários para a API
-            api_car_data = {k: v for k, v in car_data.items() if k not in ['totalWorkingDays', 'testDetails']}
-            batch_data["cars"].append(api_car_data)
+        # Fazer a requisição para a API
+        response = requests.post(
+            endpoint,
+            json={"cars": cars_data},
+            headers={"Content-Type": "application/json"},
+            timeout=30
+        )
         
-        print(f"Enviando {len(batch_data['cars'])} carros para API em batch")
-        print(f"Dados enviados: {batch_data}")
+        # Log detalhado da resposta
+        logger.info(f"Status code: {response.status_code}")
+        logger.info(f"Resposta: {response.text[:1000]}...")  # Mostra os primeiros 1000 caracteres
         
-        response = requests.post(url, json=batch_data, headers=headers, timeout=60)
-        
-        if response.status_code >= 400:
-            error_message = f"Status: {response.status_code}"
-            try:
-                error_detail = response.json()
-                error_message += f", Resposta: {error_detail}"
-                print(f"Detalhes do erro da API: {error_detail}")
-            except:
-                error_text = response.text
-                error_message += f", Texto: {error_text}"
-                print(f"Texto do erro da API: {error_text}")
-                
-            print(f"Erro ao criar carros em batch: {error_message}")
-            print(f"Dados enviados que causaram erro: {batch_data}")
+        # Verificar se a requisição foi bem-sucedida
+        if response.status_code >= 200 and response.status_code < 300:
+            return response.json()
+        else:
+            logger.error(f"Erro ao criar carros: {response.status_code} - {response.text}")
             return []
             
-        response.raise_for_status()
-        result = response.json()
-        
-        # A API de batch deve retornar uma lista de carros criados
-        if isinstance(result, dict) and 'cars' in result:
-            created_cars = result['cars']
-        elif isinstance(result, list):
-            created_cars = result
-        else:
-            print(f"Formato de resposta inesperado: {result}")
-            created_cars = []
-        
-        print(f"Carros criados com sucesso: {len(created_cars)}")
-        return created_cars
-        
-    except requests.exceptions.RequestException as e:
-        print(f"Erro de conexão ao criar carros em batch: {e}")
-        return []
     except Exception as e:
-        print(f"Erro inesperado ao criar carros em batch: {e}")
+        logger.error(f"Exceção ao criar carros: {e}")
         return []

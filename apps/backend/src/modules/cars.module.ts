@@ -11,6 +11,7 @@ import { Powers } from '../models/entities/Powers';
 import { Projects } from '../models/entities/Projects';
 import { CarsService } from '../service/cars';
 import { CarsController } from '../controller/cars';
+import { Requests } from '../models/entities/Requests';
 
 @Module({
   imports: [TypeOrmModule.forFeature([
@@ -22,7 +23,8 @@ import { CarsController } from '../controller/cars';
     Engines, 
     Exchanges, 
     Powers, 
-    Projects
+    Projects,
+    Requests
   ])],
   providers: [CarsService],
   controllers: [CarsController],

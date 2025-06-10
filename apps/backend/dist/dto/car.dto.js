@@ -80,7 +80,7 @@ __decorate([
 ], CreateCarDto.prototype, "qtd", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'IDs dos testes relacionados ao carro',
+        description: 'IDs das requests (demandas) a serem associadas ao carro',
         example: [1, 2, 3],
         type: [Number]
     }),
@@ -157,7 +157,7 @@ __decorate([
 ], UpdateCarDto.prototype, "qtd", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'IDs dos testes relacionados ao carro',
+        description: 'IDs das requests (demandas) a serem associadas ao carro',
         example: [1, 2, 3],
         type: [Number]
     }),

@@ -18,6 +18,7 @@ const Powers_1 = require("../models/entities/Powers");
 const Exchanges_1 = require("../models/entities/Exchanges");
 const Emissions_1 = require("../models/entities/Emissions");
 const Users_1 = require("../models/entities/Users");
+const Cars_1 = require("../models/entities/Cars");
 const requests_1 = require("../controller/requests");
 const requests_2 = require("../service/requests");
 let RequestsModule = class RequestsModule {
@@ -34,7 +35,8 @@ exports.RequestsModule = RequestsModule = __decorate([
                 Powers_1.Powers,
                 Exchanges_1.Exchanges,
                 Emissions_1.Emissions,
-                Users_1.Users
+                Users_1.Users,
+                Cars_1.Cars
             ])],
         controllers: [requests_1.RequestsController],
         providers: [requests_2.RequestsService],

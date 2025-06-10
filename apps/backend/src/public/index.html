@@ -133,9 +133,10 @@
                                 <li><a href="#cars-getall">Listar todos</a></li>
                                 <li><a href="#cars-getbyid">Buscar por ID</a></li>
                                 <li><a href="#cars-getbyprojectid">Listar por projeto</a></li>
-                                <li><a href="#cars-gettests">Testes do carro</a></li>
+                                <li><a href="#cars-getrequests">Buscar demandas do carro</a></li>
                                 <li><a href="#cars-create">Criar novo</a></li>
                                 <li><a href="#cars-update">Atualizar</a></li>
+                                <li><a href="#cars-uncouple-request">Desacoplar demanda</a></li>
                                 <li><a href="#cars-delete">Remover</a></li>
                             </ul>
                         </li>
@@ -3026,9 +3027,11 @@ Content-Type: application/json</code></pre>
     "exchange": { "id": 1, "name": "Manual" },
     "power": { "id": 1, "name": "110 cv" },
     "project": { "id": 1, "name": "Projeto T-Cross 2026" },
-    "testsCars": [
+    "requests": [
       {
         "id": 1,
+        "workingDays": 5,
+        "description": "Teste de emissões padrão Euro 6",
         "test": {
           "id": 1,
           "name": "Teste de Emissões Euro 6",
@@ -3037,6 +3040,8 @@ Content-Type: application/json</code></pre>
       },
       {
         "id": 2,
+        "workingDays": 4,
+        "description": "Teste de consumo urbano",
         "test": {
           "id": 2,
           "name": "Teste de Consumo Urbano",
@@ -3092,9 +3097,11 @@ Content-Type: application/json</code></pre>
   "exchange": { "id": 1, "name": "Manual" },
   "power": { "id": 1, "name": "110 cv" },
   "project": { "id": 1, "name": "Projeto T-Cross 2026" },
-  "testsCars": [
+  "requests": [
     {
       "id": 1,
+      "workingDays": 5,
+      "description": "Teste de emissões padrão Euro 6",
       "test": {
         "id": 1,
         "name": "Teste de Emissões Euro 6",
@@ -3103,6 +3110,8 @@ Content-Type: application/json</code></pre>
     },
     {
       "id": 2,
+      "workingDays": 4,
+      "description": "Teste de consumo urbano",
       "test": {
         "id": 2,
         "name": "Teste de Consumo Urbano",
@@ -3159,9 +3168,11 @@ Content-Type: application/json</code></pre>
     "exchange": { "id": 1, "name": "Manual" },
     "power": { "id": 1, "name": "110 cv" },
     "project": { "id": 1, "name": "Projeto T-Cross 2026" },
-    "testsCars": [
+    "requests": [
       {
         "id": 1,
+        "workingDays": 5,
+        "description": "Teste de emissões padrão Euro 6",
         "test": {
           "id": 1,
           "name": "Teste de Emissões Euro 6",
@@ -3169,6 +3180,88 @@ Content-Type: application/json</code></pre>
         }
       }
     ]
+  }
+]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cars-getrequests" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/cars/{id}/requests</span>
+                        <span class="description">Buscar demandas de teste do carro</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p>Retorna todas as demandas de teste associadas a um carro específico.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>id</td>
+                                        <td>integer</td>
+                                        <td>ID do carro</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>[
+  {
+    "id": 1,
+    "workingDays": 5,
+    "description": "Teste de emissões padrão Euro 6",
+    "phase": 1,
+    "classification": "TE-Pool",
+    "carbody": true,
+    "local": "Brasil",
+    "destructive": false,
+    "createdAt": "2025-05-22T10:00:00.000Z",
+    "updatedAt": "2025-05-22T10:00:00.000Z",
+    "test": {
+      "id": 1,
+      "name": "Teste de Emissões Euro 6",
+      "status": "active"
+    },
+    "project": {
+      "id": 1,
+      "name": "Projeto T-Cross 2026"
+    },
+    "engine": {
+      "id": 1,
+      "name": "Motor 1.0 TSI"
+    },
+    "displacement": {
+      "id": 1,
+      "name": "1.0L"
+    },
+    "power": {
+      "id": 1,
+      "name": "110 cv"
+    },
+    "exchange": {
+      "id": 1,
+      "name": "Manual"
+    },
+    "emission": {
+      "id": 1,
+      "name": "Euro 6"
+    },
+    "user": {
+      "id": 1,
+      "name": "João Silva"
+    }
   }
 ]</code></pre>
                             </div>
@@ -3253,12 +3346,6 @@ Content-Type: application/json</code></pre>
                                         <td>Quantidade de carros</td>
                                         <td>Não</td>
                                     </tr>
-                                    <tr>
-                                        <td>testIds</td>
-                                        <td>number[]</td>
-                                        <td>IDs dos testes relacionados ao carro</td>
-                                        <td>Não</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -3278,8 +3365,8 @@ Body:
   "projectId": 1,
   "phase": 1,
   "classification": "TE-Pool",
-  "qtd": 5,
-  "testIds": [2, 3, 4, 5]
+  "qtd": 5
+}
 }</code></pre>
                             </div>
                             <div class="response">
@@ -3337,48 +3424,6 @@ Body:
     "createdAt": "2025-05-22T20:29:51.757Z",
     "updatedAt": "2025-05-22T20:29:51.757Z"
   }
-  "testsCars": [
-    {
-      "id": 1,
-      "test": {
-        "id": 2,
-        "name": "Chassi",
-        "status": "active",
-        "createdAt": "2025-05-21T23:21:44.059Z",
-        "updatedAt": null
-      }
-    },
-    {
-      "id": 2,
-      "test": {
-        "id": 3,
-        "name": "Motor",
-        "status": "active",
-        "createdAt": "2025-05-21T23:21:44.059Z",
-        "updatedAt": null
-      }
-    },
-    {
-      "id": 3,
-      "test": {
-        "id": 4,
-        "name": "Rota A",
-        "status": "active",
-        "createdAt": "2025-05-21T23:21:44.059Z",
-        "updatedAt": null
-      }
-    },
-    {
-      "id": 4,
-      "test": {
-        "id": 5,
-        "name": "Rota B",
-        "status": "active",
-        "createdAt": "2025-05-21T23:21:44.059Z",
-        "updatedAt": null
-      }
-    }
-  ]
 }
 }</code></pre>
                             </div>
@@ -3479,12 +3524,6 @@ Body:
                                         <td>Quantidade de carros</td>
                                         <td>Não</td>
                                     </tr>
-                                    <tr>
-                                        <td>testIds</td>
-                                        <td>number[]</td>
-                                        <td>IDs dos testes relacionados ao carro</td>
-                                        <td>Não</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -3514,9 +3553,11 @@ Body:
   "exchange": { "id": 1, "name": "Manual" },
   "power": { "id": 1, "name": "110 cv" },
   "project": { "id": 1, "name": "Projeto T-Cross 2026" },
-  "testsCars": [
+  "requests": [
     {
       "id": 1,
+      "workingDays": 5,
+      "description": "Teste de emissões padrão Euro 6",
       "test": {
         "id": 1,
         "name": "Teste de Emissões Euro 6",
@@ -3529,6 +3570,55 @@ Body:
                         </div>
                     </div>
                 </div>
+                <div id="cars-uncouple-request" class="endpoint">
+                    <div class="endpoint-heading">
+                        <span class="method patch">PATCH</span>
+                        <span class="path">/api/cars/{carId}/uncouple-request/{requestId}</span>
+                        <span class="description">Desacoplar demanda de teste do carro</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <p><strong>🔒 Requer autenticação:</strong> Este endpoint requer um token JWT válido.</p>
+                        <p>Remove a associação entre uma demanda de teste e um carro, definindo o car_id da demanda como null.</p>
+                        <div class="parameters">
+                            <h4>Parâmetros de URL</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Tipo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>carId</td>
+                                        <td>integer</td>
+                                        <td>ID do carro</td>
+                                    </tr>
+                                    <tr>
+                                        <td>requestId</td>
+                                        <td>integer</td>
+                                        <td>ID da demanda de teste</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="endpoint-example">
+                            <div class="request">
+                                <h4>Request Headers</h4>
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json</code></pre>
+                            </div>
+                            <div class="response">
+                                <h4>Response</h4>
+                                <pre><code>{
+  "message": "Demanda de teste 1 desacoplada do carro 1 com sucesso"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="cars-delete" class="endpoint">
                     <div class="endpoint-heading">
                         <span class="method delete">DELETE</span>

@@ -4,6 +4,7 @@ import { Engines } from "./Engines";
 import { Exchanges } from "./Exchanges";
 import { Powers } from "./Powers";
 import { Projects } from "./Projects";
+import { Requests } from "./Requests";
 import { TestsCar } from "./TestsCar";
 export declare class Cars {
     id: number;
@@ -17,5 +18,6 @@ export declare class Cars {
     exchange: Exchanges;
     power: Powers;
     project: Projects;
+    requests: Requests[];
     testsCars: TestsCar[];
 }
