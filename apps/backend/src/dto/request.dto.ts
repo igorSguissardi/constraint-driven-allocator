@@ -74,6 +74,26 @@ export class CreateRequestDto {
   @IsOptional()
   @IsBoolean()
   destructive?: boolean;
+
+  @ApiPropertyOptional({ description: 'ID do carro associado', example: 1 })
+  @IsOptional()
+  @IsNumber()
+  carId?: number;
+
+  @ApiPropertyOptional({ description: 'Simulação Virtual', example: false })
+  @IsOptional()
+  @IsBoolean()
+  simulacaoVirtual?: boolean;
+
+  @ApiPropertyOptional({ description: 'Simulação Física', example: false })
+  @IsOptional()
+  @IsBoolean()
+  simulacaoFisica?: boolean;
+
+  @ApiPropertyOptional({ description: 'Teste de Bancada', example: false })
+  @IsOptional()
+  @IsBoolean()
+  testeBancada?: boolean;
 }
 
 export class UpdateRequestDto {
@@ -146,4 +166,24 @@ export class UpdateRequestDto {
   @IsOptional()
   @IsBoolean()
   destructive?: boolean;
+
+  @ApiPropertyOptional({ description: 'ID do carro associado', example: 1 })
+  @IsOptional()
+  @IsNumber()
+  carId?: number;
+
+  @ApiPropertyOptional({ description: 'Simulação Virtual', example: false })
+  @IsOptional()
+  @IsBoolean()
+  simulacaoVirtual?: boolean;
+
+  @ApiPropertyOptional({ description: 'Simulação Física', example: false })
+  @IsOptional()
+  @IsBoolean()
+  simulacaoFisica?: boolean;
+
+  @ApiPropertyOptional({ description: 'Teste de Bancada', example: false })
+  @IsOptional()
+  @IsBoolean()
+  testeBancada?: boolean;
 }
