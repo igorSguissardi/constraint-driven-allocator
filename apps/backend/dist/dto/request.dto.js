@@ -27,6 +27,10 @@ class CreateRequestDto {
     exchangeId;
     emissionId;
     destructive;
+    carId;
+    simulacaoVirtual;
+    simulacaoFisica;
+    testeBancada;
 }
 exports.CreateRequestDto = CreateRequestDto;
 __decorate([
@@ -115,6 +119,30 @@ __decorate([
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], CreateRequestDto.prototype, "destructive", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'ID do carro associado', example: 1 }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateRequestDto.prototype, "carId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Simulação Virtual', example: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CreateRequestDto.prototype, "simulacaoVirtual", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Simulação Física', example: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CreateRequestDto.prototype, "simulacaoFisica", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Teste de Bancada', example: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CreateRequestDto.prototype, "testeBancada", void 0);
 class UpdateRequestDto {
     testId;
     projectId;
@@ -130,6 +158,10 @@ class UpdateRequestDto {
     exchangeId;
     emissionId;
     destructive;
+    carId;
+    simulacaoVirtual;
+    simulacaoFisica;
+    testeBancada;
 }
 exports.UpdateRequestDto = UpdateRequestDto;
 __decorate([
@@ -216,4 +248,28 @@ __decorate([
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], UpdateRequestDto.prototype, "destructive", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'ID do carro associado', example: 1 }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], UpdateRequestDto.prototype, "carId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Simulação Virtual', example: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], UpdateRequestDto.prototype, "simulacaoVirtual", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Simulação Física', example: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], UpdateRequestDto.prototype, "simulacaoFisica", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Teste de Bancada', example: false }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], UpdateRequestDto.prototype, "testeBancada", void 0);
 //# sourceMappingURL=request.dto.js.map

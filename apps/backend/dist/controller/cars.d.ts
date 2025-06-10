@@ -13,5 +13,9 @@ export declare class CarsController {
     remove(id: number): Promise<{
         message: string;
     } | null>;
-    findTestsByCarId(id: number): Promise<import("../models/entities/Tests").Tests[]>;
+    findTestsByCarId(id: number): Promise<never[]>;
+    findRequestsByCarId(id: number): Promise<import("../models/entities/Requests").Requests[]>;
+    uncoupleRequestFromCar(carId: number, requestId: number): Promise<{
+        message: string;
+    }>;
 }

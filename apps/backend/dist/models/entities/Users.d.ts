@@ -13,6 +13,7 @@ export declare class Users {
     password: string;
     role: number;
     createdAt: Date | null;
+    active: boolean;
     displacements: Displacements[];
     emissions: Emissions[];
     engines: Engines[];

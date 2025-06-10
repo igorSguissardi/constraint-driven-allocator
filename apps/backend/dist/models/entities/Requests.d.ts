@@ -1,3 +1,4 @@
+import { Cars } from "./Cars";
 import { Displacements } from "./Displacements";
 import { Emissions } from "./Emissions";
 import { Engines } from "./Engines";
@@ -17,6 +18,10 @@ export declare class Requests {
     destructive: boolean | null;
     createdAt: Date | null;
     updatedAt: Date | null;
+    simulacaoVirtual: boolean | null;
+    simulacaoFisica: boolean | null;
+    testeBancada: boolean | null;
+    car: Cars;
     displacement: Displacements;
     emission: Emissions;
     engine: Engines;

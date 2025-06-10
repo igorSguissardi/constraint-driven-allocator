@@ -13,6 +13,10 @@ export declare class CreateRequestDto {
     exchangeId?: number;
     emissionId?: number;
     destructive?: boolean;
+    carId?: number;
+    simulacaoVirtual?: boolean;
+    simulacaoFisica?: boolean;
+    testeBancada?: boolean;
 }
 export declare class UpdateRequestDto {
     testId?: number;
@@ -29,4 +33,8 @@ export declare class UpdateRequestDto {
     exchangeId?: number;
     emissionId?: number;
     destructive?: boolean;
+    carId?: number;
+    simulacaoVirtual?: boolean;
+    simulacaoFisica?: boolean;
+    testeBancada?: boolean;
 }
