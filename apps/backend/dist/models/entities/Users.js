@@ -26,6 +26,7 @@ let Users = class Users {
     password;
     role;
     createdAt;
+    active;
     displacements;
     emissions;
     engines;
@@ -60,6 +61,10 @@ __decorate([
     (0, typeorm_1.Column)("timestamp without time zone", { name: "created_at", nullable: true }),
     __metadata("design:type", Object)
 ], Users.prototype, "createdAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: "boolean", default: true }),
+    __metadata("design:type", Boolean)
+], Users.prototype, "active", void 0);
 __decorate([
     (0, typeorm_1.OneToMany)(() => Displacements_1.Displacements, (displacements) => displacements.user),
     __metadata("design:type", Array)

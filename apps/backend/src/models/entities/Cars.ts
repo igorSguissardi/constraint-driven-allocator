@@ -13,6 +13,7 @@ import { Engines } from "./Engines";
 import { Exchanges } from "./Exchanges";
 import { Powers } from "./Powers";
 import { Projects } from "./Projects";
+import { Requests } from "./Requests";
 import { TestsCar } from "./TestsCar";
 
 @Index("cars_pkey", ["id"], { unique: true })
@@ -56,6 +57,9 @@ export class Cars {
   @ManyToOne(() => Projects, (projects) => projects.cars)
   @JoinColumn([{ name: "project_id", referencedColumnName: "id" }])
   project: Projects;
+
+  @OneToMany(() => Requests, (requests) => requests.car)
+  requests: Requests[];
 
   @OneToMany(() => TestsCar, (testsCar) => testsCar.car)
   testsCars: TestsCar[];

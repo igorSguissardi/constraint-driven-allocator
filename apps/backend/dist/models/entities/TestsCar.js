@@ -13,10 +13,12 @@ exports.TestsCar = void 0;
 const typeorm_1 = require("typeorm");
 const Cars_1 = require("./Cars");
 const Tests_1 = require("./Tests");
+const Requests_1 = require("./Requests");
 let TestsCar = class TestsCar {
     id;
     car;
     test;
+    requests;
 };
 exports.TestsCar = TestsCar;
 __decorate([
@@ -33,6 +35,10 @@ __decorate([
     (0, typeorm_1.JoinColumn)([{ name: "test_id", referencedColumnName: "id" }]),
     __metadata("design:type", Tests_1.Tests)
 ], TestsCar.prototype, "test", void 0);
+__decorate([
+    (0, typeorm_1.OneToMany)(() => Requests_1.Requests, (requests) => requests.car),
+    __metadata("design:type", Array)
+], TestsCar.prototype, "requests", void 0);
 exports.TestsCar = TestsCar = __decorate([
     (0, typeorm_1.Index)("tests_car_pkey", ["id"], { unique: true }),
     (0, typeorm_1.Entity)("tests_car", { schema: "public" })

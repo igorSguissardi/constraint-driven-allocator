@@ -22,7 +22,7 @@
  * @property {CarsService} carsService - Serviço que implementa a lógica de negócio
  */
 
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Delete, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Delete, UseGuards, Patch } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CarsService } from '../service/cars';
 import { CreateCarDto, UpdateCarDto } from '../dto/car.dto';
@@ -122,5 +122,36 @@ export class CarsController {
   @ApiResponse({ status: 200, description: 'Lista de testes retornada com sucesso' })
   findTestsByCarId(@Param('id', ParseIntPipe) id: number) {
     return this.carsService.findTestsByCarId(id);
+  }
+
+  @Get(':id/requests')
+  @ApiOperation({ 
+    summary: 'Buscar demandas de teste do carro', 
+    description: 'Retorna todas as demandas de teste associadas a um carro específico' 
+  })
+  @ApiParam({ name: 'id', description: 'ID do carro', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Lista de demandas de teste retornada com sucesso' })
+  @ApiResponse({ status: 404, description: 'Carro não encontrado' })
+  findRequestsByCarId(@Param('id', ParseIntPipe) id: number) {
+    return this.carsService.findRequestsByCarId(id);
+  }
+
+  @Get(':carId/uncouple-request/:requestId')
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles(1, 2, 3)
+  @ApiOperation({ 
+    summary: 'Desacoplar demanda de teste do carro', 
+    description: 'Remove a associação entre uma demanda de teste e um carro' 
+  })
+  @ApiParam({ name: 'carId', description: 'ID do carro', type: 'number' })
+  @ApiParam({ name: 'requestId', description: 'ID da demanda de teste', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Demanda desacoplada com sucesso' })
+  @ApiResponse({ status: 404, description: 'Carro ou demanda não encontrada' })
+  uncoupleRequestFromCar(
+    @Param('carId', ParseIntPipe) carId: number,
+    @Param('requestId', ParseIntPipe) requestId: number
+  ) {
+    console.log(`Desacoplando request ${requestId} do carro ${carId}`);
+    return this.carsService.uncoupleRequestFromCar(carId, requestId);
   }
 }

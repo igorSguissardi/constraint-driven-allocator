@@ -9,17 +9,21 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UsersModule = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
+const users_1 = require("../controller/users");
+const users_2 = require("../service/users");
 const Users_1 = require("../models/entities/Users");
-const users_1 = require("../service/users");
-const users_2 = require("../controller/users");
+const RequestAreas_1 = require("../models/entities/RequestAreas");
 let UsersModule = class UsersModule {
 };
 exports.UsersModule = UsersModule;
 exports.UsersModule = UsersModule = __decorate([
     (0, common_1.Module)({
-        imports: [typeorm_1.TypeOrmModule.forFeature([Users_1.Users])],
-        providers: [users_1.UsersService],
-        controllers: [users_2.UsersController],
+        imports: [
+            typeorm_1.TypeOrmModule.forFeature([Users_1.Users, RequestAreas_1.RequestAreas]),
+        ],
+        controllers: [users_1.UsersController],
+        providers: [users_2.UsersService],
+        exports: [users_2.UsersService],
     })
 ], UsersModule);
 //# sourceMappingURL=users.module.js.map
