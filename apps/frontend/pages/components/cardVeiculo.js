@@ -17,9 +17,7 @@ export default function CardVeiculo({ id, type, workdaysLeft }) {
             paddingRight: '2rem',
             color: '#001f52'
         }}>
-            <p>ID: {id}</p>
-            <p>|</p>
-            <p className="card-veiculo__item">{type}</p>
+            <p className="card-veiculo__item">Teste de {type}</p>
             <p>|</p>
             <p className="card-veiculo__item"><strong>Dias úteis:</strong> {workdaysLeft}</p>
             <button style={{
