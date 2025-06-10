@@ -132,7 +132,7 @@ export function ProjectCard({ editavel = false, data = "01/01/2026",
     }
 
     return (
-        <div className="req">
+        <div className="req clickable">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
                         <div style={{ width: "12%" }}>{data}</div>
@@ -274,6 +274,53 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                 <div className="hbox">
                     <button className="orange" style={{ width: "30rem" }}>- Excluir Requisição</button>
                     <button style={{ width: "30rem" }}>Salvar Mudanças</button>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export function UserCard({ user, onEdit, onDelete }) {
+
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="req clickable">
+            <div className="hbox">
+                    <div className="info" style={{ width: "90%" }}>
+                        <div style={{ width: "10%" }}>#{user.uid}</div>
+                        <div>|</div>
+                        <div style={{ width: "30%" }}>{user.email}</div>
+                        <div>|</div>
+                        <div style={{ width: "30%" }}>{user.nome}</div>
+                        <div>|</div>
+                        <div style={{ width: "30%" }}><b>{user.cargo}</b></div>
+                    </div>
+                <button 
+                    className="dropdown"
+                    style={{ width: "10%" }}
+                    onClick={() => setOpen((prev) => !prev)}
+                    aria-label="Mostrar descrição"
+                >
+                    <img draggable="false"
+                        src="/dropicon.svg"
+                        alt="Abrir descrição"
+                        className={`dropicon ${open ? "expanded" : "collapsed"}`}
+                    />
+                </button>
+            </div>
+
+            <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
+                {open && (
+                    <div>
+                        Email: {user.email} <br></br>
+                    </div>
+                )}
+            </div>
+            {open && (
+                <div className="hbox">
+                    <button onClick={onEdit}>Editar usuário</button>
+                    <button className="orange" onClick={onDelete}>- Excluir usuário</button>
                 </div>
             )}
         </div>
