@@ -59,9 +59,9 @@ export class Requests {
   @Column("boolean", { name: "teste_bancada", nullable: true, default: false })
   testeBancada: boolean | null;
 
-  @ManyToOne(() => Cars, (cars) => cars.requests)
+  @ManyToOne(() => Cars, (cars) => cars.requests, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn([{ name: "car_id", referencedColumnName: "id" }])
-  car: Cars;
+  car: Cars | null;
 
   @ManyToOne(() => Displacements, (displacements) => displacements.requests)
   @JoinColumn([{ name: "displacement_id", referencedColumnName: "id" }])

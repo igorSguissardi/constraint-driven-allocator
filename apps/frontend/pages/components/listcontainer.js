@@ -40,7 +40,7 @@ export default function ListContainer({ title, children, onButtonClick, buttonLa
   );
 }
 
-export function DoubleListContainer({ title, children, onButtonClick, buttonLabel = "Click Me" }) {
+export function DoubleListContainer({ title, children, onButtonClick, buttonLabel = "Click Me", testes = [] }) {
   return (
     <div className="content">
       <div className="title">{title}</div>
@@ -59,8 +59,9 @@ export function DoubleListContainer({ title, children, onButtonClick, buttonLabe
           </div>
           <div className="listcollection">
             <div className="list">
-              <TestCard id={5} type="Rota B"></TestCard>
-              <TestCard id={8} type="Segurança"></TestCard>
+              {testes.map((teste) => (
+                <TestCard key={teste.id} id={teste.id} type={teste.test.name} />
+              ))}
             </div>
           </div>
         </section>
