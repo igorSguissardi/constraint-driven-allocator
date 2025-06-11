@@ -20,12 +20,13 @@
  */
 
 import Head from 'next/head';
-import styles from '../styles/homeRequisitante.module.css';
 import { useState, useEffect } from 'react';
 import CardProjetos from './components/card_projetos';
 import { useAuth } from '../context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { get } from '../lib/api';
+import ListContainer from './components/listcontainer';
+import { ProjectCard } from './components/cards';
 
 export default function HomeRequisitante() {
   const [projetos, setProjetos] = useState([]);
@@ -74,19 +75,46 @@ export default function HomeRequisitante() {
   }, [isAuthenticated]);
 
   return (
-    <div className={styles.container}>
-      <div>
-        <h2 className={styles.title}>Projetos ({projetos.length})</h2>
-      </div>
+    <div>
+      <ListContainer title={`Projetos (${projetos.length})`} color="gray">
+        <div className=''></div>
+        <div className='hbox fill'>
+          <div className="list">
+            {projetos.map((projeto, index) => (
+              <ProjectCard 
+                  data="01/01/2026" 
+                  id={projeto.id}
+                  nome={projeto.name}
+                  pais={projeto.local}
+                  familia={projeto.model}
+                  motores={projeto.projectsEngines.map(m => m.engine.name)}
+                  emissoes={projeto.projectsEmissions.map(m => m.emission.name)}
+                  responsavel={projeto.user.name}
+                >
+              </ProjectCard>
+            ))}
+            {projetos.length <= 0 && (
+              <div className="hbox align-center" style={{color:"white", width:"100%"}}>Nenhum projeto ainda!</div>
+            )}
+          </div>
+        </div>
+      </ListContainer>
+            <div className="container">
+        <div>
+          <h2 className="title">Projetos ({projetos.length})</h2>
+        </div>
 
-      <div 
-        className={styles['card-container']} 
-        style={{ overflowY: 'auto', height: '70vh', maxHeight: '70vh' }}
-      >
-        {projetos.map((projeto, index) => (
-          <CardProjetos key={index} projetoData={projeto} />
-        ))}
+        <div 
+          className='card-container'
+          style={{ overflowY: 'auto', height: '70vh', maxHeight: '70vh' }}
+        >
+          {projetos.map((projeto, index) => (
+            <CardProjetos key={index} projetoData={projeto} />
+          ))}
+        </div>
       </div>
     </div>
+
   );
 }
+

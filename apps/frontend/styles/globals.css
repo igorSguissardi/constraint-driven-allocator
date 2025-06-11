@@ -127,6 +127,11 @@ body {
     background: var(--color-blue);
     /* Removed max-width constraint here */
 }
+
+.workspace.gray {
+    background: var(--color-gray);
+}
+
 .double-workspace {
     display: flex;
     justify-content: space-between; /* Changed from center to space-between */
@@ -341,6 +346,15 @@ button:active {
 .disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+button.blue {
+    --btn-color: var(--color-blue);
+    background: var(--btn-color);
+}
+
+button.blue:hover {
+    color: white;
 }
 
 button.orange {

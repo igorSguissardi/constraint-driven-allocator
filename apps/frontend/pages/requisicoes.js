@@ -25,7 +25,10 @@ import { useState, useEffect } from "react";
 import Layout from "./layout";
 import CardRequisicao from "./components/card_requisicao";
 import DropdownReq from "./components/dropdown_requisicoes";
+import ListContainer from "./components/listcontainer";
+import { ReqCard } from "./components/cards";
 import style from "../styles/PaginaRequisicoes.css";
+
 
 // Componente do popup para criar requisição
 function CriarRequisicaoPopup({ onClose, onCreate }) {
@@ -646,6 +649,13 @@ export default function PaginaRequisicoes() {
 
   return (
     <Layout>
+      <ListContainer title="Projeto 1 - Requisições (5)" buttonLabel="+ Criar Requisição" onButtonClick={() => console.log('Projeto Criado!')}>
+        <div className="list">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <ReqCard></ReqCard>
+          ))}
+        </div>
+      </ListContainer>
       <Head>
         <title>Requisições do Projeto</title>
       </Head>
