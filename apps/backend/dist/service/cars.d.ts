@@ -37,5 +37,8 @@ export declare class CarsService {
     uncoupleRequestFromCar(carId: number, requestId: number): Promise<{
         message: string;
     }>;
+    coupleRequestFromCar(carId: number, requestId: number): Promise<{
+        message: string;
+    }>;
     createMultiple(dto: CreateMultipleCarsDto): Promise<Cars[]>;
 }

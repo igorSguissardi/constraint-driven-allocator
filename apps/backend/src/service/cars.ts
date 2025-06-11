@@ -325,6 +325,37 @@ export class CarsService {
   }
 
   /**
+   * Acopla uma demanda de teste de um carro
+   * @param carId ID do carro
+   * @param requestId ID da demanda de teste
+   * @returns Mensagem de sucesso
+   */
+  async coupleRequestFromCar(carId: number, requestId: number) {
+    // Verifica se o carro existe
+    const car = await this.carsRepository.findOne({ where: { id: carId } });
+    if (!car) {
+      throw new NotFoundException(`Carro com ID ${carId} não encontrado`);
+    }
+
+    // Verifica se a demanda existe e está associada ao carro
+    const request = await this.requestsRepository.findOne({ 
+      where: { id: requestId }
+    });
+    if (!request) {
+      throw new NotFoundException(`Demanda de teste com ID ${requestId}`);
+    }
+
+    // Remove a associação definindo car como null/undefined
+    // Use undefined em vez de null para compatibilidade com TypeScript
+    request.car = car;
+    await this.requestsRepository.save(request);
+
+    return { 
+      message: `Demanda de teste ${requestId} desacoplada do carro ${carId} com sucesso` 
+    };
+  }
+
+  /**
    * Cria múltiplos carros em uma única transação para melhor performance
    * @param dto DTO contendo array de carros a serem criados
    * @returns Array de carros criados com seus relacionamentos
