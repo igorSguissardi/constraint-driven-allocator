@@ -316,7 +316,7 @@ export class CarsService {
 
     // Remove a associação definindo car como null/undefined
     // Use undefined em vez de null para compatibilidade com TypeScript
-    request.car = undefined as any;
+    request.car = null;
     await this.requestsRepository.save(request);
 
     return { 

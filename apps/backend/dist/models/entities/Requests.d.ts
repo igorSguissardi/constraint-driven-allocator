@@ -21,7 +21,7 @@ export declare class Requests {
     simulacaoVirtual: boolean | null;
     simulacaoFisica: boolean | null;
     testeBancada: boolean | null;
-    car: Cars;
+    car: Cars | null;
     displacement: Displacements;
     emission: Emissions;
     engine: Engines;
