@@ -27,6 +27,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Users } from '../models/entities/Users';
 import { RequestAreas } from '../models/entities/RequestAreas';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -38,25 +39,21 @@ export class UsersService {
   ) {}
 
   async findAll() {
-    console.log('Buscando todos os usuários ativos');
     return this.usersRepository.find({ 
-      where: { active: true },
       relations: ['requestArea'] 
     });
   }
 
   async findById(id: number) {
-    console.log(`Buscando usuário por ID: ${id}`);
     return this.usersRepository.findOne({ 
-      where: { id, active: true },
+      where: { id },
       relations: ['requestArea']
     });
   }
 
   async findByEmail(email: string) {
-    console.log(`Buscando usuário por email: ${email}`);
     return this.usersRepository.findOne({
-      where: { email, active: true },
+      where: { email },
       relations: ['requestArea']
     });
   }
@@ -68,19 +65,19 @@ export class UsersService {
     role?: number; 
     requestArea?: any; 
     createdAt?: Date 
-  }) {
-    console.log('Criando usuário no serviço');
-    
+  }) {    
     // Se createdAt não foi fornecido, usar a data atual
     if (!userData.createdAt) {
       userData.createdAt = new Date();
     }
-    
+
+    const hashPass = await bcrypt.hash(userData.password, 10);
+
     const user = new Users();
     user.email = userData.email;
-    user.password = userData.password;
-    user.name = userData.name || ''; // Usar string vazia se nome não for fornecido
-    user.role = userData.role || 3; // Default para role 3 (usuário comum)
+    user.password = hashPass;
+    user.name = userData.name || '';
+    user.role = userData.role || 3; 
     user.createdAt = userData.createdAt;
     user.active = true;
     
@@ -94,16 +91,12 @@ export class UsersService {
     }
     
     const savedUser = await this.usersRepository.save(user);
-    console.log('Usuário criado com sucesso:', savedUser.id);
     return savedUser;
   }
 
-  async update(id: number, updateData: { name?: string; email?: string; password?: string; role?: number; requestArea?: any }) {
-    console.log(`Atualizando usuário ${id} no serviço`);
-    
-    const user = await this.usersRepository.findOne({ where: { id, active: true } });
+  async update(id: number, updateData: { name?: string; email?: string; password?: string; role?: number; requestArea?: any }) {    
+    const user = await this.usersRepository.findOne({ where: { id } });
     if (!user) {
-      console.log(`Usuário ${id} não encontrado ou inativo`);
       return null;
     }
 
@@ -125,27 +118,19 @@ export class UsersService {
     }
 
     const updatedUser = await this.usersRepository.save(user);
-    console.log(`Usuário ${id} atualizado com sucesso`);
     return updatedUser;
   }
 
-  async remove(id: number) {
-    console.log(`Desativando usuário ${id} no serviço (soft delete)`);
-    
+  async remove(id: number) {    
     const user = await this.usersRepository.findOne({ 
-      where: { id, active: true } 
+      where: { id } 
     });
     if (!user) {
-      console.log(`Usuário ${id} não encontrado ou já inativo`);
       return null;
     }
-
     // Soft delete: marcar como inativo em vez de remover
     user.active = false;
     await this.usersRepository.save(user);
-    
-    console.log(`Usuário ${id} desativado com sucesso`);
-    return { message: `Usuário ${id} desativado com sucesso` };
   }
 
   // Método adicional para listar usuários inativos (se necessário)
@@ -159,13 +144,11 @@ export class UsersService {
 
   // Método para reativar um usuário (se necessário)
   async reactivate(id: number) {
-    console.log(`Reativando usuário ${id}`);
     
     const user = await this.usersRepository.findOne({ 
-      where: { id, active: false } 
+      where: { id } 
     });
     if (!user) {
-      console.log(`Usuário ${id} não encontrado ou já ativo`);
       return null;
     }
 
