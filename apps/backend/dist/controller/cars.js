@@ -50,6 +50,13 @@ let CarsController = class CarsController {
     findTestsByCarId(id) {
         return this.carsService.findTestsByCarId(id);
     }
+    findRequestsByCarId(id) {
+        return this.carsService.findRequestsByCarId(id);
+    }
+    uncoupleRequestFromCar(carId, requestId) {
+        console.log(`Desacoplando request ${requestId} do carro ${carId}`);
+        return this.carsService.uncoupleRequestFromCar(carId, requestId);
+    }
 };
 exports.CarsController = CarsController;
 __decorate([
@@ -150,6 +157,36 @@ __decorate([
     __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], CarsController.prototype, "findTestsByCarId", null);
+__decorate([
+    (0, common_1.Get)(':id/requests'),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Buscar demandas de teste do carro',
+        description: 'Retorna todas as demandas de teste associadas a um carro específico'
+    }),
+    (0, swagger_1.ApiParam)({ name: 'id', description: 'ID do carro', type: 'number' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Lista de demandas de teste retornada com sucesso' }),
+    (0, swagger_1.ApiResponse)({ status: 404, description: 'Carro não encontrado' }),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], CarsController.prototype, "findRequestsByCarId", null);
+__decorate([
+    (0, common_1.Get)(':carId/uncouple-request/:requestId'),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Desacoplar demanda de teste do carro',
+        description: 'Remove a associação entre uma demanda de teste e um carro'
+    }),
+    (0, swagger_1.ApiParam)({ name: 'carId', description: 'ID do carro', type: 'number' }),
+    (0, swagger_1.ApiParam)({ name: 'requestId', description: 'ID da demanda de teste', type: 'number' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Demanda desacoplada com sucesso' }),
+    (0, swagger_1.ApiResponse)({ status: 404, description: 'Carro ou demanda não encontrada' }),
+    __param(0, (0, common_1.Param)('carId', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Param)('requestId', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Number]),
+    __metadata("design:returntype", void 0)
+], CarsController.prototype, "uncoupleRequestFromCar", null);
 exports.CarsController = CarsController = __decorate([
     (0, swagger_1.ApiTags)('Carros'),
     (0, common_1.Controller)('api/cars'),

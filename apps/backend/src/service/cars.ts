@@ -16,15 +16,14 @@
  * - Atualização de dados e relacionamentos
  * - Busca por diferentes critérios
  * - Remoção de veículos
- * - Gerenciamento de testes associados
+ * - Gerenciamento de demandas associadas
  * - Validações de integridade
  * 
  * @property {Repository<Cars>} carsRepository - Repositório de carros
- * @property {Repository<TestsCar>} testsCarRepository - Repositório de relação carro-teste
  * @property {DataSource} dataSource - Fonte de dados para transações
  */
 
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource, In } from 'typeorm';
 import { Cars } from '../models/entities/Cars';
@@ -36,6 +35,7 @@ import { Powers } from '../models/entities/Powers';
 import { Projects } from '../models/entities/Projects';
 import { Tests } from '../models/entities/Tests';
 import { TestsCar } from '../models/entities/TestsCar';
+import { Requests } from '../models/entities/Requests';
 import { CreateCarDto, UpdateCarDto } from '../dto/car.dto';
 import { CreateMultipleCarsDto } from '../dto/multiple-cars.dto';
 
@@ -60,19 +60,21 @@ export class CarsService {
     private readonly powersRepository: Repository<Powers>,
     @InjectRepository(Projects)
     private readonly projectsRepository: Repository<Projects>,
+    @InjectRepository(Requests)
+    private readonly requestsRepository: Repository<Requests>,
     private dataSource: DataSource,
   ) {}
 
   findAll() {
     return this.carsRepository.find({ 
-      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test'] 
+      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'requests', 'requests.test'] 
     });
   }
 
   findById(id: number) {
     return this.carsRepository.findOne({ 
       where: { id }, 
-      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test'] 
+      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'requests', 'requests.test'] 
     });
   }
 
@@ -85,11 +87,14 @@ export class CarsService {
 
     return this.carsRepository.find({ 
       where: { project: { id: projectId } }, 
-      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test'] 
+      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'requests', 'requests.test'] 
     });
   }
 
   async create(dto: CreateCarDto) {
+    // Console log dos testIds (que na verdade são request IDs)
+    console.log('testIds recebidos na criação (são request IDs):', dto.testIds);
+
     // Validações dos relacionamentos
     const displacementExists = await this.displacementsRepository.findOne({ where: { id: dto.displacementId } });
     if (!displacementExists) {
@@ -121,13 +126,15 @@ export class CarsService {
       throw new BadRequestException(`Projeto com ID ${dto.projectId} não encontrado`);
     }
 
-    // Valida os testes se fornecidos
+    // Valida as requests se fornecidas (mudança: validar requests em vez de tests)
     if (dto.testIds && dto.testIds.length > 0) {
-      for (const testId of dto.testIds) {
-        const testExists = await this.testsRepository.findOne({ where: { id: testId } });
-        if (!testExists) {
-          throw new BadRequestException(`Teste com ID ${testId} não encontrado`);
+      console.log('Validando requests com IDs:', dto.testIds);
+      for (const requestId of dto.testIds) {
+        const requestExists = await this.requestsRepository.findOne({ where: { id: requestId } });
+        if (!requestExists) {
+          throw new BadRequestException(`Request com ID ${requestId} não encontrada`);
         }
+        console.log(`Request ${requestId} validada com sucesso`);
       }
     }
 
@@ -146,13 +153,24 @@ export class CarsService {
 
     const savedCar = await this.carsRepository.save(car);
 
-    // Cria os relacionamentos com testes se fornecidos
+    // Atualiza as requests com o car_id se testIds foram fornecidos
     if (dto.testIds && dto.testIds.length > 0) {
-      for (const testId of dto.testIds) {
-        const testCar = new TestsCar();
-        testCar.car = savedCar;
-        testCar.test = { id: testId } as Tests;
-        await this.testsCarRepository.save(testCar);
+      console.log('Associando requests ao carro:', dto.testIds);
+      for (const requestId of dto.testIds) {
+        try {
+          const request = await this.requestsRepository.findOne({ 
+            where: { id: requestId } 
+          });
+          if (request) {
+            request.car = savedCar;
+            await this.requestsRepository.save(request);
+            console.log(`Request ${requestId} associada ao carro ${savedCar.id}`);
+          } else {
+            console.log(`Request ${requestId} não encontrada`);
+          }
+        } catch (error) {
+          console.error(`Erro ao associar request ${requestId} ao carro ${savedCar.id}:`, error);
+        }
       }
     }
 
@@ -161,16 +179,21 @@ export class CarsService {
   }
 
   async update(id: number, dto: UpdateCarDto) {
+    // Console log dos testIds (que na verdade são request IDs)
+    console.log('testIds recebidos na atualização (são request IDs):', dto.testIds);
+
     const car = await this.carsRepository.findOne({ where: { id } });
     if (!car) return null;
 
-    // Valida os testes se fornecidos
+    // Valida as requests se fornecidas (mudança: validar requests em vez de tests)
     if (dto.testIds && dto.testIds.length > 0) {
-      for (const testId of dto.testIds) {
-        const testExists = await this.testsRepository.findOne({ where: { id: testId } });
-        if (!testExists) {
-          throw new BadRequestException(`Teste com ID ${testId} não encontrado`);
+      console.log('Validando requests com IDs:', dto.testIds);
+      for (const requestId of dto.testIds) {
+        const requestExists = await this.requestsRepository.findOne({ where: { id: requestId } });
+        if (!requestExists) {
+          throw new BadRequestException(`Request com ID ${requestId} não encontrada`);
         }
+        console.log(`Request ${requestId} validada com sucesso`);
       }
     }
 
@@ -201,18 +224,33 @@ export class CarsService {
 
     const updatedCar = await this.carsRepository.save(car);
 
-    // Atualiza os relacionamentos com testes se fornecidos
+    // Atualiza os relacionamentos com requests se testIds foram fornecidos
     if (dto.testIds !== undefined) {
-      // Remove todos os relacionamentos existentes
-      await this.testsCarRepository.delete({ car: { id: car.id } });
+      console.log('Atualizando associações de requests:', dto.testIds);
+      // Remove associações existentes - define car como null para todas as requests deste carro
+      await this.requestsRepository.update(
+        { car: { id: car.id } },
+        { car: null as any }
+      );
+      console.log(`Removidas associações existentes para o carro ${car.id}`);
 
-      // Cria os novos relacionamentos se há testes
+      // Cria as novas associações se há testIds
       if (dto.testIds.length > 0) {
-        for (const testId of dto.testIds) {
-          const testCar = new TestsCar();
-          testCar.car = updatedCar;
-          testCar.test = { id: testId } as Tests;
-          await this.testsCarRepository.save(testCar);
+        for (const requestId of dto.testIds) {
+          try {
+            const request = await this.requestsRepository.findOne({ 
+              where: { id: requestId } 
+            });
+            if (request) {
+              request.car = updatedCar;
+              await this.requestsRepository.save(request);
+              console.log(`Request ${requestId} reasociada ao carro ${updatedCar.id}`);
+            } else {
+              console.log(`Request ${requestId} não encontrada`);
+            }
+          } catch (error) {
+            console.error(`Erro ao reasociar request ${requestId} ao carro ${updatedCar.id}:`, error);
+          }
         }
       }
     }
@@ -229,8 +267,61 @@ export class CarsService {
   }
 
   async findTestsByCarId(carId: number) {
+    // Modified to return empty array since the tests_car table doesn't exist
+    return [];
+    /*
     const testsCar = await this.testsCarRepository.find({ where: { car: { id: carId } }, relations: ['test'] });
     return testsCar.map(tc => tc.test);
+    */
+  }
+
+  /**
+   * Busca todos os requests associados a um carro específico
+   * @param carId ID do carro
+   * @returns Array de requests associados ao carro
+   */
+  async findRequestsByCarId(carId: number) {
+    const car = await this.carsRepository.findOne({ where: { id: carId } });
+    if (!car) {
+      throw new NotFoundException(`Carro com ID ${carId} não encontrado`);
+    }
+
+    return this.requestsRepository.find({
+      where: { car: { id: carId } },
+      relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user']
+    });
+  }
+
+  /**
+   * Desacopla uma demanda de teste de um carro
+   * @param carId ID do carro
+   * @param requestId ID da demanda de teste
+   * @returns Mensagem de sucesso
+   */
+  async uncoupleRequestFromCar(carId: number, requestId: number) {
+    // Verifica se o carro existe
+    const car = await this.carsRepository.findOne({ where: { id: carId } });
+    if (!car) {
+      throw new NotFoundException(`Carro com ID ${carId} não encontrado`);
+    }
+
+    // Verifica se a demanda existe e está associada ao carro
+    const request = await this.requestsRepository.findOne({ 
+      where: { id: requestId, car: { id: carId } },
+      relations: ['car']
+    });
+    if (!request) {
+      throw new NotFoundException(`Demanda de teste com ID ${requestId} não encontrada ou não está associada ao carro ${carId}`);
+    }
+
+    // Remove a associação definindo car como null/undefined
+    // Use undefined em vez de null para compatibilidade com TypeScript
+    request.car = undefined as any;
+    await this.requestsRepository.save(request);
+
+    return { 
+      message: `Demanda de teste ${requestId} desacoplada do carro ${carId} com sucesso` 
+    };
   }
 
   /**
@@ -311,21 +402,26 @@ export class CarsService {
         throw new BadRequestException('Um ou mais projetos não foram encontrados');
       }
 
+      // Validar requests em vez de tests no createMultiple
       if (allTestIds.size > 0) {
-        const tests = await this.testsRepository.find({ 
+        console.log('Validando requests em lote:', Array.from(allTestIds));
+        const requests = await this.requestsRepository.find({ 
           where: { id: In(Array.from(allTestIds)) } 
         });
-        if (tests.length !== allTestIds.size) {
-          throw new BadRequestException('Um ou mais testes não foram encontrados');
+        if (requests.length !== allTestIds.size) {
+          throw new BadRequestException('Uma ou mais requests não foram encontradas');
         }
+        console.log(`${requests.length} requests validadas com sucesso em lote`);
       }
 
       // Criar todos os carros e suas relações
       const createdCars: Cars[] = [];
-      const carsTestsRelations: { car: Cars; testIds: number[] }[] = [];
 
       // Preparar objetos de carros para inserção em lote
       for (const carDto of dto.cars) {
+        // Console log dos testIds para cada carro (que são request IDs)
+        console.log('testIds recebidos para carro em lote (são request IDs):', carDto.testIds);
+
         const car = new Cars();
         car.phase = carDto.phase ?? null;
         car.classification = carDto.classification ?? null;
@@ -341,38 +437,37 @@ export class CarsService {
         const savedCar = await queryRunner.manager.save(Cars, car);
         createdCars.push(savedCar);
 
-        // Armazenar relações de testes para processamento em lote depois
-        if (carDto.testIds && carDto.testIds.length > 0) {
-          carsTestsRelations.push({
-            car: savedCar,
-            testIds: carDto.testIds
-          });
+        // Alocar requests ao carro (se fornecidas)
+        if (carDto.testIds && carDto.testIds.length > 0) {            
+          console.log(`Associando ${carDto.testIds.length} requests ao carro ${savedCar.id}:`, carDto.testIds);
+          for (const requestId of carDto.testIds) {
+            try {
+              // Buscar a request e atualizar o car_id
+              const request = await this.requestsRepository.findOne({ 
+                where: { id: requestId } 
+              });
+              if (request) {
+                request.car = savedCar;
+                await queryRunner.manager.save(Requests, request);
+                console.log(`Request ${requestId} associada ao carro ${savedCar.id} em lote`);
+              } else {
+                console.log(`Request ${requestId} não encontrada em lote`);
+              }
+            } catch (error) {
+              console.error(`Erro ao alocar request ${requestId} ao carro ${savedCar.id}:`, error);
+            }
+          }
         }
       }
 
-      // Criar relações de testes em lote para melhor performance
-      const testCarEntities: TestsCar[] = [];
-      for (const relation of carsTestsRelations) {
-        for (const testId of relation.testIds) {
-          const testCar = new TestsCar();
-          testCar.car = relation.car;
-          testCar.test = { id: testId } as Tests;
-          testCarEntities.push(testCar);
-        }
-      }
+    // Commit da transação
+    await queryRunner.commitTransaction();
 
-      if (testCarEntities.length > 0) {
-        await queryRunner.manager.save(TestsCar, testCarEntities);
-      }
-
-      // Commit da transação
-      await queryRunner.commitTransaction();
-
-      // Retornar os carros criados com seus relacionamentos
-      return this.carsRepository.find({
-        where: { id: In(createdCars.map(car => car.id)) },
-        relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'testsCars', 'testsCars.test']
-      });
+    // Retornar os carros criados com seus relacionamentos
+    return this.carsRepository.find({
+      where: { id: In(createdCars.map(car => car.id)) },
+      relations: ['displacement', 'emission', 'engine', 'exchange', 'power', 'project', 'requests', 'requests.test']
+    });
     } catch (error) {
       // Rollback em caso de erro
       await queryRunner.rollbackTransaction();

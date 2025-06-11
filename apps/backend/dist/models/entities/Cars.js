@@ -17,6 +17,7 @@ const Engines_1 = require("./Engines");
 const Exchanges_1 = require("./Exchanges");
 const Powers_1 = require("./Powers");
 const Projects_1 = require("./Projects");
+const Requests_1 = require("./Requests");
 const TestsCar_1 = require("./TestsCar");
 let Cars = class Cars {
     id;
@@ -30,6 +31,7 @@ let Cars = class Cars {
     exchange;
     power;
     project;
+    requests;
     testsCars;
 };
 exports.Cars = Cars;
@@ -83,6 +85,10 @@ __decorate([
     (0, typeorm_1.JoinColumn)([{ name: "project_id", referencedColumnName: "id" }]),
     __metadata("design:type", Projects_1.Projects)
 ], Cars.prototype, "project", void 0);
+__decorate([
+    (0, typeorm_1.OneToMany)(() => Requests_1.Requests, (requests) => requests.car),
+    __metadata("design:type", Array)
+], Cars.prototype, "requests", void 0);
 __decorate([
     (0, typeorm_1.OneToMany)(() => TestsCar_1.TestsCar, (testsCar) => testsCar.car),
     __metadata("design:type", Array)

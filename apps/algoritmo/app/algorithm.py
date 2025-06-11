@@ -585,7 +585,6 @@ def convert_api_data_to_dataframe(test_requests, constraints, project_location):
 def convert_greedy_result_to_cars(df_result, project_id, constraints):
     """
     Converte resultado do algoritmo guloso para formato de criação de carros.
-    REMOVI A LÓGICA DE MÍNIMO 2 TESTES que não existe no algoritmo original.
     """
     logger.info("Iniciando conversão do resultado guloso para formato de carros")
     
@@ -597,7 +596,7 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
         
     logger.info(f"Resultado do algoritmo: {len(df_result)} registros, {df_result['carro'].nunique()} carros únicos")
         
-    # Extrair IDs dos componentes das constraints (usar defaults se não disponível)
+    # Extrair IDs dos componentes das constraints
     logger.info("Extraindo IDs de componentes das constraints")
     displacement_ids = extract_component_ids(constraints, 'displacements', [1, 2, 3])
     emission_ids = extract_component_ids(constraints, 'emissions', [1, 2, 3])
@@ -608,7 +607,7 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
     logger.info(f"IDs disponíveis - Displacement: {displacement_ids}, Emission: {emission_ids}")
     logger.info(f"IDs disponíveis - Engine: {engine_ids}, Exchange: {exchange_ids}, Power: {power_ids}")
     
-    # Agrupar por carro - SEM verificação de mínimo 2 testes
+    # Agrupar por carro
     for car_id in sorted(df_result['carro'].unique()):
         car_data = df_result[df_result['carro'] == car_id]
         if car_data.empty:
@@ -616,7 +615,11 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
         
         logger.info(f"Processando carro {car_id}")
         
-        # Extrair IDs dos testes para este carro - removendo duplicatas
+        # Extrair IDs dos REQUESTS para este carro (removendo duplicatas)
+        request_ids = sorted(list(set(car_data['request_id'].dropna().astype(int).tolist())))
+        logger.info(f"Carro {car_id}: {len(request_ids)} requisições únicas - IDs: {request_ids}")
+        
+        # Também guardar os IDs dos testes para logging
         test_ids = sorted(list(set(car_data['test_id'].dropna().astype(int).tolist())))
         logger.info(f"Carro {car_id}: {len(test_ids)} testes únicos - IDs: {test_ids}")
         
@@ -641,26 +644,6 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
         total_working_days = int(car_data['workingDays'].sum())
         logger.info(f"Carro {car_id}: {total_working_days} dias de trabalho total")
         
-        # Criar lista detalhada dos testes com suas informações - sem duplicatas
-        test_details = []
-        test_ids_seen = set()  # Para controlar testes já processados
-        
-        for _, test_row in car_data.iterrows():
-            test_id = int(test_row['test_id'])
-            
-            # Verificar se já adicionamos este teste
-            if test_id in test_ids_seen:
-                continue
-                
-            test_ids_seen.add(test_id)
-            
-            test_detail = {
-                "testId": test_id,
-                "workingDays": int(test_row['workingDays'])
-            }
-            test_details.append(test_detail)
-            logger.debug(f"  - Teste {test_id}: {test_row['workingDays']} dias")
-        
         car_to_create = {
             "projectId": int(project_id),
             "phase": int(first_row['phase']),
@@ -671,10 +654,10 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
             "exchangeId": exchange_id,
             "emissionId": emission_id,
             "qtd": 1,
-            "testIds": test_ids
+            "testIds": request_ids  # MUDANÇA: enviar request_ids em testIds
         }
         
-        logger.info(f"Carro {car_id} criado com sucesso: {len(test_ids)} testes, {total_working_days} dias, fase {first_row['phase']}")
+        logger.info(f"Carro {car_id} criado com sucesso: {len(request_ids)} requests, {total_working_days} dias, fase {first_row['phase']}")
         
         cars_to_create.append(car_to_create)
     
@@ -682,7 +665,7 @@ def convert_greedy_result_to_cars(df_result, project_id, constraints):
     return cars_to_create
 
 
-def run_greedy_algorithm(project_id, classification_filter=None):
+def run_greedy_algorithm(project_id, classification_filter=None, request_ids=None):
     """
     Algoritmo guloso real para otimização de alocação de testes em carros.
     Implementação literal baseada no algoritmo_v1 mas adaptado para trabalhar com dados da API.
@@ -691,6 +674,7 @@ def run_greedy_algorithm(project_id, classification_filter=None):
         logger.info(f"===== INICIANDO ALGORITMO GULOSO =====")
         logger.info(f"Project ID: {project_id}")
         logger.info(f"Classification Filter: {classification_filter}")
+        logger.info(f"Request IDs Filter: {request_ids}")
         
         if classification_filter is None:
             classification_filter = ["TE-Pool"]  # Default: TE-Pool
@@ -711,6 +695,13 @@ def run_greedy_algorithm(project_id, classification_filter=None):
         if not test_requests:
             raise ValueError("Não foram encontradas demandas de teste para este projeto")
         logger.info(f"Demandas de teste obtidas: {len(test_requests)} registros")
+
+        # Filtrar requisições específicas se fornecidas
+        if request_ids and len(request_ids) > 0:
+            test_requests = [req for req in test_requests if req.get('id') in request_ids]
+            logger.info(f"Filtrando para requisições específicas: {len(test_requests)} registros")
+            if not test_requests:
+                raise ValueError(f"Nenhuma das requisições com IDs {request_ids} foi encontrada")
 
         # 2. Extrair capacity_limits e location do projeto
         logger.info("Etapa 2: Extraindo configurações do projeto")
@@ -756,7 +747,7 @@ def run_greedy_algorithm(project_id, classification_filter=None):
 
         # Adicionar informações de logging para uso interno
         cars_to_create_with_logging = []
-        car_ids_processed = set()  # Inicializar conjunto para rastrear carros já processados
+        car_ids_processed = set()
         
         for car in cars_to_create:
             car_with_logging = car.copy()
@@ -767,19 +758,20 @@ def run_greedy_algorithm(project_id, classification_filter=None):
             
             for car_id, group in df_result.groupby('carro'):
                 if car_id not in car_ids_processed:
-                    test_ids_in_car = set(group['test_id'].astype(int).tolist())
-                    test_ids_in_current_car = set(car['testIds'])
+                    request_ids_in_car = set(group['request_id'].astype(int).tolist())
+                    request_ids_in_current_car = set(car['testIds'])  # testIds agora contém request_ids
                     
-                    if test_ids_in_car == test_ids_in_current_car:
+                    if request_ids_in_car == request_ids_in_current_car:
                         car_ids_processed.add(car_id)
                         
                         # Calcular total de dias
                         total_days = int(group['workingDays'].sum())
                         
                         # Criar detalhes dos testes
-                        for _, test_row in group.drop_duplicates(subset=['test_id']).iterrows():
+                        for _, test_row in group.drop_duplicates(subset=['request_id']).iterrows():
                             car_tests.append({
                                 "testId": int(test_row['test_id']),
+                                "requestId": int(test_row['request_id']),
                                 "workingDays": int(test_row['workingDays'])
                             })
                         
@@ -792,17 +784,28 @@ def run_greedy_algorithm(project_id, classification_filter=None):
         logger.info("Etapa 8: Criando carros na API")
         created_cars = create_multiple_cars(cars_to_create)
         logger.info(f"Carros criados com sucesso: {len(created_cars) if created_cars else 0}")
+        
+        # Adicionar detalhes de testes aos carros criados para melhor visualização
+        for created_car in created_cars:
+            car_id = created_car.get('id')
+            # Buscar detalhes correspondentes nos carros com logging
+            for car_with_details in cars_to_create_with_logging:
+                if set(car_with_details.get('testIds', [])) == set([req.get('id') for req in created_car.get('requests', [])]):
+                    created_car['testDetails'] = car_with_details.get('testDetails', [])
+                    created_car['totalWorkingDays'] = car_with_details.get('totalWorkingDays', 0)
+                    break
                 
         result = {
             "success": True,
             "project_id": project_id,
             "algorithm_type": "Guloso",
             "cars_quantity": len(cars_to_create),
-            "created_cars": created_cars
+            "created_cars": created_cars,
+            "cars_with_details": cars_to_create_with_logging  # Incluir detalhes completos para debugging
         }
         
         logger.info(f"===== ALGORITMO GULOSO CONCLUÍDO COM SUCESSO =====")
-        logger.info(f"Resultado final: {result}")
+        logger.info(f"Resultado final: {len(created_cars)} carros criados")
         
         return result
         
