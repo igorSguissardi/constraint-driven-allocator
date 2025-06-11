@@ -1,28 +1,63 @@
 import { useState } from 'react';
+
 export function EditUserModal({ user, onClose, onConfirm }) {
+    // Estados locais para edição dos campos
+    const [nome, setNome] = useState(user.nome || "");
+    const [email, setEmail] = useState(user.email || "");
+    const [senha, setSenha] = useState(""); // senha não vem preenchida
+    const [cargo, setCargo] = useState(user.cargo || "");
+
+    const handleEdit = () => {
+        fetch(`http://localhost:3000/api/users/${user.id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                name: nome,
+                email: email,
+                password: senha,
+                role: cargo ? parseInt(cargo, 10) : null
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Usuário editado:", data);
+                if (onConfirm) onConfirm();
+            })
+            .catch(error => {
+                console.error("Erro ao editar usuário:", error);
+            });
+    };
+
+
     return (
         <div className="modal-backdrop">
             <div className="modal">
                 <h2>Editar usuário #{user.uid}</h2>
                 <div><br></br></div>
                 <p>Cargo:</p>
-                <select className="dropdown" defaultValue={user.cargo}>
-                    <option value="Consolidador">Consolidador</option>
-                    <option value="Requisitante">Requisitante</option>
+                <select
+                    className="dropdown"
+                    value={cargo}
+                    onChange={e => setCargo(e.target.value)}
+                >
+                    <option value="2">Consolidador</option>
+                    <option value="3">Requisitante</option>
                 </select>
                 <div><br></br></div>
                 <p>Nome:</p>
-                <input className="fill" value={user.nome}></input>
+                <input className="fill" value={nome} onChange={e => setNome(e.target.value)} />
                 <div><br></br></div>
                 <p>Email:</p>
-                <input className="fill" value={user.email}></input>
+                <input className="fill" value={email} onChange={e => setEmail(e.target.value)} />
                 <div><br></br></div>
                 <p>Senha:</p>
-                <input className="fill"></input>
+                <input className="fill" value={senha} onChange={e => setSenha(e.target.value)} />
                 <div><br></br></div>
                 <div className="hbox">
                     <button className="gray" onClick={onClose}>Cancelar</button>
-                    <button onClick={onConfirm}>Confirmar</button>
+                    <button onClick={handleEdit}>Confirmar</button>
                 </div>
             </div>
         </div>
@@ -58,6 +93,7 @@ export function CreateUserModal({ onClose, onConfirm }) {
                 console.error("Erro ao criar usuário:", error);
             });
     }
+
      
 
     return (
@@ -71,8 +107,8 @@ export function CreateUserModal({ onClose, onConfirm }) {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                 >
-                    <option value="3">Consolidador</option>
-                    <option value="2">Requisitante</option>
+                    <option value="2">Consolidador</option>
+                    <option value="3">Requisitante</option>
                 </select>
                 <div><br></br></div>
                 <p>Nome:</p>
