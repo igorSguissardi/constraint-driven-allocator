@@ -77,11 +77,7 @@ export class UsersController {
   @ApiResponse({ status: 200, description: 'Usuário desativado com sucesso' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
   async remove(@Param('id', ParseIntPipe) id: number) {
-    console.log(`Desativando usuário ${id}`);
     const result = await this.usersService.remove(id);
-    if (!result) {
-      throw new NotFoundException(`Usuário com ID ${id} não encontrado ou já inativo`);
-    }
     return result;
   }
 
@@ -96,7 +92,7 @@ export class UsersController {
     return this.usersService.findInactive();
   }
 
-  @Patch(':id/reactivate')
+  @Put(':id/reactivate')
   @ApiOperation({ 
     summary: 'Reativar usuário', 
     description: 'Reativa um usuário previamente desativado' 

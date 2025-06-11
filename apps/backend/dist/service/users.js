@@ -18,6 +18,7 @@ const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const Users_1 = require("../models/entities/Users");
 const RequestAreas_1 = require("../models/entities/RequestAreas");
+const bcrypt = require("bcrypt");
 let UsersService = class UsersService {
     usersRepository;
     requestAreasRepository;
@@ -26,34 +27,30 @@ let UsersService = class UsersService {
         this.requestAreasRepository = requestAreasRepository;
     }
     async findAll() {
-        console.log('Buscando todos os usuários ativos');
         return this.usersRepository.find({
-            where: { active: true },
             relations: ['requestArea']
         });
     }
     async findById(id) {
-        console.log(`Buscando usuário por ID: ${id}`);
         return this.usersRepository.findOne({
-            where: { id, active: true },
+            where: { id },
             relations: ['requestArea']
         });
     }
     async findByEmail(email) {
-        console.log(`Buscando usuário por email: ${email}`);
         return this.usersRepository.findOne({
-            where: { email, active: true },
+            where: { email },
             relations: ['requestArea']
         });
     }
     async create(userData) {
-        console.log('Criando usuário no serviço');
         if (!userData.createdAt) {
             userData.createdAt = new Date();
         }
+        const hashPass = await bcrypt.hash(userData.password, 10);
         const user = new Users_1.Users();
         user.email = userData.email;
-        user.password = userData.password;
+        user.password = hashPass;
         user.name = userData.name || '';
         user.role = userData.role || 3;
         user.createdAt = userData.createdAt;
@@ -67,14 +64,11 @@ let UsersService = class UsersService {
             }
         }
         const savedUser = await this.usersRepository.save(user);
-        console.log('Usuário criado com sucesso:', savedUser.id);
         return savedUser;
     }
     async update(id, updateData) {
-        console.log(`Atualizando usuário ${id} no serviço`);
-        const user = await this.usersRepository.findOne({ where: { id, active: true } });
+        const user = await this.usersRepository.findOne({ where: { id } });
         if (!user) {
-            console.log(`Usuário ${id} não encontrado ou inativo`);
             return null;
         }
         if (updateData.name !== undefined)
@@ -97,22 +91,17 @@ let UsersService = class UsersService {
             }
         }
         const updatedUser = await this.usersRepository.save(user);
-        console.log(`Usuário ${id} atualizado com sucesso`);
         return updatedUser;
     }
     async remove(id) {
-        console.log(`Desativando usuário ${id} no serviço (soft delete)`);
         const user = await this.usersRepository.findOne({
-            where: { id, active: true }
+            where: { id }
         });
         if (!user) {
-            console.log(`Usuário ${id} não encontrado ou já inativo`);
             return null;
         }
         user.active = false;
         await this.usersRepository.save(user);
-        console.log(`Usuário ${id} desativado com sucesso`);
-        return { message: `Usuário ${id} desativado com sucesso` };
     }
     async findInactive() {
         console.log('Buscando usuários inativos');
@@ -122,12 +111,10 @@ let UsersService = class UsersService {
         });
     }
     async reactivate(id) {
-        console.log(`Reativando usuário ${id}`);
         const user = await this.usersRepository.findOne({
-            where: { id, active: false }
+            where: { id }
         });
         if (!user) {
-            console.log(`Usuário ${id} não encontrado ou já ativo`);
             return null;
         }
         user.active = true;

@@ -23,9 +23,7 @@ export declare class UsersService {
         role?: number;
         requestArea?: any;
     }): Promise<Users | null>;
-    remove(id: number): Promise<{
-        message: string;
-    } | null>;
+    remove(id: number): Promise<null | undefined>;
     findInactive(): Promise<Users[]>;
     reactivate(id: number): Promise<{
         message: string;
