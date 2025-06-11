@@ -7,19 +7,6 @@ import { CreateUserModal, EditUserModal } from './components/popup_modal';
 import { ConfirmationModal } from './components/popup_modal';
 
 
-let dummyUser = {
-  uid: -1,
-  nome: "John Doe",
-  email: "johndoe@email.com",
-  cargo: "Consolidador"
-}
-let dummyUser2 = {
-  uid: -2,
-  nome: "Jane Doe",
-  email: "janedoe@email.com",
-  cargo: "Requisitante"
-}
-
 export default function Home() {
   const [year, setYear] = useState('');
   const [deletingUser, setDeletingUser] = useState(null); // null = modal fechado
@@ -51,8 +38,10 @@ export default function Home() {
   <ListContainer title="Painel de Usuários" buttonLabel="+ Adicionar Usuário" onButtonClick={() => setCreatingUser(true)}>
     <div className=''></div>
     <div className='hbox fill'><div className="list">
-            {Array.from(users).map((user, i) => (
-              <UserCard key={user.id} user={user} onEdit={() => setEditingUser(user)} onDelete={() => setDeletingUser(user)}></UserCard>
+            {users
+              .filter(user => user.active == true || user.active == null)
+              .map((user) => (
+                <UserCard key={user.id} user={user} onEdit={() => setEditingUser(user)} onDelete={() => setDeletingUser(user)}></UserCard>
             ))}
           </div></div>
   </ListContainer>
