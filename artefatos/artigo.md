@@ -198,6 +198,48 @@ A solução do artigo envolve:
 
 ---
 
+## Resultados
+
+&emsp;Os resultados apresentados a seguir provém do algoritmo selecionado para solucionar o problema de alocação de testes em veículos. Para isso, fizemos uma abordagem gulosa, que cria um resultado inicial para a alocação e que em seguida, aplica um algoritmo de Local Search para melhorar esse resultado previamente adquirido pelo guloso.
+
+&emsp;A base de dados usada para testes do algoritmo apresenta três configurações de testes diferentes, podendo ser: "Durability", "TE-Pool" e "Exclusive". Os testes "Durability", que representam 107 testes (representam 19% dos testes da base), não podem fazer sinergia, logo, recebem um carro para cada. Já os restantes, podem fazer sinergias entre si, abrindo para a possibilidade de aplicação do algoritmo nesses grupos. 
+
+&emsp;Assim, restam três diferentes arranjos dos testes para aplicação do algoritmo, eles são: efetuar as sinergias entre os dois grupos, considerar apenas um carro para Exclsuive e fazer a sinergia apenas entre os TE-Pool, ou fazer entre cada grupo internamente (Exclusive e TE-Pool apenas entre testes da mesma categoria). Quando uma categoria de teste não puder fazer sinergia, será alocado um carro para cada teste e aplicado o algoritmo nas categorias que podem fazer sinergia, algo que vai depender da configuração a ser testada e será formado a partir disso, a composição do valor de resultado. Para visualização gráfica mais simples, vamos chamar cada arranjo, explicado previamente, respectivamente de configuração um, dois e três. 
+
+<div align="center">
+
+<sub>Figura 1 - Gráfico de Quantidade de Carro por Configurações</sub>
+
+![Gráfico de Barras](assets/artigo/output.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;A partir do gráfico, é possível pontuar que as configurações que contém mais carros disponíveis para sinergias são as que apresentam os menores valores de carros totais, por exemplo, a "Configuração 1", que representa a sinergia total entre os grupos de "TE-Pool" e "Exclusive", tem 355 carros totais, o menor valor dentre todas as configurações. Isso se dá porque ela também é a configuração que tem mais testes entrando como _input_ do algoritmo. Essa razão pode ser visualizada no gráfico a seguir (Figura 2), onde as configurações que apresentam os maiores valores de testes que podem fazer sinergia, também representam as configurações com menos carros após a aplicação do algoritmo na Figura 1. Comprovando a economia gerada ao usar configurações com mais testes que fazem sinergia.
+
+<div align="center">
+
+<sub>Figura 2 - Gráfico de Quantidade de Testes por Configuração</sub>
+
+![Gráfico de Barras](assets/artigo/plot.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;Por fim, segue a demosntração em gráfico, na Figura 3, da comparação dentre os resultados obtidos em cada configuração de teste após implementação do algoritmo, com resultados obtidos de forma manual. É importante afirmar que os resultados do algoritmo são obtidos em segundos de processamento, já o manual é feito a partir de horas de trabalho de um indivíduo. 
+
+<div align="center">
+
+<sub>Figura 3 - Manual x Algoritmo</sub>
+
+![Gráfico de Barras](assets/artigo/manual.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
 ## Referências Bibliográficas
 
 1. GRADIŠAR, Dejan; GLAVAN, Miha. Material Requirements Planning Using Variable-Sized Bin-Packing Problem Formulation with Due Date and Grouping Constraints. Processes, Basel, v. 8, n. 10, p. 1246, 2020. Disponível em: https://www.mdpi.com/2227-9717/8/10/1246. Acesso em: 25 maio 2025.
