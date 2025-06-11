@@ -154,4 +154,22 @@ export class CarsController {
     console.log(`Desacoplando request ${requestId} do carro ${carId}`);
     return this.carsService.uncoupleRequestFromCar(carId, requestId);
   }
+
+  @Get(':carId/couple-request/:requestId')
+  // @UseGuards(JwtAuthGuard, RolesGuard)
+  // @Roles(1, 2, 3)
+  @ApiOperation({ 
+    summary: 'Acoplar demanda de teste do carro', 
+    description: 'Acopla a associação entre uma demanda de teste e um carro' 
+  })
+  @ApiParam({ name: 'carId', description: 'ID do carro', type: 'number' })
+  @ApiParam({ name: 'requestId', description: 'ID da demanda de teste', type: 'number' })
+  @ApiResponse({ status: 200, description: 'Demanda acoplada com sucesso' })
+  @ApiResponse({ status: 404, description: 'Carro ou demanda não encontrada' })
+  coupleRequestFromCar(
+    @Param('carId', ParseIntPipe) carId: number,
+    @Param('requestId', ParseIntPipe) requestId: number
+  ) {
+    return this.carsService.coupleRequestFromCar(carId, requestId);
+  }
 }
