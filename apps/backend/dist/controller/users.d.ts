@@ -17,9 +17,7 @@ export declare class UsersController {
         role?: number;
         requestArea?: any;
     }): Promise<import("../models/entities/Users").Users | null>;
-    remove(id: number): Promise<{
-        message: string;
-    }>;
+    remove(id: number): Promise<null | undefined>;
     findInactive(): Promise<import("../models/entities/Users").Users[]>;
     reactivate(id: number): Promise<{
         message: string;

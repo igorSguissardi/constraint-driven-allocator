@@ -34,11 +34,7 @@ let UsersController = class UsersController {
         return this.usersService.update(id, body);
     }
     async remove(id) {
-        console.log(`Desativando usuário ${id}`);
         const result = await this.usersService.remove(id);
-        if (!result) {
-            throw new common_1.NotFoundException(`Usuário com ID ${id} não encontrado ou já inativo`);
-        }
         return result;
     }
     async findInactive() {
@@ -118,7 +114,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "findInactive", null);
 __decorate([
-    (0, common_1.Patch)(':id/reactivate'),
+    (0, common_1.Put)(':id/reactivate'),
     (0, swagger_1.ApiOperation)({
         summary: 'Reativar usuário',
         description: 'Reativa um usuário previamente desativado'
