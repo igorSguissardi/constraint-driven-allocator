@@ -36,11 +36,7 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
   const [exchanges, setExchanges] = useState([]);
   const [emissions, setEmissions] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [checkboxes, setCheckboxes] = useState({
-    Virtual: false,
-    Fisica: false,
-    Bancada: false
-  })
+
 
   // Estados do formulário
   const [formData, setFormData] = useState({
@@ -131,9 +127,9 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
         exchangeId: parseInt(formData.exchangeId),
         emissionId: parseInt(formData.emissionId),
         destructive: formData.destructive,
-        simulacaoVirtual: formData.simulacaoVirtual,
-        simulacaoFisica: formData.simulacaoFisica,
-        testeBancada: formData.testeBancada
+        simulacaoVirtual: formData.Virtual,
+        simulacaoFisica: formData.Fisica,
+        testeBancada: formData.Bancada
 
       };
 
@@ -181,7 +177,7 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
           type="radio"
           name={name}
           value="sim"
-          checked={value ==='sim'}
+          checked={value === true}
           onChange={(e) => onChange(name, e.target.value)}
           className="mr-2 text-blue-600 focusring-blue-500"
           />
@@ -243,21 +239,21 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
             <CheckboxSimNao
             label="Simulação Virtual?"
             name="Virtual"
-            value={checkboxes.Virtual}
+            value={formData.simulacaoVirtual}
             onChange={handleRadioChange}
           />
           
           <CheckboxSimNao
             label="Simulação Física?"
             name="Fisica"
-            value={checkboxes.Fisica}
+            value={formData.simulacaoFisica}
             onChange={handleRadioChange}
           />
           
           <CheckboxSimNao
             label="Teste de Banca?"
             name="Bancada"
-            value={checkboxes.Bancada}
+            value={formData.testeBancada}
             onChange={handleRadioChange}
           />
           </div>
