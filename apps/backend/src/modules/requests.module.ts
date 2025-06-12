@@ -9,6 +9,7 @@ import { Powers } from '../models/entities/Powers';
 import { Exchanges } from '../models/entities/Exchanges';
 import { Emissions } from '../models/entities/Emissions';
 import { Users } from '../models/entities/Users';
+import { Cars } from '../models/entities/Cars';
 import { RequestsController } from '../controller/requests';
 import { RequestsService } from '../service/requests';
 
@@ -22,7 +23,8 @@ import { RequestsService } from '../service/requests';
     Powers, 
     Exchanges, 
     Emissions, 
-    Users
+    Users,
+    Cars
   ])],
   controllers: [RequestsController],
   providers: [RequestsService],

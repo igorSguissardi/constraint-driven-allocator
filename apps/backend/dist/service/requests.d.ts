@@ -8,6 +8,7 @@ import { Powers } from '../models/entities/Powers';
 import { Exchanges } from '../models/entities/Exchanges';
 import { Emissions } from '../models/entities/Emissions';
 import { Users } from '../models/entities/Users';
+import { Cars } from '../models/entities/Cars';
 import { CreateRequestDto, UpdateRequestDto } from '../dto/request.dto';
 export declare class RequestsService {
     private requestsRepository;
@@ -18,8 +19,9 @@ export declare class RequestsService {
     private powersRepository;
     private exchangesRepository;
     private emissionsRepository;
+    private carsRepository;
     private usersRepository;
-    constructor(requestsRepository: Repository<Requests>, testsRepository: Repository<Tests>, projectsRepository: Repository<Projects>, enginesRepository: Repository<Engines>, displacementsRepository: Repository<Displacements>, powersRepository: Repository<Powers>, exchangesRepository: Repository<Exchanges>, emissionsRepository: Repository<Emissions>, usersRepository: Repository<Users>);
+    constructor(requestsRepository: Repository<Requests>, testsRepository: Repository<Tests>, projectsRepository: Repository<Projects>, enginesRepository: Repository<Engines>, displacementsRepository: Repository<Displacements>, powersRepository: Repository<Powers>, exchangesRepository: Repository<Exchanges>, emissionsRepository: Repository<Emissions>, carsRepository: Repository<Cars>, usersRepository: Repository<Users>);
     findAll(): Promise<Requests[]>;
     findById(id: number): Promise<Requests>;
     create(dto: CreateRequestDto, userId: number): Promise<Requests>;

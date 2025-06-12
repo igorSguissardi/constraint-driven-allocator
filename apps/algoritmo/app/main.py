@@ -51,7 +51,12 @@ def run_greedy_algorithm_endpoint(project_id):
         if not classification_list:
             classification_list = [1]
         
-        result = run_greedy_algorithm(project_id, classification_list)
+        # Extrair IDs das requisições
+        request_ids_param = request.args.get('request_ids', '')
+        request_ids = [int(r.strip()) for r in request_ids_param.split(',') if r.strip().isdigit()]
+        
+        # Passar os IDs das requisições para o algoritmo
+        result = run_greedy_algorithm(project_id, classification_list, request_ids)
         
         return jsonify({
             "success": True,

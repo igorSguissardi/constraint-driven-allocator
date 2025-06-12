@@ -7,6 +7,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from "typeorm";
+import { Cars } from "./Cars";
 import { Displacements } from "./Displacements";
 import { Emissions } from "./Emissions";
 import { Engines } from "./Engines";
@@ -48,6 +49,19 @@ export class Requests {
 
   @Column("timestamp without time zone", { name: "updated_at", nullable: true })
   updatedAt: Date | null;
+
+  @Column("boolean", { name: "simulacao_virtual", nullable: true, default: false })
+  simulacaoVirtual: boolean | null;
+
+  @Column("boolean", { name: "simulacao_fisica", nullable: true, default: false })
+  simulacaoFisica: boolean | null;
+
+  @Column("boolean", { name: "teste_bancada", nullable: true, default: false })
+  testeBancada: boolean | null;
+
+  @ManyToOne(() => Cars, (cars) => cars.requests, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn([{ name: "car_id", referencedColumnName: "id" }])
+  car: Cars | null;
 
   @ManyToOne(() => Displacements, (displacements) => displacements.requests)
   @JoinColumn([{ name: "displacement_id", referencedColumnName: "id" }])
