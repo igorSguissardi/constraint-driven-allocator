@@ -52,7 +52,7 @@
  */
 
  // components/cardReq.js
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CustomDropdown from "./dropdown_requisicoes";
 
 export default function VehicleCard({ veiculo }) {
@@ -282,17 +282,33 @@ export function UserCard({ user, onEdit, onDelete }) {
 
     const [open, setOpen] = useState(false);
 
+    const deleteUser = () => {
+        async function deleteUser() {
+            try {
+                const response = await fetch(`http://localhost:3000/api/users/${user.id}`, {
+                    method: 'DELETE',
+                });
+                if (!response.ok) {
+                    throw new Error('Erro ao excluir usuário');
+                }
+                console.log(`Usuário ${user.name} excluído com sucesso!`);
+            } catch (error) {
+                console.error('Erro ao excluir usuário:', error);
+            }
+        }
+        deleteUser();
+    }
     return (
         <div className="req clickable">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
-                        <div style={{ width: "10%" }}>#{user.uid}</div>
+                        <div style={{ width: "10%" }}>#{user.id}</div>
                         <div>|</div>
                         <div style={{ width: "30%" }}>{user.email}</div>
                         <div>|</div>
-                        <div style={{ width: "30%" }}>{user.nome}</div>
+                        <div style={{ width: "30%" }}>{user.name}</div>
                         <div>|</div>
-                        <div style={{ width: "30%" }}><b>{user.cargo}</b></div>
+                        <div style={{ width: "30%" }}><b>{user.role === 2 ? "Consolidador" : user.role === 3 ? "Requisitante" : "Admin"}</b></div>
                     </div>
                 <button 
                     className="dropdown"
@@ -318,7 +334,7 @@ export function UserCard({ user, onEdit, onDelete }) {
             {open && (
                 <div className="hbox">
                     <button onClick={onEdit}>Editar usuário</button>
-                    <button className="orange" onClick={onDelete}>- Excluir usuário</button>
+                    <button className="orange" onClick={deleteUser}>- Excluir usuário</button>
                 </div>
             )}
         </div>
