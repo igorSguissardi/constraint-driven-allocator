@@ -242,7 +242,24 @@ let CarsService = class CarsService {
         if (!request) {
             throw new common_1.NotFoundException(`Demanda de teste com ID ${requestId} não encontrada ou não está associada ao carro ${carId}`);
         }
-        request.car = undefined;
+        request.car = null;
+        await this.requestsRepository.save(request);
+        return {
+            message: `Demanda de teste ${requestId} desacoplada do carro ${carId} com sucesso`
+        };
+    }
+    async coupleRequestFromCar(carId, requestId) {
+        const car = await this.carsRepository.findOne({ where: { id: carId } });
+        if (!car) {
+            throw new common_1.NotFoundException(`Carro com ID ${carId} não encontrado`);
+        }
+        const request = await this.requestsRepository.findOne({
+            where: { id: requestId }
+        });
+        if (!request) {
+            throw new common_1.NotFoundException(`Demanda de teste com ID ${requestId}`);
+        }
+        request.car = car;
         await this.requestsRepository.save(request);
         return {
             message: `Demanda de teste ${requestId} desacoplada do carro ${carId} com sucesso`

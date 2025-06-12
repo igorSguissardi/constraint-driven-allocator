@@ -76,7 +76,7 @@ export default function VehicleCard({ veiculo }) {
                     <div className="vbox align-center">
                         <div>Testes:</div>
                         <div className="vbox align-center" style={{ gap: "4px"}}>
-                            {(veiculo.testsCars || []).map((testCar, index) => (
+                            {(veiculo.requests || []).map((testCar, index) => (
                                 <TestCard
                                     key={index}
                                     id={testCar.test?.id ?? `${veiculo.id}-${index}`}
@@ -95,8 +95,6 @@ export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
     return (
         <div className="test" style={{ gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div className="info" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <div style={{ width: "40%" }}><b>ID:</b> {id}</div>
-                <div>|</div>
                 <div style={{ width: "60%" }}>Teste de {type}</div>
             </div>
         </div>

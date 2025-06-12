@@ -98,9 +98,9 @@ __decorate([
     __metadata("design:type", Object)
 ], Requests.prototype, "testeBancada", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => Cars_1.Cars, (cars) => cars.requests),
+    (0, typeorm_1.ManyToOne)(() => Cars_1.Cars, (cars) => cars.requests, { nullable: true, onDelete: 'SET NULL' }),
     (0, typeorm_1.JoinColumn)([{ name: "car_id", referencedColumnName: "id" }]),
-    __metadata("design:type", Cars_1.Cars)
+    __metadata("design:type", Object)
 ], Requests.prototype, "car", void 0);
 __decorate([
     (0, typeorm_1.ManyToOne)(() => Displacements_1.Displacements, (displacements) => displacements.requests),
