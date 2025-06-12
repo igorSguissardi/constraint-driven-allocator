@@ -1,3 +1,27 @@
+"""
+@module algoritmo_v2
+@description
+Algoritmo de otimização para alocação de testes automotivos em veículos (carros) baseado em restrições de capacidade, fases e características técnicas.
+O fluxo principal inclui:
+- Limpeza e filtragem dos dados de entrada
+- Agrupamento por critérios técnicos
+- Alocação gulosa de tarefas em veículos
+- Inserção de tarefas "indiferentes" de forma compatível
+- Cálculo do número mínimo de veículos por grupo
+- Busca local aleatória para otimização fina da alocação
+
+@functions
+- limpeza: Remove entradas indesejadas e prepara o DataFrame
+- separaDFindf: Separa linhas com critérios "indiferente"
+- greedyCar: Aloca tarefas em carros respeitando capacidade máxima
+- concatenaDFs: Insere tarefas "indiferente" nos grupos compatíveis
+- adicionaColunaMinCarros: Calcula o número mínimo de carros por grupo
+- randomLocalSearch: Otimiza a alocação via busca local aleatória
+
+@usage
+Execute este script para processar o arquivo base_dadosV2.csv e gerar a alocação otimizada de testes em veículos.
+"""
+
 import pandas as pd
 import math
 import random
