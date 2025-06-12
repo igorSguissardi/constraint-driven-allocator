@@ -36,6 +36,7 @@ import { Powers } from '../models/entities/Powers';
 import { Exchanges } from '../models/entities/Exchanges';
 import { Emissions } from '../models/entities/Emissions';
 import { Users } from '../models/entities/Users';
+import { Cars } from '../models/entities/Cars';
 import { CreateRequestDto, UpdateRequestDto } from '../dto/request.dto';
 
 @Injectable()
@@ -57,20 +58,22 @@ export class RequestsService {
     private exchangesRepository: Repository<Exchanges>,
     @InjectRepository(Emissions)
     private emissionsRepository: Repository<Emissions>,
+    @InjectRepository(Cars)
+    private carsRepository: Repository<Cars>,
     @InjectRepository(Users)
     private usersRepository: Repository<Users>,
   ) {}
 
   async findAll(): Promise<Requests[]> {
     return this.requestsRepository.find({
-      relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+      relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
     });
   }
 
   async findById(id: number): Promise<Requests> {
     const request = await this.requestsRepository.findOne({
       where: { id },
-      relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+      relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
     });
     if (!request) {
       throw new NotFoundException(`Demanda de teste com ID ${id} não encontrada`);
@@ -111,6 +114,13 @@ export class RequestsService {
       }
     }
 
+    if (dto.carId) {
+      const carExists = await this.carsRepository.findOne({ where: { id: dto.carId } });
+      if (!carExists) {
+        throw new BadRequestException(`Carro com ID ${dto.carId} não encontrado`);
+      }
+    }
+
     if (dto.exchangeId) {
       const exchangeExists = await this.exchangesRepository.findOne({ where: { id: dto.exchangeId } });
       if (!exchangeExists) {
@@ -142,12 +152,18 @@ export class RequestsService {
     request.carbody = dto.carbody ?? null;
     request.local = dto.local ?? null;
     request.destructive = dto.destructive ?? null;
+    request.simulacaoVirtual = dto.simulacaoVirtual ?? false;
+    request.simulacaoFisica = dto.simulacaoFisica ?? false;
+    request.testeBancada = dto.testeBancada ?? false;
     request.createdAt = new Date();
     request.updatedAt = new Date();
 
     // Mapeia os relacionamentos usando apenas os IDs
     request.test = { id: dto.testId } as Tests;
     request.project = { id: dto.projectId } as Projects;
+    if (dto.carId) {
+      request.car = { id: dto.carId } as Cars;
+    }
     if (dto.engineId) {
       request.engine = { id: dto.engineId } as Engines;
     }
@@ -185,6 +201,9 @@ export class RequestsService {
     if (dto.carbody !== undefined) updateData.carbody = dto.carbody;
     if (dto.local !== undefined) updateData.local = dto.local;
     if (dto.destructive !== undefined) updateData.destructive = dto.destructive;
+    if (dto.simulacaoVirtual !== undefined) updateData.simulacaoVirtual = dto.simulacaoVirtual;
+    if (dto.simulacaoFisica !== undefined) updateData.simulacaoFisica = dto.simulacaoFisica;
+    if (dto.testeBancada !== undefined) updateData.testeBancada = dto.testeBancada;
     
     // Atualiza relacionamentos se fornecidos
     if (dto.testId !== undefined) {
@@ -192,6 +211,9 @@ export class RequestsService {
     }
     if (dto.projectId !== undefined) {
       updateData.project = dto.projectId ? { id: dto.projectId } : null;
+    }
+    if (dto.carId !== undefined) {
+      updateData.car = dto.carId ? { id: dto.carId } : null;
     }
     if (dto.engineId !== undefined) {
       updateData.engine = dto.engineId ? { id: dto.engineId } : null;
@@ -222,14 +244,14 @@ export class RequestsService {
   async findByUserId(userId: number): Promise<Requests[]> {
     return this.requestsRepository.find({
       where: { user: { id: userId } },
-      relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+      relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
     });
   }
 
   async findByProjectId(projectId: number): Promise<Requests[]> {
     return this.requestsRepository.find({
       where: { project: { id: projectId } },
-      relations: ['test', 'project', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
+      relations: ['test', 'project', 'car', 'engine', 'displacement', 'power', 'exchange', 'emission', 'user'],
     });
   }
 }

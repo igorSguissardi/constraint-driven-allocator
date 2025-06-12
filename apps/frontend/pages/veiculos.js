@@ -33,6 +33,7 @@ import { useRouter } from 'next/router';
 export default function Home() {
   const [year, setYear] = useState('');
   const [veiculos, setVeiculos] = useState([]);
+  const [testes, setTestes] = useState([]);
   const router = useRouter();
   const [project, setProject] = useState(null);
 
@@ -52,6 +53,14 @@ export default function Home() {
         }
         const data = await response.json();
         setVeiculos(data);
+
+        const responseTestes = await fetch("http://localhost:3000/api/requests/project/1");
+        if (!responseTestes.ok) {
+          throw new Error("Erro ao buscar testes");
+        }
+        const dataTestes = await responseTestes.json();
+        const filteredTestes = dataTestes.filter(test => !test.car);
+        setTestes(filteredTestes);
       } catch (error) {
         console.error("Erro ao buscar veículos:", error);
       }
@@ -70,7 +79,7 @@ export default function Home() {
 
   return (
     <Layout>
-        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
+        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')} testes={testes}>
           <div className="list">
             {veiculos.map((veiculo) => (
               <div

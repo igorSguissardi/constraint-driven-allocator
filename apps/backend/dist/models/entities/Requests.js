@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Requests = void 0;
 const typeorm_1 = require("typeorm");
+const Cars_1 = require("./Cars");
 const Displacements_1 = require("./Displacements");
 const Emissions_1 = require("./Emissions");
 const Engines_1 = require("./Engines");
@@ -30,6 +31,10 @@ let Requests = class Requests {
     destructive;
     createdAt;
     updatedAt;
+    simulacaoVirtual;
+    simulacaoFisica;
+    testeBancada;
+    car;
     displacement;
     emission;
     engine;
@@ -80,6 +85,23 @@ __decorate([
     (0, typeorm_1.Column)("timestamp without time zone", { name: "updated_at", nullable: true }),
     __metadata("design:type", Object)
 ], Requests.prototype, "updatedAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)("boolean", { name: "simulacao_virtual", nullable: true, default: false }),
+    __metadata("design:type", Object)
+], Requests.prototype, "simulacaoVirtual", void 0);
+__decorate([
+    (0, typeorm_1.Column)("boolean", { name: "simulacao_fisica", nullable: true, default: false }),
+    __metadata("design:type", Object)
+], Requests.prototype, "simulacaoFisica", void 0);
+__decorate([
+    (0, typeorm_1.Column)("boolean", { name: "teste_bancada", nullable: true, default: false }),
+    __metadata("design:type", Object)
+], Requests.prototype, "testeBancada", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => Cars_1.Cars, (cars) => cars.requests, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)([{ name: "car_id", referencedColumnName: "id" }]),
+    __metadata("design:type", Object)
+], Requests.prototype, "car", void 0);
 __decorate([
     (0, typeorm_1.ManyToOne)(() => Displacements_1.Displacements, (displacements) => displacements.requests),
     (0, typeorm_1.JoinColumn)([{ name: "displacement_id", referencedColumnName: "id" }]),

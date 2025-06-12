@@ -76,7 +76,7 @@ export default function VehicleCard({ veiculo }) {
                     <div className="vbox align-center">
                         <div>Testes:</div>
                         <div className="vbox align-center" style={{ gap: "4px"}}>
-                            {(veiculo.testsCars || []).map((testCar, index) => (
+                            {(veiculo.requests || []).map((testCar, index) => (
                                 <TestCard
                                     key={index}
                                     id={testCar.test?.id ?? `${veiculo.id}-${index}`}
@@ -95,8 +95,6 @@ export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
     return (
         <div className="test" style={{ gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div className="info" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <div style={{ width: "40%" }}><b>ID:</b> {id}</div>
-                <div>|</div>
                 <div style={{ width: "60%" }}>Teste de {type}</div>
             </div>
         </div>
@@ -132,7 +130,7 @@ export function ProjectCard({ editavel = false, data = "01/01/2026",
     }
 
     return (
-        <div className="req">
+        <div className="req clickable">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
                         <div style={{ width: "12%" }}>{data}</div>
@@ -274,6 +272,53 @@ export function ReqCard({ data = "01/01/2026", teste = "Fadiga", motor = "TSI, a
                 <div className="hbox">
                     <button className="orange" style={{ width: "30rem" }}>- Excluir Requisição</button>
                     <button style={{ width: "30rem" }}>Salvar Mudanças</button>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export function UserCard({ user, onEdit, onDelete }) {
+
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="req clickable">
+            <div className="hbox">
+                    <div className="info" style={{ width: "90%" }}>
+                        <div style={{ width: "10%" }}>#{user.uid}</div>
+                        <div>|</div>
+                        <div style={{ width: "30%" }}>{user.email}</div>
+                        <div>|</div>
+                        <div style={{ width: "30%" }}>{user.nome}</div>
+                        <div>|</div>
+                        <div style={{ width: "30%" }}><b>{user.cargo}</b></div>
+                    </div>
+                <button 
+                    className="dropdown"
+                    style={{ width: "10%" }}
+                    onClick={() => setOpen((prev) => !prev)}
+                    aria-label="Mostrar descrição"
+                >
+                    <img draggable="false"
+                        src="/dropicon.svg"
+                        alt="Abrir descrição"
+                        className={`dropicon ${open ? "expanded" : "collapsed"}`}
+                    />
+                </button>
+            </div>
+
+            <div className={`addinfo ${open ? "expanded" : "collapsed"}`}>
+                {open && (
+                    <div>
+                        Email: {user.email} <br></br>
+                    </div>
+                )}
+            </div>
+            {open && (
+                <div className="hbox">
+                    <button onClick={onEdit}>Editar usuário</button>
+                    <button className="orange" onClick={onDelete}>- Excluir usuário</button>
                 </div>
             )}
         </div>
