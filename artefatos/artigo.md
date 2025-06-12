@@ -171,7 +171,7 @@ A modelagem incorpora ainda restrições operacionais e regras de negócio obser
 
 * Uso de diferentes operadores de vizinhança e procedimentos de busca local, os quais impedem que o algoritmo encontre soluções não ótimas. O operador de vizinhança impacta diretamente nos resultados, evitando que o algoritmo fique preso em soluções ruins.
 
-&emsp;Brandão et al. (2020) abordam o desafio de resolver problemas de empacotamento (Bin Packing) e corte de estoque, que consistem em alocar eficientemente itens de diferentes tamanhos em recipientes com capacidade limitada, minimizando o número de recipientes utilizados. Esses problemas são comuns em contextos industriais e logísticos, especialmente quando há restrições complexas, como diferentes tipos de itens ou exigências adicionais nas combinações permitidas.
+&emsp;BRANDÃO & PEDROSO (2020) abordam o desafio de resolver problemas de empacotamento (Bin Packing) e corte de estoque, que consistem em alocar eficientemente itens de diferentes tamanhos em recipientes com capacidade limitada, minimizando o número de recipientes utilizados. Esses problemas são comuns em contextos industriais e logísticos, especialmente quando há restrições complexas, como diferentes tipos de itens ou exigências adicionais nas combinações permitidas.
 
 &emsp;Para solucionar esse problema, os autores o modelam por meio de uma formulação geral baseada em fluxo em arcos (arc-flow), com compressão de grafos, que representa de forma compacta todos os padrões válidos de empacotamento. Essa técnica permite lidar com múltiplas restrições simultaneamente, tornando o modelo aplicável a diversas variações do Bin Packing Problem (BPP), como empacotamento de vetores e problemas com conflitos. Trazendo isso à realidade do projeto, os carros são os bins que precisam ser utilizados de forma eficiente, respeitando diferentes restrições de agrupamento.
 
@@ -185,7 +185,7 @@ A solução do artigo envolve:
 
 &emsp;A seguir, apresenta-se uma tabela comparativa que resume os principais aspectos de cada trabalho, destacando o ponto forte de cada abordagem no contexto do projeto:
 
-| Critério / Trabalho                  | Gradišar & Glavan (2020)                        | González-Feliu & Perbost (2021)                          | Brandão et al. (2020)                                       |
+| Critério / Trabalho                  | Gradišar & Glavan (2020)                        | González-Feliu & Perbost (2021)                          | Brandão & Pedroso (2020)                                    |
 | ------------------------------------ | ----------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
 | **Tipo de problema**                 | Bin Packing com agrupamento e janelas de tempo  | Bin Packing com categorias incompatíveis (BPCC)          | Arc-flow com múltiplas restrições (Bin Packing + conflitos) |
 | **Aplicação original**               | Indústria de processamento de aço               | Logística urbana para nanostores                         | Empacotamento e corte de estoque em logística               |
