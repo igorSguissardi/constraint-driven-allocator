@@ -38,7 +38,7 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
   const [loading, setLoading] = useState(false);
   const [checkboxes, setCheckboxes] = useState({
     Virtual: false,
-    Virtual: false,
+    Fisica: false,
     Bancada: false
   })
 
@@ -162,43 +162,42 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
     }
   };
 
-  //Função para lidar com as mudanças das checkboxes;
-  const handleCheckboxChange = (name, value) => {
-    setCheckboxes(prev => ({
-      ...prev, 
-      [name]: value
-    }))
-  }
+  const handleRadioChange = (fieldName, value) => {
+    setFormData(prevState => ({
+      ...prevState,
+      [fieldName]: value === 'sim' // Converte 'sim' para true, e qualquer outra coisa ('nao') para false
+    }));
+  };
 
   const CheckboxSimNao = ({label, name, value, onChange}) => {
     return(
       <div className="mb-4">
-        <div className="flex gap-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            {label}
-          </label>
-          <label className="flex itemns-center cursor-pointer">
-            <input
-            type="radio"
-            name={name}
-            value="sim"
-            checked={value ==='sim'}
-            onChange={(e) => onChange(name, e.target.value)}
-            className="mr-2 text-blue-600 focusring-blue-500"
-            />
-            <span className="text-sm">Sim</span>
-          </label>
-          <label className="flex items-center cursor-pointer">
-            <input
-            type="radio"
-            name={name}
-            value="nao"
-            checked={value === 'nao'}
-            onChange={(e) => onChange(name, e.target.value)}
-            className="mr-2-text-blue-600 focus:ring-blue-500"
-            />
-            <span className="text-sm">Não</span>
-          </label>
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          {label}
+        </label>
+        <div>
+        <label className="flex itemns-center cursor-pointer">
+          <input
+          type="radio"
+          name={name}
+          value="sim"
+          checked={value ==='sim'}
+          onChange={(e) => onChange(name, e.target.value)}
+          className="mr-2 text-blue-600 focusring-blue-500"
+          />
+          <span className="text-sm">Sim</span>
+        </label>
+        <label className="flex items-center cursor-pointer">
+          <input
+          type="radio"
+          name={name}
+          value="nao"
+          checked={value === false}
+          onChange={(e) => onChange(name, e.target.value)}
+          className="mr-2-text-blue-600 focus:ring-blue-500"
+          />
+          <span className="text-sm">Não</span>
+        </label>
         </div>
       </div>
     )
@@ -245,21 +244,21 @@ function CriarRequisicaoPopup({ onClose, onCreate }) {
             label="Simulação Virtual?"
             name="Virtual"
             value={checkboxes.Virtual}
-            onChange={handleCheckboxChange}
+            onChange={handleRadioChange}
           />
           
           <CheckboxSimNao
-            label="Requer aprovação?"
-            name="Virtual"
-            value={checkboxes.Virtual}
-            onChange={handleCheckboxChange}
+            label="Simulação Física?"
+            name="Fisica"
+            value={checkboxes.Fisica}
+            onChange={handleRadioChange}
           />
           
           <CheckboxSimNao
-            label="Executar em produção?"
+            label="Teste de Banca?"
             name="Bancada"
             value={checkboxes.Bancada}
-            onChange={handleCheckboxChange}
+            onChange={handleRadioChange}
           />
           </div>
 
