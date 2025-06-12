@@ -7,25 +7,27 @@ import { CreateUserModal, EditUserModal } from './components/popup_modal';
 import { ConfirmationModal } from './components/popup_modal';
 
 
-let dummyUser = {
-  uid: -1,
-  nome: "John Doe",
-  email: "johndoe@email.com",
-  cargo: "Consolidador"
-}
-let dummyUser2 = {
-  uid: -2,
-  nome: "Jane Doe",
-  email: "janedoe@email.com",
-  cargo: "Requisitante"
-}
-
 export default function Home() {
   const [year, setYear] = useState('');
   const [deletingUser, setDeletingUser] = useState(null); // null = modal fechado
   const [editingUser, setEditingUser] = useState(null); // null = modal fechado
   const [creatingUser, setCreatingUser] = useState(null); // null = modal fechado
   const [confirmation, setConfirmation] = useState(null); // null = modal fechado
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response = await fetch("http://localhost:3000/api/users");
+        const data = await response.json();
+        setUsers(data);
+        console.log(data);
+      } catch (error) {
+        console.error("Erro ao buscar usuários:", error);
+      }
+    }
+    fetchUsers();
+  }, []);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -36,14 +38,12 @@ export default function Home() {
   <ListContainer title="Painel de Usuários" buttonLabel="+ Adicionar Usuário" onButtonClick={() => setCreatingUser(true)}>
     <div className=''></div>
     <div className='hbox fill'><div className="list">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <UserCard user={dummyUser} onEdit={() => setEditingUser(dummyUser)} onDelete={() => setDeletingUser(dummyUser)}></UserCard>
-            ))}
-            {Array.from({ length: 5 }).map((_, i) => (
-              <UserCard user={dummyUser2} onEdit={() => setEditingUser(dummyUser2)} onDelete={() => setDeletingUser(dummyUser2)}></UserCard>
+            {users
+              .filter(user => user.active == true || user.active == null)
+              .map((user) => (
+                <UserCard key={user.id} user={user} onEdit={() => setEditingUser(user)} onDelete={() => setDeletingUser(user)}></UserCard>
             ))}
           </div></div>
-          
   </ListContainer>
   <div>
     {deletingUser && (
