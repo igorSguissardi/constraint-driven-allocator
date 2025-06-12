@@ -197,14 +197,21 @@ A solução do artigo envolve:
 | **Ponto forte para o projeto atual** | Agrupamento eficiente com múltiplas restrições  | Tratamento de incompatibilidades entre tipos de testes   | Modelo flexível e escalável com alto poder de generalização |
 
 ---
-
 ## Resultados
 
-&emsp;Os resultados apresentados a seguir provém do algoritmo selecionado para solucionar o problema de alocação de testes em veículos. Para isso, fizemos uma abordagem gulosa, que cria um resultado inicial para a alocação e que em seguida, aplica um algoritmo de Local Search para melhorar esse resultado previamente adquirido pelo guloso.
+&emsp;Os resultados a seguir referem-se à aplicação de um algoritmo desenvolvido para o problema de alocação de testes em veículos. A abordagem utilizada consiste em um método guloso para gerar uma solução inicial, seguido de um algoritmo de Local Search para aprimorar essa alocação.
 
-&emsp;A base de dados usada para testes do algoritmo apresenta três configurações de testes diferentes, podendo ser: "Durability", "TE-Pool" e "Exclusive". Os testes "Durability", que representam 107 testes (representam 19% dos testes da base), não podem fazer sinergia, logo, recebem um carro para cada. Já os restantes, podem fazer sinergias entre si, abrindo para a possibilidade de aplicação do algoritmo nesses grupos. 
+&emsp;A base de dados utilizada nos experimentos contempla três tipos de testes: Durability, TE-Pool e Exclusive. Os testes da categoria Durability (107 testes, representando 19% do total) não permitem sinergia, isto é, cada teste precisa de um carro exclusivo. Já os testes das categorias TE-Pool e Exclusive podem fazer sinergia, ou seja, podem ser agrupados em um mesmo carro desde que respeitadas as restrições técnicas.
 
-&emsp;Assim, restam três diferentes arranjos dos testes para aplicação do algoritmo, eles são: efetuar as sinergias entre os dois grupos, considerar apenas um carro para Exclsuive e fazer a sinergia apenas entre os TE-Pool, ou fazer entre cada grupo internamente (Exclusive e TE-Pool apenas entre testes da mesma categoria). Quando uma categoria de teste não puder fazer sinergia, será alocado um carro para cada teste e aplicado o algoritmo nas categorias que podem fazer sinergia, algo que vai depender da configuração a ser testada e será formado a partir disso, a composição do valor de resultado. Para visualização gráfica mais simples, vamos chamar cada arranjo, explicado previamente, respectivamente de configuração um, dois e três. 
+&emsp;Dessa forma, foram definidas três configurações distintas de alocação, que variam de acordo com as possibilidades de sinergia entre os grupos:
+
+* Configuração 1 — Sinergia Total: Permite sinergia entre os testes das categorias TE-Pool e Exclusive, além da sinergia interna dentro de cada grupo. Apenas os testes Durability seguem sendo alocados individualmente.
+* Configuração 2 — Sinergia Parcial com Exceção de Exclusive: Permite sinergia apenas entre os testes TE-Pool. Os testes Exclusive e Durability são alocados individualmente.
+* Configuração 3 — Sinergia Interna por Grupo: Permite sinergia somente dentro de cada grupo (TE-Pool com TE-Pool e Exclusive com Exclusive). Novamente, os testes Durability são tratados de forma isolada.
+
+&emsp;Assim, em cada configuração, a alocação de veículos será influenciada pela quantidade de testes que podem ser agrupados, impactando diretamente no número final de carros utilizados.
+
+&emsp;A seguir, apresentamos os gráficos com os resultados para cada uma dessas configurações. O Gráfico 1 mostra a quantidade total de carros necessários em cada cenário:
 
 <div align="center">
 
@@ -216,7 +223,9 @@ A solução do artigo envolve:
 
 </div>
 
-&emsp;A partir do gráfico, é possível pontuar que as configurações que contém mais carros disponíveis para sinergias são as que apresentam os menores valores de carros totais, por exemplo, a "Configuração 1", que representa a sinergia total entre os grupos de "TE-Pool" e "Exclusive", tem 355 carros totais, o menor valor dentre todas as configurações. Isso se dá porque ela também é a configuração que tem mais testes entrando como _input_ do algoritmo. Essa razão pode ser visualizada no gráfico a seguir (Figura 2), onde as configurações que apresentam os maiores valores de testes que podem fazer sinergia, também representam as configurações com menos carros após a aplicação do algoritmo na Figura 1. Comprovando a economia gerada ao usar configurações com mais testes que fazem sinergia.
+&emsp;Observa-se que a Configuração 1, que permite o maior número de sinergias, é a que demanda menos carros (355 no total). Isso ocorre porque essa configuração possibilita o agrupamento de um maior número de testes, aproveitando melhor a capacidade de cada veículo.
+
+&emsp;Esse padrão também pode ser verificado no Gráfico 2, que mostra a quantidade de testes com possibilidade de sinergia em cada configuração. Quanto maior essa quantidade, maior a eficiência do algoritmo na redução do número de carros.
 
 <div align="center">
 
@@ -228,7 +237,8 @@ A solução do artigo envolve:
 
 </div>
 
-&emsp;Por fim, segue a demosntração em gráfico, na Figura 3, da comparação dentre os resultados obtidos em cada configuração de teste após implementação do algoritmo, com resultados obtidos de forma manual. É importante afirmar que os resultados do algoritmo são obtidos em segundos de processamento, já o manual é feito a partir de horas de trabalho de um indivíduo. 
+&emsp;Por fim, o Gráfico 3 apresenta a comparação entre os resultados obtidos pelo algoritmo e aqueles provenientes de alocações realizadas manualmente, evidenciando a eficiência da abordagem automatizada. Além de alcançar resultados semelhantes ou até superiores, o algoritmo executa a tarefa em poucos segundos, enquanto a alocação manual pode levar diversas horas de trabalho humano.
+&emsp;Destaca-se, por exemplo, que na Configuração 1, que contempla o maior número de combinações possíveis entre os testes, a alocação manual não pôde ser concluída em tempo viável. Por esse motivo, o valor correspondente aparece como zero no gráfico, indicando a inviabilidade prática dessa abordagem frente à complexidade da configuração.
 
 <div align="center">
 
@@ -239,6 +249,17 @@ A solução do artigo envolve:
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
+
+
+### ANÁLISE E DISCUSSÃO
+
+&emsp;Sob esse prisma, com base nos resultados obtidos, é possível tirar conclusões sobre as situações em que o algoritmo se sai melhor ou pior do que o trabalho manual, além de identificar possíveis mudanças para melhorar seu desempenho.
+
+&emsp;No que diz respeito ao tempo de execução, o algoritmo apresentou resultados bem superiores ao processo manual. Como visto no primeiro gráfico, mesmo em cenários maiores, o tempo de processamento foi trivial. Isso mostra que o algoritmo é eficiente e se adapta bem ao crescimento do problema, o que é fundamental para aplicações práticas.
+
+&emsp;Sobre o número de carros utilizados, o desempenho foi geralmente positivo. Em muitos casos, o algoritmo conseguiu reduzir a quantidade de carros em comparação com a alocação feita manualmente. Porém, em alguns cenários específicos, ele utilizou mais carros do que o esperado. Isso pode estar relacionado à ordem em que os testes são processados na heurística gulosa, à forma como a busca local tenta ajustar soluções sem desfazer decisões anteriores e também ao menor número de sinergias possíveis entre os testes nesses casos. Além disso, por ser uma abordagem gulosa, o algoritmo pode acabar ficando preso em mínimos locais, que não correspondem ao mínimo global de uso de recursos.
+
+&emsp;De forma geral, os testes indicam que o algoritmo é eficiente e pode substituir o trabalho manual em diversas situações. Apesar disso, os casos em que ele usou mais carros indicam que ainda há espaço para melhorias. Algumas ideias incluem refinar os critérios de escolha do carro durante a alocação inicial, ou permitir que a busca local explore mais possibilidades de realocação sem aumentar tanto a complexidade.
 
 ## Referências Bibliográficas
 
