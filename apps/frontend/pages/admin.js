@@ -1,3 +1,24 @@
+/**
+ * @module Admin
+ * @description
+ * Página de administração de usuários do sistema.
+ * Permite visualizar, criar, editar e excluir usuários.
+ * Funcionalidades incluem:
+ * - Listagem de usuários ativos
+ * - Criação de novos usuários via modal
+ * - Edição e exclusão de usuários existentes
+ * - Confirmação de exclusão via modal
+ */
+
+/**
+ * @component
+ * @description
+ * Componente principal do painel de administração de usuários.
+ * Gerencia estados de modais, busca de usuários e ações de CRUD.
+ * 
+ * @returns {JSX.Element} Painel de administração de usuários com funcionalidades interativas
+ */
+
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import Layout from './layout';
