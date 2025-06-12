@@ -53,9 +53,9 @@
 
 &emsp;Inicialmente, será realizada uma análise detalhada dos dados recebidos para identificar e remover possíveis inconsistências ou redundâncias, como testes simulados ou realizados em bancadas que não exigem veículos físicos. Pretende-se também realizar a extração de combinações possíveis para as características técnicas dos veículos.
 
-#### Modelagem Matemática do Problema
+### Primeira Modelagem Matemática do Problema
 
-Com o intuito de representar formalmente o problema de alocação e reaproveitamento de veículos de teste, propõe-se uma modelagem matemática baseada em programação inteira binária. O objetivo consiste em minimizar o número total de veículos necessários, respeitando os requisitos técnicos e operacionais de cada teste, bem como restrições relacionadas à capacidade de utilização dos veículos.
+&emsp;Com o intuito de representar formalmente o problema de alocação e reaproveitamento de veículos de teste, propõe-se uma modelagem matemática baseada em programação inteira binária. O objetivo consiste em minimizar o número total de veículos necessários, respeitando os requisitos técnicos e operacionais de cada teste, bem como restrições relacionadas à capacidade de utilização dos veículos.
 
 #### Definição das Variáveis
 
@@ -92,15 +92,54 @@ $$
 
 onde $d_j$ representa a duração do teste $j$ (em dias úteis) e $T$ é o limite máximo de dias úteis permitido por veículo, conforme o planejamento anual (por exemplo, 200 dias).
 
-3. **Alocação única por teste**:
+### Segunda Modelagem do Problema
+
+&emsp;O problema de alocação de testes pode ser interpretado matematicamente de diferentes formas. Ainda que a modelagem acima (baseada em programação inteira binária) seja funcional, vamos propor uma segunda forma de entender o problema, demonstrando a seguir uma modelagem baseada em **cobertura de conjuntos**. O objetivo dessa modelagem é o mesmo da prévia: **minimizar o número total de veículos necessários**, mas com uma abordagem diferente para atingi-lo.
+
+#### Definição das Variáveis
+
+&emsp;De maneira diferente da primeira modelagem, aqui as variáveis de decisão não serão os testes atribuídos a um carro, mas sim um **conjunto máximo de testes** que pode ser atribuído a um carro, ou não. Esse conjunto máximo representa um **subconjunto de testes que atendem a uma sinergia** \( i \), que, quando somados, atingem a capacidade máxima possível para um carro dessa sinergia. Portanto, para cada sinergia será desenvolvida uma série de subconjuntos de testes, que se tornarão variáveis binárias de decisão e representarão cada carro daquela sinergia.
+
+* \( x_{ij} \in \{0,1\} \): variável binária que assume valor 1 caso o conjunto \( j \) seja atribuído à sinergia \( i \), e 0 caso contrário.
+* \( y_i \in \mathbb{Z}_{\geq 0} \): variável inteira representando a quantidade de veículos do tipo \( i \) utilizados.
+
+#### Função Objetivo
+
+&emsp;A função objetivo visa minimizar a quantidade total de veículos empregados:
 
 $$
-\sum_i x_{ij} = 1, \quad \forall j
+\min \sum_{i} y_i
 $$
 
-garantindo que cada teste seja alocado a exatamente um veículo.
+#### Restrições
 
-#### Considerações Adicionais
+A formulação contempla as seguintes restrições:
+
+1. **Compatibilidade entre sinergias e testes**:
+
+$$
+x_{ij} \leq a_{ij}, \quad \forall i,j
+$$
+
+em que \( a_{ij} = 1 \) se a sinergia \( i \) é tecnicamente compatível com o teste \( j \), e \( a_{ij} = 0 \) caso contrário.
+
+2. **Limite de utilização por veículo**:
+
+$$
+\sum_j d_j x_{ij} \leq T, \quad \forall i
+$$
+
+onde \( d_j \) representa a duração do teste \( j \) (em dias úteis) e \( T \) é o limite máximo de dias úteis permitido por veículo, conforme o definido nos dados (por exemplo, 200 dias).
+
+3. **Alocação de todos os testes em pelo menos um veículo**:
+
+$$
+\sum_i x_{ij} \geq 1, \quad \forall j
+$$
+
+Essa restrição garante que cada teste \( j \) seja alocado a pelo menos um veículo \( i \), permitindo repetições. Isso acontece pois, como alguns testes podem fazer sinergia com diferentes grupos (por terem alguns valores indiferentes), a modelagem permite que eles possam ser alocados em mais de um conjunto (variável de decisão). Por isso, eles podem ser selecionados para compor o cronograma de mais de um veículo. Essa restrição define que seja no **mínimo 1**, garantindo que o teste seja coberto.
+
+### Considerações Adicionais
 
 A modelagem incorpora ainda restrições operacionais e regras de negócio observadas na prática da engenharia de testes, tais como:
 
