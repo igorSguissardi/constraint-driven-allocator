@@ -57,6 +57,9 @@ let CarsController = class CarsController {
         console.log(`Desacoplando request ${requestId} do carro ${carId}`);
         return this.carsService.uncoupleRequestFromCar(carId, requestId);
     }
+    coupleRequestFromCar(carId, requestId) {
+        return this.carsService.coupleRequestFromCar(carId, requestId);
+    }
 };
 exports.CarsController = CarsController;
 __decorate([
@@ -187,6 +190,22 @@ __decorate([
     __metadata("design:paramtypes", [Number, Number]),
     __metadata("design:returntype", void 0)
 ], CarsController.prototype, "uncoupleRequestFromCar", null);
+__decorate([
+    (0, common_1.Get)(':carId/couple-request/:requestId'),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Acoplar demanda de teste do carro',
+        description: 'Acopla a associação entre uma demanda de teste e um carro'
+    }),
+    (0, swagger_1.ApiParam)({ name: 'carId', description: 'ID do carro', type: 'number' }),
+    (0, swagger_1.ApiParam)({ name: 'requestId', description: 'ID da demanda de teste', type: 'number' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Demanda acoplada com sucesso' }),
+    (0, swagger_1.ApiResponse)({ status: 404, description: 'Carro ou demanda não encontrada' }),
+    __param(0, (0, common_1.Param)('carId', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Param)('requestId', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Number]),
+    __metadata("design:returntype", void 0)
+], CarsController.prototype, "coupleRequestFromCar", null);
 exports.CarsController = CarsController = __decorate([
     (0, swagger_1.ApiTags)('Carros'),
     (0, common_1.Controller)('api/cars'),

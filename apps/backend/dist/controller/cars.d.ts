@@ -18,4 +18,7 @@ export declare class CarsController {
     uncoupleRequestFromCar(carId: number, requestId: number): Promise<{
         message: string;
     }>;
+    coupleRequestFromCar(carId: number, requestId: number): Promise<{
+        message: string;
+    }>;
 }
