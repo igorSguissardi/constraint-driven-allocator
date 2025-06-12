@@ -1,11 +1,11 @@
-# Inteli X Comgas
+# Inteli X Volkswagen
 
 <div style="display: flex; justify-content: center; align-items: center;">
     <a href="https://www.inteli.edu.br/" style="width: 50%;">
         <img src="assets/readme/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" style="width: 100%;">
     </a>
     <a href="https://www.inteli.edu.br/" style="width: 50%;">
-        <img src="assets/readme/Volkswagen-Logo.png" alt="Comgas - Companhia de Gás de São Paulo" style="width: 100%;">
+        <img src="assets/readme/Volkswagen-Logo.png" alt="Volkswagen - Fabricante de veículos" style="width: 100%;">
     </a>
 </div>
 
