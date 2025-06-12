@@ -168,7 +168,7 @@
 
 <sub>Figura 8 - Tela de controle de usuários - Visão consolidador</sub>
 
-![Screenshot wireframe tela visualizar carros](assets/UX/tela_visualizar_carros.png)
+![Screenshot wireframe tela visualizar carros](assets/UX/tela_edita_user.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
