@@ -98,10 +98,10 @@ onde $d_j$ representa a duração do teste $j$ (em dias úteis) e $T$ é o limit
 
 #### Definição das Variáveis
 
-&emsp;De maneira diferente da primeira modelagem, aqui as variáveis de decisão não serão os testes atribuídos a um carro, mas sim um **conjunto máximo de testes** que pode ser atribuído a um carro, ou não. Esse conjunto máximo representa um **subconjunto de testes que atendem a uma sinergia** \( i \), que, quando somados, atingem a capacidade máxima possível para um carro dessa sinergia. Portanto, para cada sinergia será desenvolvida uma série de subconjuntos de testes, que se tornarão variáveis binárias de decisão e representarão cada carro daquela sinergia.
+&emsp;De maneira diferente da primeira modelagem, aqui as variáveis de decisão não serão os testes atribuídos a um carro, mas sim um **conjunto máximo de testes** que pode ser atribuído a um carro, ou não. Esse conjunto máximo representa um **subconjunto de testes que atendem a uma sinergia** $ i $, que, quando somados, atingem a capacidade máxima possível para um carro dessa sinergia. Portanto, para cada sinergia será desenvolvida uma série de subconjuntos de testes, que se tornarão variáveis binárias de decisão e representarão cada carro daquela sinergia.
 
-* \( x_{ij} \in \{0,1\} \): variável binária que assume valor 1 caso o conjunto \( j \) seja atribuído à sinergia \( i \), e 0 caso contrário.
-* \( y_i \in \mathbb{Z}_{\geq 0} \): variável inteira representando a quantidade de veículos do tipo \( i \) utilizados.
+* $ x_{ij} \in \{0,1\} $: variável binária que assume valor 1 caso o conjunto $ j $ seja atribuído à sinergia $ i $, e 0 caso contrário.
+* $ y_i \in \mathbb{Z}_{\geq 0} $: variável inteira representando a quantidade de veículos do tipo $ i $ utilizados.
 
 #### Função Objetivo
 
@@ -121,7 +121,7 @@ $$
 x_{ij} \leq a_{ij}, \quad \forall i,j
 $$
 
-em que \( a_{ij} = 1 \) se a sinergia \( i \) é tecnicamente compatível com o teste \( j \), e \( a_{ij} = 0 \) caso contrário.
+em que $ a_{ij} = 1 $ se a sinergia $ i $ é tecnicamente compatível com o teste $ j $, e $ a_{ij} = 0 $ caso contrário.
 
 2. **Limite de utilização por veículo**:
 
@@ -129,7 +129,7 @@ $$
 \sum_j d_j x_{ij} \leq T, \quad \forall i
 $$
 
-onde \( d_j \) representa a duração do teste \( j \) (em dias úteis) e \( T \) é o limite máximo de dias úteis permitido por veículo, conforme o definido nos dados (por exemplo, 200 dias).
+onde $ d_j $ representa a duração do teste $ j $ (em dias úteis) e $ T $ é o limite máximo de dias úteis permitido por veículo, conforme o definido nos dados (por exemplo, 200 dias).
 
 3. **Alocação de todos os testes em pelo menos um veículo**:
 
@@ -137,7 +137,7 @@ $$
 \sum_i x_{ij} \geq 1, \quad \forall j
 $$
 
-Essa restrição garante que cada teste \( j \) seja alocado a pelo menos um veículo \( i \), permitindo repetições. Isso acontece pois, como alguns testes podem fazer sinergia com diferentes grupos (por terem alguns valores indiferentes), a modelagem permite que eles possam ser alocados em mais de um conjunto (variável de decisão). Por isso, eles podem ser selecionados para compor o cronograma de mais de um veículo. Essa restrição define que seja no **mínimo 1**, garantindo que o teste seja coberto.
+&emsp;Essa restrição garante que cada teste $ j $ seja alocado a pelo menos um veículo $ j $, permitindo repetições. Isso acontece pois, como alguns testes podem fazer sinergia com diferentes grupos (por terem alguns valores indiferentes), a modelagem permite que eles possam ser alocados em mais de um conjunto (variável de decisão). Por isso, eles podem ser selecionados para compor o cronograma de mais de um veículo. Essa restrição define que seja no **mínimo 1**, garantindo que o teste seja coberto.
 
 ### Considerações Adicionais
 
