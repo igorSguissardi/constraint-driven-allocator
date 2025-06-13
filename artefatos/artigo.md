@@ -125,7 +125,7 @@ A modelagem incorpora ainda restrições operacionais e regras de negócio obser
 
 #### Implementação do Sistema
 
- A solução será projetada para atender dois perfis principais de usuários internos na Volkswagen:
+&emsp;A solução será projetada para atender dois perfis principais de usuários internos na Volkswagen:
 
  - **Requisitante**: Usuários que registrarão as demandas específicas dos testes;
 
@@ -255,9 +255,9 @@ A solução do artigo envolve:
 
 &emsp;Sob esse prisma, com base nos resultados obtidos, é possível tirar conclusões sobre as situações em que o algoritmo se sai melhor ou pior do que o trabalho manual, além de identificar possíveis mudanças para melhorar seu desempenho.
 
-&emsp;No que diz respeito ao tempo de execução, o algoritmo apresentou resultados bem superiores ao processo manual. Como visto no primeiro gráfico, mesmo em cenários maiores, o tempo de processamento foi trivial. Isso mostra que o algoritmo é eficiente e se adapta bem ao crescimento do problema, o que é fundamental para aplicações práticas.
+&emsp;No que diz respeito ao tempo de execução, o algoritmo apresentou resultados bem superiores ao processo manual. Como visto no primeiro gráfico, mesmo em cenários maiores, o tempo de processamento foi irrelevante, mostrando resultados em segundos. Isso mostra que o algoritmo é eficiente e se adapta bem ao crescimento do problema, o que é fundamental para aplicações práticas.
 
-&emsp;Sobre o número de carros utilizados, o desempenho foi geralmente positivo. Em muitos casos, o algoritmo conseguiu reduzir a quantidade de carros em comparação com a alocação feita manualmente. Porém, em alguns cenários específicos, ele utilizou mais carros do que o esperado. Isso pode estar relacionado à ordem em que os testes são processados na heurística gulosa, à forma como a busca local tenta ajustar soluções sem desfazer decisões anteriores e também ao menor número de sinergias possíveis entre os testes nesses casos. Além disso, por ser uma abordagem gulosa, o algoritmo pode acabar ficando preso em mínimos locais, que não correspondem ao mínimo global de uso de recursos.
+&emsp;Sobre o número de carros utilizados, o desempenho foi geralmente positivo. Em muitos casos, o algoritmo conseguiu reduzir a quantidade de carros em comparação com a alocação feita manualmente, como apresentado na Figura 3, na configuração 2, ficando 6 carros a frente do manual. Porém, em alguns cenários específicos, ele utilizou mais carros do que o esperado. Isso pode estar relacionado à ordem em que os testes são processados na heurística gulosa, à forma como a busca local tenta ajustar soluções sem desfazer decisões anteriores e também ao menor número de sinergias possíveis entre os testes nesses casos. Além disso, por ser uma abordagem gulosa, o algoritmo pode acabar ficando preso em mínimos locais, que não correspondem ao mínimo global de uso de recursos. Algo que provavelmente aconteceu na configuração 3, onde o algoritmo apresentou um valor levemente superior ao manual, com 6 carros a mais.
 
 &emsp;De forma geral, os testes indicam que o algoritmo é eficiente e pode substituir o trabalho manual em diversas situações. Apesar disso, os casos em que ele usou mais carros indicam que ainda há espaço para melhorias. Algumas ideias incluem refinar os critérios de escolha do carro durante a alocação inicial, ou permitir que a busca local explore mais possibilidades de realocação sem aumentar tanto a complexidade.
 
