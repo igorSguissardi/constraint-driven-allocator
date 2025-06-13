@@ -52,7 +52,7 @@
  */
 
  // components/cardReq.js
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CustomDropdown from "./dropdown_requisicoes";
 
 export default function VehicleCard({ veiculo }) {
@@ -75,7 +75,7 @@ export default function VehicleCard({ veiculo }) {
                 <div className="hbox" style={{ width: "30%" }}>
                     <div className="vbox align-center">
                         <div>Testes:</div>
-                        <div className="vbox align-center" style={{ gap: "4px"}}>
+                        <div className="vbox align-center justify-content-center" style={{ gap: "4px"}}>
                             {(veiculo.requests || []).map((testCar, index) => (
                                 <TestCard
                                     key={index}
@@ -93,9 +93,26 @@ export default function VehicleCard({ veiculo }) {
 
 export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
     return (
-        <div className="test" style={{ gap: "0.5rem", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-            <div className="info" style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <div style={{ width: "60%" }}>Teste de {type}</div>
+        <div
+            className="test"
+            style={{
+                gap: "0.5rem",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center"
+            }}
+        >
+            <div
+                className="info"
+                style={{
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    textAlign: "center"
+                }}
+            >
+                <div style={{ width: "100%" }}>Teste de {type}</div>
             </div>
         </div>
     );
@@ -282,17 +299,33 @@ export function UserCard({ user, onEdit, onDelete }) {
 
     const [open, setOpen] = useState(false);
 
+    const deleteUser = () => {
+        async function deleteUser() {
+            try {
+                const response = await fetch(`http://localhost:3000/api/users/${user.id}`, {
+                    method: 'DELETE',
+                });
+                if (!response.ok) {
+                    throw new Error('Erro ao excluir usuário');
+                }
+                console.log(`Usuário ${user.name} excluído com sucesso!`);
+            } catch (error) {
+                console.error('Erro ao excluir usuário:', error);
+            }
+        }
+        deleteUser();
+    }
     return (
         <div className="req clickable">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
-                        <div style={{ width: "10%" }}>#{user.uid}</div>
+                        <div style={{ width: "10%" }}>#{user.id}</div>
                         <div>|</div>
                         <div style={{ width: "30%" }}>{user.email}</div>
                         <div>|</div>
-                        <div style={{ width: "30%" }}>{user.nome}</div>
+                        <div style={{ width: "30%" }}>{user.name}</div>
                         <div>|</div>
-                        <div style={{ width: "30%" }}><b>{user.cargo}</b></div>
+                        <div style={{ width: "30%" }}><b>{user.role === 2 ? "Consolidador" : user.role === 3 ? "Requisitante" : "Admin"}</b></div>
                     </div>
                 <button 
                     className="dropdown"
@@ -318,7 +351,7 @@ export function UserCard({ user, onEdit, onDelete }) {
             {open && (
                 <div className="hbox">
                     <button onClick={onEdit}>Editar usuário</button>
-                    <button className="orange" onClick={onDelete}>- Excluir usuário</button>
+                    <button className="orange" onClick={deleteUser}>- Excluir usuário</button>
                 </div>
             )}
         </div>
