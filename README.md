@@ -1,11 +1,11 @@
-# Inteli X Comgas
+# Inteli X Volkswagen
 
 <div style="display: flex; justify-content: center; align-items: center;">
     <a href="https://www.inteli.edu.br/" style="width: 50%;">
         <img src="assets/readme/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" style="width: 100%;">
     </a>
     <a href="https://www.inteli.edu.br/" style="width: 50%;">
-        <img src="assets/readme/Volkswagen-Logo.png" alt="Comgas - Companhia de Gás de São Paulo" style="width: 100%;">
+        <img src="assets/readme/Volkswagen-Logo.png" alt="Volkswagen - Fabricante de veículos" style="width: 100%;">
     </a>
 </div>
 
@@ -120,7 +120,7 @@ cd 2025-1B-T11-CC06-G05
    npm install -g @nestjs/cli
    ```
 
-3. Coloque o .env dentro de back-end, veja como o arquivo deve estar configurado a seguir:
+3. Coloque o .env dentro de back-end, veja como o arquivo deve estar configurado, para assim conseguir acessar o banco de dados que está em um servidor do render:
 ```bash
 port=5432
 host=dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com
@@ -135,6 +135,26 @@ database=db_volks_project
    npm run start:dev
    ```
 
+## Como acessar o front a partir do login
+
+### Opção 1: Usuário Consolidador
+1. **Credenciais:**
+   - **Email:** consolidador@example.com  
+   - **Senha:** senha123
+2. **Permissões:**
+   - Visualizar todos os projetos  
+   - Criar novos projetos  
+   - Visualizar todas as requisições de teste  
+   - Visualizar carros de teste  
+
+### Opção 2: Usuário Requisitante
+1. **Credenciais:**
+   - **Email:** requisitant@example.com 
+   - **Senha:** senha123
+2. **Permissões:**
+   - Visualizar projetos disponíveis  
+   - Criar requisições de teste para projetos abertos  
+   - Visualizar e editar suas próprias requisições  
 
 ## Como roda o algoritmo
 
@@ -173,6 +193,12 @@ database=db_volks_project
 6. **Para rodar o algoritmo, basta acessar na URL declarada acima a seguinte rota:** `/run-greedy-algorithm/1?classifications=1`
 
 7. **Após isso, é necessário aguardar um tempo para que o algoritmo rode.**
+
+## Algoritmo Branch and Bound
+
+1. O algoritmo Branch and Bound ainda não foi implementado devido a dificuldades na execução e otimização, o que tem demandado muito tempo e, em alguns casos, causado falhas. Por isso, optamos por focar na melhoria do algoritmo já implementado. Na próxima sprint, iremos trabalhar para implementar essa abordagem de forma eficiente e rápida.
+
+
 
 ## 📋 Licença/License
 

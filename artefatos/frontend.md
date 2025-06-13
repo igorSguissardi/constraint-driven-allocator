@@ -157,9 +157,27 @@
 
 &emsp; Nessa última tela, não houve mudanças em relação ao protótipo, sendo possível ao consolidador desacoplar os testes do carro, sendo essa a função principal, além de visualizar as informações do carro que foi selecionado.
 
+### Tela de controle de usuários
+&emsp; Essa tela foi criada com o objetivo de oferecer ao consolidador o controle e a visualização de todos os usuários que possuem credenciais para acessar a aplicação, juntamente com seus nomes e demais informações, exceto a senha.
+
+&emsp; Vale destacar que, nesta mesma tela, o consolidador e o administrador têm a possibilidade de editar as credenciais e as informações dos usuários, adicionar novos usuários e remover outros.
+
+&emsp; Ressalta-se que a remoção não implica a exclusão do usuário do banco de dados, apenas o campo active é alterado, podendo assumir os valores true ou false, sendo false quando o usuário está desativado. Nesse estado, ele não poderá acessar sua conta.
+
+<div align="center">
+
+<sub>Figura 8 - Tela de controle de usuários - Visão consolidador</sub>
+
+![Screenshot wireframe tela visualizar carros](assets/UX/tela_edita_user.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
 ### Conclusão Consolidador
 
 &emsp; Com isso, finalizamos todas as telas do consolidador, que apresenta três fluxos disponíveis em seu layout: Projeto, Lista de veículos e Requisições. Não mostramos a parte de requisições e login para não ficar repetitivo, pois apresentam as mesmas características das telas do requisitante. Além disso, foram apresentadas todas as informações. Vale ressaltar que o front só deve rodar localmente neste primeiro momento por conta da limitação do CodeSpace, assunto já conversado com a professora Bruna. Para rodar localmente, deve-se seguir as instruções do README e executar o backend antes do front.
+
 
 # Fluxos de Utilização da Aplicação e User Stories
 
@@ -168,7 +186,7 @@
 ### Especificações necessárias para os testes
 <div align="center">
 
-<sub>Figura XX - Fluxo user story 4 e outras features</sub>
+<sub>Figura 9 - Fluxo user story 4 e outras features</sub>
 
 ![ Fluxo user story 4 e outras features](assets/UX/fluxoUserStory04.png)
 
@@ -187,7 +205,7 @@
 ### Outras Funcionalidades da página de Projeto
 <div align="center">
 
-<sub>Figura XX - Outras Funcionalidades da página de Projeto</sub>
+<sub>Figura 10 - Outras Funcionalidades da página de Projeto</sub>
 
 
 ![ Outras Funcionalidades da página de Projeto](assets/UX/paginaProjetoOutrasFuncionalidades.png)
@@ -221,7 +239,7 @@
 ### Visualizar requisições ja realizadas e criar novas
 <div align="center">
 
-<sub>Figura XX - Visualizar requisições ja realizadas e criar novas</sub>
+<sub>Figura 11 - Visualizar requisições ja realizadas e criar novas</sub>
 
 ![ Visualizar requisições ja realizadas e criar novas](assets/UX/paginaUserStory06e02.png)
 
@@ -238,11 +256,13 @@
 ### Editar requisições
 <div align="center">
 
-<sub>Figura XX - Visualizar requisições ja realizadas e criar novas</sub>
+<sub>Figura 12 - Visualizar requisições ja realizadas e criar novas</sub>
 
 ![ Visualizar requisições ja realizadas e criar novas](assets/UX/paginaUserStory09.png)
 
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+
 
 </div>
 *Features referentes à user story 9: "Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir  um erro ou adicionar uma nova informação."*

@@ -31,6 +31,9 @@ export default function Layout({ children }) {
   const { user, isConsolidador, isRequisitante, logout } = useAuth();
   const router = useRouter();
 
+
+
+
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
@@ -42,8 +45,9 @@ export default function Layout({ children }) {
       return (
         <>
           <Link href="/home">Projetos</Link>
-          <Link href="/veiculos">Lista de Veículos</Link>
+          <Link href="/projeto_veiculo">Lista de Veículos</Link>
           <Link href="/requisicoes">Requisições</Link>
+          <Link href="/admin">Usuários</Link>
           <Link href="#" onClick={(e) => { e.preventDefault(); logout(); }}>Sair</Link>
         </>
       );
