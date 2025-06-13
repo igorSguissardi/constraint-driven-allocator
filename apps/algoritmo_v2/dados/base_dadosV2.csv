@@ -1,0 +1,697 @@
+Simulação virtual? [S/N],Simulação física? [S/N],Teste de bancada? [S/N],Área Solicitante,Modelo,Fase,Classificação,Local,Car/Body,Teste,Cilindrada,Modelo Motor,"Potência[kW]",Câmbio,Emissões,"Destrutivo[S/N]","Dias[úteis]"
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.4,TSI,100,Automático 1,indiferente,S,80
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,160
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+S,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.0,TSI,60,Manual,PL8,N,50
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.6,MPI,90,Automático 1,EU5,N,130
+N,N,N,Chassi,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,EU6,N,120
+N,N,N,Carroceria,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota C,1.0,TSI,80,Automático 2,PL8,N,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,MPI,50,Manual,EU5,N,130
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,TSI,80,Automático 2,indiferente,S,80
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU5,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,MPI,50,Manual,EU4,N,5
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.0,MPI,50,Manual,PL8,N,30
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Direção,1.0,MPI,50,Manual,EU4,N,20
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.0,TSI,80,Automático 2,EU5,N,30
+N,N,N,Chassi,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,indiferente,indiferente,S,120
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU6,N,20
+N,N,N,Segurança,Fusca,Protótipo,Exclusive,Brazil,Car,Segurança,1.0,TSI,80,Automático 2,indiferente,S,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.4,TSI,100,Automático 1,EU6,N,50
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.0,TSI,80,Automático 2,EU6,N,160
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,indiferente,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Automático 1,EU6,N,50
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,EU6,N,160
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota B,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Manual,EU5,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.0,TSI,80,Automático 2,EU4,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Climatico,indiferente,indiferente,indiferente,Automático 2,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,EU5,N,130
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,EU5,N,25
+N,N,N,Carroceria,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste de Fadiga,1.4,TSI,100,indiferente,PL8,S,20
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,EU6,N,20
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Ar Condicionado,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,EU6,N,25
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,TSI,70,Automático 1,PL8,N,5
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU5,N,70
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,EU4,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,70,Automático 1,PL8,N,25
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU5,N,70
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.0,MPI,50,Manual,PL8,N,140
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.6,MPI,90,indiferente,EU6,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,MPI,50,Manual,EU6,N,5
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota C,1.4,TSI,100,Automático 1,PL8,N,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Climatico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,Automático 2,EU5,N,15
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Segurança,1.0,TSI,80,Automático 2,indiferente,S,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,Manual,PL8,N,50
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,70,Automático 1,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.0,TSI,80,Automático 2,EU5,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.4,TSI,100,Automático 1,indiferente,S,80
+N,N,N,Carroceria,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,60,Manual,PL8,N,20
+S,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Ar Condicionado,1.0,TSI,80,Automático 2,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Climatico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,indiferente,EU5,N,20
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU4,N,70
+N,N,N,Carroceria,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,indiferente,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.0,MPI,50,Manual,PL8,N,30
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,EU6,N,70
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,PL8,N,25
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU4,N,70
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,indiferente,EU4,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,70,Automático 1,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,MPI,50,Manual,PL8,N,10
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota C,1.0,TSI,80,Automático 2,PL8,N,60
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Germany,Car,Rota B,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,indiferente,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.0,MPI,50,Manual,indiferente,N,20
+S,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,EU4,N,70
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.6,MPI,90,Automático 1,EU5,N,30
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU6,N,70
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,EU5,S,20
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,EU6,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Climatico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,EU5,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,EU6,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU6,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota C,1.0,MPI,50,Manual,PL8,N,60
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,70,Automático 1,PL8,N,25
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,indiferente,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,S,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,indiferente,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,EU6,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,EU6,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Poeira ,indiferente,indiferente,indiferente,Automático 1,PL8,N,30
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,60,Manual,PL8,N,25
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.6,MPI,90,Automático 1,EU5,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Poeira ,1.6,MPI,90,Automático 1,PL8,N,30
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.6,MPI,90,indiferente,EU4,N,70
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU6,N,70
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU5,N,70
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,indiferente,EU4,N,15
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,60,Manual,PL8,N,25
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,EU4,N,25
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU6,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,TSI,80,Automático 2,PL8,N,10
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.6,MPI,90,Automático 1,PL8,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Climatico,1.6,MPI,90,Automático 1,PL8,S,15
+N,N,N,Carroceria,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Poeira ,1.6,MPI,90,Automático 1,PL8,N,30
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,EU6,N,130
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,70,Automático 1,PL8,N,25
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.0,TSI,80,Automático 2,EU4,S,140
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,indiferente,indiferente,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.6,MPI,90,Automático 1,EU6,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.4,TSI,100,Automático 1,EU4,N,30
+N,N,N,Carroceria,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Carroceria,1.6,MPI,90,Automático 1,EU5,N,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota D,1.0,TSI,80,Automático 2,PL8,N,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Germany,Car,Rota B,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,S,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,indiferente,indiferente,indiferente,indiferente,EU4,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Climatico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,Automático 1,EU6,N,15
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,PL8,N,25
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,60,indiferente,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU5,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota C,1.0,TSI,80,Automático 2,PL8,N,60
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.6,MPI,90,Automático 1,EU6,S,20
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,EU5,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,40
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Germany,Car,Motor,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Segurança,Fusca,Protótipo,Exclusive,Brazil,Car,Segurança,1.0,MPI,50,Manual,indiferente,S,80
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Direção,1.4,TSI,100,Automático 1,EU5,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,EU4,N,60
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU4,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,Automático 1,EU4,N,50
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,80,Automático 2,indiferente,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.0,MPI,50,Manual,PL8,N,160
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,Automático 1,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,indiferente,EU6,N,20
+S,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,EU5,N,70
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Poeira ,1.4,TSI,100,Automático 1,PL8,N,30
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,PL8,N,25
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,EU4,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Direção,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.0,MPI,50,Manual,indiferente,N,15
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Pneus,1.6,MPI,90,Automático 1,indiferente,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU4,N,70
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,TSI,80,Automático 2,indiferente,S,80
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota C,1.6,MPI,90,Automático 1,PL8,N,60
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Direção,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU6,N,20
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Manual,PL8,N,25
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,indiferente,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,EU6,N,70
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,PL8,N,25
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.4,TSI,100,Automático 1,EU4,N,5
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,EU5,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,Automático 1,EU5,N,50
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,indiferente,PL8,N,25
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Pneus,1.0,TSI,80,Automático 2,indiferente,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU6,N,70
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,indiferente,EU6,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,80,Automático 2,indiferente,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU5,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.0,TSI,80,Automático 2,PL8,N,30
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Climatico,1.6,MPI,90,indiferente,EU6,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,EU4,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.6,MPI,90,Automático 1,EU5,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,EU4,N,20
+N,N,N,Veículo Completo,Fusca,z,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU6,N,70
+N,N,N,Chassi,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,PL8,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU4,N,20
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,TSI,80,Automático 2,PL8,N,10
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Climatico,1.4,TSI,100,Automático 1,EU4,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,indiferente,N,20
+S,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU6,N,20
+N,N,N,Segurança,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste de segurança,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,S,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,EU5,S,20
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,indiferente,indiferente,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.0,TSI,70,Automático 1,PL8,N,140
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,PL8,S,140
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,indiferente,N,20
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.6,MPI,90,Automático 1,EU5,N,30
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,EU4,N,140
+N,N,N,Carroceria,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,PL8,N,130
+S,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Automático 1,EU5,N,50
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,indiferente,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Climatico,1.6,MPI,90,indiferente,EU5,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU4,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Poeira ,1.0,TSI,80,Automático 2,PL8,N,30
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,indiferente,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.0,MPI,50,Manual,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Germany,Car,Rota A,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Germany,Car,Motor,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,MPI,50,Manual,indiferente,S,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU6,N,20
+S,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,EU5,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.0,TSI,70,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Climatico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,Automático 1,EU6,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,EU4,N,160
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota D,1.0,MPI,50,Manual,PL8,N,80
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Climatico,1.4,TSI,100,indiferente,EU6,N,15
+S,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.4,TSI,100,Automático 1,EU4,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota C,1.4,TSI,100,Automático 1,PL8,N,60
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,indiferente,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,MPI,50,Manual,EU4,N,130
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.6,MPI,90,Automático 1,EU5,N,130
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.0,TSI,80,Automático 2,EU5,N,160
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU4,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,indiferente,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,60,indiferente,EU5,N,70
+N,N,N,Segurança,Fusca,Protótipo,Exclusive,Brazil,Car,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,EU4,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,EU6,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,EU4,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Climatico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,S,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Segurança,1.6,MPI,90,Automático 1,PL8,S,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,MPI,50,Manual,PL8,N,10
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Segurança,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste de segurança,1.6,MPI,90,Automático 1,PL8,S,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Germany,Car,Rota D,1.4,TSI,100,Automático 1,PL8,N,80
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.6,MPI,90,Automático 1,PL8,N,30
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,70,Automático 1,PL8,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU5,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.4,TSI,100,Automático 1,PL8,N,15
+S,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,indiferente,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.0,TSI,60,Manual,PL8,N,50
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,Automático 2,EU6,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,EU5,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.0,TSI,70,Automático 1,PL8,N,30
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,EU6,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,indiferente,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.0,TSI,80,Automático 2,PL8,N,160
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.4,TSI,100,Automático 1,PL8,N,30
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,TSI,60,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU4,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,indiferente,indiferente,indiferente,Manual,PL8,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,indiferente,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.4,TSI,100,Automático 1,EU4,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,EU5,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.6,MPI,90,Automático 1,EU4,N,30
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU4,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.6,MPI,90,Manual,PL8,N,5
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.4,TSI,100,indiferente,EU4,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,TSI,80,Automático 2,EU6,N,5
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.4,TSI,100,Automático 1,EU6,N,30
+N,N,N,Chassi,Fusca,Protótipo,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,EU6,N,120
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,TSI,80,Automático 2,EU4,S,80
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.0,TSI,60,Manual,PL8,N,30
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.6,MPI,90,Automático 1,PL8,N,160
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,EU6,N,130
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Pneus,1.4,TSI,100,Automático 1,indiferente,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,indiferente,N,120
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,EU4,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Carroceria,1.6,MPI,90,Automático 1,PL8,N,60
+N,N,N,Carroceria,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,S,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.4,TSI,100,Automático 1,EU5,N,50
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.0,TSI,70,Automático 1,PL8,N,140
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,indiferente,EU6,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.4,TSI,100,Automático 1,EU6,N,5
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU6,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Carroceria,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Germany,Car,Rota D,1.0,MPI,50,Manual,PL8,N,80
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.0,TSI,80,indiferente,EU6,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,EU4,N,130
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,EU4,N,25
+S,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50
+N,N,N,Segurança,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste de segurança,1.4,TSI,100,Automático 1,PL8,S,20
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,MPI,50,Manual,EU5,N,5
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,TSI,80,Automático 2,PL8,N,10
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,EU4,N,130
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.4,TSI,100,Automático 1,EU5,S,80
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20
+S,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,indiferente,EU6,N,50
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,MPI,50,Manual,PL8,S,80
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,160
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.0,MPI,50,Manual,PL8,N,50
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Lavagem,indiferente,indiferente,indiferente,indiferente,PL8,N,5
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Segurança,1.0,MPI,50,Manual,PL8,S,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.4,TSI,100,Automático 1,EU5,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Direção,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Climatico,1.0,TSI,80,Automático 2,PL8,S,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Poeira ,1.0,TSI,80,indiferente,PL8,N,30
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU6,N,70
+N,N,S,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.6,MPI,90,Manual,PL8,N,140
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Ar Condicionado,1.6,MPI,90,Automático 1,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,EU5,N,70
+N,N,N,Carroceria,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste de Fadiga,1.4,TSI,100,indiferente,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Lavagem,1.6,MPI,90,Automático 1,PL8,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20
+S,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Direção,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,MPI,50,Manual,PL8,N,25
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,PL8,N,25
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Testes Funcionais,1.0,TSI,70,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU5,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,EU5,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota C,1.4,TSI,100,Automático 1,PL8,N,60
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU5,N,70
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.6,MPI,90,Automático 1,EU5,S,140
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Freio,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Segurança,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste de segurança,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,TSI,80,indiferente,indiferente,S,80
+N,N,N,Segurança,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste de segurança,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU4,N,70
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Automático 1,EU4,N,50
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,80,indiferente,EU4,N,25
+S,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Manual,PL8,N,50
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,PL8,N,25
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.6,MPI,90,Automático 1,EU5,N,5
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Climatico,1.4,TSI,100,Automático 1,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Germany,Car,Rota A,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,40
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.4,TSI,100,Automático 1,EU4,N,50
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.6,MPI,90,Automático 1,EU5,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota D,1.6,MPI,90,Automático 1,PL8,N,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota B,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,MPI,50,Manual,PL8,N,10
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.4,TSI,100,Automático 1,PL8,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,TSI,80,Automático 2,PL8,N,5
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,indiferente,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,EU5,N,70
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Lavagem,1.6,MPI,90,Manual,PL8,N,5
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Testes Funcionais,1.0,TSI,80,indiferente,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Ar Condicionado,1.4,TSI,100,Automático 1,EU5,N,15
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,EU6,S,70
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,EU5,N,25
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,TSI,60,Manual,PL8,N,5
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU6,N,70
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.6,MPI,90,Manual,PL8,N,140
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.6,MPI,90,Automático 1,EU4,S,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,EU6,N,130
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,MPI,50,Manual,indiferente,S,80
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,80,Automático 2,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Germany,Car,Rota B,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,indiferente,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.4,TSI,100,Automático 1,EU5,N,50
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.6,MPI,90,Automático 1,EU4,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU4,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,EU5,N,130
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Amortecedores,1.6,MPI,90,indiferente,PL8,N,10
+N,N,N,Elétrica,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,EU6,N,25
+N,N,N,Motor,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Manual,PL8,N,25
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Testes Funcionais,1.4,TSI,100,Automático 1,EU6,N,50
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,160
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.0,MPI,50,Manual,indiferente,S,80
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,TSI,80,Automático 2,EU5,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,EU6,N,120
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.4,TSI,100,Automático 1,EU5,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU5,N,20
+N,N,S,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Chassi,Fusca,Protótipo,Exclusive,Brazil,Car,Chassi,1.4,TSI,100,Automático 1,indiferente,N,120
+N,N,N,Carroceria,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,S,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.4,TSI,100,Automático 1,EU5,N,30
+N,N,N,Carroceria,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Carroceria,1.0,MPI,50,Manual,PL8,N,60
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU4,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,MPI,50,Manual,PL8,N,5
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Segurança,1.4,TSI,100,Automático 1,PL8,S,60
+N,N,N,Elétrica,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Climatico,1.4,TSI,100,Automático 1,PL8,S,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Climatico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.0,TSI,80,Automático 2,PL8,N,160
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,EU4,N,70
+N,N,N,Segurança,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste de segurança,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota C,1.6,MPI,90,Automático 1,PL8,N,60
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,EU4,N,20
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,EU5,N,25
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,EU4,N,140
+N,N,N,Carroceria,Fusca,Pré-serie 3,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,60
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Direção,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Climatico,1.0,TSI,80,Automático 2,EU4,N,15
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Germany,Car,Rota D,1.6,MPI,90,Automático 1,PL8,N,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,PL8,N,70
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+S,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota C,1.0,MPI,50,Manual,PL8,N,60
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota D,1.4,TSI,100,Automático 1,PL8,N,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,EU4,N,130
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,PL8,N,25
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.0,TSI,80,Automático 2,EU4,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,TSI,80,Automático 2,EU5,N,5
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.4,TSI,100,Automático 1,EU4,N,130
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,MPI,50,indiferente,PL8,N,25
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.0,TSI,80,Automático 2,EU6,N,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,EU4,N,70
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Segurança,1.4,TSI,100,Automático 1,EU4,S,80
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.4,TSI,100,Automático 1,EU4,N,20
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.0,TSI,70,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota C,1.6,MPI,90,Automático 1,PL8,N,60
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,EU6,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.4,TSI,100,Automático 1,EU4,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota B,1.4,TSI,100,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,TSI,80,Automático 2,EU6,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,TSI,80,Automático 2,EU4,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,TSI,80,Automático 2,EU6,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.0,TSI,80,Automático 2,EU4,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,indiferente,EU5,N,20
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Amortecedores,1.6,MPI,90,Automático 1,PL8,N,10
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.4,TSI,100,Automático 1,EU4,S,15
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Automático 1,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota A,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.6,MPI,90,Automático 1,PL8,N,5
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,MPI,50,Manual,PL8,N,25
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,TSI,80,Automático 2,EU5,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,60,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU4,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Amortecedores,1.6,MPI,90,Automático 1,PL8,N,10
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,TSI,60,Manual,PL8,N,130
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,EU6,N,25
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Freio,1.6,MPI,90,Automático 1,EU5,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.4,TSI,100,Automático 1,EU5,S,160
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.0,TSI,60,Manual,PL8,N,25
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,S,160
+N,N,N,Chassi,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste de Amortecedores,1.0,TSI,80,indiferente,PL8,N,10
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU5,N,70
+N,N,N,Segurança,Fusca,Protótipo,Exclusive,Brazil,Car,Segurança,1.4,TSI,100,Automático 1,PL8,S,80
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Germany,Car,Rota A,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Climatico,1.6,MPI,90,Automático 1,EU4,N,15
+N,N,N,Carroceria,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Carroceria,1.0,MPI,50,Manual,EU5,N,160
+N,N,N,Carroceria,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota A,1.0,TSI,60,Manual,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Brazil,Car,Rota A,1.6,MPI,90,Manual,PL8,N,130
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Direção,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste Acústica,1.0,TSI,80,Automático 2,EU4,N,20
+N,N,N,Acabamento,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Lavagem,1.0,TSI,80,Automático 2,PL8,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 3,TE-Pool,Germany,Car,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,40
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.4,TSI,100,Automático 1,EU5,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Argentina,Car,Rota B,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Climatico,1.0,TSI,80,Automático 2,EU5,N,15
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15
+N,N,N,Carroceria,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20
+N,N,N,Motor,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de Rolo,1.4,TSI,100,Automático 1,PL8,N,30
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,70,Automático 1,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Climatico,1.0,TSI,80,Automático 2,EU6,N,15
+N,N,N,Veículo Completo,Fusca,Protótipo,Durability,Brazil,Car,Rota B,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15
+N,N,N,Motor,Fusca,Pré-serie 2,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,PL8,N,130
+N,N,N,Chassi,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Direção,1.4,TSI,100,Automático 1,PL8,N,20
+N,N,N,Chassi,Fusca,Protótipo,TE-Pool,Brazil,Car,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.4,TSI,100,Automático 1,EU6,N,30
+N,N,N,Segurança,Fusca,Pré-serie 2,TE-Pool,Germany,Car,Teste de segurança,1.4,TSI,100,Automático 1,EU6,S,20
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.0,MPI,50,Manual,EU4,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste Acústica,1.0,TSI,60,indiferente,PL8,N,20
+N,N,N,Segurança,Fusca,Pré-serie 2,Exclusive,Brazil,Carroceria,Segurança,indiferente,indiferente,indiferente,indiferente,indiferente,S,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,indiferente,indiferente,indiferente,Manual,PL8,N,30
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Germany,Car,Motor,1.6,MPI,90,Automático 1,PL8,N,130
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.0,TSI,80,Automático 2,EU6,S,20
+N,N,S,Elétrica,Fusca,Protótipo,TE-Pool,Germany,Car,Teste Eletrico,1.0,TSI,70,Automático 1,EU4,N,15
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,TE-Pool,Germany,Car,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20
+N,N,N,Carroceria,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Fadiga,1.4,TSI,100,Automático 1,EU4,N,20
+N,N,N,Elétrica,Fusca,Pré-serie 3,TE-Pool,Brazil,Car,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15
+N,N,N,Motor,Fusca,Pré-serie 1,TE-Pool,Brazil,Car,Teste de Arrefecimento ,1.6,MPI,90,Manual,PL8,N,25
+N,N,N,Motor,Fusca,Protótipo,Exclusive,Brazil,Car,Motor,1.6,MPI,90,Automático 1,EU5,N,70
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,Durability,Germany,Car,Rota D,1.0,TSI,80,Automático 2,PL8,N,80
+N,N,N,Motor,Fusca,Pré-serie 1,Exclusive,Brazil,Car,Motor,1.0,TSI,80,Automático 2,PL8,N,130
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Abastecimento ,1.6,MPI,90,Automático 1,EU6,N,5
+N,N,N,Veículo Completo,Fusca,Pré-serie 2,TE-Pool,Brazil,Car,Teste de Poeira ,1.0,TSI,80,Automático 2,PL8,N,30
+N,N,N,Veículo Completo,Fusca,Pré-serie 1,Durability,Brazil,Car,Rota C,1.0,MPI,50,Manual,PL8,N,60

@@ -1,0 +1,558 @@
+Fase,Local,Teste,Cilindrada,Modelo Motor,Potência[kW],Câmbio,Emissões,Destrutivo[S/N],Dias[úteis],grupo,carro,minCarros
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,MPI,50,Manual,EU5,N,5,80,1.0,1
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.6,MPI,90,Automático 1,EU6,N,5,98,2.0,1
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.6,MPI,90,Automático 1,EU4,N,5,96,3.0,1
+Pré-serie 2,Brazil,Teste de Lavagem,1.6,MPI,90,Manual,PL8,N,5,100,4.0,5
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.4,TSI,100,Automático 1,EU5,N,5,93,9.0,3
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,MPI,50,Manual,PL8,N,5,82,12.0,5
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,MPI,50,Manual,EU6,N,5,81,17.0,1
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,TSI,80,Automático 2,PL8,N,5,91,18.0,3
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.4,TSI,100,Automático 1,PL8,N,5,95,21.0,3
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.6,MPI,90,Manual,PL8,N,5,100,4.0,5
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,TSI,80,Automático 2,EU6,N,5,90,24.0,1
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,TSI,70,Automático 1,PL8,N,5,87,25.0,4
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.6,MPI,90,Automático 1,EU5,N,5,97,29.0,3
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,TSI,80,Automático 2,EU5,N,5,89,32.0,1
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,TSI,80,Automático 2,EU4,N,5,88,33.0,3
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,TSI,60,Manual,PL8,N,5,85,36.0,2
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.4,TSI,100,Automático 1,EU4,N,5,92,38.0,4
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.0,MPI,50,Manual,EU4,N,5,79,42.0,1
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.6,MPI,90,Automático 1,PL8,N,5,99,43.0,3
+Pré-serie 2,Brazil,Teste de Abastecimento ,1.4,TSI,100,Automático 1,EU6,N,5,94,46.0,2
+Pré-serie 2,Brazil,Teste de Lavagem,1.0,TSI,80,Automático 2,PL8,N,5,91,18.0,3
+Pré-serie 2,Brazil,Teste de Lavagem,1.6,MPI,90,Automático 1,PL8,N,5,99,43.0,3
+Pré-serie 1,Brazil,Teste de Amortecedores,1.0,MPI,50,Manual,PL8,N,10,43,48.0,3
+Protótipo,Brazil,Teste de Amortecedores,1.0,TSI,80,Automático 2,PL8,N,10,15,51.0,3
+Pré-serie 2,Brazil,Teste de Amortecedores,1.0,MPI,50,Manual,PL8,N,10,82,12.0,5
+Pré-serie 3,Brazil,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10,126,54.0,5
+Protótipo,Brazil,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10,19,59.0,3
+Protótipo,Brazil,Teste de Amortecedores,1.6,MPI,90,Automático 1,PL8,N,10,23,62.0,2
+Pré-serie 2,Brazil,Teste de Amortecedores,1.0,TSI,80,Automático 2,PL8,N,10,91,18.0,3
+Pré-serie 1,Brazil,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10,55,64.0,2
+Pré-serie 2,Brazil,Teste de Amortecedores,1.4,TSI,100,Automático 1,PL8,N,10,95,21.0,3
+Pré-serie 1,Brazil,Teste de Amortecedores,1.6,MPI,90,Automático 1,PL8,N,10,58,66.0,2
+Protótipo,Brazil,Teste de Amortecedores,1.0,MPI,50,Manual,PL8,N,10,4,69.0,3
+Pré-serie 1,Brazil,Teste de Amortecedores,1.0,TSI,80,Automático 2,PL8,N,10,51,74.0,4
+Protótipo,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,10,77.0,1
+Pré-serie 1,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,46,78.0,1
+Pré-serie 2,Brazil,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,100,4.0,5
+Protótipo,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,EU4,N,15,9,79.0,1
+Pré-serie 3,Germany,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,137,80.0,1
+Pré-serie 2,Brazil,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15,85,36.0,2
+Protótipo,Brazil,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15,15,51.0,3
+Pré-serie 2,Brazil,Teste de Freio,1.6,MPI,90,Automático 1,PL8,N,15,99,43.0,3
+Protótipo,Brazil,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15,8,81.0,2
+Protótipo,Brazil,Teste de Freio,1.0,TSI,60,Manual,PL8,N,15,8,81.0,2
+Protótipo,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,28,83.0,1
+Pré-serie 1,Germany,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15,69,84.0,1
+Pré-serie 3,Brazil,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15,126,54.0,5
+Pré-serie 1,Germany,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15,63,85.0,1
+Pré-serie 3,Brazil,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15,128,86.0,4
+Pré-serie 1,Brazil,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15,52,90.0,2
+Pré-serie 3,Brazil,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15,119,92.0,1
+Protótipo,Brazil,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15,24,93.0,2
+Pré-serie 2,Brazil,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15,91,18.0,3
+Pré-serie 2,Brazil,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15,99,43.0,3
+Pré-serie 2,Germany,Teste Climatico,1.4,TSI,100,Automático 1,EU4,N,15,109,95.0,2
+Pré-serie 1,Germany,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,78,97.0,1
+Protótipo,Germany,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15,26,98.0,1
+Pré-serie 1,Brazil,Teste de Freio,1.0,TSI,60,Manual,PL8,N,15,45,99.0,2
+Pré-serie 3,Germany,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15,136,101.0,4
+Pré-serie 2,Germany,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15,116,105.0,2
+Protótipo,Germany,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15,25,107.0,1
+Pré-serie 2,Brazil,Teste de Freio,1.0,MPI,50,Manual,PL8,N,15,82,12.0,5
+Protótipo,Brazil,Teste de Freio,1.4,TSI,100,Automático 1,EU6,N,15,18,108.0,2
+Pré-serie 3,Brazil,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,129,110.0,1
+Pré-serie 3,Brazil,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15,118,111.0,3
+Protótipo,Brazil,Teste de Freio,1.0,TSI,70,Automático 1,PL8,N,15,11,114.0,1
+Protótipo,Brazil,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,24,93.0,2
+Pré-serie 2,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,86,115.0,1
+Pré-serie 1,Germany,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15,73,116.0,1
+Pré-serie 3,Germany,Teste Climatico,1.4,TSI,100,Automático 1,PL8,N,15,135,117.0,3
+Pré-serie 2,Germany,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15,102,120.0,1
+Pré-serie 1,Brazil,Teste de Freio,1.4,TSI,100,Automático 1,PL8,N,15,55,64.0,2
+Pré-serie 1,Brazil,Teste de Freio,1.0,TSI,80,Automático 2,EU6,N,15,50,121.0,1
+Pré-serie 3,Germany,Teste Climatico,1.6,MPI,90,Automático 1,PL8,N,15,136,101.0,4
+Protótipo,Brazil,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15,23,62.0,2
+Pré-serie 3,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,121,122.0,1
+Pré-serie 2,Brazil,Teste de Freio,1.0,TSI,80,Automático 2,PL8,N,15,91,18.0,3
+Pré-serie 3,Brazil,Teste Climatico,1.4,TSI,100,Automático 1,PL8,S,15,126,54.0,5
+Pré-serie 3,Brazil,Teste Climatico,1.6,MPI,90,Automático 1,PL8,N,15,128,86.0,4
+Pré-serie 2,Germany,Teste Climatico,1.0,TSI,80,Automático 2,EU4,N,15,105,123.0,1
+Pré-serie 3,Germany,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15,136,102.0,4
+Pré-serie 3,Brazil,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15,123,124.0,3
+Pré-serie 1,Brazil,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15,43,48.0,3
+Pré-serie 3,Germany,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15,132,127.0,1
+Pré-serie 2,Germany,Teste de segurança,1.0,TSI,80,Automático 2,EU4,N,15,105,123.0,1
+Pré-serie 2,Brazil,Teste de Freio,1.0,TSI,70,Automático 1,PL8,N,15,87,25.0,4
+Pré-serie 2,Germany,Teste de segurança,1.4,TSI,100,Automático 1,EU4,S,15,109,95.0,2
+Pré-serie 2,Germany,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15,109,95.0,2
+Pré-serie 2,Brazil,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15,100,4.0,5
+Pré-serie 3,Germany,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15,130,128.0,1
+Pré-serie 1,Germany,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15,70,129.0,1
+Pré-serie 2,Brazil,Teste de Freio,1.6,MPI,90,Automático 1,EU5,N,15,97,29.0,3
+Pré-serie 2,Germany,Teste Climatico,1.6,MPI,90,Automático 1,EU4,N,15,113,130.0,2
+Pré-serie 3,Brazil,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15,128,86.0,4
+Protótipo,Germany,Teste Climatico,1.0,TSI,80,Automático 2,EU5,N,15,31,132.0,1
+Pré-serie 1,Germany,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15,77,133.0,1
+Protótipo,Germany,Teste Climatico,1.0,TSI,80,Automático 2,EU6,N,15,32,134.0,1
+Pré-serie 2,Brazil,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15,95,21.0,3
+Pré-serie 3,Brazil,Teste Eletrico,1.4,TSI,100,Automático 1,EU4,N,15,124,135.0,2
+Pré-serie 1,Brazil,Teste de Freio,1.6,MPI,90,Automático 1,EU5,N,15,57,137.0,1
+Pré-serie 1,Brazil,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,60,138.0,1
+Pré-serie 2,Germany,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15,108,139.0,2
+Protótipo,Brazil,Teste de Freio,1.6,MPI,90,Automático 1,PL8,N,15,23,62.0,2
+Pré-serie 3,Germany,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15,134,141.0,3
+Pré-serie 2,Brazil,Teste Climatico,1.0,TSI,80,Automático 2,PL8,S,15,91,18.0,3
+Pré-serie 2,Brazil,Teste de Ar Condicionado,1.6,MPI,90,Automático 1,EU5,N,15,97,29.0,3
+Protótipo,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15,29,144.0,1
+Pré-serie 2,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15,104,145.0,1
+Protótipo,Brazil,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15,6,146.0,1
+Protótipo,Germany,Teste Eletrico,1.6,MPI,90,Manual,PL8,N,15,40,147.0,1
+Pré-serie 3,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15,122,148.0,1
+Pré-serie 3,Brazil,Teste de Freio,1.0,MPI,50,Manual,PL8,N,15,118,111.0,3
+Pré-serie 3,Brazil,Teste de Freio,1.6,MPI,90,Automático 1,PL8,N,15,128,86.0,4
+Pré-serie 2,Germany,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15,116,105.0,2
+Protótipo,Germany,Teste Climatico,1.4,TSI,100,Automático 1,EU5,N,15,34,149.0,1
+Pré-serie 3,Brazil,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15,129,110.0,1
+Pré-serie 1,Brazil,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15,51,76.0,4
+Pré-serie 2,Brazil,Teste de Ar Condicionado,1.4,TSI,100,Automático 1,EU5,N,15,93,9.0,3
+Pré-serie 1,Brazil,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15,55,64.0,2
+Pré-serie 3,Germany,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15,135,117.0,3
+Protótipo,Brazil,Teste de Freio,1.0,TSI,80,Automático 2,PL8,N,15,15,51.0,3
+Pré-serie 2,Germany,Teste de segurança,1.6,MPI,90,Automático 1,EU4,S,15,113,130.0,2
+Pré-serie 2,Brazil,Teste de Freio,1.0,TSI,80,Automático 2,EU6,N,15,90,24.0,1
+Protótipo,Germany,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15,39,150.0,2
+Protótipo,Brazil,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15,19,59.0,3
+Pré-serie 3,Brazil,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15,123,124.0,3
+Pré-serie 1,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15,65,152.0,1
+Pré-serie 3,Germany,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15,131,153.0,1
+Protótipo,Brazil,Teste de Freio,1.0,MPI,50,Manual,PL8,N,15,4,69.0,3
+Pré-serie 2,Brazil,Teste Eletrico,1.6,MPI,90,Automático 1,PL8,N,15,99,43.0,3
+Pré-serie 2,Germany,Teste Climatico,1.6,MPI,90,Automático 1,PL8,N,15,116,105.0,2
+Protótipo,Germany,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15,27,154.0,1
+Pré-serie 1,Brazil,Teste Adas,1.6,MPI,90,Automático 1,PL8,N,15,58,66.0,2
+Pré-serie 3,Germany,Teste Climatico,1.0,TSI,80,Automático 2,PL8,N,15,134,141.0,3
+Pré-serie 2,Germany,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15,101,155.0,2
+Pré-serie 2,Germany,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15,108,139.0,2
+Protótipo,Brazil,Teste de Freio,1.4,TSI,100,Automático 1,PL8,N,15,19,59.0,3
+Pré-serie 1,Brazil,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15,55,64.0,2
+Pré-serie 1,Germany,Teste Eletrico,1.0,MPI,50,Manual,PL8,N,15,61,157.0,1
+Pré-serie 1,Brazil,Teste de Freio,1.4,TSI,100,Automático 1,EU6,N,15,54,158.0,3
+Pré-serie 1,Brazil,Teste de Freio,1.6,MPI,90,Manual,PL8,N,15,60,138.0,1
+Pré-serie 2,Germany,Teste Climatico,1.4,TSI,100,Automático 1,PL8,N,15,112,161.0,2
+Protótipo,Brazil,Teste de Freio,1.0,TSI,80,Automático 2,EU5,N,15,13,163.0,1
+Pré-serie 1,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,64,164.0,1
+Pré-serie 1,Germany,Teste Eletrico,1.0,TSI,60,Manual,EU5,N,15,62,165.0,1
+Pré-serie 3,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,EU6,N,15,133,166.0,1
+Pré-serie 1,Brazil,Teste Eletrico,1.0,TSI,80,Automático 2,PL8,N,15,51,76.0,4
+Pré-serie 2,Germany,Teste Climatico,1.0,TSI,80,Automático 2,PL8,N,15,108,139.0,2
+Pré-serie 3,Brazil,Teste de Freio,1.0,TSI,80,Automático 2,PL8,N,15,123,124.0,3
+Pré-serie 2,Brazil,Teste de Freio,1.4,TSI,100,Automático 1,PL8,N,15,95,21.0,3
+Pré-serie 2,Brazil,Teste de Freio,1.0,TSI,60,Manual,PL8,N,15,85,36.0,2
+Pré-serie 2,Germany,Teste Adas,1.4,TSI,100,Automático 1,PL8,N,15,112,161.0,2
+Pré-serie 1,Germany,Teste Adas,1.0,TSI,80,Automático 2,PL8,N,15,69,84.0,1
+Pré-serie 2,Brazil,Teste de Freio,1.4,TSI,100,Automático 1,EU5,N,15,93,9.0,3
+Pré-serie 1,Brazil,Teste Eletrico,1.0,TSI,60,Manual,PL8,N,15,45,99.0,2
+Pré-serie 2,Brazil,Teste de Ar Condicionado,1.6,MPI,90,Manual,PL8,N,15,100,4.0,5
+Pré-serie 1,Brazil,Teste Eletrico,1.0,TSI,70,Automático 1,PL8,N,15,47,167.0,2
+Pré-serie 3,Germany,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15,135,118.0,3
+Pré-serie 2,Brazil,Teste Climatico,1.6,MPI,90,Automático 1,PL8,S,15,99,43.0,3
+Pré-serie 1,Brazil,Teste de Freio,1.0,TSI,70,Automático 1,PL8,N,15,47,167.0,2
+Protótipo,Germany,Teste Eletrico,1.4,TSI,100,Automático 1,PL8,N,15,36,169.0,1
+Protótipo,Brazil,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20,19,59.0,3
+Pré-serie 1,Germany,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20,63,85.0,1
+Protótipo,Brazil,Teste de Direção,1.6,MPI,90,Automático 1,PL8,N,20,23,62.0,2
+Pré-serie 1,Brazil,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20,54,158.0,3
+Pré-serie 1,Brazil,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20,45,99.0,2
+Pré-serie 1,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU6,N,20,68,170.0,1
+Pré-serie 2,Brazil,Teste Acústica,1.4,TSI,100,Automático 1,EU5,N,20,93,9.0,3
+Protótipo,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU4,N,20,37,171.0,1
+Pré-serie 1,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,S,20,58,66.0,2
+Pré-serie 3,Brazil,Teste de Direção,1.6,MPI,90,Manual,PL8,N,20,129,110.0,1
+Protótipo,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU4,N,20,30,172.0,1
+Pré-serie 2,Germany,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20,103,173.0,1
+Protótipo,Brazil,Teste de Direção,1.0,TSI,60,Manual,PL8,N,20,8,81.0,2
+Protótipo,Brazil,Teste de Direção,1.6,MPI,90,Manual,PL8,N,20,24,93.0,2
+Pré-serie 2,Germany,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20,112,161.0,2
+Pré-serie 2,Brazil,Teste de Direção,1.6,MPI,90,Manual,PL8,N,20,100,4.0,5
+Pré-serie 2,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20,111,174.0,2
+Pré-serie 2,Germany,Teste de segurança,1.6,MPI,90,Automático 1,EU5,N,20,114,176.0,1
+Pré-serie 3,Germany,Teste de segurança,1.0,TSI,80,Automático 2,PL8,N,20,134,142.0,3
+Pré-serie 2,Germany,Teste de Fadiga,1.6,MPI,90,Automático 1,EU4,N,20,113,130.0,2
+Pré-serie 2,Germany,Teste de Fadiga,1.4,TSI,100,Automático 1,EU4,N,20,109,95.0,2
+Pré-serie 3,Brazil,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,S,20,123,124.0,3
+Pré-serie 1,Brazil,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20,43,48.0,3
+Pré-serie 1,Germany,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20,77,133.0,1
+Pré-serie 2,Germany,Teste de Fadiga,1.4,TSI,100,Automático 1,EU6,N,20,111,174.0,2
+Protótipo,Brazil,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20,24,93.0,2
+Pré-serie 2,Brazil,Teste de Fadiga,1.4,TSI,100,Automático 1,EU5,S,20,93,9.0,3
+Pré-serie 2,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20,97,29.0,3
+Pré-serie 2,Brazil,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20,91,18.0,3
+Pré-serie 3,Brazil,Teste de Direção,1.4,TSI,100,Automático 1,PL8,N,20,126,54.0,5
+Pré-serie 2,Germany,Teste de segurança,1.6,MPI,90,Automático 1,PL8,N,20,116,105.0,2
+Protótipo,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU5,N,20,31,132.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,EU4,N,20,96,3.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.0,TSI,80,Automático 2,EU5,N,20,89,32.0,1
+Pré-serie 1,Brazil,Teste de Direção,1.6,MPI,90,Automático 1,PL8,N,20,58,68.0,2
+Protótipo,Brazil,Teste Acústica,1.0,TSI,70,Automático 1,PL8,N,20,11,114.0,1
+Pré-serie 3,Germany,Teste de segurança,1.4,TSI,100,Automático 1,PL8,N,20,135,118.0,3
+Pré-serie 1,Germany,Teste de segurança,1.0,TSI,80,Automático 2,PL8,N,20,69,84.0,1
+Pré-serie 2,Germany,Teste de segurança,1.0,TSI,80,Automático 2,PL8,N,20,108,139.0,2
+Protótipo,Germany,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20,39,150.0,2
+Pré-serie 3,Brazil,Teste de Direção,1.0,TSI,60,Manual,PL8,N,20,120,177.0,1
+Pré-serie 3,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20,128,87.0,4
+Pré-serie 2,Germany,Teste de Fadiga,1.6,MPI,90,Automático 1,EU6,N,20,115,178.0,1
+Pré-serie 1,Brazil,Teste de Direção,1.0,TSI,60,Manual,PL8,N,20,45,99.0,2
+Pré-serie 1,Brazil,Teste de Direção,1.0,MPI,50,Manual,PL8,N,20,43,48.0,3
+Pré-serie 2,Germany,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20,116,105.0,2
+Pré-serie 1,Germany,Teste de segurança,1.4,TSI,100,Automático 1,PL8,S,20,73,116.0,1
+Pré-serie 3,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,S,20,128,87.0,4
+Pré-serie 2,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,EU6,N,20,90,24.0,1
+Protótipo,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20,21,179.0,1
+Pré-serie 1,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20,72,180.0,1
+Pré-serie 1,Brazil,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20,60,138.0,1
+Pré-serie 1,Brazil,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20,55,64.0,2
+Pré-serie 1,Brazil,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20,51,74.0,4
+Pré-serie 2,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU4,N,20,113,130.0,2
+Pré-serie 2,Germany,Teste de Fadiga,1.4,TSI,100,Automático 1,EU5,N,20,110,181.0,2
+Pré-serie 2,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20,91,18.0,3
+Pré-serie 2,Brazil,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20,95,21.0,3
+Pré-serie 2,Germany,Teste de Fadiga,1.6,MPI,90,Automático 1,EU5,N,20,114,176.0,1
+Pré-serie 2,Brazil,Teste Acústica,1.0,TSI,70,Automático 1,PL8,N,20,87,25.0,4
+Pré-serie 2,Germany,Teste de segurança,1.0,TSI,80,Automático 2,EU5,N,20,106,183.0,1
+Pré-serie 3,Germany,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20,136,102.0,4
+Protótipo,Germany,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20,27,154.0,1
+Protótipo,Brazil,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20,4,69.0,3
+Pré-serie 2,Brazil,Teste de Direção,1.0,MPI,50,Manual,PL8,N,20,82,12.0,5
+Pré-serie 3,Brazil,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20,123,125.0,3
+Pré-serie 2,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,EU5,S,20,97,29.0,3
+Pré-serie 2,Germany,Teste de segurança,1.4,TSI,100,Automático 1,EU5,N,20,110,181.0,2
+Pré-serie 2,Germany,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20,108,139.0,2
+Pré-serie 3,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20,123,125.0,3
+Protótipo,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20,23,62.0,2
+Pré-serie 2,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU4,N,20,105,123.0,1
+Pré-serie 2,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,PL8,N,20,99,43.0,3
+Protótipo,Brazil,Teste de Direção,1.4,TSI,100,Automático 1,PL8,N,20,19,59.0,3
+Pré-serie 2,Germany,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20,116,105.0,2
+Pré-serie 1,Germany,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20,69,84.0,1
+Pré-serie 1,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20,57,137.0,1
+Pré-serie 2,Brazil,Teste de Direção,1.4,TSI,100,Automático 1,EU5,N,20,93,9.0,3
+Pré-serie 1,Brazil,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20,51,74.0,4
+Pré-serie 2,Germany,Teste de segurança,1.4,TSI,100,Automático 1,PL8,N,20,112,161.0,2
+Protótipo,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU6,N,20,38,184.0,1
+Pré-serie 1,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU4,N,20,74,185.0,1
+Protótipo,Brazil,Teste Acústica,1.0,TSI,60,Manual,PL8,N,20,8,81.0,2
+Pré-serie 2,Brazil,Teste de Direção,1.6,MPI,90,Automático 1,PL8,N,20,99,43.0,3
+Pré-serie 1,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU6,N,20,76,186.0,1
+Pré-serie 1,Germany,Teste de segurança,1.6,MPI,90,Automático 1,PL8,N,20,77,133.0,1
+Pré-serie 3,Brazil,Teste de Direção,1.0,MPI,50,Manual,EU4,N,20,117,187.0,1
+Protótipo,Brazil,Teste de Direção,1.0,MPI,50,Manual,PL8,N,20,4,69.0,3
+Pré-serie 2,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU6,N,20,115,178.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.4,TSI,100,Automático 1,EU4,N,20,92,38.0,4
+Pré-serie 1,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20,75,188.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.0,TSI,80,Automático 2,EU6,S,20,90,24.0,1
+Pré-serie 1,Germany,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20,61,157.0,1
+Pré-serie 2,Germany,Teste de segurança,1.4,TSI,100,Automático 1,EU6,S,20,111,174.0,2
+Protótipo,Brazil,Teste de Direção,1.0,TSI,80,Automático 2,PL8,N,20,15,51.0,3
+Pré-serie 2,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20,99,43.0,3
+Pré-serie 1,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU5,N,20,67,189.0,1
+Pré-serie 1,Brazil,Teste de Direção,1.4,TSI,100,Automático 1,PL8,N,20,55,64.0,2
+Pré-serie 2,Germany,Teste de Fadiga,1.0,TSI,80,Automático 2,EU4,N,20,105,123.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.0,TSI,80,Automático 2,EU4,N,20,88,33.0,3
+Pré-serie 1,Germany,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20,77,133.0,1
+Pré-serie 2,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU4,N,20,109,95.0,2
+Protótipo,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,PL8,N,20,23,62.0,2
+Protótipo,Germany,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20,33,190.0,1
+Pré-serie 2,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU6,N,20,107,191.0,1
+Pré-serie 2,Germany,Teste de Fadiga,1.0,TSI,80,Automático 2,EU5,N,20,106,183.0,1
+Protótipo,Brazil,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20,19,59.0,3
+Pré-serie 2,Germany,Teste de segurança,1.6,MPI,90,Automático 1,EU6,S,20,115,178.0,1
+Pré-serie 2,Germany,Teste de Fadiga,1.0,TSI,80,Automático 2,EU6,N,20,107,191.0,1
+Pré-serie 1,Brazil,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20,55,64.0,2
+Pré-serie 2,Brazil,Teste de Fadiga,1.6,MPI,90,Automático 1,EU6,N,20,98,2.0,1
+Pré-serie 3,Germany,Teste de segurança,1.6,MPI,90,Automático 1,PL8,S,20,136,103.0,4
+Pré-serie 2,Brazil,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20,100,4.0,5
+Pré-serie 1,Brazil,Teste Acústica,1.0,TSI,70,Automático 1,PL8,N,20,47,167.0,2
+Pré-serie 1,Germany,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20,69,84.0,1
+Pré-serie 2,Germany,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20,108,139.0,2
+Protótipo,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU5,N,20,34,149.0,1
+Pré-serie 2,Germany,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20,101,155.0,2
+Pré-serie 3,Brazil,Teste Acústica,1.6,MPI,90,Manual,PL8,N,20,129,110.0,1
+Pré-serie 3,Brazil,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20,118,111.0,3
+Pré-serie 1,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,PL8,N,20,51,74.0,4
+Pré-serie 1,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU4,N,20,70,129.0,1
+Pré-serie 1,Germany,Teste Acústica,1.0,TSI,80,Automático 2,EU4,N,20,66,192.0,1
+Pré-serie 3,Brazil,Teste Acústica,1.4,TSI,100,Automático 1,PL8,N,20,126,55.0,5
+Pré-serie 2,Brazil,Teste Acústica,1.0,MPI,50,Manual,PL8,N,20,82,12.0,5
+Pré-serie 2,Germany,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20,112,161.0,2
+Pré-serie 1,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU5,N,20,71,193.0,1
+Pré-serie 3,Brazil,Teste de Fadiga,1.4,TSI,100,Automático 1,PL8,N,20,126,55.0,5
+Protótipo,Germany,Teste Acústica,1.4,TSI,100,Automático 1,EU6,N,20,35,194.0,1
+Pré-serie 1,Brazil,Teste de Direção,1.6,MPI,90,Manual,EU5,N,20,59,195.0,1
+Pré-serie 2,Germany,Teste de segurança,1.0,TSI,80,Automático 2,EU6,N,20,107,191.0,1
+Pré-serie 2,Germany,Teste Acústica,1.6,MPI,90,Automático 1,EU5,N,20,114,176.0,1
+Pré-serie 3,Germany,Teste de Fadiga,1.0,TSI,80,Automático 2,PL8,N,20,134,142.0,3
+Protótipo,Brazil,Teste de Arrefecimento ,1.0,TSI,70,Automático 1,PL8,N,25,11,114.0,1
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Manual,PL8,N,25,100,4.0,5
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,EU6,N,25,54,158.0,3
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,PL8,N,25,55,64.0,2
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,PL8,N,25,99,44.0,3
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,PL8,N,25,91,18.0,3
+Protótipo,Brazil,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,PL8,N,25,15,51.0,3
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Manual,PL8,N,25,60,138.0,1
+Protótipo,Brazil,Teste de Arrefecimento ,1.0,MPI,50,Manual,PL8,N,25,4,69.0,3
+Protótipo,Brazil,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,PL8,N,25,19,59.0,3
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,PL8,N,25,51,74.0,4
+Protótipo,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Manual,PL8,N,25,24,93.0,2
+Protótipo,Brazil,Teste de Arrefecimento ,1.0,TSI,60,Manual,PL8,N,25,8,81.0,2
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.0,TSI,60,Manual,PL8,N,25,85,36.0,2
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,EU4,N,25,48,196.0,1
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,EU5,N,25,97,29.0,3
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,EU5,N,25,57,137.0,1
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,EU6,N,25,94,46.0,2
+Protótipo,Brazil,Teste de Arrefecimento ,1.6,MPI,90,Automático 1,EU5,N,25,21,179.0,1
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.0,TSI,70,Automático 1,PL8,N,25,47,167.0,2
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.0,MPI,50,Manual,PL8,N,25,82,12.0,5
+Protótipo,Brazil,Teste de Arrefecimento ,1.0,TSI,80,Automático 2,EU4,N,25,12,197.0,1
+Protótipo,Brazil,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,EU6,N,25,18,108.0,2
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.0,TSI,70,Automático 1,PL8,N,25,87,25.0,4
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.4,TSI,100,Automático 1,PL8,N,25,95,21.0,3
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.0,TSI,60,Manual,PL8,N,25,45,99.0,2
+Pré-serie 2,Germany,Teste de Rolo,1.4,TSI,100,Automático 1,PL8,N,30,112,162.0,2
+Pré-serie 2,Germany,Teste de Rolo,1.0,TSI,80,Automático 2,EU4,N,30,105,123.0,1
+Pré-serie 2,Brazil,Teste de Poeira ,1.4,TSI,100,Automático 1,EU5,N,30,93,9.0,3
+Pré-serie 2,Brazil,Teste de Poeira ,1.4,TSI,100,Automático 1,EU6,N,30,94,46.0,2
+Pré-serie 2,Brazil,Teste de Poeira ,1.0,MPI,50,Manual,PL8,N,30,82,12.0,5
+Pré-serie 2,Germany,Teste de Rolo,1.0,TSI,80,Automático 2,EU5,N,30,106,183.0,1
+Pré-serie 2,Germany,Teste de Rolo,1.0,MPI,50,Manual,PL8,N,30,101,155.0,2
+Pré-serie 2,Brazil,Teste de Poeira ,1.0,TSI,80,Automático 2,PL8,N,30,91,19.0,3
+Pré-serie 2,Brazil,Teste de Poeira ,1.0,TSI,70,Automático 1,PL8,N,30,87,25.0,4
+Pré-serie 2,Germany,Teste de Rolo,1.0,TSI,60,Manual,PL8,N,30,103,173.0,1
+Pré-serie 2,Germany,Teste de Rolo,1.4,TSI,100,Automático 1,EU6,N,30,111,174.0,2
+Pré-serie 2,Germany,Teste de Rolo,1.6,MPI,90,Automático 1,EU4,N,30,113,130.0,2
+Pré-serie 2,Brazil,Teste de Poeira ,1.4,TSI,100,Automático 1,PL8,N,30,95,21.0,3
+Pré-serie 2,Germany,Teste de Rolo,1.6,MPI,90,Automático 1,PL8,N,30,116,106.0,2
+Protótipo,Brazil,Teste de Poeira ,1.6,MPI,90,Automático 1,PL8,N,30,23,62.0,2
+Pré-serie 2,Brazil,Teste de Poeira ,1.6,MPI,90,Automático 1,PL8,N,30,99,44.0,3
+Pré-serie 3,Brazil,Teste de Poeira ,1.6,MPI,90,Automático 1,PL8,N,30,128,87.0,4
+Pré-serie 2,Brazil,Teste de Poeira ,1.6,MPI,90,Automático 1,EU5,N,30,97,29.0,3
+Pré-serie 2,Brazil,Teste de Poeira ,1.4,TSI,100,Automático 1,EU4,N,30,92,38.0,4
+Protótipo,Brazil,Teste de Poeira ,1.0,TSI,80,Automático 2,PL8,N,30,15,51.0,3
+Pré-serie 2,Germany,Teste de Rolo,1.6,MPI,90,Automático 1,EU5,N,30,114,176.0,1
+Pré-serie 2,Germany,Teste de Rolo,1.0,TSI,80,Automático 2,PL8,N,30,108,140.0,2
+Protótipo,Brazil,Teste de Poeira ,1.4,TSI,100,Automático 1,PL8,N,30,19,59.0,3
+Pré-serie 2,Brazil,Teste de Poeira ,1.6,MPI,90,Automático 1,EU6,N,30,98,2.0,1
+Pré-serie 2,Germany,Teste de Rolo,1.4,TSI,100,Automático 1,EU5,N,30,110,181.0,2
+Pré-serie 3,Germany,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,40,136,104.0,4
+Pré-serie 3,Germany,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,40,134,143.0,3
+Pré-serie 3,Germany,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,40,135,119.0,3
+Pré-serie 2,Germany,Testes Funcionais,1.6,MPI,90,Automático 1,EU4,N,50,113,131.0,2
+Pré-serie 2,Brazil,Testes Funcionais,1.4,TSI,100,Automático 1,EU5,N,50,93,10.0,3
+Pré-serie 2,Germany,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50,108,140.0,2
+Pré-serie 2,Brazil,Testes Funcionais,1.0,TSI,60,Manual,PL8,N,50,85,36.0,2
+Protótipo,Brazil,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50,19,60.0,3
+Pré-serie 2,Germany,Testes Funcionais,1.6,MPI,90,Automático 1,EU6,N,50,115,178.0,1
+Pré-serie 2,Germany,Testes Funcionais,1.0,TSI,70,Automático 1,PL8,N,50,104,145.0,1
+Pré-serie 2,Brazil,Testes Funcionais,1.4,TSI,100,Automático 1,EU6,N,50,94,46.0,2
+Pré-serie 3,Brazil,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50,123,126.0,3
+Pré-serie 3,Brazil,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50,126,56.0,5
+Protótipo,Germany,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50,36,169.0,1
+Protótipo,Germany,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50,33,190.0,1
+Protótipo,Germany,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50,39,150.0,2
+Protótipo,Brazil,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50,23,62.0,2
+Pré-serie 2,Brazil,Testes Funcionais,1.0,TSI,70,Automático 1,PL8,N,50,87,26.0,4
+Pré-serie 2,Brazil,Testes Funcionais,1.6,MPI,90,Automático 1,EU5,N,50,97,30.0,3
+Pré-serie 2,Brazil,Testes Funcionais,1.0,MPI,50,Manual,PL8,N,50,82,13.0,5
+Pré-serie 2,Brazil,Testes Funcionais,1.0,TSI,80,Automático 2,PL8,N,50,91,19.0,3
+Pré-serie 2,Germany,Testes Funcionais,1.4,TSI,100,Automático 1,EU4,N,50,109,96.0,2
+Pré-serie 2,Germany,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50,112,162.0,2
+Pré-serie 2,Brazil,Testes Funcionais,1.4,TSI,100,Automático 1,PL8,N,50,95,22.0,3
+Pré-serie 2,Brazil,Testes Funcionais,1.6,MPI,90,Automático 1,EU4,N,50,96,3.0,1
+Pré-serie 2,Brazil,Testes Funcionais,1.6,MPI,90,Automático 1,PL8,N,50,99,44.0,3
+Pré-serie 2,Germany,Testes Funcionais,1.4,TSI,100,Automático 1,EU5,N,50,110,182.0,2
+Pré-serie 2,Germany,Testes Funcionais,1.4,TSI,100,Automático 1,EU6,N,50,111,175.0,2
+Pré-serie 2,Germany,Testes Funcionais,1.0,MPI,50,Manual,PL8,N,50,101,156.0,2
+Pré-serie 2,Brazil,Testes Funcionais,1.6,MPI,90,Manual,PL8,N,50,100,5.0,5
+Pré-serie 3,Brazil,Segurança,1.6,MPI,90,Automático 1,PL8,S,60,128,88.0,4
+Pré-serie 3,Brazil,Segurança,1.0,MPI,50,Manual,PL8,S,60,118,112.0,3
+Pré-serie 3,Brazil,Carroceria,1.6,MPI,90,Automático 1,EU5,N,60,127,198.0,1
+Pré-serie 3,Brazil,Segurança,1.4,TSI,100,Automático 1,PL8,S,60,126,57.0,5
+Pré-serie 3,Brazil,Carroceria,1.6,MPI,90,Automático 1,PL8,N,60,128,89.0,4
+Pré-serie 3,Brazil,Carroceria,1.0,MPI,50,Manual,PL8,N,60,118,113.0,3
+Pré-serie 3,Brazil,Carroceria,1.4,TSI,100,Automático 1,EU4,N,60,124,136.0,2
+Pré-serie 2,Brazil,Motor,1.0,TSI,80,Automático 2,EU6,N,70,90,24.0,1
+Protótipo,Brazil,Motor,1.6,MPI,90,Automático 1,EU4,N,70,20,199.0,1
+Protótipo,Brazil,Motor,1.4,TSI,100,Automático 1,EU4,N,70,16,200.0,1
+Pré-serie 1,Brazil,Motor,1.0,TSI,80,Automático 2,EU4,N,70,48,196.0,1
+Protótipo,Brazil,Motor,1.0,TSI,80,Automático 2,EU5,N,70,13,163.0,1
+Protótipo,Brazil,Motor,1.0,MPI,50,Manual,EU6,N,70,3,201.0,1
+Pré-serie 2,Brazil,Motor,1.0,MPI,50,Manual,EU6,N,70,81,17.0,1
+Pré-serie 2,Brazil,Motor,1.4,TSI,100,Automático 1,EU4,N,70,92,38.0,4
+Protótipo,Brazil,Motor,1.0,MPI,50,Manual,EU5,N,70,2,202.0,1
+Pré-serie 2,Brazil,Motor,1.0,MPI,50,Manual,EU4,N,70,79,42.0,1
+Pré-serie 2,Brazil,Motor,1.0,TSI,60,Manual,EU4,N,70,83,203.0,1
+Pré-serie 1,Brazil,Motor,1.6,MPI,90,Automático 1,EU4,N,70,56,204.0,1
+Protótipo,Brazil,Motor,1.0,MPI,50,Manual,EU4,N,70,1,205.0,1
+Pré-serie 2,Brazil,Motor,1.0,TSI,60,Manual,EU5,N,70,84,206.0,1
+Pré-serie 2,Brazil,Motor,1.0,MPI,50,Manual,EU5,N,70,80,1.0,1
+Pré-serie 2,Brazil,Motor,1.0,TSI,80,Automático 2,EU4,N,70,88,33.0,3
+Pré-serie 1,Brazil,Motor,1.0,TSI,60,Manual,EU5,N,70,44,207.0,1
+Pré-serie 1,Brazil,Motor,1.6,MPI,90,Automático 1,EU5,N,70,57,137.0,1
+Pré-serie 3,Brazil,Chassi,1.4,TSI,100,Automático 1,PL8,N,70,126,58.0,5
+Protótipo,Brazil,Motor,1.4,TSI,100,Automático 1,EU6,N,70,18,108.0,2
+Pré-serie 1,Brazil,Motor,1.4,TSI,100,Automático 1,EU4,N,70,52,90.0,2
+Protótipo,Brazil,Motor,1.6,MPI,90,Automático 1,EU5,N,70,21,179.0,1
+Pré-serie 2,Brazil,Motor,1.0,TSI,80,Automático 2,EU5,N,70,89,32.0,1
+Pré-serie 1,Brazil,Motor,1.0,MPI,50,Manual,EU6,N,70,42,208.0,1
+Protótipo,Brazil,Motor,1.0,TSI,80,Automático 2,EU4,N,70,12,197.0,1
+Pré-serie 1,Brazil,Motor,1.0,TSI,80,Automático 2,EU5,N,70,49,209.0,2
+Pré-serie 2,Brazil,Motor,1.4,TSI,100,Automático 1,EU5,N,70,93,10.0,3
+Protótipo,Brazil,Motor,1.6,MPI,90,Automático 1,EU6,N,70,22,211.0,1
+Pré-serie 3,Brazil,Chassi,1.4,TSI,100,Automático 1,EU6,S,70,125,212.0,1
+Protótipo,Brazil,Motor,1.0,TSI,60,Manual,EU4,N,70,5,213.0,1
+Protótipo,Brazil,Motor,1.0,TSI,80,Automático 2,EU6,N,70,14,214.0,1
+Pré-serie 1,Brazil,Motor,1.4,TSI,100,Automático 1,EU6,N,70,54,158.0,3
+Pré-serie 2,Brazil,Motor,1.6,MPI,90,Automático 1,EU5,N,70,97,30.0,3
+Protótipo,Brazil,Motor,1.0,TSI,60,Manual,EU6,N,70,7,215.0,1
+Protótipo,Brazil,Motor,1.0,MPI,50,Manual,PL8,N,70,4,69.0,3
+Protótipo,Brazil,Motor,1.4,TSI,100,Automático 1,EU5,N,70,17,216.0,1
+Pré-serie 2,Brazil,Segurança,1.4,TSI,100,Automático 1,EU5,S,80,93,11.0,3
+Pré-serie 2,Brazil,Segurança,1.4,TSI,100,Automático 1,EU4,S,80,92,39.0,4
+Protótipo,Brazil,Segurança,1.4,TSI,100,Automático 1,PL8,S,80,19,60.0,3
+Pré-serie 2,Brazil,Segurança,1.0,MPI,50,Manual,PL8,S,80,82,13.0,5
+Pré-serie 2,Brazil,Segurança,1.0,TSI,80,Automático 2,EU4,S,80,88,34.0,3
+Pré-serie 1,Brazil,Chassi,1.4,TSI,100,Automático 1,EU6,N,120,54,159.0,3
+Pré-serie 2,Brazil,Chassi,1.4,TSI,100,Automático 1,EU6,N,120,94,47.0,2
+Protótipo,Brazil,Chassi,1.4,TSI,100,Automático 1,EU6,N,120,18,109.0,2
+Protótipo,Brazil,Motor,1.0,TSI,80,Automático 2,PL8,N,130,15,52.0,3
+Pré-serie 1,Brazil,Motor,1.0,TSI,70,Automático 1,PL8,N,130,47,168.0,2
+Protótipo,Brazil,Motor,1.0,MPI,50,Manual,PL8,N,130,4,70.0,3
+Pré-serie 1,Brazil,Motor,1.0,TSI,80,Automático 2,PL8,N,130,51,76.0,4
+Protótipo,Germany,Motor,1.0,TSI,80,Automático 2,PL8,N,130,33,190.0,1
+Protótipo,Brazil,Motor,1.0,TSI,60,Manual,PL8,N,130,8,82.0,2
+Pré-serie 2,Brazil,Motor,1.0,MPI,50,Manual,PL8,N,130,82,14.0,5
+Protótipo,Brazil,Motor,1.0,TSI,70,Automático 1,PL8,N,130,11,114.0,1
+Pré-serie 2,Brazil,Motor,1.0,MPI,50,Manual,PL8,N,130,82,15.0,5
+Pré-serie 1,Brazil,Motor,1.0,MPI,50,Manual,PL8,N,130,43,49.0,3
+Protótipo,Brazil,Motor,1.0,MPI,50,Manual,PL8,N,130,4,71.0,3
+Pré-serie 2,Brazil,Motor,1.0,TSI,60,Manual,PL8,N,130,85,37.0,2
+Pré-serie 2,Brazil,Motor,1.0,TSI,80,Automático 2,PL8,N,130,91,20.0,3
+Protótipo,Germany,Motor,1.4,TSI,100,Automático 1,PL8,N,130,36,169.0,1
+Protótipo,Brazil,Motor,1.6,MPI,90,Automático 1,PL8,N,130,23,63.0,2
+Protótipo,Brazil,Motor,1.6,MPI,90,Manual,PL8,N,130,24,94.0,2
+Protótipo,Germany,Motor,1.6,MPI,90,Automático 1,PL8,N,130,39,151.0,2
+Protótipo,Brazil,Motor,1.4,TSI,100,Automático 1,PL8,N,130,19,61.0,3
+Pré-serie 1,Brazil,Motor,1.4,TSI,100,Automático 1,PL8,N,130,55,65.0,2
+Pré-serie 1,Brazil,Motor,1.0,TSI,80,Automático 2,PL8,N,130,51,75.0,4
+Protótipo,Brazil,Motor,1.0,TSI,80,Automático 2,PL8,N,130,15,53.0,3
+Pré-serie 2,Brazil,Motor,1.6,MPI,90,Automático 1,PL8,N,130,99,45.0,3
+Pré-serie 2,Brazil,Motor,1.6,MPI,90,Manual,PL8,N,130,100,6.0,5
+Pré-serie 1,Brazil,Motor,1.6,MPI,90,Automático 1,PL8,N,130,58,66.0,2
+Pré-serie 1,Brazil,Motor,1.0,TSI,60,Manual,PL8,N,130,45,100.0,2
+Pré-serie 2,Brazil,Carroceria,1.6,MPI,90,Manual,PL8,N,140,100,7.0,5
+Pré-serie 2,Brazil,Carroceria,1.0,TSI,70,Automático 1,PL8,N,140,87,27.0,4
+Pré-serie 2,Brazil,Carroceria,1.6,MPI,90,Manual,PL8,N,140,100,8.0,5
+Pré-serie 2,Brazil,Carroceria,1.0,TSI,70,Automático 1,PL8,N,140,87,28.0,4
+Pré-serie 2,Brazil,Carroceria,1.0,MPI,50,Manual,PL8,N,140,82,16.0,5
+Pré-serie 2,Brazil,Carroceria,1.4,TSI,100,Automático 1,EU4,N,140,92,40.0,4
+Pré-serie 2,Brazil,Carroceria,1.6,MPI,90,Automático 1,EU5,S,140,97,31.0,3
+Pré-serie 2,Brazil,Carroceria,1.4,TSI,100,Automático 1,EU4,N,140,92,41.0,4
+Pré-serie 2,Brazil,Carroceria,1.4,TSI,100,Automático 1,PL8,S,140,95,23.0,3
+Pré-serie 2,Brazil,Carroceria,1.0,TSI,80,Automático 2,EU4,S,140,88,35.0,3
+Pré-serie 1,Brazil,Carroceria,1.4,TSI,100,Automático 1,EU6,N,160,54,160.0,3
+Pré-serie 1,Brazil,Carroceria,1.4,TSI,100,Automático 1,EU4,N,160,52,91.0,2
+Pré-serie 1,Brazil,Carroceria,1.0,TSI,80,Automático 2,EU5,N,160,49,210.0,2
+Pré-serie 1,Brazil,Carroceria,1.0,MPI,50,Manual,PL8,N,160,43,50.0,3
+Pré-serie 1,Brazil,Carroceria,1.0,TSI,80,Automático 2,PL8,N,160,51,72.0,4
+Pré-serie 1,Brazil,Carroceria,1.4,TSI,100,Automático 1,EU5,S,160,53,217.0,1
+Pré-serie 1,Brazil,Carroceria,1.0,TSI,80,Automático 2,PL8,N,160,51,73.0,4
+Pré-serie 1,Brazil,Carroceria,1.6,MPI,90,Automático 1,PL8,N,160,58,68.0,2
+Pré-serie 1,Brazil,Carroceria,1.0,MPI,50,Manual,EU5,N,160,41,218.0,1
+Pré-serie 1,Brazil,Carroceria,1.0,TSI,80,Automático 2,EU6,N,160,50,121.0,1
+Pré-serie 2,Brazil,Teste de Lavagem,indiferente,indiferente,indiferente,indiferente,PL8,N,5,99,44.0,3
+Pré-serie 3,Brazil,Teste de Amortecedores,1.0,TSI,80,indiferente,PL8,N,10,123,125.0,3
+Pré-serie 2,Brazil,Teste de Amortecedores,1.6,MPI,90,indiferente,PL8,N,10,99,44.0,3
+Pré-serie 3,Germany,Teste Eletrico,1.0,TSI,70,indiferente,indiferente,N,15,133,166.0,1
+Pré-serie 1,Brazil,Teste de Freio,1.0,TSI,80,indiferente,PL8,N,15,51,75.0,4
+Protótipo,Germany,Teste Climatico,1.6,MPI,90,indiferente,EU5,N,15,138,219.0,1
+Pré-serie 2,Germany,Teste Eletrico,1.0,TSI,70,Automático 1,indiferente,N,15,104,145.0,1
+Protótipo,Germany,Teste Climatico,1.6,MPI,90,indiferente,EU6,N,15,38,184.0,1
+Pré-serie 2,Brazil,Teste Eletrico,1.0,TSI,80,Automático 2,indiferente,N,15,88,34.0,3
+Pré-serie 1,Brazil,Teste Eletrico,1.0,TSI,60,indiferente,EU5,N,15,44,207.0,1
+Protótipo,Brazil,Teste Eletrico,1.0,MPI,50,Manual,indiferente,N,15,1,205.0,1
+Protótipo,Germany,Teste Eletrico,1.0,TSI,80,Automático 2,indiferente,N,15,30,172.0,1
+Pré-serie 3,Germany,Teste Eletrico,1.4,TSI,100,indiferente,EU4,N,15,139,220.0,1
+Pré-serie 1,Brazil,Teste de Freio,1.6,MPI,90,indiferente,PL8,N,15,60,138.0,1
+Pré-serie 2,Brazil,Teste Eletrico,1.4,TSI,100,indiferente,EU4,N,15,92,39.0,4
+Protótipo,Germany,Teste Climatico,1.4,TSI,100,indiferente,EU6,N,15,35,194.0,1
+Pré-serie 3,Brazil,Teste de Freio,1.4,TSI,100,indiferente,PL8,N,15,126,55.0,5
+Pré-serie 3,Brazil,Teste Climatico,indiferente,indiferente,indiferente,Automático 2,PL8,N,15,123,125.0,3
+Protótipo,Germany,Teste Acústica,1.6,MPI,90,indiferente,EU5,N,20,138,219.0,1
+Pré-serie 2,Germany,Teste Acústica,1.0,TSI,80,indiferente,EU5,N,20,106,183.0,1
+Pré-serie 1,Brazil,Teste Acústica,1.6,MPI,90,Automático 1,indiferente,N,20,56,204.0,1
+Pré-serie 1,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,indiferente,N,20,49,209.0,2
+Pré-serie 2,Brazil,Teste Acústica,1.0,TSI,60,indiferente,PL8,N,20,85,36.0,2
+Protótipo,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,indiferente,N,20,14,214.0,1
+Pré-serie 3,Brazil,Teste de Direção,1.6,MPI,90,indiferente,PL8,N,20,140,221.0,1
+Protótipo,Germany,Teste Acústica,1.0,TSI,80,indiferente,EU6,N,20,32,134.0,1
+Pré-serie 2,Brazil,Teste Pneus,1.0,TSI,80,Automático 2,indiferente,N,20,88,33.0,3
+Pré-serie 1,Germany,Teste Acústica,1.4,TSI,100,Automático 1,indiferente,N,20,71,193.0,1
+Pré-serie 3,Germany,Teste de Fadiga,1.4,TSI,100,indiferente,PL8,S,20,141,222.0,1
+Protótipo,Brazil,Teste de Fadiga,1.0,TSI,80,indiferente,PL8,N,20,15,51.0,3
+Protótipo,Germany,Teste Acústica,1.4,TSI,100,indiferente,PL8,N,20,142,223.0,1
+Pré-serie 2,Brazil,Teste Pneus,1.6,MPI,90,Automático 1,indiferente,N,20,99,44.0,3
+Pré-serie 1,Germany,Teste de Fadiga,1.4,TSI,100,indiferente,PL8,N,20,73,116.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.0,TSI,80,indiferente,PL8,N,20,91,19.0,3
+Protótipo,Germany,Teste Acústica,1.0,MPI,50,Manual,indiferente,N,20,25,107.0,1
+Protótipo,Brazil,Teste Acústica,1.0,TSI,80,Automático 2,indiferente,N,20,14,214.0,1
+Pré-serie 2,Brazil,Teste de Fadiga,1.4,TSI,100,indiferente,EU6,N,20,94,46.0,2
+Protótipo,Brazil,Teste Acústica,1.4,TSI,100,indiferente,EU6,N,20,18,108.0,2
+Pré-serie 2,Germany,Teste Acústica,1.4,TSI,100,Automático 1,indiferente,N,20,110,182.0,2
+Protótipo,Germany,Teste Acústica,1.4,TSI,100,indiferente,indiferente,N,20,142,223.0,1
+Pré-serie 2,Brazil,Teste de Direção,1.0,TSI,60,indiferente,PL8,N,20,143,224.0,1
+Pré-serie 2,Brazil,Teste Acústica,1.4,TSI,100,indiferente,PL8,N,20,95,22.0,3
+Pré-serie 2,Brazil,Teste Pneus,1.4,TSI,100,Automático 1,indiferente,N,20,94,47.0,2
+Protótipo,Brazil,Teste de Arrefecimento ,1.6,MPI,90,indiferente,PL8,N,25,24,93.0,2
+Pré-serie 1,Brazil,Teste de Arrefecimento ,1.0,MPI,50,indiferente,PL8,N,25,43,48.0,3
+Pré-serie 2,Brazil,Teste de Arrefecimento ,1.0,TSI,80,indiferente,EU4,N,25,88,34.0,3
+Pré-serie 2,Germany,Teste de Rolo,1.4,TSI,100,indiferente,EU4,N,30,109,96.0,2
+Pré-serie 2,Germany,Teste de Rolo,1.0,TSI,80,indiferente,EU6,N,30,107,191.0,1
+Pré-serie 3,Brazil,Teste de Poeira ,1.0,TSI,80,indiferente,PL8,N,30,144,225.0,1
+Pré-serie 2,Brazil,Teste de Poeira ,indiferente,indiferente,indiferente,Manual,PL8,N,30,100,5.0,5
+Pré-serie 2,Brazil,Teste de Poeira ,indiferente,indiferente,indiferente,Manual,PL8,N,30,100,5.0,5
+Pré-serie 2,Brazil,Teste de Poeira ,indiferente,indiferente,indiferente,indiferente,EU4,N,30,83,203.0,1
+Pré-serie 3,Brazil,Teste de Poeira ,indiferente,indiferente,indiferente,Automático 1,PL8,N,30,122,148.0,1
+Pré-serie 2,Germany,Teste de Rolo,1.6,MPI,90,indiferente,EU6,N,30,145,226.0,1
+Protótipo,Brazil,Testes Funcionais,1.0,TSI,80,indiferente,PL8,N,50,15,52.0,3
+Pré-serie 3,Brazil,Segurança,1.0,TSI,80,Automático 2,indiferente,S,60,146,227.0,1
+Pré-serie 3,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,60,147,228.0,1
+Protótipo,Brazil,Motor,1.0,TSI,60,indiferente,EU5,N,70,6,146.0,1
+Pré-serie 2,Brazil,Motor,1.6,MPI,90,indiferente,EU4,N,70,148,229.0,1
+Pré-serie 2,Brazil,Segurança,1.0,TSI,80,Automático 2,indiferente,S,80,149,230.0,1
+Pré-serie 2,Brazil,Segurança,1.0,MPI,50,Manual,indiferente,S,80,150,231.0,1
+Pré-serie 2,Brazil,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80,98,2.0,1
+Protótipo,Brazil,Segurança,1.0,TSI,80,Automático 2,indiferente,S,80,14,214.0,1
+Pré-serie 2,Brazil,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80,151,232.0,1
+Pré-serie 2,Brazil,Segurança,1.0,MPI,50,Manual,indiferente,S,80,152,233.0,1
+Pré-serie 2,Brazil,Segurança,1.0,MPI,50,Manual,indiferente,S,80,153,234.0,1
+Pré-serie 2,Brazil,Segurança,1.0,TSI,80,indiferente,indiferente,S,80,154,235.0,1
+Pré-serie 2,Brazil,Segurança,1.4,TSI,100,Automático 1,indiferente,S,80,155,236.0,1
+Pré-serie 2,Brazil,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80,156,237.0,1
+Protótipo,Brazil,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80,22,211.0,1
+Pré-serie 2,Brazil,Segurança,1.4,TSI,100,Automático 1,indiferente,S,80,157,238.0,1
+Protótipo,Brazil,Segurança,1.0,MPI,50,Manual,indiferente,S,80,1,205.0,1
+Pré-serie 2,Brazil,Segurança,1.0,TSI,80,Automático 2,indiferente,S,80,158,239.0,1
+Pré-serie 2,Brazil,Segurança,1.6,MPI,90,Automático 1,indiferente,S,80,159,240.0,1
+Pré-serie 2,Brazil,Chassi,1.4,TSI,100,Automático 1,indiferente,N,120,160,241.0,1
+Protótipo,Brazil,Chassi,1.4,TSI,100,Automático 1,indiferente,N,120,17,216.0,1
+Pré-serie 1,Brazil,Chassi,1.4,TSI,100,indiferente,indiferente,S,120,161,242.0,1
+Pré-serie 2,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140,162,243.0,1
+Pré-serie 2,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140,163,244.0,1
+Pré-serie 2,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140,164,245.0,1
+Pré-serie 2,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140,165,246.0,1
+Pré-serie 2,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,140,166,247.0,1
+Pré-serie 1,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,160,59,195.0,1
+Pré-serie 1,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,160,46,78.0,1
+Pré-serie 1,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,S,160,167,248.0,1
+Pré-serie 1,Brazil,Carroceria,indiferente,indiferente,indiferente,indiferente,indiferente,N,160,168,249.0,1
