@@ -28,6 +28,7 @@ import { useRouter } from 'next/router';
 
 export default function Veiculo() {
     const [veiculo, setVeiculo] = useState(null);
+    const [testes, setTestes] = useState([]);
     const router = useRouter();
 
     useEffect(() => {
@@ -41,7 +42,14 @@ export default function Veiculo() {
                     throw new Error("Erro ao buscar veículo");
                 }
                 const data = await response.json();
+
                 setVeiculo(data);
+                const responseTestes = await fetch(`http://localhost:3000/api/cars/${veiculoId}/requests`);
+                if (!responseTestes.ok) {
+                    throw new Error("Erro ao buscar testes do veículo");
+                }
+                const dataTestes = await responseTestes.json();
+                setTestes(dataTestes);
             } catch (error) {
                 console.error("Erro ao buscar veículo:", error);
             }
@@ -99,7 +107,7 @@ export default function Veiculo() {
                         <div style={{}}>
                             <div style={{ marginTop: '3.5rem', fontFamily: 'Inter', fontSize: '1.5rem' }}>
                                 <p style={{ marginTop: '0', marginBottom: '0', whiteSpace: 'pre-line' }}>
-                                    <strong>ID:</strong> {veiculo?.id}{'\n'}
+                                    <strong>#</strong> {veiculo?.id}{'\n'}
                                     <strong>Produzido:</strong> {veiculo?.createdAt ? veiculo.createdAt.slice(0, 10) : ""}{'\n'}
                                     <strong>Fase:</strong> {veiculo?.phase.name || "Pré-Serie 2"}{'\n'}
                                     <strong>Motor do carro:</strong> {veiculo?.engine.name}{'\n'}
@@ -113,12 +121,31 @@ export default function Veiculo() {
                         </h3>
                         <div style={{ width: '91%' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '0.5rem' }}>
-                                {veiculo?.testsCars?.map((testCar, index) => (
+                                {testes.map((test, index) => (
                                     <CardVeiculo
                                         key={index}
-                                        id={testCar.test?.id ?? `${veiculo.id}-${index}`}
-                                        type={testCar.test?.name || "Sem nome"}
-                                        workdaysLeft={testCar.workdaysLeft || 0}
+                                        id={test.id}
+                                        type={test.test?.name || "Sem nome"}
+                                        workdaysLeft={test.workdaysLeft || 0}
+                                        handleDesacoplarTeste={(id) => {
+                                            fetch(`http://localhost:3000/api/cars/${veiculo.id}/uncouple-request/${id}`, {
+                                                method: 'GET',
+                                                headers: {
+                                                    'Content-Type': 'application/json',
+                                                    'Accept': 'application/json'
+                                                },
+                                            })
+                                                .then(response => {
+                                                    if (!response.ok) {
+                                                        throw new Error("Erro ao desacoplar teste");
+                                                    }
+                                                    return response.json();
+                                                })
+                                                .then(() => {
+                                                    setTestes(testes.filter(t => t.id !== id));
+                                                })
+                                                .catch(error => console.error("Erro ao desacoplar teste:", error));
+                                        }}
                                     />
                                 ))}
                             </div>

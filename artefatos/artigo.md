@@ -11,6 +11,14 @@
 
 ---
 
+## Resumo
+
+&emsp;Este trabalho desenvolve uma abordagem de pesquisa operacional aplicada à alocação de veículos de teste em projetos de engenharia automotiva. A gestão atual, realizada de forma manual e descentralizada, acarreta baixa eficiência e subutilização da frota. Propõe-se a modelagem matemática do problema por meio de programação inteira binária, com o objetivo de minimizar a quantidade de veículos utilizados, respeitando restrições técnicas e operacionais. O sistema desenvolvido centraliza os dados relevantes dos testes e veículos, e implementa um algoritmo de otimização combinatória que considera compatibilidades técnicas, prazos e agrupamentos viáveis. A proposta visa automatizar o processo de alocação, melhorar a eficiência da gestão de frota e fornecer uma plataforma interativa para os usuários internos. Os resultados esperados incluem a redução do número de veículos necessários e o aumento na taxa de utilização da frota. A proposta é validada por meio de estudos comparativos com modelos semelhantes descritos na literatura, como variações do problema de Bin Packing e heurísticas aplicadas a contextos industriais e logísticos.
+
+## Abstract
+
+&emsp;This work develops an operational research approach applied to the allocation of test vehicles in automotive engineering projects. Current management is manual and decentralized, resulting in low efficiency and underutilization of the fleet. We propose mathematical modeling of the problem using binary integer programming, with the aim of minimizing the number of vehicles used, while respecting technical and operational constraints. The system developed centralizes the relevant test and vehicle data and implements a combinatorial optimization algorithm that takes into account technical compatibility, deadlines and feasible groupings. The proposal aims to automate the allocation process, improve fleet management efficiency and provide an interactive platform for internal users. The expected results include a reduction in the number of vehicles required and an increase in the fleet utilization rate. The proposal is validated through comparative studies with similar models described in the literature, such as variations of the Bin Packing problem and heuristics applied to industrial and logistics contexts.
+
 ## Sumário
 
 * [Introdução](#introdução)
@@ -18,10 +26,13 @@
     * [Materiais](#materiais)
     * [Métodos](#métodos)
 * [Trabalhos Relacionados](#trabalhos-relacionados)
-    *[Tabela comparativa]()
+* [Resultados](#resultados)
+*[Analise e Discução]()
 * [Referências Bibliográficas](#referências-bibliográficas)
 
 ---
+
+
 
 ## Introdução
 
@@ -53,9 +64,9 @@
 
 &emsp;Inicialmente, será realizada uma análise detalhada dos dados recebidos para identificar e remover possíveis inconsistências ou redundâncias, como testes simulados ou realizados em bancadas que não exigem veículos físicos. Pretende-se também realizar a extração de combinações possíveis para as características técnicas dos veículos.
 
-#### Modelagem Matemática do Problema
+### Primeira Modelagem Matemática do Problema
 
-Com o intuito de representar formalmente o problema de alocação e reaproveitamento de veículos de teste, propõe-se uma modelagem matemática baseada em programação inteira binária. O objetivo consiste em minimizar o número total de veículos necessários, respeitando os requisitos técnicos e operacionais de cada teste, bem como restrições relacionadas à capacidade de utilização dos veículos.
+&emsp;Com o intuito de representar formalmente o problema de alocação e reaproveitamento de veículos de teste, propõe-se uma modelagem matemática baseada em programação inteira binária. O objetivo consiste em minimizar o número total de veículos necessários, respeitando os requisitos técnicos e operacionais de cada teste, bem como restrições relacionadas à capacidade de utilização dos veículos.
 
 #### Definição das Variáveis
 
@@ -92,15 +103,54 @@ $$
 
 onde $d_j$ representa a duração do teste $j$ (em dias úteis) e $T$ é o limite máximo de dias úteis permitido por veículo, conforme o planejamento anual (por exemplo, 200 dias).
 
-3. **Alocação única por teste**:
+### Segunda Modelagem do Problema
+
+&emsp;O problema de alocação de testes pode ser interpretado matematicamente de diferentes formas. Ainda que a modelagem acima (baseada em programação inteira binária) seja funcional, vamos propor uma segunda forma de entender o problema, demonstrando a seguir uma modelagem baseada em **cobertura de conjuntos**. O objetivo dessa modelagem é o mesmo da prévia: **minimizar o número total de veículos necessários**, mas com uma abordagem diferente para atingi-lo.
+
+#### Definição das Variáveis
+
+&emsp;De maneira diferente da primeira modelagem, aqui as variáveis de decisão não serão os testes atribuídos a um carro, mas sim um **conjunto máximo de testes** que pode ser atribuído a um carro, ou não. Esse conjunto máximo representa um **subconjunto de testes que atendem a uma sinergia** $ i $, que, quando somados, atingem a capacidade máxima possível para um carro dessa sinergia. Portanto, para cada sinergia será desenvolvida uma série de subconjuntos de testes, que se tornarão variáveis binárias de decisão e representarão cada carro daquela sinergia.
+
+* $ x_{ij} \in \{0,1\} $: variável binária que assume valor 1 caso o conjunto $ j $ seja atribuído à sinergia $ i $, e 0 caso contrário.
+* $ y_i \in \mathbb{Z}_{\geq 0} $: variável inteira representando a quantidade de veículos do tipo $ i $ utilizados.
+
+#### Função Objetivo
+
+&emsp;A função objetivo visa minimizar a quantidade total de veículos empregados:
 
 $$
-\sum_i x_{ij} = 1, \quad \forall j
+\min \sum_{i} y_i
 $$
 
-garantindo que cada teste seja alocado a exatamente um veículo.
+#### Restrições
 
-#### Considerações Adicionais
+A formulação contempla as seguintes restrições:
+
+1. **Compatibilidade entre sinergias e testes**:
+
+$$
+x_{ij} \leq a_{ij}, \quad \forall i,j
+$$
+
+em que $ a_{ij} = 1 $ se a sinergia $ i $ é tecnicamente compatível com o teste $ j $, e $ a_{ij} = 0 $ caso contrário.
+
+2. **Limite de utilização por veículo**:
+
+$$
+\sum_j d_j x_{ij} \leq T, \quad \forall i
+$$
+
+onde $ d_j $ representa a duração do teste $ j $ (em dias úteis) e $ T $ é o limite máximo de dias úteis permitido por veículo, conforme o definido nos dados (por exemplo, 200 dias).
+
+3. **Alocação de todos os testes em pelo menos um veículo**:
+
+$$
+\sum_i x_{ij} \geq 1, \quad \forall j
+$$
+
+&emsp;Essa restrição garante que cada teste $ j $ seja alocado a pelo menos um veículo $ j $, permitindo repetições. Isso acontece pois, como alguns testes podem fazer sinergia com diferentes grupos (por terem alguns valores indiferentes), a modelagem permite que eles possam ser alocados em mais de um conjunto (variável de decisão). Por isso, eles podem ser selecionados para compor o cronograma de mais de um veículo. Essa restrição define que seja no **mínimo 1**, garantindo que o teste seja coberto.
+
+### Considerações Adicionais
 
 A modelagem incorpora ainda restrições operacionais e regras de negócio observadas na prática da engenharia de testes, tais como:
 
@@ -125,7 +175,7 @@ A modelagem incorpora ainda restrições operacionais e regras de negócio obser
 
 #### Implementação do Sistema
 
- A solução será projetada para atender dois perfis principais de usuários internos na Volkswagen:
+&emsp;A solução será projetada para atender dois perfis principais de usuários internos na Volkswagen:
 
  - **Requisitante**: Usuários que registrarão as demandas específicas dos testes;
 
@@ -171,7 +221,7 @@ A modelagem incorpora ainda restrições operacionais e regras de negócio obser
 
 * Uso de diferentes operadores de vizinhança e procedimentos de busca local, os quais impedem que o algoritmo encontre soluções não ótimas. O operador de vizinhança impacta diretamente nos resultados, evitando que o algoritmo fique preso em soluções ruins.
 
-&emsp;Brandão et al. (2020) abordam o desafio de resolver problemas de empacotamento (Bin Packing) e corte de estoque, que consistem em alocar eficientemente itens de diferentes tamanhos em recipientes com capacidade limitada, minimizando o número de recipientes utilizados. Esses problemas são comuns em contextos industriais e logísticos, especialmente quando há restrições complexas, como diferentes tipos de itens ou exigências adicionais nas combinações permitidas.
+&emsp;BRANDÃO & PEDROSO (2020) abordam o desafio de resolver problemas de empacotamento (Bin Packing) e corte de estoque, que consistem em alocar eficientemente itens de diferentes tamanhos em recipientes com capacidade limitada, minimizando o número de recipientes utilizados. Esses problemas são comuns em contextos industriais e logísticos, especialmente quando há restrições complexas, como diferentes tipos de itens ou exigências adicionais nas combinações permitidas.
 
 &emsp;Para solucionar esse problema, os autores o modelam por meio de uma formulação geral baseada em fluxo em arcos (arc-flow), com compressão de grafos, que representa de forma compacta todos os padrões válidos de empacotamento. Essa técnica permite lidar com múltiplas restrições simultaneamente, tornando o modelo aplicável a diversas variações do Bin Packing Problem (BPP), como empacotamento de vetores e problemas com conflitos. Trazendo isso à realidade do projeto, os carros são os bins que precisam ser utilizados de forma eficiente, respeitando diferentes restrições de agrupamento.
 
@@ -185,7 +235,7 @@ A solução do artigo envolve:
 
 &emsp;A seguir, apresenta-se uma tabela comparativa que resume os principais aspectos de cada trabalho, destacando o ponto forte de cada abordagem no contexto do projeto:
 
-| Critério / Trabalho                  | Gradišar & Glavan (2020)                        | González-Feliu & Perbost (2021)                          | Brandão et al. (2020)                                       |
+| Critério / Trabalho                  | Gradišar & Glavan (2020)                        | González-Feliu & Perbost (2021)                          | Brandão & Pedroso (2020)                                    |
 | ------------------------------------ | ----------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
 | **Tipo de problema**                 | Bin Packing com agrupamento e janelas de tempo  | Bin Packing com categorias incompatíveis (BPCC)          | Arc-flow com múltiplas restrições (Bin Packing + conflitos) |
 | **Aplicação original**               | Indústria de processamento de aço               | Logística urbana para nanostores                         | Empacotamento e corte de estoque em logística               |
@@ -197,6 +247,69 @@ A solução do artigo envolve:
 | **Ponto forte para o projeto atual** | Agrupamento eficiente com múltiplas restrições  | Tratamento de incompatibilidades entre tipos de testes   | Modelo flexível e escalável com alto poder de generalização |
 
 ---
+## Resultados
+
+&emsp;Os resultados a seguir referem-se à aplicação de um algoritmo desenvolvido para o problema de alocação de testes em veículos. A abordagem utilizada consiste em um método guloso para gerar uma solução inicial, seguido de um algoritmo de Local Search para aprimorar essa alocação.
+
+&emsp;A base de dados utilizada nos experimentos contempla três tipos de testes: Durability, TE-Pool e Exclusive. Os testes da categoria Durability (107 testes, representando 19% do total) não permitem sinergia, isto é, cada teste precisa de um carro exclusivo. Já os testes das categorias TE-Pool e Exclusive podem fazer sinergia, ou seja, podem ser agrupados em um mesmo carro desde que respeitadas as restrições técnicas.
+
+&emsp;Dessa forma, foram definidas três configurações distintas de alocação, que variam de acordo com as possibilidades de sinergia entre os grupos:
+
+* Configuração 1 — Sinergia Total: Permite sinergia entre os testes das categorias TE-Pool e Exclusive, além da sinergia interna dentro de cada grupo. Apenas os testes Durability seguem sendo alocados individualmente.
+* Configuração 2 — Sinergia Parcial com Exceção de Exclusive: Permite sinergia apenas entre os testes TE-Pool. Os testes Exclusive e Durability são alocados individualmente.
+* Configuração 3 — Sinergia Interna por Grupo: Permite sinergia somente dentro de cada grupo (TE-Pool com TE-Pool e Exclusive com Exclusive). Novamente, os testes Durability são tratados de forma isolada.
+
+&emsp;Assim, em cada configuração, a alocação de veículos será influenciada pela quantidade de testes que podem ser agrupados, impactando diretamente no número final de carros utilizados.
+
+&emsp;A seguir, apresentamos os gráficos com os resultados para cada uma dessas configurações. O Gráfico 1 mostra a quantidade total de carros necessários em cada cenário:
+
+<div align="center">
+
+<sub>Figura 1 - Gráfico de Quantidade de Carro por Configurações</sub>
+
+![Gráfico de Barras](assets/artigo/output.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;Observa-se que a Configuração 1, que permite o maior número de sinergias, é a que demanda menos carros (355 no total). Isso ocorre porque essa configuração possibilita o agrupamento de um maior número de testes, aproveitando melhor a capacidade de cada veículo.
+
+&emsp;Esse padrão também pode ser verificado no Gráfico 2, que mostra a quantidade de testes com possibilidade de sinergia em cada configuração. Quanto maior essa quantidade, maior a eficiência do algoritmo na redução do número de carros.
+
+<div align="center">
+
+<sub>Figura 2 - Gráfico de Quantidade de Testes por Configuração</sub>
+
+![Gráfico de Barras](assets/artigo/plot.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+&emsp;Por fim, o Gráfico 3 apresenta a comparação entre os resultados obtidos pelo algoritmo e aqueles provenientes de alocações realizadas manualmente, evidenciando a eficiência da abordagem automatizada. Além de alcançar resultados semelhantes ou até superiores, o algoritmo executa a tarefa em poucos segundos, enquanto a alocação manual pode levar diversas horas de trabalho humano.
+&emsp;Destaca-se, por exemplo, que na Configuração 1, que contempla o maior número de combinações possíveis entre os testes, a alocação manual não pôde ser concluída em tempo viável. Por esse motivo, o valor correspondente aparece como zero no gráfico, indicando a inviabilidade prática dessa abordagem frente à complexidade da configuração.
+
+<div align="center">
+
+<sub>Figura 3 - Manual x Algoritmo</sub>
+
+![Gráfico de Barras](assets/artigo/manual.png)
+
+<sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
+
+</div>
+
+
+### ANÁLISE E DISCUSSÃO
+
+&emsp;Sob esse prisma, com base nos resultados obtidos, é possível tirar conclusões sobre as situações em que o algoritmo se sai melhor ou pior do que o trabalho manual, além de identificar possíveis mudanças para melhorar seu desempenho.
+
+&emsp;No que diz respeito ao tempo de execução, o algoritmo apresentou resultados bem superiores ao processo manual. Como visto no primeiro gráfico, mesmo em cenários maiores, o tempo de processamento foi irrelevante, mostrando resultados em segundos. Isso mostra que o algoritmo é eficiente e se adapta bem ao crescimento do problema, o que é fundamental para aplicações práticas.
+
+&emsp;Sobre o número de carros utilizados, o desempenho foi geralmente positivo. Em muitos casos, o algoritmo conseguiu reduzir a quantidade de carros em comparação com a alocação feita manualmente, como apresentado na Figura 3, na configuração 2, ficando 6 carros a frente do manual. Porém, em alguns cenários específicos, ele utilizou mais carros do que o esperado. Isso pode estar relacionado à ordem em que os testes são processados na heurística gulosa, à forma como a busca local tenta ajustar soluções sem desfazer decisões anteriores e também ao menor número de sinergias possíveis entre os testes nesses casos. Além disso, por ser uma abordagem gulosa, o algoritmo pode acabar ficando preso em mínimos locais, que não correspondem ao mínimo global de uso de recursos. Algo que provavelmente aconteceu na configuração 3, onde o algoritmo apresentou um valor levemente superior ao manual, com 6 carros a mais.
+
+&emsp;De forma geral, os testes indicam que o algoritmo é eficiente e pode substituir o trabalho manual em diversas situações. Apesar disso, os casos em que ele usou mais carros indicam que ainda há espaço para melhorias. Algumas ideias incluem refinar os critérios de escolha do carro durante a alocação inicial, ou permitir que a busca local explore mais possibilidades de realocação sem aumentar tanto a complexidade.
 
 ## Referências Bibliográficas
 

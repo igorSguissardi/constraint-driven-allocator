@@ -47,7 +47,7 @@ export class CreateCarDto {
   qtd?: number;
 
   @ApiPropertyOptional({ 
-    description: 'IDs dos testes relacionados ao carro', 
+    description: 'IDs das requests (demandas) a serem associadas ao carro', 
     example: [1, 2, 3],
     type: [Number]
   })
@@ -103,7 +103,7 @@ export class UpdateCarDto {
   qtd?: number;
 
   @ApiPropertyOptional({ 
-    description: 'IDs dos testes relacionados ao carro', 
+    description: 'IDs das requests (demandas) a serem associadas ao carro', 
     example: [1, 2, 3],
     type: [Number]
   })

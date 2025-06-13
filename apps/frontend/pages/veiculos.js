@@ -29,26 +29,44 @@ import VehicleCard from './components/cards';
 import { useRouter } from 'next/router';
 
 
+
 export default function Home() {
   const [year, setYear] = useState('');
   const [veiculos, setVeiculos] = useState([]);
+  const [testes, setTestes] = useState([]);
   const router = useRouter();
+  const [project, setProject] = useState(null);
+
+  useEffect(() => {
+    // Recupera o projeto do localStorage ao montar o componente
+    const storedProject = localStorage.getItem('projetoId');
+    setProject(storedProject);
+  }, []);
 
   useEffect(() => {
     async function fetchVeiculos() {
+      if (!project) return;
       try {
-        const response = await fetch("http://localhost:3000/api/cars/project/1");
+        const response = await fetch(`http://localhost:3000/api/cars/project/${project}`);
         if (!response.ok) {
           throw new Error("Erro ao buscar veículos");
         }
         const data = await response.json();
         setVeiculos(data);
+
+        const responseTestes = await fetch("http://localhost:3000/api/requests/project/1");
+        if (!responseTestes.ok) {
+          throw new Error("Erro ao buscar testes");
+        }
+        const dataTestes = await responseTestes.json();
+        const filteredTestes = dataTestes.filter(test => !test.car);
+        setTestes(filteredTestes);
       } catch (error) {
         console.error("Erro ao buscar veículos:", error);
       }
     }
     fetchVeiculos();
-  });
+  }, [project]);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -61,7 +79,7 @@ export default function Home() {
 
   return (
     <Layout>
-        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')}>
+        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')} testes={testes}>
           <div className="list">
             {veiculos.map((veiculo) => (
               <div

@@ -1,7 +1,7 @@
 import Veiculo from "../veiculo";
 
 // CardVeiculo.jsx
-export default function CardVeiculo({ id, type, workdaysLeft }) {
+export default function CardVeiculo({ id, type, workdaysLeft, handleDesacoplarTeste }) {
     return (
         <div style={{
             display: 'flex',
@@ -13,25 +13,25 @@ export default function CardVeiculo({ id, type, workdaysLeft }) {
             borderRadius: '0.5rem',
             backgroundColor: '#FFFF',
             gap: '1rem',
+            paddingTop: '1.75rem',
+            paddingBottom: '1.75rem',
             paddingLeft: '2rem',
             paddingRight: '2rem',
             color: '#001f52'
         }}>
-            <p>ID: {id}</p>
-            <p>|</p>
-            <p className="card-veiculo__item">{type}</p>
+            <p className="card-veiculo__item">Teste de {type}</p>
             <p>|</p>
             <p className="card-veiculo__item"><strong>Dias úteis:</strong> {workdaysLeft}</p>
-            <button style={{
+            <button onClick={() => handleDesacoplarTeste(id)} style={{
                 backgroundColor: '#D1703F',
                 border: 'none',
                 color: '#001f52',
                 fontFamily: 'Inter',
                 fontSize: '1.5rem',
-                padding: '0.5rem 1rem',
+                padding: '1.5rem',
                 borderRadius: '0.5rem'
             }}>
-                ---- Desacoplar teste
+                Desacoplar teste
             </button>
         </div>
     );

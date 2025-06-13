@@ -17,51 +17,118 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const Users_1 = require("../models/entities/Users");
+const RequestAreas_1 = require("../models/entities/RequestAreas");
 const bcrypt = require("bcrypt");
 let UsersService = class UsersService {
     usersRepository;
-    constructor(usersRepository) {
+    requestAreasRepository;
+    constructor(usersRepository, requestAreasRepository) {
         this.usersRepository = usersRepository;
+        this.requestAreasRepository = requestAreasRepository;
     }
-    findAll() {
+    async findAll() {
         return this.usersRepository.find({
-            relations: [
-                'displacements',
-                'emissions',
-                'engines',
-                'exchanges',
-                'powers',
-                'requests',
-                'requestArea',
-            ],
+            relations: ['requestArea']
         });
     }
-    findOneBy(email) {
+    async findById(id) {
+        return this.usersRepository.findOne({
+            where: { id },
+            relations: ['requestArea']
+        });
+    }
+    async findByEmail(email) {
         return this.usersRepository.findOne({
             where: { email },
-            relations: [
-                'displacements',
-                'emissions',
-                'engines',
-                'exchanges',
-                'powers',
-                'requests',
-                'requestArea',
-            ],
+            relations: ['requestArea']
         });
     }
-    async create(user) {
-        if (user.password) {
-            const saltOrRounds = 10;
-            user.password = await bcrypt.hash(user.password, saltOrRounds);
+    async create(userData) {
+        if (!userData.createdAt) {
+            userData.createdAt = new Date();
         }
-        return this.usersRepository.save(user);
+        const hashPass = await bcrypt.hash(userData.password, 10);
+        const user = new Users_1.Users();
+        user.email = userData.email;
+        user.password = hashPass;
+        user.name = userData.name || '';
+        user.role = userData.role || 3;
+        user.createdAt = userData.createdAt;
+        user.active = true;
+        if (userData.requestArea) {
+            if (typeof userData.requestArea === 'number') {
+                user.requestArea = { id: userData.requestArea };
+            }
+            else if (typeof userData.requestArea === 'object' && userData.requestArea.id) {
+                user.requestArea = { id: userData.requestArea.id };
+            }
+        }
+        const savedUser = await this.usersRepository.save(user);
+        return savedUser;
+    }
+    async update(id, updateData) {
+        const user = await this.usersRepository.findOne({ where: { id } });
+        if (!user) {
+            return null;
+        }
+        if (updateData.name !== undefined)
+            user.name = updateData.name;
+        if (updateData.email !== undefined)
+            user.email = updateData.email;
+        if (updateData.password !== undefined)
+            user.password = updateData.password;
+        if (updateData.role !== undefined)
+            user.role = updateData.role;
+        if (updateData.requestArea !== undefined) {
+            if (typeof updateData.requestArea === 'number') {
+                user.requestArea = { id: updateData.requestArea };
+            }
+            else if (typeof updateData.requestArea === 'object' && updateData.requestArea.id) {
+                user.requestArea = { id: updateData.requestArea.id };
+            }
+            else {
+                user.requestArea = undefined;
+            }
+        }
+        const updatedUser = await this.usersRepository.save(user);
+        return updatedUser;
+    }
+    async remove(id) {
+        const user = await this.usersRepository.findOne({
+            where: { id }
+        });
+        if (!user) {
+            return null;
+        }
+        user.active = false;
+        await this.usersRepository.save(user);
+    }
+    async findInactive() {
+        console.log('Buscando usuários inativos');
+        return this.usersRepository.find({
+            where: { active: false },
+            relations: ['requestArea']
+        });
+    }
+    async reactivate(id) {
+        const user = await this.usersRepository.findOne({
+            where: { id }
+        });
+        if (!user) {
+            return null;
+        }
+        user.active = true;
+        await this.usersRepository.save(user);
+        console.log(`Usuário ${id} reativado com sucesso`);
+        return { message: `Usuário ${id} reativado com sucesso` };
     }
 };
 exports.UsersService = UsersService;
 exports.UsersService = UsersService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(Users_1.Users)),
-    __metadata("design:paramtypes", [typeorm_2.Repository])
+    __param(1, (0, typeorm_1.InjectRepository)(RequestAreas_1.RequestAreas)),
+    __metadata("design:paramtypes", [typeorm_2.Repository,
+        typeorm_2.Repository])
 ], UsersService);
 //# sourceMappingURL=users.js.map

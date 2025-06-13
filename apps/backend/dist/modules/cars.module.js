@@ -20,6 +20,7 @@ const Powers_1 = require("../models/entities/Powers");
 const Projects_1 = require("../models/entities/Projects");
 const cars_1 = require("../service/cars");
 const cars_2 = require("../controller/cars");
+const Requests_1 = require("../models/entities/Requests");
 let CarsModule = class CarsModule {
 };
 exports.CarsModule = CarsModule;
@@ -34,7 +35,8 @@ exports.CarsModule = CarsModule = __decorate([
                 Engines_1.Engines,
                 Exchanges_1.Exchanges,
                 Powers_1.Powers,
-                Projects_1.Projects
+                Projects_1.Projects,
+                Requests_1.Requests
             ])],
         providers: [cars_1.CarsService],
         controllers: [cars_2.CarsController],

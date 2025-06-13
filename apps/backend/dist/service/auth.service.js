@@ -23,7 +23,7 @@ let AuthService = class AuthService {
         this.jwtService = jwtService;
     }
     async signIn(email, password) {
-        const user = await this.usersService.findOneBy(email);
+        const user = await this.usersService.findByEmail(email);
         if (!user || !user.password) {
             throw new common_1.UnauthorizedException();
         }
