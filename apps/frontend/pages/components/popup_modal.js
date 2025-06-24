@@ -203,6 +203,7 @@ export function CreateVehicleModal({ date = "2026-01-01", onClose, onConfirm }) 
                                 type="date"
                                 value={startDate}
                                 min={date}
+                                max={endDate}
                                 onChange={(e) => setStartDate(e.target.value)}
                             />
                         </div>
@@ -212,7 +213,7 @@ export function CreateVehicleModal({ date = "2026-01-01", onClose, onConfirm }) 
                             <input
                                 type="date"
                                 value={endDate}
-                                min={date}
+                                min={startDate}
                                 onChange={(e) => setEndDate(e.target.value)}
                             />
                         </div>
