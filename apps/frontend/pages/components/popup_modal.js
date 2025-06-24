@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export function EditUserModal({ user, onClose, onConfirm }) {
     // Estados locais para edição dos campos
@@ -139,6 +139,94 @@ export function ConfirmationModal({ target, onClose, onConfirm }) {
                 <div className="hbox">
                     <button className="gray" onClick={onClose}>Cancelar</button>
                     <button className="orange" onClick={onConfirm}>Confirmar</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export function CreateVehicleModal({ date = "2026-01-01", onClose, onConfirm }) {
+    const [startDate, setStartDate] = useState(date);
+    const [endDate, setEndDate] = useState(date);
+    const [workingDays, setWorkingDays] = useState(0);
+
+    useEffect(() => {
+        const countWorkingDays = (start, end) => {
+            const startDateObj = new Date(start);
+            const endDateObj = new Date(end);
+            let count = 0;
+
+            for (
+                let dt = new Date(startDateObj);
+                dt <= endDateObj;
+                dt.setDate(dt.getDate() + 1)
+            ) {
+                const day = dt.getDay();
+                if (day !== 0 && day !== 6) { // 0 = domingo, 6 = sábado
+                    count++;
+                }
+            }
+            return count;
+        };
+
+        if (startDate && endDate) {
+            setWorkingDays(countWorkingDays(startDate, endDate));
+        }
+    }, [startDate, endDate]);
+
+    return (
+        <div className="modal-backdrop">
+            <div className="modal">
+                <h2>Criar Veículo</h2>
+                <div><br /></div>
+                <div>Fase:</div>
+                <select className='dropdown fill'>
+                    <option value="">Escolha uma Fase</option>
+                    <option value="Pré-serie 1">Pré-serie 1</option>
+                    <option value="Pré-serie 2">Pré-serie 2</option>
+                    <option value="Pré-serie 3">Pré-serie 3</option>
+                    <option value="Protótipo">Protótipo</option>
+                </select>
+                <div><br /></div>
+                <div>Motor:</div>
+                <select className='dropdown fill'>
+                    <option value="">Preencher esse select!!!</option>
+                </select>
+                <div><br /></div>
+                <div>Período útil:</div>
+                <div><br /></div>
+                <div style={{display:"flex", flexDirection:"row", gap:"10%"}}>
+                    <div>
+                        <div className='hbox'>
+                            Início
+                            <input
+                                type="date"
+                                value={startDate}
+                                min={date}
+                                onChange={(e) => setStartDate(e.target.value)}
+                            />
+                        </div>
+
+                        <div className='hbox'>
+                            Fim
+                            <input
+                                type="date"
+                                value={endDate}
+                                min={date}
+                                onChange={(e) => setEndDate(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        Dias úteis = 
+                        <h2>{workingDays}</h2>
+                    </div>
+                </div>
+
+                <div><br/><br/></div>
+                <div className="hbox">
+                    <button className="gray" onClick={onClose}>Cancelar</button>
+                    <button onClick={onConfirm}>Confirmar</button>
                 </div>
             </div>
         </div>

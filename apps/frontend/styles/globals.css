@@ -301,6 +301,7 @@ body {
 }
 
 button {
+    outline: 0px solid var(--color-blue);
     --btn-color: var(--color-light-blue);
     background: var(--btn-color);
     display: flex;
@@ -349,7 +350,7 @@ button.orange {
 }
 
 button.gray {
-    --btn-color: var(--color-gray);
+    --btn-color: var(--color-dark-gray);
     background: var(--btn-color);
 }
 
@@ -450,7 +451,8 @@ button.dropdown {
 }
 
 .modal {
-  background-color: #fff;
+  background-color: var(--color-blue);
+  color: #FFF;
   gap: 10px;
   padding: 2rem;
   border-radius: 12px;

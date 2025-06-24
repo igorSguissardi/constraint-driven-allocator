@@ -27,6 +27,7 @@ import Layout from './layout';
 import ListContainer, { DoubleListContainer } from './components/listcontainer';
 import VehicleCard from './components/cards';
 import { useRouter } from 'next/router';
+import { CreateUserModal, CreateVehicleModal } from './components/popup_modal';
 
 
 
@@ -36,6 +37,7 @@ export default function Home() {
   const [testes, setTestes] = useState([]);
   const router = useRouter();
   const [project, setProject] = useState(null);
+  const [creatingVehicle, setCreatingVehicle] = useState(null);
 
   useEffect(() => {
     // Recupera o projeto do localStorage ao montar o componente
@@ -79,7 +81,7 @@ export default function Home() {
 
   return (
     <Layout>
-        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')} testes={testes}>
+        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => setCreatingVehicle(true)} testes={testes}>
           <div className="list">
             {veiculos.map((veiculo) => (
               <div
@@ -92,6 +94,15 @@ export default function Home() {
             ))}
           </div>
         </DoubleListContainer>
+        {creatingVehicle && (
+                <CreateVehicleModal
+                    onClose={() => setCreatingVehicle(null)}
+                    onConfirm={() => {
+                      console.log(`Veículo criado!`)
+                      setCreatingVehicle(null)
+                    }}
+                />
+        )}
     </Layout>
   );
 }
