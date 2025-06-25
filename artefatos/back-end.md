@@ -204,13 +204,13 @@ Os testes de integração entre o algoritmo e a API garantem que, mesmo sem test
    ```
 
 3. Coloque o .env dentro de back-end, veja como o arquivo deve estar configurado a seguir:
-   ```bash
+```bash
    port=5432
-   host=dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com
-   username_db=db_volks_project_user
-   password=BFIGQf2MT5FT5hxxafLhm5b31XNqK0SJ
-   database=db_volks_project
-   ```
+   host=dpg-d1cpmper433s73857c2g-a.oregon-postgres.render.com
+   username_db=db_project_volks_user
+   password=sZQhWNkM9Fk2hd3dxL3EP8NTAeFKy6Iv
+   database=db_project_volks
+```
 
 4. Inicie o servidor local do back-end:
    ```bash

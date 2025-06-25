@@ -304,11 +304,11 @@ Antes de iniciar a execução da aplicação, certifique-se de que os seguintes 
 3. Verifique se o arquivo `.env` está configurado corretamente na pasta raiz do backend.
 
   ```markdown
-  port=5432
-  host=dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com
-  username_db=db_volks_project_user
-  password=BFIGQf2MT5FT5hxxafLhm5b31XNqK0SJ
-  database=db_volks_project
+    port=5432
+    host=dpg-d1cpmper433s73857c2g-a.oregon-postgres.render.com
+    username_db=db_project_volks_user
+    password=sZQhWNkM9Fk2hd3dxL3EP8NTAeFKy6Iv
+    database=db_project_volks
   ```
 
 4. Inicie o servidor do backend:
