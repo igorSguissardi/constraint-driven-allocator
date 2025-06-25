@@ -59,8 +59,25 @@ export default function CardProjetos({ projetoData }) {
       const response = await fetch(`/api/run-algorithm?projectId=${projectId}&classifications=1`);
       
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Falha ao executar o algoritmo');
+        // Tratamento de erro mais robusto
+        let errorMessage = 'Falha ao executar o algoritmo';
+        
+        try {
+          const errorData = await response.json();
+          console.error('Resposta de erro completa:', errorData);
+          if (errorData.message) {
+            errorMessage = errorData.message;
+          }
+        } catch (jsonError) {
+          console.error('Erro ao analisar resposta JSON:', jsonError);
+          // Se falhar o parse JSON, tentamos obter o texto bruto
+          const errorText = await response.text().catch(() => '');
+          if (errorText) {
+            errorMessage += `: ${errorText}`;
+          }
+        }
+        
+        throw new Error(errorMessage);
       }
       
       const result = await response.json();
@@ -68,7 +85,20 @@ export default function CardProjetos({ projetoData }) {
       console.log('Resultado:', result);
     } catch (error) {
       console.error('Erro ao executar o algoritmo:', error);
-      alert(`Erro ao executar o algoritmo: ${error.message}`);
+      
+      // Mensagem de erro mais amigável e detalhada
+      let mensagemErro = `Erro ao executar o algoritmo: ${error.message}`;
+      
+      // Verificações adicionais para erros comuns
+      if (error.message.includes('status: 400')) {
+        mensagemErro += '\n\nPossíveis causas: formato de dados incorreto ou parâmetros inválidos.';
+      } else if (error.message.includes('status: 404')) {
+        mensagemErro += '\n\nPossíveis causas: endpoint não encontrado ou projeto não existe.';
+      } else if (error.message.includes('status: 5')) {
+        mensagemErro += '\n\nPossíveis causas: erro no servidor do algoritmo. Verifique se o serviço está rodando na porta 5002.';
+      }
+      
+      alert(mensagemErro);
     } finally {
       setLoading(false);
     }
