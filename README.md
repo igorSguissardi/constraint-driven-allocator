@@ -123,10 +123,10 @@ cd 2025-1B-T11-CC06-G05
 3. Coloque o .env dentro de back-end, veja como o arquivo deve estar configurado, para assim conseguir acessar o banco de dados que está em um servidor do render:
 ```bash
 port=5432
-host=dpg-d0meb1be5dus738etvsg-a.oregon-postgres.render.com
-username_db=db_volks_project_user
-password=BFIGQf2MT5FT5hxxafLhm5b31XNqK0SJ
-database=db_volks_project
+host=dpg-d1cpmper433s73857c2g-a.oregon-postgres.render.com
+username_db=db_project_volks_user
+password=sZQhWNkM9Fk2hd3dxL3EP8NTAeFKy6Iv
+database=db_project_volks
 ```
 
 4. Inicie o servidor local do back-end:
@@ -198,8 +198,11 @@ database=db_volks_project
 
 1. O algoritmo Branch and Bound ainda não foi implementado devido a dificuldades na execução e otimização, o que tem demandado muito tempo e, em alguns casos, causado falhas. Por isso, optamos por focar na melhoria do algoritmo já implementado. Na próxima sprint, iremos trabalhar para implementar essa abordagem de forma eficiente e rápida.
 
+## Banco de dados
+
+&nbsp; Para criar o banco de dados, foi desenvolvido um arquivo em /artefatos/banco_de_dados.md para explicar todas as tabelas e relacionamentos do banco, além disso contendo o código SQL para criar o banco de dados.
 
 
 ## 📋 Licença/License
 
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-1A-T11-CC05-G04">Nome do Grupo</a> by <a href="https://www.inteli.edu.br/">Inteli</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-1A-T11-CC05-G04">Grupo 5</a> by <a href="https://www.inteli.edu.br/">Inteli</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>

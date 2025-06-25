@@ -88,18 +88,6 @@ Representa os veículos de cada projeto.
 
 ---
 
-## Tabela: `tests_car`
-
-Relaciona veículos aos testes que foram realizados.
-
-| Coluna   | Tipo     | Descrição                        |
-|----------|----------|----------------------------------|
-| id       | INT      | ID da relação                    |
-| car_id   | INT (FK) | Carro testado                    |
-| test_id  | INT (FK) | Teste realizado                  |
-
----
-
 ## Tabela: `projects`
 
 Armazena informações dos projetos automotivos.
@@ -164,6 +152,7 @@ CREATE TABLE users (
     email VARCHAR UNIQUE,
     password VARCHAR,
     role INT,
+    active BOOLEAN,
     request_area INT REFERENCES request_areas(id),
     created_at TIMESTAMP
 );
@@ -252,13 +241,6 @@ CREATE TABLE cars (
     created_at TIMESTAMP
 );
 
--- Testes aplicados a carros
-CREATE TABLE tests_car (
-    id SERIAL PRIMARY KEY,
-    car_id INT REFERENCES cars(id),
-    test_id INT REFERENCES tests(id)
-);
-
 -- Solicitações
 CREATE TABLE requests (
     id SERIAL PRIMARY KEY,
@@ -276,8 +258,12 @@ CREATE TABLE requests (
     emission_id INT REFERENCES emissions(id),
     user_id INT REFERENCES users(id),
     destructive BOOLEAN,
+    simulacaoVirtual BOOLEAN,
+    simulacaoFisica BOOLEAN,
+    testeBancada BOOLEAN,
+    car INT REFERENCES cars(id)
     created_at TIMESTAMP,
-    updated_at TIMESTAMP
+    updated_at TIMESTAMP,
 );
 
 -- Relacionamento entre projetos e dados técnicos
