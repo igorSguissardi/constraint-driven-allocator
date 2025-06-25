@@ -31,6 +31,7 @@ import "../../styles/componentes/card_projeto.css";
 
 export default function CardProjetos({ projetoData }) {
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleCardClick = () => {
@@ -45,6 +46,33 @@ export default function CardProjetos({ projetoData }) {
   const endDate = new Date(projetoData?.endInvestigationTime).toLocaleDateString();
 
   const phases = projetoData?.phasesTime ? JSON.parse(projetoData.phasesTime) : [];
+  
+  // Função para rodar o algoritmo
+  const runAlgorithm = async () => {
+    try {
+      setLoading(true);
+      // Pega o ID do projeto do localStorage ou usa o ID do projeto atual
+      const projectId = localStorage.getItem('projetoId') || projetoData.id;
+      console.log('Executando algoritmo para o projeto ID:', projectId);
+      
+      // Em vez de abrir em nova janela, chamamos nossa API route que funciona como proxy
+      const response = await fetch(`/api/run-algorithm?projectId=${projectId}&classifications=1`);
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Falha ao executar o algoritmo');
+      }
+      
+      const result = await response.json();
+      alert('Algoritmo executado com sucesso!');
+      console.log('Resultado:', result);
+    } catch (error) {
+      console.error('Erro ao executar o algoritmo:', error);
+      alert(`Erro ao executar o algoritmo: ${error.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="card" onClick={handleCardClick}>
@@ -112,8 +140,51 @@ export default function CardProjetos({ projetoData }) {
               Motores: {projetoData.projectsEngines.map(pe => pe.engine.name).join(", ")}
             </p>
           )}
+          
+          {/* Botão para rodar o algoritmo */}
+          <div className="algorithm-button-container">
+            <button 
+              className="algorithm-button"
+              onClick={(e) => {
+                e.stopPropagation(); // Previne que o clique propague para o card
+                runAlgorithm();
+              }}
+              disabled={loading}
+            >
+              {loading ? 'Processando...' : 'Rodar Algoritmo'}
+            </button>
+          </div>
         </div>
       )}
+      
+      {/* Estilos adicionais para o botão */}
+      <style jsx>{`
+        .algorithm-button-container {
+          display: flex;
+          justify-content: flex-end;
+          margin-top: 15px;
+        }
+        
+        .algorithm-button {
+          background-color: #4A7DCF;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          padding: 10px 15px;
+          cursor: pointer;
+          font-size: 14px;
+          transition: background-color 0.2s;
+        }
+        
+        .algorithm-button:hover {
+          background-color: #3A6CBF;
+        }
+        
+        .algorithm-button:disabled {
+          background-color: #cccccc;
+          cursor: not-allowed;
+        }
+      `}</style>
     </div>
   );
 }
