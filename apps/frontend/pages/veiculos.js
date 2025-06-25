@@ -54,7 +54,7 @@ export default function Home() {
         const data = await response.json();
         setVeiculos(data);
 
-        const responseTestes = await fetch("http://localhost:3000/api/requests/project/1");
+        const responseTestes = await fetch(`http://localhost:3000/api/requests/project/${project}`);
         if (!responseTestes.ok) {
           throw new Error("Erro ao buscar testes");
         }
