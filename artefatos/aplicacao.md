@@ -3,9 +3,10 @@
 ## Sumário
 1. [Estrutura do Projeto](#estrutura-do-projeto)
 2. [Rotas Frontend](#análise-das-rotas-frontend)
-3. [Documentação de Testes](#documentação-de-testes)
-4. [Guia de Execução](#guia-de-execução)
-5. [Conclusão](#conclusão)
+3. [Algoritmos Implementados](#algoritmos-implementados)
+4. [Documentação de Testes](#documentação-de-testes)
+5. [Guia de Execução](#guia-de-execução)
+6. [Conclusão](#conclusão)
 
 
 ## Estrutura do Projeto
@@ -14,6 +15,7 @@
 
 - `/apps/frontend`: Contém todo o código do frontend da aplicação
 - `/apps/backend`: Contém todo o código do backend da aplicação
+- `/apps/algoritmo`: Contém a implementação principal do algoritmo guloso utilizado na solução final, encapsulado em uma API Flask
 
 ## Análise das Rotas Frontend
 
@@ -54,7 +56,54 @@
 - **Funcionalidades**: Mostra especificações técnicas completas e lista todos os testes alocados ao veículo com suas descrições.
 - **Ações**: Permite ao consolidador desacoplar testes do veículo para realocação.
 
+## Algoritmos Implementados
+
+Ao longo do desenvolvimento do projeto, foram implementadas diferentes versões do algoritmo de otimização, cada uma com abordagens e características específicas:
+
+### 1. Algoritmo V0 (`/apps/algoritmo_v0`)
+- **Abordagem**: Algoritmo guloso com busca local
+- **Características**: Versão inicial da implementação que utiliza uma abordagem gulosa para alocação de testes em veículos, seguida de uma fase de otimização por busca local para melhorar a solução.
+- **Funcionamento**: O algoritmo agrupa os testes por características técnicas, aloca-os em veículos respeitando restrições de capacidade e aplica uma busca local para tentar reduzir o número total de veículos.
+- **Limitações**: Implementação básica com tratamento simplificado das restrições.
+
+### 2. Algoritmo V1 - Guloso (`/apps/algoritmo_v1/guloso`)
+- **Abordagem**: Algoritmo guloso refinado
+- **Características**: Versão aprimorada do algoritmo guloso que implementa classificação de testes e tratamento mais sofisticado de restrições técnicas.
+- **Funcionamento**: Separa testes com requisitos específicos dos "indiferentes", aplica a alocação gulosa e posteriormente integra os testes indiferentes nos veículos existentes quando possível.
+- **Melhorias**: Tratamento mais eficiente de testes destrutivos e não-destrutivos, implementação do conceito de capacidade variável por fase.
+
+### 3. Algoritmo V1 - Branch and Bound (`/apps/algoritmo_v1/branch-and-bound`)
+- **Abordagem**: Algoritmo exato baseado em Branch and Bound
+- **Características**: Implementação de otimização combinatória que garante encontrar a solução ótima (mínimo número de veículos).
+- **Funcionamento**: Utiliza um modelo de programação linear inteira e aplica a técnica de branch and bound para explorar o espaço de soluções de forma eficiente.
+- **Limitações**: Alto custo computacional para conjuntos de dados grandes, com tempo de execução significativamente maior que as abordagens heurísticas.
+- **Status**: Implementação iniciada mas não concluída devido à complexidade e alto custo computacional.
+
+### 4. Algoritmo V2 (`/apps/algoritmo_v2`)
+- **Abordagem**: Algoritmo guloso com busca local aprimorada
+- **Características**: Versão final selecionada que combina a eficiência do algoritmo guloso com uma fase de otimização por busca local mais sofisticada.
+- **Funcionamento**: Agrupa testes por características técnicas, aplica alocação gulosa respeitando limites de capacidade, e realiza busca local iterativa para otimizar a solução.
+- **Melhorias**: Tratamento avançado de restrições, cálculo dinâmico de capacidade por fase e localização, e heurísticas mais eficientes para a busca local.
+
+### 5. Algoritmo Final (`/apps/algoritmo`)
+- **Abordagem**: Implementação final do algoritmo guloso com adaptações para integração com a API
+- **Características**: Versão produtiva do algoritmo encapsulada em uma API Flask, pronta para integração com o sistema principal.
+- **Funcionamento**: Recebe dados do backend via API, processa utilizando o algoritmo guloso aprimorado, e retorna a alocação otimizada de testes em veículos.
+- **Implementação**: Expõe endpoints RESTful para execução do algoritmo, permitindo parametrização de projetos e classificações de testes.
+
 ## Documentação de Testes
+
+### Testes e Validação de Dados
+
+&emsp;Todos os testes foram executados utilizando dados reais extraídos do banco de dados da aplicação, garantindo que as verificações reflitam cenários de uso autênticos. Os conjuntos de dados incluem uma variedade de projetos com diferentes características, fases de desenvolvimento e restrições técnicas, permitindo uma validação abrangente das funcionalidades implementadas.
+
+&emsp;A metodologia de teste incluiu:
+- Validação das entradas e saídas de dados em cada componente
+- Testes de integração entre as diferentes camadas da aplicação
+- Verificação de desempenho do algoritmo com diferentes volumes de dados
+- Simulação de cenários de uso específicos reportados pela Volkswagen
+
+&emsp;Esta abordagem permitiu identificar e corrigir potenciais problemas antes da implantação, além de otimizar o desempenho do sistema com base em dados que representam fielmente o ambiente de produção.
 
 ### Cenários de Teste
 
@@ -140,6 +189,8 @@
 ### Requisitos
 
 - Node.js (v18 ou superior)
+- Python 3.8+ (para execução dos algoritmos)
+- Docker e Docker Compose (para execução do algoritmo final)
 
 ### Iniciando o Backend
 
@@ -152,22 +203,19 @@
    ```
    npm install
    ```
-   ou
-   ```
-   yarn
-   ```
 
-3. Configure as variáveis de ambiente:
-   - Crie um arquivo `.env` baseado no `.env.example`
-   - Defina as variáveis necessárias (conexão com banco de dados, chave JWT, etc.)
+3. Coloque o .env dentro de back-end, veja como o arquivo deve estar configurado, para assim conseguir acessar o banco de dados que está em um servidor do render:
+```bash
+port=5432
+host=dpg-d1cpmper433s73857c2g-a.oregon-postgres.render.com
+username_db=db_project_volks_user
+password=sZQhWNkM9Fk2hd3dxL3EP8NTAeFKy6Iv
+database=db_project_volks
+```
 
 4. Inicie o servidor:
    ```
-   npm run dev
-   ```
-   ou
-   ```
-   yarn dev
+   npm run start:dev
    ```
 
 5. O backend estará disponível em `http://localhost:3000`
@@ -183,26 +231,92 @@
    ```
    npm install
    ```
-   ou
-   ```
-   yarn
-   ```
 
 3. Inicie o servidor de desenvolvimento:
    ```
    npm run dev
    ```
-   ou
-   ```
-   yarn dev
-   ```
 
 5. O frontend estará disponível em `http://localhost:3001`
+
+### Executando o Algoritmo
+
+1. **Opção 1: Com Docker (Recomendado)**
+   
+   Navegue até a pasta do algoritmo:
+   ```
+   cd /apps/algoritmo
+   ```
+
+   Execute o Docker Compose:
+   ```
+   docker-compose up --build
+   ```
+
+   O serviço estará disponível em `http://localhost:5002`
+
+2. **Opção 2: Sem Docker (Desenvolvimento)**
+   
+   Navegue até a pasta do algoritmo:
+   ```
+   cd /apps/algoritmo
+   ```
+
+   Instale as dependências:
+   ```
+   pip install -r requirements.txt
+   ```
+
+   Configure as variáveis de ambiente:
+   ```
+   export API_HOST=http://localhost:3000
+   export FLASK_ENV=development
+   export FLASK_DEBUG=1
+   ```
+
+   Execute o serviço:
+   ```
+   python -m app.main
+   ```
+
+   O serviço estará disponível em `http://localhost:5002`
+
+3. **Executando o Algoritmo via API**
+
+   Para executar o algoritmo para um projeto específico, acesse:
+   ```
+   http://localhost:5002/run-greedy-algorithm/[project_id]?classifications=[class_ids]
+   ```
+   
+   Exemplo para executar o algoritmo no projeto ID 1 com classificação TE-Pool (ID 1):
+   ```
+   http://localhost:5002/run-greedy-algorithm/1?classifications=1
+   ```
+
+### Testando as Versões Anteriores do Algoritmo
+
+Para executar versões anteriores do algoritmo para fins de comparação, para rodar os algoritmos anteriores basta adicionar o .csv da base de demandas de teste na raiz da pasta:
+
+1. **Algoritmo V0**:
+   ```
+   cd /apps/algoritmo_v0
+   python algoritmo_v0.py
+   ```
+
+2. **Algoritmo V1 - Guloso**:
+   ```
+   cd /apps/algoritmo_v1/guloso
+   python scriptGreedy.py
+   ```
+
+3. **Algoritmo V2**:
+   ```
+   cd /apps/algoritmo_v2
+   python algoritmo_v2.py
+   ```
 
 ## Conclusão
 
 &emsp;A aplicação desenvolvida atende a todos os requisitos funcionais estabelecidos, demonstrando integração eficiente entre frontend e backend.
 
 &emsp;O sistema apresenta uma interface intuitiva e implementa boas práticas de segurança na autenticação e autorização de usuários.
-
-&emsp;Os próximos passos de desenvolvimento poderiam incluir a expansão das funcionalidades administrativas, a implementação de recursos adicionais de análise de dados e a otimização de performance para escalabilidade.
