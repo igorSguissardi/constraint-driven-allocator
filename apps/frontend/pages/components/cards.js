@@ -393,7 +393,7 @@ export function UserCard({ user, onEdit, onDelete }) {
         deleteUser();
     }
     return (
-        <div className="req clickable">
+        <div className="req">
             <div className="hbox">
                     <div className="info" style={{ width: "90%" }}>
                         <div style={{ width: "10%" }}>#{user.id}</div>
