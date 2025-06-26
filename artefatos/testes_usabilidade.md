@@ -2,15 +2,17 @@
 
 ## Introdução
 
-&emsp;Os testes de usabilidade constituem uma metodologia de avaliação que permite verificar como usuários reais interagem com sistema desenvolvido, identificando problemas de interface, dificuldades de navegação e oportunidades de melhoria na experiência do usuário. No contexto deste projeto acadêmico, a realização desses testes mostrou-se necessário para validar as decisões de design implementadas no software desenvolvido, garantindo que a solução atenda às necessidades dos usuários-alvo e proporcionando insights valiosos.
+&emsp;Os testes de usabilidade constituem uma metodologia de avaliação que permite verificar como usuários reais interagem com sistema desenvolvido, identificando problemas de interface, dificuldades de navegação e oportunidades de melhoria na experiência do usuário. No contexto deste projeto acadêmico, a realização desses testes mostrou-se necessária para validar as decisões de design implementadas no software desenvolvido, garantindo que a solução atenda às necessidades dos usuários-alvo e proporcionando insights valiosos.
 
 &emsp;Os testes foram conduzidos no dia 23 de junho de 2025, nas dependências do campus da faculdade Inteli, aproveitando o fluxo natural de pessoas que transitavam pelo local para garantir uma amostra diversificada de participantes. A metodologia adotada foi a de testes moderados e somativos, permitindo a observação direta das interações dos usuários com o software enquanto recebiam orientações quando necessário, além de coletar métricas sobre a eficácia da interface. Os participantes selecionados foram a Sophia, Luiza, Ryan, Vinicius e Rafael, representando diferentes perfis e níveis de familiaridade com tecnologia, o que enriqueceu a análise ao proporcionar perspectivas variadas sobre a usabilidade do sistema desenvolvido.
 
 ## Roteiro de Testes
 ### Tarefas para a Persona do Consolidador
+#### User Stories envolvidas: [(US01, US03, US07)](./entendimento_ux.md#sec-user-stories)
 &emsp;As primeiras três tarefas foram elaboradas para avaliar a experiência do usuário no papel de consolidador da Volkswagen, responsável pelo gerenciamento e supervisão dos projetos de teste. A Tarefa 1 consistiu em abrir um projeto existente para visualizar suas requisições, iniciando com o processo de login na aplicação e navegando até a seleção do projeto desejado na página inicial. A Tarefa 2 avaliou a capacidade do sistema em permitir a criação de novos projetos, exigindo que o usuário navegasse pela 'sidebar' lateral até a página de projetos, clicasse no botão de criar projeto, preenchesse o formulário com informações e restrições sobre tipos de requisições permitidas, finalizando com a confirmação de sucesso. Por fim, a Tarefa 3 testou a funcionalidade de visualização de veículos, onde o usuário deveria acessar a página de veículos através da barra lateral e selecionar um veículo específico para visualizar todos os testes alocados a ele.
 
 ### Tarefas para a Persona do Requisitante
+#### User Stories envolvidas: [(US02, US06, US09)](./entendimento_ux.md#sec-user-stories)
 &emsp;As duas últimas tarefas focaram na perspectiva do requisitante da Volkswagen, avaliando as funcionalidades para solicitação e gestão de testes. A Tarefa 4 simulou a criação de uma requisição de teste de desempenho em pista, exigindo que o usuário realizasse login, selecionasse um projeto e criasse uma nova requisição com todas as especificações técnicas necessárias para a avaliação do protótipo. A Tarefa 5 testou a capacidade de edição de requisições existentes, onde o engenheiro deveria expandir uma requisição já criada, alterar atributos específicos através dos menus drop-down disponíveis e salvar as mudanças realizadas, garantindo que o sistema permitisse correções e atualizações de forma eficiente.
 
 ### Detalhamento dos Resultados
@@ -20,7 +22,7 @@
 
 ## Tabela de Ocorrências e Resultado dos testes
 
-&emsp;Durante a execução do teste, foram identificados cinco pontos principais de atenção relacionados à usabilidade e funcionalidade da aplicação. Os problemas detectados concentraram-se principalmente em aspectos de **affordance visual** (indicadores de elementos clicáveis), **clareza informacional** (campos obrigatórios e navegação), e **feedback do sistema** (edição de requisições). Adicionalmente, ocorreu uma questão técnica relacionada à expiração do banco de dados gratuito, que impactou temporariamente o acesso à aplicação durante o período de teste.
+&emsp;Durante a execução do teste, foram identificados cinco pontos principais de atenção relacionados à usabilidade e funcionalidade da aplicação. Os problemas detectados concentraram-se principalmente em aspectos de **affordance visual** (indicadores de elementos clicáveis), **clareza informacional** (campos obrigatórios e navegação), e **feedback do sistema** (edição de requisições). Adicionalmente, ocorreu uma questão técnica relacionada à expiração do banco de dados gratuito, que impactou temporariamente o acesso à aplicação durante o período de teste, mas também trouxe feedback sobre como os usuários reagiam aos casos de erro.
 
 &emsp;A análise de priorização das melhorias identificadas revelou que a maioria dos problemas possui **baixa gravidade** e **baixo esforço** de implementação, caracterizando-se como ajustes de interface que podem ser resolvidos através de modificações no CSS e alterações na apresentação visual dos elementos. As melhorias sugeridas incluem a implementação de cursor pointer para elementos clicáveis, indicadores visuais para campos obrigatórios, aumento do contraste na navegação lateral e melhor sinalização de funcionalidades de edição. Estas modificações foram classificadas como **baixa prioridade** de mudança para o grupo devido a outras partes do projeto mais críticas ainda deveriam ser implementadas, relacionadas à implementações de features mais funcionais e retoques finais no algoritmo.
 
@@ -28,7 +30,7 @@
 
 &emsp;Para uma análise mais detalhada de cada ocorrência identificada durante o teste de usabilidade, incluindo descrições específicas dos problemas encontrados, melhorias sugeridas e classificações de severidade, acesse o link a seguir para acessar a tabela de ocorrências e ver mais detalhadamente cada caso documentado (é a segunda página do Google Sheets).
 
-[Link Tabela de Ocorrências](https://docs.google.com/spreadsheets/d/194unYfa3mEBTQHqe0qZjJF0zV9HF0fFfJ220o3MQ9KU/edit?usp=sharing)
+[Link Tabela de Ocorrências](https://docs.google.com/spreadsheets/d/194unYfa3mEBTQHqe0qZjJF0zV9HF0fFfJ220o3MQ9KU/edit?gid=700059903#gid=700059903)
 
 ## Conclusão
 &emsp;Os resultados finais do teste de usabilidade demonstraram um desempenho satisfatório da plataforma, com a maioria das etapas de testagem sendo concluídas com sucesso pelos usuários participantes. Apesar dos pontos de melhoria identificados, que se caracterizam predominantemente como refinamentos de interface, o sistema demonstrou funcionalidade plena em suas operações principais, permitindo que os usuários completassem as tarefas essenciais propostas durante o teste. 
