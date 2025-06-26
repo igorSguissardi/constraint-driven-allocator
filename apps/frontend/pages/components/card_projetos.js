@@ -31,11 +31,69 @@ import "../../styles/componentes/card_projeto.css";
 
 export default function CardProjetos({ projetoData }) {
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleCardClick = () => {
     localStorage.setItem('projetoId', projetoData.id); // salva o id
     router.push('/requisicoes'); // navega para a rota sem o id
+  };
+  
+  // Função para rodar o algoritmo
+  const runAlgorithm = async () => {
+    try {
+      setLoading(true);
+      // Pega o ID do projeto do localStorage ou usa o ID do projeto atual
+      const projectId = localStorage.getItem('projetoId') || projetoData.id;
+      console.log('Executando algoritmo para o projeto ID:', projectId);
+      
+      // Em vez de abrir em nova janela, chamamos nossa API route que funciona como proxy
+      const response = await fetch(`/api/run-algorithm?projectId=${projectId}&classifications=1`);
+      
+      if (!response.ok) {
+        // Tratamento de erro mais robusto
+        let errorMessage = 'Falha ao executar o algoritmo';
+        
+        try {
+          const errorData = await response.json();
+          console.error('Resposta de erro completa:', errorData);
+          if (errorData.message) {
+            errorMessage = errorData.message;
+          }
+        } catch (jsonError) {
+          console.error('Erro ao analisar resposta JSON:', jsonError);
+          // Se falhar o parse JSON, tentamos obter o texto bruto
+          const errorText = await response.text().catch(() => '');
+          if (errorText) {
+            errorMessage += `: ${errorText}`;
+          }
+        }
+        
+        throw new Error(errorMessage);
+      }
+      
+      const result = await response.json();
+      alert('Algoritmo executado com sucesso!');
+      console.log('Resultado:', result);
+    } catch (error) {
+      console.error('Erro ao executar o algoritmo:', error);
+      
+      // Mensagem de erro mais amigável e detalhada
+      let mensagemErro = `Erro ao executar o algoritmo: ${error.message}`;
+      
+      // Verificações adicionais para erros comuns
+      if (error.message.includes('status: 400')) {
+        mensagemErro += '\n\nPossíveis causas: formato de dados incorreto ou parâmetros inválidos.';
+      } else if (error.message.includes('status: 404')) {
+        mensagemErro += '\n\nPossíveis causas: endpoint não encontrado ou projeto não existe.';
+      } else if (error.message.includes('status: 5')) {
+        mensagemErro += '\n\nPossíveis causas: erro no servidor do algoritmo. Verifique se o serviço está rodando na porta 5002.';
+      }
+      
+      alert(mensagemErro);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const numeroTestes = projetoData?.testesRequisitados ?? 0;
@@ -112,8 +170,51 @@ export default function CardProjetos({ projetoData }) {
               Motores: {projetoData.projectsEngines.map(pe => pe.engine.name).join(", ")}
             </p>
           )}
+          
+          {/* Botão para rodar o algoritmo */}
+          <div className="algorithm-button-container">
+            <button 
+              className="algorithm-button"
+              onClick={(e) => {
+                e.stopPropagation(); // Previne que o clique propague para o card
+                runAlgorithm();
+              }}
+              disabled={loading}
+            >
+              {loading ? 'Processando...' : 'Rodar Algoritmo'}
+            </button>
+          </div>
         </div>
       )}
+      
+      {/* Estilos adicionais para o botão */}
+      <style jsx>{`
+        .algorithm-button-container {
+          display: flex;
+          justify-content: flex-end;
+          margin-top: 15px;
+        }
+        
+        .algorithm-button {
+          background-color: #4A7DCF;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          padding: 10px 15px;
+          cursor: pointer;
+          font-size: 14px;
+          transition: background-color 0.2s;
+        }
+        
+        .algorithm-button:hover {
+          background-color: #3A6CBF;
+        }
+        
+        .algorithm-button:disabled {
+          background-color: #cccccc;
+          cursor: not-allowed;
+        }
+      `}</style>
     </div>
   );
 }

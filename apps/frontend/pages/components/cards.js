@@ -14,6 +14,7 @@
  * @param {string} props.veiculo.project - Projeto ao qual o veículo pertence
  * @param {string} props.veiculo.phase - Fase atual do veículo
  * @param {Array} props.veiculo.testsCars - Lista de testes associados ao veículo
+ * @param {Function} props.onTestCoupled - Função chamada quando um teste é acoplado ao veículo
  * @returns {JSX.Element} Card com informações do veículo
  */
 
@@ -55,10 +56,70 @@
 import { useEffect, useState } from "react";
 import CustomDropdown from "./dropdown_requisicoes";
 
-export default function VehicleCard({ veiculo }) {
-    // Exemplo de uso dos dados do veículo
+export default function VehicleCard({ veiculo, onTestCoupled = () => {} }) {
+    const [isDragOver, setIsDragOver] = useState(false);
+
+    const handleDragOver = (e) => {
+        // Prevent default to allow drop
+        e.preventDefault();
+        // Set the dropEffect to move
+        e.dataTransfer.dropEffect = "move";
+        setIsDragOver(true);
+    };
+    
+    const handleDragLeave = () => {
+        setIsDragOver(false);
+    };
+
+    const handleDrop = (e) => {
+        e.preventDefault();
+        setIsDragOver(false);
+        
+        // Get the dragged test's id from dataTransfer
+        const testId = e.dataTransfer.getData("testId");
+        const testType = e.dataTransfer.getData("testType");
+        
+        if (testId) {
+            console.log(`Dropped test ${testId} (${testType}) on vehicle ${veiculo.id}`);
+            
+            // Call the API to couple the test with the vehicle
+            fetch(`http://localhost:3000/api/cars/${veiculo.id}/couple-request/${testId}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Erro ao acoplar teste ao veículo");
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Teste acoplado com sucesso:", data);
+                // Notify the parent component that a test was coupled
+                onTestCoupled();
+            })
+            .catch(error => {
+                console.error("Erro ao acoplar teste:", error);
+                alert("Erro ao acoplar teste ao veículo. Por favor, tente novamente.");
+            });
+        }
+    };
+
     return (
-        <div className="req">
+        <div 
+            className={`req ${isDragOver ? 'drag-over' : ''}`}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            style={{
+                transition: 'all 0.3s',
+                border: isDragOver ? '2px dashed #001f52' : 'none',
+                background: isDragOver ? '#e6eeff' : ''
+            }}
+        >
             <div className="hbox">
                 <div className="vbox align-left" style={{ width: "70%" }}>
                     <div className="hbox" >
@@ -76,13 +137,19 @@ export default function VehicleCard({ veiculo }) {
                     <div className="vbox align-center">
                         <div>Testes:</div>
                         <div className="vbox align-center justify-content-center" style={{ gap: "4px"}}>
-                            {(veiculo.requests || []).map((testCar, index) => (
-                                <TestCard
-                                    key={index}
-                                    id={testCar.test?.id ?? `${veiculo.id}-${index}`}
-                                    type={testCar.test?.name || "Sem nome"}
-                                />
-                            ))}
+                            {(veiculo.requests || []).length > 0 ? (
+                                (veiculo.requests || []).map((testCar, index) => (
+                                    <TestCard
+                                        key={index}
+                                        id={testCar.test?.id ?? `${veiculo.id}-${index}`}
+                                        type={testCar.test?.name || "Sem nome"}
+                                    />
+                                ))
+                            ) : (
+                                <div style={{ fontSize: "0.9rem", color: "#666", padding: "0.5rem" }}>
+                                    Arraste testes para acoplar
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -92,14 +159,24 @@ export default function VehicleCard({ veiculo }) {
 }
 
 export function TestCard({ id = -1, type = "Fadiga", workdaysLeft = 3 }) {
+    const handleDragStart = (e) => {
+        // Set the data for the drag operation
+        e.dataTransfer.setData("testId", id);
+        e.dataTransfer.setData("testType", type);
+        e.dataTransfer.effectAllowed = "move";
+    };
+
     return (
         <div
             className="test"
+            draggable="true"
+            onDragStart={handleDragStart}
             style={{
                 gap: "0.5rem",
                 display: "flex",
                 flexDirection: "column",
-                alignItems: "center"
+                alignItems: "center",
+                cursor: "grab"
             }}
         >
             <div
