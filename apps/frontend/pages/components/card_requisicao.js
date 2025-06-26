@@ -202,8 +202,8 @@ export default function CardRequisicao({ requisicao }) {
   }, [requisicao?.workingDays]);
 
   return (
-    <div className="card">
-      <div className="card-content">
+    <div className="card-req">
+      <div className="card-content-req">
         {!editMode ? (
           <div className="info-container">
             <div className="card-start-data">
@@ -229,10 +229,10 @@ export default function CardRequisicao({ requisicao }) {
             </button>
           </div>
         ) : (
-          <div className="edit-container">
-            <div className="card-header">
+          <div className="hbox">
+            <div className="vbox">
+              Teste
               <CustomDropdown
-                label="Teste"
                 name="testesDropdown"
                 options={testOptions}
                 value={selectedTest}
@@ -240,9 +240,9 @@ export default function CardRequisicao({ requisicao }) {
               />
             </div>
             <p className="vertical-bar">|</p>
-            <div className="card-header">
+            <div className="vbox">
+              Dias Úteis
               <CustomDropdown
-                label="Dias úteis"
                 name="diasUteisDropdown"
                 options={diasUteisOptions}
                 value={diasUteis}
@@ -250,9 +250,9 @@ export default function CardRequisicao({ requisicao }) {
               />
             </div>
             <p className="vertical-bar">|</p>
-            <div className="card-header">
+            <div className="vbox">
+              Motor
               <CustomDropdown
-                label="Motor"
                 name="motorDropdown"
                 options={motorOptions}
                 value={selectedMotor}

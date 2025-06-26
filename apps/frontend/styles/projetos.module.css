@@ -46,22 +46,6 @@
   padding-left: 48px;
 }
 
-.criarProjetoBtn {
-  background-color: #3E69BF;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.criarProjetoBtn:hover {
-  background-color: #2d5aa0;
-}
-
 .loading {
   text-align: center;
   padding: 40px;

@@ -58,10 +58,10 @@ import CustomDropdown from "./dropdown_requisicoes";
 export default function VehicleCard({ veiculo }) {
     // Exemplo de uso dos dados do veículo
     return (
-        <div className="req">
+        <div className="req clickable">
             <div className="hbox">
                 <div className="vbox align-left" style={{ width: "70%" }}>
-                    <div className="hbox" >
+                    <div className="hbox" style={{justifyContent:""}} >
                         <div style={{ width: "40%" }}>{veiculo.project.name}</div>
                         <div>|</div>
                         <div style={{ width: "15%" }}>ID: {veiculo.id}</div>

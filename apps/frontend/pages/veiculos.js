@@ -79,7 +79,7 @@ export default function Home() {
 
   return (
     <Layout>
-        <DoubleListContainer title="Projeto 1" buttonLabel="+ Criar veículo" onButtonClick={() => console.log('Button clicked!')} testes={testes}>
+        <DoubleListContainer title="Projeto 1" testes={testes} titleLabel={"Veículos"}>
           <div className="list">
             {veiculos.map((veiculo) => (
               <div

@@ -40,14 +40,17 @@ export default function ListContainer({ title, children, onButtonClick, buttonLa
   );
 }
 
-export function DoubleListContainer({ title, children, onButtonClick, buttonLabel = "Click Me", testes = [] }) {
+export function DoubleListContainer({ title, children, onButtonClick, buttonLabel, titleLabel, testes = [] }) {
   return (
     <div className="content">
       <div className="title">{title}</div>
       <div className="double-workspace">
         <section className="workspace">
-          <div className="top">
-            <button onClick={onButtonClick}>{buttonLabel}</button>
+          <div className="top white">
+            {titleLabel}
+            {buttonLabel && (
+              <button style={{width: "40%"}} onClick={onButtonClick}>{buttonLabel}</button>
+            )}
           </div>
           <div className="listcollection">
             {children}

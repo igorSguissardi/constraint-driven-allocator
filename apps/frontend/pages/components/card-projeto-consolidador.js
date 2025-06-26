@@ -32,7 +32,7 @@ export default function CardProjetos({ projeto }) {
   };
 
   return (
-    <div className="card">
+    <div className="card clickable">
       <div className="card-content">
         <p>{projeto.dataFim}</p>
         <p className="vertical-bar">|</p>
