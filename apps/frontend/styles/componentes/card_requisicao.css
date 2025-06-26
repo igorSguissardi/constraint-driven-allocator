@@ -1,16 +1,17 @@
-.card {
-  width: 95%;
+.card-req {
+  width: 90%;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  padding: 16px;
+  padding: 24px;
   margin: 8px auto;
   display: flex;
-  flex-direction: column;
-  min-height: 80px; /* Define altura mínima consistente */
+  flex-direction: column; /* Troque para column */
+  gap: 12px;
+
 }
 
-.card-content {
+.card-content-req {
   position: relative;
   width: 100%;
   min-height: 60px; /* Altura mínima consistente para o conteúdo */
@@ -36,7 +37,6 @@
 .card-start-data{
   display: flex;
   align-items: center;
-  white-space: nowrap; /* Evita quebra de texto */
   gap: 8px; /* Espaçamento entre ícones e texto */
   width: 20%;
   flex-shrink: 0; /* Impede que diminuam muito */

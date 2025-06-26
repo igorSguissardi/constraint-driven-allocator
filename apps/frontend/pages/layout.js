@@ -73,8 +73,8 @@ export default function Layout({ children }) {
   return (
     <div className={styles['layout-container']}>
       <div className={styles.header}>
+        <h2>Central de Projetos</h2>
         <img className={styles.logo_vowks} src="/logo.svg" alt="Logo" />
-        <img className={styles.icon_user} src="/icon.png" alt="user" />
       </div>
 
       <div className={styles.sidenav}>

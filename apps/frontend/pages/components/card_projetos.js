@@ -105,7 +105,7 @@ export default function CardProjetos({ projetoData }) {
   const phases = projetoData?.phasesTime ? JSON.parse(projetoData.phasesTime) : [];
 
   return (
-    <div className="card" onClick={handleCardClick}>
+    <div className="card clickable" onClick={handleCardClick}>
       <div className="card-content">
         <div className="card-start-data" >
           <p>Início: {startDate}</p>

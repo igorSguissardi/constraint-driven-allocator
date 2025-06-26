@@ -89,8 +89,7 @@ export default function Home() {
     <Layout>
         <DoubleListContainer 
           title={`Projeto ${project || ''}`} 
-          buttonLabel="+ Criar veículo" 
-          onButtonClick={() => console.log('Button clicked!')} 
+          titleLabel="Veículos"
           testes={testes}
           onTestCoupled={handleTestCoupled}
         >

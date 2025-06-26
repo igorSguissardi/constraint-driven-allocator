@@ -25,7 +25,7 @@ import { useState, useEffect } from "react";
 import Layout from "./layout";
 import CardRequisicao from "./components/card_requisicao";
 import DropdownReq from "./components/dropdown_requisicoes";
-import style from "../styles/PaginaRequisicoes.css";
+// import style from "../styles/PaginaRequisicoes.css";
 
 // Componente do popup para criar requisição
 function CriarRequisicaoPopup({ onClose, onCreate }) {
@@ -657,12 +657,14 @@ export default function PaginaRequisicoes() {
         </div>
         <section className="workspace">
           <div className="top">
-            <div className="topnav">
-              <input type="text" placeholder="Buscar..." />
+            <div className="hbox">
+              <div className="title white">
+                Requisições
+              </div>
+              <button className="botao-requisicao" onClick={() => setShowCreatePopup(true)}>
+                Adicionar Requisição
+              </button>
             </div>
-            <button className="botao-requisicao" onClick={() => setShowCreatePopup(true)}>
-              Adicionar Requisição
-            </button>
           </div>
           
           {/* Modal Overlay */}
