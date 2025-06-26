@@ -40,7 +40,7 @@ export default function ListContainer({ title, children, onButtonClick, buttonLa
   );
 }
 
-export function DoubleListContainer({ title, titleLabel, children, onButtonClick, buttonLabel = "Click Me", testes = [], onTestCoupled = () => {} }) {
+export function DoubleListContainer({ title, titleLabel, children, onButtonClick, buttonLabel, testes = [], onTestCoupled = () => {} }) {
   return (
     <div className="content">
       <div className="title">{title}</div>
