@@ -139,7 +139,7 @@ database=db_project_volks
 
 ### Opção 1: Usuário Consolidador
 1. **Credenciais:**
-   - **Email:** consolidador@example.com  
+   - **Email:** consolidador@example.com
    - **Senha:** senha123
 2. **Permissões:**
    - Visualizar todos os projetos  
@@ -149,7 +149,7 @@ database=db_project_volks
 
 ### Opção 2: Usuário Requisitante
 1. **Credenciais:**
-   - **Email:** requisitant@example.com 
+   - **Email:** requisitante@example.com
    - **Senha:** senha123
 2. **Permissões:**
    - Visualizar projetos disponíveis  
