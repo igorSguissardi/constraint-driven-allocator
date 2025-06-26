@@ -66,7 +66,7 @@
 
 **US07**: Como consolidador, eu quero visualizar facilmente quais carros definidos no _output_ do algoritmo, serão responsáveis por executar quais testes que foram requeridos pelos requisitantes, o _input_ do algoritmo.
 
-1**US08**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
+**US08**: Como consolidador, eu quero gerar relatórios de desempenho sobre o tempo, eficiência e economia financeira das aprovações realizadas, seguindo KPI's previamente definidos.
 
 **US09**: Como requisitante, eu quero alterar uma das requisições que foi enviada anteriormente, para corrigir um erro ou adicionar uma nova informação.
 
