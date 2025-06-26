@@ -40,7 +40,7 @@ export default function ListContainer({ title, children, onButtonClick, buttonLa
   );
 }
 
-export function DoubleListContainer({ title, children, onButtonClick, buttonLabel = "Click Me", testes = [] }) {
+export function DoubleListContainer({ title, children, onButtonClick, buttonLabel = "Click Me", testes = [], onTestCoupled = () => {} }) {
   return (
     <div className="content">
       <div className="title">{title}</div>
@@ -59,9 +59,19 @@ export function DoubleListContainer({ title, children, onButtonClick, buttonLabe
           </div>
           <div className="listcollection">
             <div className="list">
-              {testes.map((teste) => (
-                <TestCard key={teste.id} id={teste.id} type={teste.test.name} />
-              ))}
+              {testes.length > 0 ? (
+                testes.map((teste) => (
+                  <TestCard 
+                    key={teste.id} 
+                    id={teste.id} 
+                    type={teste.test?.name || "Sem nome"} 
+                  />
+                ))
+              ) : (
+                <div style={{ padding: '1rem', textAlign: 'center', color: '#666' }}>
+                  Não há testes disponíveis para acoplamento
+                </div>
+              )}
             </div>
           </div>
         </section>
