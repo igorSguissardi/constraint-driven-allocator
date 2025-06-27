@@ -109,10 +109,10 @@ onde $d_j$ representa a duração do teste $j$ (em dias úteis) e $T$ é o limit
 
 #### Definição das Variáveis
 
-&emsp;De maneira diferente da primeira modelagem, aqui as variáveis de decisão não serão os testes atribuídos a um carro, mas sim um **conjunto máximo de testes** que pode ser atribuído a um carro, ou não. Esse conjunto máximo representa um **subconjunto de testes que atendem a uma sinergia** $ i $, que, quando somados, atingem a capacidade máxima possível para um carro dessa sinergia. Portanto, para cada sinergia será desenvolvida uma série de subconjuntos de testes, que se tornarão variáveis binárias de decisão e representarão cada carro daquela sinergia.
+&emsp;De maneira diferente da primeira modelagem, aqui as variáveis de decisão não serão os testes atribuídos a um carro, mas sim um **conjunto máximo de testes** que pode ser atribuído a um carro, ou não. Esse conjunto máximo representa um **subconjunto de testes que atendem a uma sinergia** $i$, que, quando somados, atingem a capacidade máxima possível para um carro dessa sinergia. Portanto, para cada sinergia será desenvolvida uma série de subconjuntos de testes, que se tornarão variáveis binárias de decisão e representarão cada carro daquela sinergia.
 
-* $ x_{ij} \in \{0,1\} $: variável binária que assume valor 1 caso o conjunto $ j $ seja atribuído à sinergia $ i $, e 0 caso contrário.
-* $ y_i \in \mathbb{Z}_{\geq 0} $: variável inteira representando a quantidade de veículos do tipo $ i $ utilizados.
+* $x_{ij} \in \{0,1\}$: variável binária que assume valor 1 caso o conjunto $j$ seja atribuído à sinergia $i$, e 0 caso contrário.
+* $y_i \in \mathbb{Z}_{\geq 0}$: variável inteira representando a quantidade de veículos do tipo $i$ utilizados.
 
 #### Função Objetivo
 
@@ -132,7 +132,7 @@ $$
 x_{ij} \leq a_{ij}, \quad \forall i,j
 $$
 
-em que $ a_{ij} = 1 $ se a sinergia $ i $ é tecnicamente compatível com o teste $ j $, e $ a_{ij} = 0 $ caso contrário.
+em que $a_{ij} = 1$ se a sinergia $i$ é tecnicamente compatível com o teste $j$, e $a_{ij} = 0$ caso contrário.
 
 2. **Limite de utilização por veículo**:
 
@@ -140,7 +140,7 @@ $$
 \sum_j d_j x_{ij} \leq T, \quad \forall i
 $$
 
-onde $ d_j $ representa a duração do teste $ j $ (em dias úteis) e $ T $ é o limite máximo de dias úteis permitido por veículo, conforme o definido nos dados (por exemplo, 200 dias).
+onde $d_j$ representa a duração do teste $j$ (em dias úteis) e $T$ é o limite máximo de dias úteis permitido por veículo, conforme o definido nos dados (por exemplo, 200 dias).
 
 3. **Alocação de todos os testes em pelo menos um veículo**:
 
@@ -148,7 +148,7 @@ $$
 \sum_i x_{ij} \geq 1, \quad \forall j
 $$
 
-&emsp;Essa restrição garante que cada teste $ j $ seja alocado a pelo menos um veículo $ j $, permitindo repetições. Isso acontece pois, como alguns testes podem fazer sinergia com diferentes grupos (por terem alguns valores indiferentes), a modelagem permite que eles possam ser alocados em mais de um conjunto (variável de decisão). Por isso, eles podem ser selecionados para compor o cronograma de mais de um veículo. Essa restrição define que seja no **mínimo 1**, garantindo que o teste seja coberto.
+&emsp;Essa restrição garante que cada teste $j$ seja alocado a pelo menos um veículo $j$, permitindo repetições. Isso acontece pois, como alguns testes podem fazer sinergia com diferentes grupos (por terem alguns valores indiferentes), a modelagem permite que eles possam ser alocados em mais de um conjunto (variável de decisão). Por isso, eles podem ser selecionados para compor o cronograma de mais de um veículo. Essa restrição define que seja no **mínimo 1**, garantindo que o teste seja coberto.
 
 ### Considerações Adicionais
 
@@ -273,6 +273,13 @@ A solução do artigo envolve:
 
 </div>
 
+#### Total de carros por configuração
+
+| Configuração 1 | Configuração 2 | Configuração 3 | Pior Caso  |
+|----------------|----------------|----------------|------------|
+| 355            | 399            | 382            | >600       |
+------------------------------------
+
 &emsp;Observa-se que a Configuração 1, que permite o maior número de sinergias, é a que demanda menos carros (355 no total). Isso ocorre porque essa configuração possibilita o agrupamento de um maior número de testes, aproveitando melhor a capacidade de cada veículo.
 
 &emsp;Esse padrão também pode ser verificado no Gráfico 2, que mostra a quantidade de testes com possibilidade de sinergia em cada configuração. Quanto maior essa quantidade, maior a eficiência do algoritmo na redução do número de carros.
@@ -287,6 +294,13 @@ A solução do artigo envolve:
 
 </div>
 
+#### Quantidade de testes com possibilidade de sinergia por configuração
+
+| Configuração 1 | Configuração 2 | Configuração 3 | Pior Caso  |
+|----------------|----------------|----------------|------------|
+| 557            | 419            | 557            | 0          |
+------------------------------------
+
 &emsp;Por fim, o Gráfico 3 apresenta a comparação entre os resultados obtidos pelo algoritmo e aqueles provenientes de alocações realizadas manualmente, evidenciando a eficiência da abordagem automatizada. Além de alcançar resultados semelhantes ou até superiores, o algoritmo executa a tarefa em poucos segundos, enquanto a alocação manual pode levar diversas horas de trabalho humano.
 &emsp;Destaca-se, por exemplo, que na Configuração 1, que contempla o maior número de combinações possíveis entre os testes, a alocação manual não pôde ser concluída em tempo viável. Por esse motivo, o valor correspondente aparece como zero no gráfico, indicando a inviabilidade prática dessa abordagem frente à complexidade da configuração.
 
@@ -299,6 +313,15 @@ A solução do artigo envolve:
 <sup>Fonte: Material produzido pelo Grupo 5 (2025)</sup>
 
 </div>
+
+#### Comparação Alocação Manual VS. Algoritmo
+
+|                | Algoritmo      | Manual         |
+|----------------|----------------|----------------|
+| **Configuração 1** | 355            | 0              |
+| **Configuração 2** | 382            | 388            |
+| **Configuração 3** | 399            | 393            |
+------------------------------------
 
 
 ### ANÁLISE E DISCUSSÃO
