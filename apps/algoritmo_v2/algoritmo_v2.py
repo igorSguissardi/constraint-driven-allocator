@@ -256,5 +256,5 @@ df = greedyCar(df)
 df = concatenaDFs(df, second_df)
 df = adicionaColunaMinCarros(df)
 df = randomLocalSearch(df)
-
+  
 # df.to_csv("apps/algoritmo_v2/dados/base_dadosV3.csv", index=False)
