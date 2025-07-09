@@ -202,6 +202,26 @@ database=db_project_volks
 
 &nbsp; Para criar o banco de dados, foi desenvolvido um arquivo em /artefatos/banco_de_dados.md para explicar todas as tabelas e relacionamentos do banco, além disso contendo o código SQL para criar o banco de dados.
 
+# Estrutura do Projeto
+
+- **.github/workflows**  
+  - GitHub Actions para automação de processos
+
+- **apps**  
+  - Contém os módulos principais da aplicação
+
+- **artefatos**  
+  - Documentação técnica e artefatos do projeto
+
+- **assets**  
+  - Arquivos estáticos (imagens, ícones, etc)
+
+- **slides**  
+  - Materiais de apresentação
+
+- **.gitignore**  
+  - Especifica arquivos ignorados pelo Git
+
 
 ## 📋 Licença/License
 
